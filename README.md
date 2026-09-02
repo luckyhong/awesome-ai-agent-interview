@@ -5,7 +5,7 @@
 **持续更新的 AI / Agent 开发面试题库 —— 写给正在转型 AI 开发的程序员**
 
 <!-- STATS_START -->
-![Questions](https://img.shields.io/badge/题目总数-67-blueviolet)
+![Questions](https://img.shields.io/badge/题目总数-87-blueviolet)
 ![Categories](https://img.shields.io/badge/分类-16-blue)
 ![Last Update](https://img.shields.io/badge/最近更新-2026-09-02-green)
 <!-- STATS_END -->
@@ -43,21 +43,21 @@
 | 分类 | 题目数 |
 | --- | --- |
 | [LLM 基础必备](questions/01-llm-fundamentals/) | 8 |
-| [Prompt 工程](questions/02-prompt-engineering/) | 4 |
+| [Prompt 工程](questions/02-prompt-engineering/) | 6 |
 | [Agent 核心架构](questions/03-agent-fundamentals/) | 7 |
-| [Agent 记忆机制](questions/04-agent-memory/) | 3 |
-| [工具调用 / Function Calling](questions/05-tool-use-function-calling/) | 4 |
+| [Agent 记忆机制](questions/04-agent-memory/) | 5 |
+| [工具调用 / Function Calling](questions/05-tool-use-function-calling/) | 5 |
 | [多智能体协作系统](questions/06-multi-agent-systems/) | 5 |
-| [检索增强生成 RAG](questions/07-rag/) | 5 |
-| [MCP 协议与生态](questions/08-mcp-protocol/) | 4 |
-| [主流 Agent 框架](questions/09-agent-frameworks/) | 4 |
-| [上下文工程 Context Engineering](questions/10-context-engineering/) | 4 |
-| [评估与可观测性](questions/11-evaluation-observability/) | 4 |
-| [向量数据库与 Embedding](questions/12-vector-db-embedding/) | 4 |
+| [检索增强生成 RAG](questions/07-rag/) | 6 |
+| [MCP 协议与生态](questions/08-mcp-protocol/) | 5 |
+| [主流 Agent 框架](questions/09-agent-frameworks/) | 5 |
+| [上下文工程 Context Engineering](questions/10-context-engineering/) | 5 |
+| [评估与可观测性](questions/11-evaluation-observability/) | 5 |
+| [向量数据库与 Embedding](questions/12-vector-db-embedding/) | 5 |
 | [微调与对齐](questions/13-fine-tuning-alignment/) | 5 |
-| [开放性系统设计题](questions/14-system-design/) | 2 |
-| [Agent 安全与红队](questions/15-safety-security/) | 2 |
-| [手写代码题](questions/16-coding-challenges/) | 2 |
+| [开放性系统设计题](questions/14-system-design/) | 5 |
+| [Agent 安全与红队](questions/15-safety-security/) | 5 |
+| [手写代码题](questions/16-coding-challenges/) | 5 |
 <!-- INDEX_END -->
 
 > 表格由 [scripts/build_index.py](scripts/build_index.py) 自动生成，不要手动改根 README 里的题目列表。
