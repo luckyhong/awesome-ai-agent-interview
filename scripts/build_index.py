@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+"""
+扫描 questions/ 下的所有题目文件，自动生成：
+  1. 每个分类目录下的 README.md（题目列表表格）
+  2. 根目录 README.md 中 <!-- INDEX_START/END --> 和 <!-- STATS_START/END --> 之间的内容
+
+用法：python3 scripts/build_index.py
+"""
+import re
+from datetime import date
+from pathlib import Path
+from collections import defaultdict
+
+ROOT = Path(__file__).resolve().parent.parent
+QUESTIONS_DIR = ROOT / "questions"
+ROOT_README = ROOT / "README.md"
+
+CATEGORY_TITLES = {
+    "01-llm-fundamentals": "LLM 基础必备",
+    "02-prompt-engineering": "Prompt 工程",
+    "03-agent-fundamentals": "Agent 核心架构",
+    "04-agent-memory": "Agent 记忆机制",
+    "05-tool-use-function-calling": "工具调用 / Function Calling",
+    "06-multi-agent-systems": "多智能体协作系统",
+    "07-rag": "检索增强生成 RAG",
+    "08-mcp-protocol": "MCP 协议与生态",
+    "09-agent-frameworks": "主流 Agent 框架",
+    "10-context-engineering": "上下文工程 Context Engineering",
+    "11-evaluation-observability": "评估与可观测性",
+    "12-vector-db-embedding": "向量数据库与 Embedding",
+    "13-fine-tuning-alignment": "微调与对齐",
+    "14-system-design": "开放性系统设计题",
+    "15-safety-security": "Agent 安全与红队",
+    "16-coding-challenges": "手写代码题",
+}
+
+TITLE_RE = re.compile(r"^#\s*(Q\d+\.\s*.+)$", re.MULTILINE)
+META_RE = re.compile(
+    r"`难度`\s*(?P<diff>[^\s`]+)\s*·\s*`标签`\s*(?P<tags>.+?)\s*·\s*`更新`\s*(?P<date>[\d-]+)"
+)
+
+
+def parse_question_file(path: Path):
+    text = path.read_text(encoding="utf-8")
+    title_match = TITLE_RE.search(text)
+    meta_match = META_RE.search(text)
+    title = title_match.group(1).strip() if title_match else path.stem
+    difficulty = meta_match.group("diff") if meta_match else ""
+    tags = meta_match.group("tags") if meta_match else ""
+    date = meta_match.group("date") if meta_match else ""
+    return {"file": path.name, "title": title, "difficulty": difficulty, "tags": tags, "date": date}
+
+
+def build_category_readme(cat_dir: Path, title: str, items):
+    lines = [
+        f"# {title}",
+        "",
+        f"[← 返回总目录](../../README.md)",
+        "",
+        f"共 **{len(items)}** 题。持续更新中——按 [CONTRIBUTING.md](../../CONTRIBUTING.md) 的模板即可新增。",
+        "",
+        "| # | 题目 | 难度 | 标签 | 更新日期 |",
+        "| --- | --- | --- | --- | --- |",
+    ]
+    for i, item in enumerate(items, 1):
+        q_title = item["title"].split(".", 1)[-1].strip() if "." in item["title"] else item["title"]
+        lines.append(
+            f"| {i} | [{q_title}]({item['file']}) | {item['difficulty']} | {item['tags']} | {item['date']} |"
+        )
+    lines.append("")
+    (cat_dir / "README.md").write_text("\n".join(lines), encoding="utf-8")
+
+
+def build_root_index(all_items_by_cat):
+    total = sum(len(v) for v in all_items_by_cat.values())
+    today = date.today().isoformat()
+    stats_lines = [
+        f"![Questions](https://img.shields.io/badge/题目总数-{total}-blueviolet)",
+        f"![Categories](https://img.shields.io/badge/分类-{len(CATEGORY_TITLES)}-blue)",
+        f"![Last Update](https://img.shields.io/badge/最近更新-{today}-green)",
+    ]
+
+    index_lines = []
+    for cat_key, cat_title in CATEGORY_TITLES.items():
+        items = all_items_by_cat.get(cat_key, [])
+        index_lines.append(f"| [{cat_title}](questions/{cat_key}/) | {len(items)} |")
+
+    readme_text = ROOT_README.read_text(encoding="utf-8")
+
+    def replace_block(text, start_marker, end_marker, new_content):
+        pattern = re.compile(
+            re.escape(start_marker) + r".*?" + re.escape(end_marker), re.DOTALL
+        )
+        replacement = f"{start_marker}\n{new_content}\n{end_marker}"
+        return pattern.sub(replacement, text)
+
+    readme_text = replace_block(
+        readme_text, "<!-- STATS_START -->", "<!-- STATS_END -->", "\n".join(stats_lines)
+    )
+    table_header = "| 分类 | 题目数 |\n| --- | --- |\n"
+    readme_text = replace_block(
+        readme_text, "<!-- INDEX_START -->", "<!-- INDEX_END -->", table_header + "\n".join(index_lines)
+    )
+    ROOT_README.write_text(readme_text, encoding="utf-8")
+
+
+def main():
+    all_items_by_cat = defaultdict(list)
+    for cat_key, cat_title in CATEGORY_TITLES.items():
+        cat_dir = QUESTIONS_DIR / cat_key
+        if not cat_dir.exists():
+            continue
+        files = sorted(f for f in cat_dir.glob("*.md") if f.name != "README.md")
+        items = [parse_question_file(f) for f in files]
+        all_items_by_cat[cat_key] = items
+        build_category_readme(cat_dir, cat_title, items)
+
+    build_root_index(all_items_by_cat)
+    total = sum(len(v) for v in all_items_by_cat.values())
+    print(f"索引已刷新：共 {total} 道题，{len(CATEGORY_TITLES)} 个分类。")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,34 @@
+name: Daily Update Reminder
+
+# 工作日提醒维护者去 sources/SOURCES.md 里的信息源看看有没有值得收录的新内容。
+# 这不是自动生成内容——面试题的判断和总结仍然需要人工/协作完成，
+# 这个 workflow 只负责"不让每日更新这件事被忘记"。
+
+on:
+  schedule:
+    - cron: "0 1 * * 1-5" # UTC 01:00（北京时间 09:00），周一到周五
+  workflow_dispatch: {}
+
+jobs:
+  open-reminder-issue:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 创建今日更新提醒 Issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const today = new Date().toISOString().slice(0, 10);
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: `📅 每日更新检查 - ${today}`,
+              body: [
+                "今日更新清单：",
+                "- [ ] 查看 `sources/SOURCES.md` 里的国内外信息源有无新内容",
+                "- [ ] 判断是否有值得收录的高频新题",
+                "- [ ] 检查是否有已收录题目因框架/API 变化而过时",
+                "- [ ] 更新后记得运行 `python3 scripts/build_index.py` 并在 CHANGELOG.md 记一笔",
+              ].join("\n"),
+              labels: ["daily-update"],
+            });

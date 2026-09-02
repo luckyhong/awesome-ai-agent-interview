@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: 校验题目格式
+        run: python3 scripts/validate_format.py
+      - name: 重新生成索引并检查是否有未提交的变更
+        run: |
+          python3 scripts/build_index.py
+          git diff --exit-code -- README.md questions/**/README.md || \
+            (echo "::error::索引未刷新，请本地运行 python3 scripts/build_index.py 后提交" && exit 1)
