@@ -1,10 +1,22 @@
+---
+id: AGT-002
+volume: 地基卷
+chapter: Agent 核心架构
+tracks: [agent, 应用]
+difficulty: 2
+evidence_level: official
+verified_at: 2026-12-18
+half_life_days: 365
+asked_in_interviews: 0
+---
+
 # Q2. Agent 的核心执行循环（Agent Loop）是怎么设计的？
 
-`难度` ⭐⭐ · `标签` #Agent架构 #状态机 · `更新` 2026-09-02 · `来源` 综合
+`地基卷` · `难度` ⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-18 核验
 
 ## 30 秒速答
 
-> 一个 Agent 本质上是一个循环：感知当前状态（用户输入 + 历史上下文 + 工具返回结果）→ 让 LLM 决定下一步动作（调用某个工具，还是直接回答）→ 执行这个动作 → 把结果写回状态 → 判断是否达到终止条件（任务完成 / 达到最大步数 / 需要人工介入）→ 没结束就回到第一步。工程实现上就是一个带终止条件的 while 循环 + 一份不断增长的状态（通常是消息列表）。
+> 一个 Agent 是一个循环：感知当前状态（用户输入 + 历史上下文 + 工具返回结果）→ 让 LLM 决定下一步动作（调用某个工具，还是直接回答）→ 执行这个动作 → 把结果写回状态 → 判断是否达到终止条件（任务完成 / 达到最大步数 / 需要人工介入）→ 没结束就回到第一步。工程实现上就是一个带终止条件的 while 循环 + 一份不断增长的状态（通常是消息列表）。
 
 ## 详细解析
 
@@ -15,7 +27,7 @@
 3. **Action executor（执行）**：真正跑工具调用（查数据库、发 HTTP 请求、跑代码等），拿到 Observation
 4. **Termination check（终止判断）**：模型自己判断任务完成（输出最终答案，不再请求工具）、达到预设的最大步数保护（防止死循环）、或者触发了需要人工确认的高风险操作
 
-一个常见的误区是把 Agent Loop 想象成"更聪明的 if-else"，但它本质上是**把"决定下一步做什么"这件事从硬编码的分支逻辑，转移给了 LLM 在运行时动态决定**——这也是 Agent 和传统固定流程 Workflow 最核心的区别（详见 [Q4：Agent 和 Workflow 的边界](04-agent-vs-workflow.md)）。
+一个常见的误区是把 Agent Loop 想象成"更聪明的 if-else"，但它是**把"决定下一步做什么"这件事从硬编码的分支逻辑，转移给了 LLM 在运行时动态决定**——这也是 Agent 和传统固定流程 Workflow 最核心的区别（详见 [Q4：Agent 和 Workflow 的边界](04-agent-vs-workflow.md)）。
 
 ## 图解
 
@@ -33,11 +45,25 @@ stateDiagram-v2
     结束 --> [*]
 ```
 
-## 面试官可能追问
+## 追问链
 
-- 追问 1：怎么防止 Agent 陷入死循环？（答题方向：硬性最大步数上限、检测重复的工具调用+参数组合、引入"进度评估"让模型自己判断是否在原地打转，详见 [06-avoiding-loops-and-hallucinated-tools.md](06-avoiding-loops-and-hallucinated-tools.md)）
-- 追问 2：状态一直增长，上下文会不会超限？怎么处理？（答题方向：这是 Context Engineering 的核心问题之一，见 [10-context-engineering](../10-context-engineering/) 分类，常见手段有摘要压缩、滑动窗口、把历史工具结果换成引用而非全量塞回）
+**L1（概念层）**：Agent Loop 和普通的 while 循环调 API 有什么区别？
+→ 区别不在循环本身，在「下一步做什么」由谁决定。普通循环的分支写死在代码里；Agent Loop 把这个决定交给模型，代码只负责执行和兜底。说不清这条线，后面全是糊涂账。
 
-## 参考资料
+**L2（工程层）**：状态一直涨，上下文迟早超限，怎么处理？
+→ 三招按顺序上：工具结果先瘦身（只留决策要用的字段）；老消息做摘要压缩；还不够就把历史卸载到外部存储，上下文里只留引用。别一上来就上摘要——摘要会丢细节，先瘦身通常就够了。
 
-- [Anthropic - Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) — 对 Agent Loop 和何时该用/不该用 Agent 的经典阐述
+**L3（验真层）**：你的 Agent 最大步数设多少？线上平均跑几步？触顶率多少？触顶之后用户看到什么？
+→ 这四个数答不上来，说明循环是抄来的、没调过。触顶后的兜底话术也要能说出来：是返回中间结果，还是转人工。
+
+## 证据与来源
+
+- [Anthropic — Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) — 官方一手：Agent 是「模型在循环里自主使用工具」的定义出处
+- [OpenAI — A Practical Guide to Building Agents](https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf) — 官方一手：run loop 与退出条件（最终输出 / 无工具调用 / 出错 / 达到最大轮次）
+- 证据等级说明：循环结构有官方定义支撑；状态瘦身的先后顺序是我的经验排序
+
+## 过关标准（掌握门禁）
+
+- [ ] 闭卷口述 30 秒速答，不卡壳
+- [ ] 能默写四组件，并说清每个终止条件触发后系统做什么
+- [ ] L3 追问能用自己的项目数字回答
