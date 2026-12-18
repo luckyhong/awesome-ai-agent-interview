@@ -1,6 +1,18 @@
+---
+id: TOL-004
+volume: 地基卷
+chapter: 工具调用 / Function Calling
+tracks: [agent, 应用]
+difficulty: 2
+evidence_level: official
+verified_at: 2026-12-18
+half_life_days: 180
+asked_in_interviews: 0
+---
+
 # Q4. 工具调用失败了，怎么设计重试和降级（fallback）策略？
 
-`难度` ⭐⭐ · `标签` #工具调用 #可靠性 #工程实践 · `更新` 2026-09-02 · `来源` 综合
+`地基卷` · `难度` ⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-18 核验
 
 ## 30 秒速答
 
@@ -19,11 +31,25 @@
 
 **4. 避免"重试放大器"效应**：在多智能体或者多层嵌套调用的系统里，如果每一层都各自做重试，一次底层故障可能被逐层放大成大量重复请求（比如 Agent A 重试 3 次，每次都触发 Agent B 内部再重试 3 次，实际请求量被指数级放大）。设计时需要明确"重试逻辑应该在哪一层负责"，避免多层级各自为政的重试叠加造成雪崩。
 
-## 面试官可能追问
+## 追问链
 
-- 追问 1：怎么判断一个失败是该重试还是该直接 fallback，不做无谓的重试浪费时间？（答题方向：可以按错误类型分类处理——明确的瞬时性错误（如 HTTP 5xx、超时）适合重试；明确的永久性错误（如 HTTP 4xx 权限不足、资源不存在）重试没有意义，应该直接进入 fallback 路径；不确定类型的错误可以设置较小的重试次数作为折中）
-- 追问 2：重试次数和最大步数上限（参考 [03-agent-fundamentals/06](../03-agent-fundamentals/06-avoiding-loops-and-hallucinated-tools.md)）是不是同一个概念？（答题方向：不完全是——最大步数上限是 Agent Loop 层面防止整体任务无限循环的保护，重试次数是单次工具调用失败后的局部容错机制，两者是不同粒度的保护，重试消耗的步数也应该计入 Agent Loop 的总步数上限，避免局部重试本身就把总步数预算耗尽）
+**L1（概念层）**：工具调用失败了，无脑重试三次行不行？
+→ 看错在哪。参数写错了，重试一百次还是错；网络抖了一下，重试就好。先分类，再决定重试还是把错误喂回模型改。
 
-## 参考资料
+**L2（工程层）**：多层系统里重试怎么防雪崩？
+→ 定一条规矩：重试只在一层做。我一般放在最靠近工具的那层，上层只看最终结果。再加总预算：整个任务的重试次数封顶，超了直接走 fallback。没有总预算的重试，迟早在故障时把下游打穿。
 
-- [AWS - Exponential Backoff and Jitter](https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/) — 指数退避重试策略的经典工程实践，通用于任何分布式系统调用场景
+**L3（验真层）**：你线上工具调用失败率多少？重试救回了多少？有没有重试把故障放大的事故？
+→ 三个数：失败率、重试成功率、最坏一次的放大倍数。讲得出事故复盘的，比方案背得溜的可信得多。
+
+## 证据与来源
+
+- [AWS Architecture Blog — Exponential Backoff and Jitter](https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/) — 官方一手：指数退避加抖动的经典出处，通用于分布式调用
+- [Claude 官方文档 — How tool use works](https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works) — 官方一手：工具失败时以 is_error 返回、让模型据此纠正的官方建议
+- 证据等级说明：退避与错误回传有官方出处；重试只在一层、总预算封顶是我的规矩
+
+## 过关标准（掌握门禁）
+
+- [ ] 闭卷口述 30 秒速答，不卡壳
+- [ ] 拿到一个错误码，能立刻判断重试、反馈纠错还是 fallback
+- [ ] L3 追问能用自己的项目数字回答
