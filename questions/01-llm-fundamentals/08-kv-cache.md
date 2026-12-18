@@ -1,10 +1,22 @@
+---
+id: LLM-008
+volume: 地基卷
+chapter: LLM 基础必备
+tracks: [agent, 应用]
+difficulty: 3
+evidence_level: official
+verified_at: 2026-12-18
+half_life_days: 365
+asked_in_interviews: 0
+---
+
 # Q8. KV Cache 是什么？为什么能加速自回归生成？
 
-`难度` ⭐⭐⭐ · `标签` #KVCache #推理优化 #基础高频 · `更新` 2026-09-02 · `来源` 综合
+`难度` ⭐⭐⭐ · `标签` #KVCache #推理优化 #基础高频 · `更新` 2026-12-18 · `证据` 官方一手
 
 ## 30 秒速答
 
-> 自回归生成时，模型每生成一个新 token，都要基于"之前所有 token"重新计算一次注意力，如果每次都从头重新计算前面所有 token 的 Key 和 Value 向量，会产生大量重复计算。KV Cache 的做法是把已经计算过的 Key、Value 向量缓存下来，生成新 token 时只需要计算这个新 token 自己的 Key/Value，直接复用缓存里已经算好的历史部分，避免了重复计算，显著提升自回归生成的速度。代价是**需要额外的显存来存储这份缓存**，且缓存会随着生成序列变长而线性增长，是长序列推理场景下显存占用的主要来源之一。
+> 自回归生成时，模型每生成一个新 token，都要基于"之前所有 token"重新计算一次注意力，如果每次都从头重新计算前面所有 token 的 Key 和 Value 向量，会产生大量重复计算。KV Cache 的做法是把已经计算过的 Key、Value 向量缓存下来，生成新 token 时只需要计算这个新 token 自己的 Key/Value，直接复用缓存里已经算好的历史部分，避免了重复计算，自回归生成的速度快一大截。代价是**需要额外的显存来存储这份缓存**，且缓存会随着生成序列变长而线性增长，是长序列推理场景下显存占用的主要来源之一。
 
 ## 详细解析
 
@@ -16,11 +28,18 @@
 
 **和 Context Engineering 的关联**：这也从推理层面解释了为什么"上下文越长，推理成本越高"不只是一个抽象的说法——上下文里的每一个 token 都会占用对应的 KV Cache 显存，参考 [10-context-engineering](../10-context-engineering/) 分类里讨论的上下文压缩、按需检索等手段，从应用层面减少不必要的上下文长度，直接对应着推理层面更少的 KV Cache 占用和更快的响应速度，两者是同一个问题在不同层面的体现。
 
-## 面试官可能追问
+## 追问链
 
-- 追问 1：多个并发请求之间，KV Cache 能不能共享，怎么共享？（答题方向：如果多个请求有相同的前缀（比如相同的 System Prompt，或者多个请求都基于同一份很长的参考文档），它们对应这部分前缀的 KV Cache 在理论上是完全相同的，可以共享而不需要每个请求都各自存一份——这正是 **Prefix Caching / 前缀缓存**技术要解决的问题，能显著提升高并发场景下、请求之间存在公共前缀时的推理效率和显存利用率）
-- 追问 2：PagedAttention 是用来解决什么问题的？（答题方向：传统实现里，KV Cache 通常需要为每个请求预先分配一块连续的显存空间（按最大可能长度预留），这会造成显存碎片化和浪费（很多请求实际生成长度远小于预留的最大长度）；PagedAttention（vLLM 提出）借鉴操作系统虚拟内存分页的思路，把 KV Cache 存储拆分成固定大小的"页"，按需动态分配而不是一次性预留最大空间，显著提升了显存利用率，是很多高性能推理框架的核心优化技术）
+**L1（概念层）**：KV Cache 省的到底是哪部分计算？
+→ 历史 token 的 K、V。生成第 n 个 token 时，前 n-1 个 token 的 K、V 和上一步算出来的一模一样，重算纯属浪费。缓存之后每步只算新 token 自己的 Q、K、V，再和缓存里的历史 K、V 做注意力。注意 Q 不缓存——每步的 Query 都是新的。
 
-## 参考资料
+**L2（工程层）**：PagedAttention 解决什么问题？前缀缓存又是怎么回事？
+→ 传统实现给每个请求预留一整块连续显存，按最大长度算，实际用不满，碎片和浪费严重。PagedAttention 借操作系统的分页思路，把 KV Cache 切成固定大小的块按需分配，浪费只剩最后一块。前缀缓存是另一招：多个请求共享相同的开头（比如同一份系统提示词），这部分 KV 只存一份、大家共用。两个都是显存利用率的账，不是模型效果的账。
 
-- [Efficient Memory Management for Large Language Model Serving with PagedAttention（vLLM 论文）](https://arxiv.org/abs/2309.06180) — KV Cache 显存管理优化的代表性工作
+**L3（验真层）**：你部署的服务 KV Cache 占多少显存？并发能开多大？怎么算出来的？
+→ 答法要点：说得出估算公式的输入——层数、KV 头数、头维度、序列长度、精度字节数，乘出来每 token 多少 KB，再乘并发和上下文长度。报得出这个账，说明你真部署过；只会说「KV Cache 很占显存」，是背的。
+
+## 证据与来源
+
+- [Efficient Memory Management for Large Language Model Serving with PagedAttention（Kwon et al., 2023）](https://arxiv.org/abs/2309.06180) — 官方一手：vLLM 论文，PagedAttention 与 KV Cache 显存浪费的实测数据都在这里
+- 证据等级说明：PagedAttention 机制为官方一手；前缀缓存的适用判断是我的工程经验，属作者推断
