@@ -1,12 +1,24 @@
+---
+id: PRM-004
+volume: 地基卷
+chapter: Prompt 工程
+tracks: [agent, 应用]
+difficulty: 3
+evidence_level: official
+verified_at: 2026-12-18
+half_life_days: 180
+asked_in_interviews: 0
+---
+
 # Q4. 设计一个 System Prompt 有哪些核心原则？
 
-`难度` ⭐⭐⭐ · `标签` #Prompt #SystemPrompt #工程实践 · `更新` 2026-09-02 · `来源` 综合
+`地基卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-18 核验
 
 ## 30 秒速答
 
 > 核心原则可以概括为：**明确角色和边界**（这个 Agent 是谁、能做什么、不能做什么）、**结构化组织而非堆砌文字**（用清晰的分段/标题而不是一大段话，方便模型定位不同类型的指令）、**给出具体示例而非只有抽象描述**（尤其是格式和风格要求）、**优先级要显式**（当多条规则可能冲突时，哪条优先级更高要写清楚，而不是让模型自己猜）、**持续基于真实失败案例迭代**，而不是一次写完就不再改动。
 
-## 详细解析
+## 原理图解
 
 **1. 明确角色和边界**：System Prompt 首先要说清楚"这是一个什么样的 Agent，服务于什么目的，有哪些能力，有哪些明确不该做的事"。边界的说明和能力的说明同样重要——很多实际问题不是"模型不知道能做什么"，而是"模型不知道不该做什么"（比如不该编造没有工具支持的信息、不该在没有确认的情况下执行高风险操作）。
 
@@ -20,11 +32,21 @@
 
 **6. 基于真实案例持续迭代**：System Prompt 不是一次写完定稿的文档，应该建立"观察真实输出中的失败案例 → 定位是哪条指令缺失/不清楚导致的 → 针对性补充或修正 → 验证修正后原有的正确行为没有被破坏"的迭代循环。修改 System Prompt 后一定要跑一遍已知的测试案例（回归测试），因为新加的规则有可能意外影响到之前工作正常的行为。
 
-## 面试官可能追问
+**2026 年的现状**：新模型对 system prompt 更敏感、更听话，老毛病是反过来——规则写太满、语气太重（全大写、满屏「必须」），模型会过度执行。我现在的尺度是 Anthropic 说的「合适的高度」：别把复杂逻辑写死成脆弱的 if-else 式规则，也别空泛到只剩口号。每条规则尽量带一句为什么，模型能把理由推广到没写到的情况。另一个变化：system prompt 是 prompt caching 的稳定前缀，频繁改它会让缓存失效，改之前想想成本；大块低频说明我拆出去按需加载，不全塞在 system 里。
 
-- 追问 1：System Prompt 该写多长合适？（答题方向：没有固定长度标准，取决于任务复杂度，但要警惕"越写越长、失去焦点"的趋势——如果发现 System Prompt 已经长到连开发者自己都记不清楚里面写了什么规则，通常说明该做结构化重组或者拆分成"核心规则 + 按需加载的补充说明"了）
-- 追问 2：System Prompt 里的规则和工具的 Schema/描述，谁的优先级更高，会不会冲突？（答题方向：理想情况下两者应该一致，工具描述本身也是 Prompt 的一部分；如果确实存在潜在冲突（比如 System Prompt 说"优先用工具 A"，但某个具体场景工具 A 的 Schema 描述暗示它不适用），需要在两处保持一致的表述，避免让模型在运行时处理互相矛盾的信号）
+## 追问链
 
-## 参考资料
+**L1（概念层）**：System prompt 写多长合适？
+→ 没有标准答案。我的警戒线是：长到我自己记不清里面有哪些规则，就该重组了——核心规则留 system，低频细节拆出去按需加载。
 
-- [Anthropic - Claude 4 Prompt Engineering Best Practices](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/claude-4-best-practices) — 结构化、具体示例等原则的官方指南
+**L2（工程层）**：System prompt 的规则和工具描述冲突了，听谁的？
+→ 理想状态是不该冲突，工具描述也是 prompt 的一部分，两处表述要一致。真冲突时模型行为不可预测，所以我把「优先用哪个工具」这类话只写在一处，另一处不重复、不反着说。改完跑回归集验证。
+
+**L3（验真层）**：你的 system prompt 多长？改过几版？哪一版改动让哪个指标变了多少？
+→ 备好：当前 token 数、版本数、最近一次改动的评测前后对比。说不清版本和数字，说明 prompt 是随手改的，不是工程。
+
+## 证据与来源
+
+- [Anthropic — Prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) — 官方一手：清晰直接、给示例、说明理由等现行官方原则
+- [Anthropic — Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) — 官方一手：system prompt 要写在「合适的高度」，出自这篇
+- 证据等级说明：官方原则为官方一手；缓存失效与拆分加载是我结合计费方式的判断，标推断
