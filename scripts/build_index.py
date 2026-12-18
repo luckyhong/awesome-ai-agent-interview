@@ -35,6 +35,7 @@ CATEGORY_TITLES = {
     "17-backend-foundations": "后端地基",
     "18-transition": "转型卷",
     "19-verification": "验真卷",
+    "20-role-tracks": "分轨卷",
 }
 
 TITLE_RE = re.compile(r"^#\s*(Q\d+\.\s*.+)$", re.MULTILINE)

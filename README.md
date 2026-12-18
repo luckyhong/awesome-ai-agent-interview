@@ -7,8 +7,8 @@
 [English](README.en.md) · [设计总纲](docs/DESIGN.md) · [转型分流路径](docs/LEARNING-PATHS.md) · [贡献指南](CONTRIBUTING.md) · [更新日志](CHANGELOG.md)
 
 <!-- STATS_START -->
-![Questions](https://img.shields.io/badge/题目总数-114-blueviolet)
-![Categories](https://img.shields.io/badge/分类-19-blue)
+![Questions](https://img.shields.io/badge/题目总数-120-blueviolet)
+![Categories](https://img.shields.io/badge/分类-20-blue)
 ![Last Update](https://img.shields.io/badge/最近更新-2026-12-18-green)
 <!-- STATS_END -->
 
@@ -76,6 +76,7 @@
 | [后端地基](questions/17-backend-foundations/) | 12 |
 | [转型卷](questions/18-transition/) | 8 |
 | [验真卷](questions/19-verification/) | 7 |
+| [分轨卷](questions/20-role-tracks/) | 6 |
 <!-- INDEX_END -->
 
 ## 怎么用
