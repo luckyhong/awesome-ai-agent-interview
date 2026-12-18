@@ -7,6 +7,7 @@ difficulty: 3
 evidence_level: official
 verified_at: 2026-12-18
 half_life_days: 365
+lab: labs/llm-008/lab.py
 asked_in_interviews: 0
 ---
 
@@ -27,6 +28,14 @@ asked_in_interviews: 0
 **KV Cache 带来的显存代价**：缓存本身需要占用显存，且**占用量随生成序列长度线性增长**——序列越长，需要缓存的历史 Key/Value 越多。对于需要支持长上下文、多并发请求的推理服务，KV Cache 占用的显存甚至可能超过模型参数本身占用的显存，成为限制"能同时处理多少请求""能处理多长上下文"的关键瓶颈。这也是为什么围绕 KV Cache 的显存优化（量化 KV Cache、跨注意力头共享 KV、分页式显存管理如 PagedAttention 等技术）是大模型推理工程里一个专门的重要研究方向。
 
 **和 Context Engineering 的关联**：这也从推理层面解释了为什么"上下文越长，推理成本越高"不只是一个抽象的说法——上下文里的每一个 token 都会占用对应的 KV Cache 显存，参考 [10-context-engineering](../10-context-engineering/) 分类里讨论的上下文压缩、按需检索等手段，从应用层面减少不必要的上下文长度，直接对应着推理层面更少的 KV Cache 占用和更快的响应速度，两者是同一个问题在不同层面的体现。
+
+## 可运行 Lab
+
+`labs/llm-008/lab.py` 零依赖直接跑，是个 KV Cache 显存估算器。
+
+**先预测再跑**：32 层、32 个 KV 头、头维度 128、fp16，8K 上下文时单个请求的 KV Cache 占多少显存？1GB、4GB 还是 16GB？
+
+跑出来是 **4GiB/请求**（512KB/token）。留 60GiB 给 KV Cache，并发只能开 15。把 KV 头砍到 8 个（GQA），每请求降到 1GiB、并发翻到 60——新模型普遍上 GQA，图的就是这个。上下文翻倍到 16K，GQA 并发腰斩回 30；KV 量化到 int8，又能翻回 120。长上下文和并发抢的是同一块显存，这笔账面试时要能当场算。
 
 ## 追问链
 
