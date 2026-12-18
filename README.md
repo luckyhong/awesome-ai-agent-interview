@@ -1,41 +1,56 @@
-<div align="center">
+# Awesome AI Agent Interview
 
-# 🤖 Awesome AI Agent Interview
+### 不是题库，是训练系统。
 
-**持续更新的 AI / Agent 开发面试题库 —— 写给正在转型 AI 开发的程序员**
+**为软件工程师转型 AI / Agent 而生的可验证面试训练系统——每道题都能跑、能追问、能溯源、不过期。**
+
+[English](README.en.md) · [设计总纲](docs/DESIGN.md) · [转型分流路径](docs/LEARNING-PATHS.md) · [贡献指南](CONTRIBUTING.md) · [更新日志](CHANGELOG.md)
 
 <!-- STATS_START -->
-![Questions](https://img.shields.io/badge/题目总数-87-blueviolet)
-![Categories](https://img.shields.io/badge/分类-16-blue)
-![Last Update](https://img.shields.io/badge/最近更新-2026-09-02-green)
+![Questions](https://img.shields.io/badge/题目总数-99-blueviolet)
+![Categories](https://img.shields.io/badge/分类-17-blue)
+![Last Update](https://img.shields.io/badge/最近更新-2026-12-17-green)
 <!-- STATS_END -->
 
-[贡献指南](CONTRIBUTING.md) · [更新日志](CHANGELOG.md) · [信息源追踪](sources/SOURCES.md)
-
-</div>
+![v2 架构图](assets/architecture-v2.svg)
 
 ---
 
-## 这是什么
+## 为什么又一个面试题库？
 
-一份专注 **AI Agent 开发**方向的高频面试题库：LLM 基础、Prompt 工程、Agent 架构设计、多智能体系统、RAG、MCP 协议、主流框架（LangGraph / AutoGen / CrewAI）、Context Engineering、评估与可观测性……
+因为全网题库都在拼题量——一万题、五千题，堆到没人吃得透，答案对不对、代码跑不跑、内容过没过期，全靠作者自觉。
 
-和大多数"面经合集"不一样的地方：
+这个项目反着来：**核心路径约 120 题、封顶 150 题，每道题是一个训练单元**。一场面试真正考的独立知识点就一百出头，再加题加的只是变体——吃透 120 题，比收藏一万题有用，五件套齐备：
 
-- **不是简单堆砌题目和答案**。每道题先给面试现场能脱口而出的"30 秒速答"，再展开详细解析，讲清楚"为什么这么设计"而不只是"是什么"
-- **难懂的概念配图**。Agent Loop、多智能体协作模式、RAG 全链路这类涉及多组件交互的题目，用 Mermaid 图直接画出来，比堆文字好理解
-- **国内外资料同步追踪**。见 [sources/SOURCES.md](sources/SOURCES.md)，Anthropic/OpenAI/LangChain 官方博客到国内技术社区面经都在关注范围内
-- **持续更新，不是一次性合集**。这个领域框架和最佳实践迭代很快，题库会跟着更新，过时的答案会被标注修订
+| 件 | 干什么 |
+|---|---|
+| **30 秒速答** | 面试现场脱口而出的版本，先结论后理由 |
+| **原理图解** | 讲清「为什么这么设计」，晦涩概念配图，不背定义 |
+| **可运行 Lab** | 代码能跑、CI 自动验证；先预测再运行，落差就是教学点 |
+| **追问链 L1–L3** | 概念层 → 工程层 → 验真层，预演面试官连环追问 |
+| **证据与来源** | 一手源链接 + 证据等级标注，知道哪句能放心背 |
 
-## 适合谁
+外加三条全网少见的机制：**每题有保质期**（`verified_at` + 概念半衰期，过期 CI 自动标红）、**掌握门禁**（过关才推进，不按日期赶）、**面经回流**（真实面试反馈反哺题库，形成真实频率信号）。
 
-从传统开发（后端/前端/客户端/算法）转型做 AI 应用 / Agent 开发的程序员，准备面试，或者想系统补一遍这个方向的知识框架。
+> 不承诺包过。能承诺的是：吃透这套题，你对 AI/Agent 面试有体系、有证据、有手感，够打一场硬仗。
 
-## 怎么用
+## 你从哪来，就从哪进
 
-- **按分类刷题**：从 [questions/](questions/) 里挑你薄弱的分类，从上往下过一遍
-- **临场突击**：先看每道题的"30 秒速答"，能应付面试基础追问；有空再看"详细解析"和图解建立扎实理解
-- **系统学习**：建议顺序 `01 → 02 → 03 → 05 → 07 → 06 → 10 → 08 → 09`，先打基础再进架构和协议
+不管你是 iOS、Android、前端、后端、测试还是运维，主干只有一条：**地基卷 → 区分卷 → 分轨卷 → 验真卷**。区别在存量资产怎么迁移、暗坑在哪、面试官从哪个角度验你。
+
+👉 先读 [转型分流路径](docs/LEARNING-PATHS.md)，找到你的出身那一节（5 分钟），再进主干。
+
+## 五卷地图
+
+| 卷 | 回答的问题 | 过关标准 |
+|---|---|---|
+| **地基卷** | 必考地基扎不扎实（LLM 直觉、RAG、工具调用、后端地基） | 闭卷口述速答 + 手写题限时跑通 |
+| **区分卷** | 能不能拉开差距（Eval 深水区、上下文工程、Harness、成本工程） | 为真实系统写评测方案并算清成本账 |
+| **分轨卷** | 目标岗位专属深度（应用 / Agent / FDE / 平台 / 端侧，选一轨） | JD 逐条映射到题目，无盲区 |
+| **转型卷** | 我的出身怎么迁移、叙事怎么讲 | 写出转型叙事 + 证据链清单 |
+| **验真卷** | 项目经不经得起连环追问 | 一次全真模拟面试录音复盘通过 |
+
+旗舰样板题先看这道：[EVL-001 怎么评估一个 Agent 系统的效果？](questions/11-evaluation-observability/01-how-to-evaluate-agents.md)——含可运行 Lab（[labs/evl-001](labs/evl-001/lab.py)）与交互式学习页（[interactive/](interactive/)）。
 
 ## 题库导航
 
@@ -58,29 +73,40 @@
 | [开放性系统设计题](questions/14-system-design/) | 5 |
 | [Agent 安全与红队](questions/15-safety-security/) | 5 |
 | [手写代码题](questions/16-coding-challenges/) | 5 |
+| [后端地基](questions/17-backend-foundations/) | 12 |
 <!-- INDEX_END -->
 
-> 表格由 [scripts/build_index.py](scripts/build_index.py) 自动生成，不要手动改根 README 里的题目列表。
+## 怎么用
+
+- **系统转型**（推荐）：按五卷顺序走，每卷过门禁再推进；转型卷与地基卷并行读。
+- **临场突击**：只看每题的「30 秒速答」+ 追问链 L1，能应付基础追问；但 L3 验真层躲不掉，项目数字提前备好。
+- **查漏补缺**：按分类刷薄弱项，Lab 必须亲手跑——看懂和跑通之间隔着一场面试。
+
+## 质量与保鲜
+
+- **先调研后出题**：官方一手源（Anthropic/OpenAI/框架官方）、真实 JD 与面经、社区一线实践，交叉核对后才动笔。
+- **证据分级**：`official` 官方一手 / `interview` 真实面经 / `inference` 作者推断，逐题标注；无来源的「真题」不收。
+- **保质期**：每题 `verified_at` + 概念半衰期（原理 365 天 / 协议 180 天 / 框架 90 天），CI 每周扫描过期题。
+- **持续更新**：信息源追踪见 [sources/SOURCES.md](sources/SOURCES.md)，每次修订记入 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 项目结构
 
-```text
+```
 awesome-ai-agent-interview/
-├── questions/              # 核心题库，按分类组织
-│   └── <分类>/
-│       ├── README.md       # 自动生成的该分类题目索引
-│       └── NN-slug.md      # 单道题目
-├── assets/diagrams/        # 独立维护的图解源文件（复杂图先在这里画草稿）
-├── templates/               # 新题模板
-├── scripts/                 # 索引生成 / 格式校验脚本
-├── sources/SOURCES.md       # 追踪的国内外信息源清单
-└── CHANGELOG.md             # 每次更新记录
+├── questions/          # 核心题库（五卷编组，16 分类）
+├── labs/               # 可运行 Lab，CI 自动验证
+├── interactive/        # 交互式 HTML 学习页（晦涩概念专用）
+├── docs/               # 设计总纲 · 转型分流路径
+├── assets/             # 架构图等视觉资产（手绘 SVG 源文件）
+├── templates/          # 新题模板（五件套）
+├── scripts/            # 索引生成 / 格式校验 / 保质期检查
+└── sources/            # 一手信息源追踪清单
 ```
 
 ## 参与贡献
 
-欢迎提 Issue / PR。新增题目、修正过时答案、补图解都算贡献，具体流程见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+欢迎三种贡献：**面经回流**（你真实被问到的题，最高价值）、**纠错与保鲜**（发现过期答案）、**新题与 Lab**（按五件套模板）。流程见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE) · 作者 [luckyhong](https://github.com/luckyhong)——十年 iOS 开发，正在亲身走这条转型路，这个仓库就是我的训练记录与证据链。
