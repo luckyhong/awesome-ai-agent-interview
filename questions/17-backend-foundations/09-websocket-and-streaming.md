@@ -20,7 +20,7 @@ asked_in_interviews: 0
 
 ## 原理图解
 
-我刚从 iOS 转过来时，第一反应是「实时推送当然 WebSocket」。后来对着协议看了一遍，选型其实只问一句话：**客户端要不要在同一条连接上随时说话？**
+很多客户端背景的人第一反应是「实时推送当然 WebSocket」。后来对着协议看了一遍，选型其实只问一句话：**客户端要不要在同一条连接上随时说话？**
 
 ```mermaid
 flowchart LR
@@ -50,7 +50,7 @@ flowchart LR
 **SSE 的三个坑，我都踩过或见人踩过：**
 
 1. **代理缓冲**。Nginx 之类的反向代理默认可能把响应攒够一块再发，流式就变成「憋十秒，一次性吐完」。要关缓冲（比如 `X-Accel-Buffering: no`），响应头带 `Cache-Control: no-cache`。
-2. **`EventSource` 加不了 `Authorization` 头**。浏览器原生 API 只收 URL 和 `withCredentials`。要带 token，要么用 Cookie 鉴权，要么自己用 `fetch` 读流手动解析，要么把短期票据放 query（注意别进日志）。移动端没这个限制，我在 iOS 上是自己解析事件流的。
+2. **`EventSource` 加不了 `Authorization` 头**。浏览器原生 API 只收 URL 和 `withCredentials`。要带 token，要么用 Cookie 鉴权，要么自己用 `fetch` 读流手动解析，要么把短期票据放 query（注意别进日志）。移动端没这个限制，可以自己解析事件流。
 3. **断线续传要服务端配合**。每个事件带 `id`，客户端重连时自动带上 `Last-Event-ID`，服务端从那个序号接着推。没给事件编号，断了就只能从头来，token 还得重新付费生成。
 
 **什么时候真该上 WebSocket**：语音对话（音频帧双向流）、多人协作编辑、需要服务端随时打断客户端的场景。还有一种：Agent 任务跑几分钟，中间要用户确认、要取消——但这也能用「SSE 推状态 + 普通 POST 发指令」拆开做，我更倾向拆开，每条通道职责单一，好排查。

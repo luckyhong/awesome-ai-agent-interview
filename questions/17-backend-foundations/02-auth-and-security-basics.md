@@ -20,7 +20,7 @@ asked_in_interviews: 0
 
 ## 原理图解
 
-我写 iOS 时最常打交道的是 token 刷新：access token 过期、refresh token 换新、被踢下线。这套东西的原理在服务端就一句话——**状态存在哪，谁说了算**。
+客户端最常打交道的是 token 刷新：access token 过期、refresh token 换新、被踢下线。这套东西的原理在服务端就一句话——**状态存在哪，谁说了算**。
 
 | 方案 | 状态存哪 | 撤销 | 适合谁 |
 |---|---|---|---|
