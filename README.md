@@ -7,9 +7,9 @@
 [English](README.en.md) · [设计总纲](docs/DESIGN.md) · [转型分流路径](docs/LEARNING-PATHS.md) · [贡献指南](CONTRIBUTING.md) · [更新日志](CHANGELOG.md)
 
 <!-- STATS_START -->
-![Questions](https://img.shields.io/badge/题目总数-99-blueviolet)
-![Categories](https://img.shields.io/badge/分类-17-blue)
-![Last Update](https://img.shields.io/badge/最近更新-2026-12-17-green)
+![Questions](https://img.shields.io/badge/题目总数-114-blueviolet)
+![Categories](https://img.shields.io/badge/分类-19-blue)
+![Last Update](https://img.shields.io/badge/最近更新-2026-12-18-green)
 <!-- STATS_END -->
 
 ![v2 架构图](assets/architecture-v2.svg)
@@ -74,6 +74,8 @@
 | [Agent 安全与红队](questions/15-safety-security/) | 5 |
 | [手写代码题](questions/16-coding-challenges/) | 5 |
 | [后端地基](questions/17-backend-foundations/) | 12 |
+| [转型卷](questions/18-transition/) | 8 |
+| [验真卷](questions/19-verification/) | 7 |
 <!-- INDEX_END -->
 
 ## 怎么用

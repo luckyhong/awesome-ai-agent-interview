@@ -33,6 +33,8 @@ CATEGORY_TITLES = {
     "15-safety-security": "Agent 安全与红队",
     "16-coding-challenges": "手写代码题",
     "17-backend-foundations": "后端地基",
+    "18-transition": "转型卷",
+    "19-verification": "验真卷",
 }
 
 TITLE_RE = re.compile(r"^#\s*(Q\d+\.\s*.+)$", re.MULTILINE)
