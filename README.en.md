@@ -6,7 +6,7 @@
 
 [中文](README.md) · [Design Charter](docs/DESIGN.md) · [Transition Paths by Background](docs/LEARNING-PATHS.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
-![v2 Architecture](assets/architecture-v2.svg)
+![Architecture](assets/architecture.svg)
 
 ---
 
@@ -20,11 +20,11 @@ This project goes the other way: **a core path of ~120 questions, capped at 150,
 |---|---|
 | **30-second answer** | What you actually say in the interview — conclusion first |
 | **Principle diagram** | Why it's designed this way, with figures for hard concepts — no rote definitions |
-| **Runnable Lab** | Code that runs and is CI-verified; predict first, then run — the gap is the lesson |
+| **Runnable Lab** | Code that runs and is self-test verified; predict first, then run — the gap is the lesson |
 | **Follow-up chain L1–L3** | Concept → engineering → verification, rehearsing the interviewer's drill-down |
 | **Evidence & sources** | Primary-source links with evidence grading, so you know what you can safely quote |
 
-Plus three mechanisms rarely seen anywhere: **every question has a shelf life** (`verified_at` + concept half-life, CI flags expired ones), **mastery gates** (advance when you've passed, not by calendar), and **interview feedback reflux** (real interview reports feed back into the bank as a true frequency signal).
+Plus three mechanisms rarely seen anywhere: **every question has a shelf life** (`verified_at` + concept half-life, a freshness checker flags expired ones), **mastery gates** (advance when you've passed, not by calendar), and **interview feedback reflux** (real interview reports feed back into the bank as a true frequency signal).
 
 > No promise of passing. The promise: master this set and you'll walk in with a system, evidence, and feel — enough for a hard fight.
 
@@ -56,7 +56,7 @@ Start with the flagship sample: [EVL-001 — How do you evaluate an Agent system
 
 - **Research before writing**: official primary sources (Anthropic / OpenAI / framework docs), real JDs and interview reports, frontline community practice — cross-checked before a word is written.
 - **Evidence grading**: `official` / `interview` / `inference`, labeled per question; unsourced "real questions" are rejected.
-- **Shelf life**: `verified_at` + half-life per question (principles 365d / protocols 180d / frameworks 90d), scanned weekly by CI.
+- **Shelf life**: `verified_at` + half-life per question (principles 365d / protocols 180d / frameworks 90d), scanned by a freshness checker.
 - **Continuous updates**: sources tracked in [sources/SOURCES.md](sources/SOURCES.md), every revision logged in [CHANGELOG.md](CHANGELOG.md).
 
 > Note: question content is currently in Chinese; this README and the design docs are the English entry point. Contributions of English translations are welcome.
@@ -65,8 +65,8 @@ Start with the flagship sample: [EVL-001 — How do you evaluate an Agent system
 
 ```
 awesome-ai-agent-interview/
-├── questions/          # Core bank (five volumes, 16 categories)
-├── labs/               # Runnable Labs, CI-verified
+├── questions/          # Core bank (five volumes, 20 categories)
+├── labs/               # Runnable Labs, self-test verified
 ├── interactive/        # Interactive HTML pages for hard concepts
 ├── docs/               # Design charter · transition paths
 ├── assets/             # Architecture diagram & visual assets (hand-drawn SVG source)

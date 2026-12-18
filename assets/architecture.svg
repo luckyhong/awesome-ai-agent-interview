@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1050" viewBox="0 0 1680 1050">
+<rect width="1680" height="1050" fill="#FAF6EF"/>
+<line x1="60" y1="0" x2="60" y2="1050" stroke="#EFE8DA" stroke-width="0.7"/>
+<line x1="120" y1="0" x2="120" y2="1050" stroke="#EFE8DA" stroke-width="0.7"/>
+<line x1="180" y1="0" x2="180" y2="1050" stroke="#EFE8DA" stroke-width="0.7"/>
+<line x1="240" y1="0" x2="240" y2="1050" stroke="#EFE8DA" stroke-width="0.7"/>
+<line x1="300" y1="0" x2="300" y2="1050" stroke="#EFE8DA" stroke-width="0.7"/>
+<line x1="360" y1="0" x2="360" y2="1050" stroke="#EFE8DA" stroke-width="0.7"/>
+<line x1="420" y1="0" x2="420" y2="1050" stroke="#EFE8DA" stroke-width="0.7"/>
+<line x1="480" y1="0" x2="480" y2="1050" stroke="#EFE8DA" stroke-width="0.7"/>
+<line x1="540" y1="0" x2="540" y2="1050" stroke="#EFE8DA" stroke-width="0.7"/>
+<line x1="600" y1="0" x2="600" y2="1050" stroke="#EFE8DA" stroke-width="0.7"/>
+<line x1="660" y1="0" x2="660" y2="1050" stroke="#EFE8DA" stroke-width="0.7"/>
+<line x1="720" y1="0" x2="720" y2="1050" stroke="#EFE8DA" stroke-width="0.7"/>
+<line x1="780" y1="0" x2="780" y2="1050" stroke="#EFE8DA" stroke-width="0.7"/>
+<line x1="840" y1="0" x2="840" y2="1050" stroke="#EFE8DA" stroke-width="0.7"/>
+<line x1="900" y1="0" x2="900" y2="1050" stroke="#EFE8DA" stroke-width="0.7"/>
+<line x1="960" y1="0" x2="960" y2="1050" stroke="#EFE8DA" stroke-width="0.7"/>
+<line x1="1020" y1="0" x2="1020" y2="1050" stroke="#EFE8DA" stroke-width="0.7"/>
+<line x1="1080" y1="0" x2="1080" y2="1050" stroke="#EFE8DA" stroke-width="0.7"/>
+<line x1="1140" y1="0" x2="1140" y2="1050" stroke="#EFE8DA" stroke-width="0.7"/>
+<line x1="1200" y1="0" x2="1200" y2="1050" stroke="#EFE8DA" stroke-width="0.7"/>
+<line x1="1260" y1="0" x2="1260" y2="1050" stroke="#EFE8DA" stroke-width="0.7"/>
+<line x1="1320" y1="0" x2="1320" y2="1050" stroke="#EFE8DA" stroke-width="0.7"/>
+<line x1="1380" y1="0" x2="1380" y2="1050" stroke="#EFE8DA" stroke-width="0.7"/>
+<line x1="1440" y1="0" x2="1440" y2="1050" stroke="#EFE8DA" stroke-width="0.7"/>
+<line x1="1500" y1="0" x2="1500" y2="1050" stroke="#EFE8DA" stroke-width="0.7"/>
+<line x1="1560" y1="0" x2="1560" y2="1050" stroke="#EFE8DA" stroke-width="0.7"/>
+<line x1="1620" y1="0" x2="1620" y2="1050" stroke="#EFE8DA" stroke-width="0.7"/>
+<line x1="0" y1="60" x2="1680" y2="60" stroke="#EFE8DA" stroke-width="0.7"/>
+<line x1="0" y1="120" x2="1680" y2="120" stroke="#EFE8DA" stroke-width="0.7"/>
+<line x1="0" y1="180" x2="1680" y2="180" stroke="#EFE8DA" stroke-width="0.7"/>
+<line x1="0" y1="240" x2="1680" y2="240" stroke="#EFE8DA" stroke-width="0.7"/>
+<line x1="0" y1="300" x2="1680" y2="300" stroke="#EFE8DA" stroke-width="0.7"/>
+<line x1="0" y1="360" x2="1680" y2="360" stroke="#EFE8DA" stroke-width="0.7"/>
+<line x1="0" y1="420" x2="1680" y2="420" stroke="#EFE8DA" stroke-width="0.7"/>
+<line x1="0" y1="480" x2="1680" y2="480" stroke="#EFE8DA" stroke-width="0.7"/>
+<line x1="0" y1="540" x2="1680" y2="540" stroke="#EFE8DA" stroke-width="0.7"/>
+<line x1="0" y1="600" x2="1680" y2="600" stroke="#EFE8DA" stroke-width="0.7"/>
+<line x1="0" y1="660" x2="1680" y2="660" stroke="#EFE8DA" stroke-width="0.7"/>
+<line x1="0" y1="720" x2="1680" y2="720" stroke="#EFE8DA" stroke-width="0.7"/>
+<line x1="0" y1="780" x2="1680" y2="780" stroke="#EFE8DA" stroke-width="0.7"/>
+<line x1="0" y1="840" x2="1680" y2="840" stroke="#EFE8DA" stroke-width="0.7"/>
+<line x1="0" y1="900" x2="1680" y2="900" stroke="#EFE8DA" stroke-width="0.7"/>
+<line x1="0" y1="960" x2="1680" y2="960" stroke="#EFE8DA" stroke-width="0.7"/>
+<line x1="0" y1="1020" x2="1680" y2="1020" stroke="#EFE8DA" stroke-width="0.7"/>
+<text x="72" y="64" font-family="'Noto Sans CJK SC',sans-serif" font-size="15" font-weight="700" fill="#C2410C" text-anchor="start" letter-spacing="3">AWESOME AI AGENT INTERVIEW</text>
+<text x="72" y="116" font-family="'Noto Serif CJK SC',serif" font-size="44" font-weight="800" fill="#1C2434" text-anchor="start">不是题库，是训练系统</text>
+<text x="72" y="152" font-family="'Noto Sans CJK SC',sans-serif" font-size="20" font-weight="400" fill="#6B7280" text-anchor="start">为软件工程师转型 AI / Agent 而生的可验证面试训练系统</text>
+<text x="1608" y="64" font-family="'Noto Sans CJK SC',sans-serif" font-size="15" font-weight="600" fill="#6B7280" text-anchor="end" letter-spacing="2">120 题 · 20 分类 · 10 Lab</text>
+<text x="1608" y="116" font-family="'Noto Sans CJK SC',sans-serif" font-size="30" font-weight="800" fill="#1C2434" text-anchor="end">120 题核心路径</text>
+<text x="1608" y="148" font-family="'Noto Sans CJK SC',sans-serif" font-size="16" font-weight="400" fill="#6B7280" text-anchor="end">封顶 150：不在多，在吃透</text>
+<line x1="72" y1="178" x2="1608" y2="178" stroke="#1C2434" stroke-width="2"/>
+<text x="72" y="212" font-family="'Noto Sans CJK SC',sans-serif" font-size="15" font-weight="800" fill="#C2410C" text-anchor="start" letter-spacing="1">L5</text>
+<text x="72" y="240" font-family="'Noto Sans CJK SC',sans-serif" font-size="21" font-weight="800" fill="#1C2434" text-anchor="start">目标层</text>
+<text x="72" y="266" font-family="'Noto Sans CJK SC',sans-serif" font-size="14" font-weight="400" fill="#6B7280" text-anchor="start">五条岗位轨</text>
+<rect x="268" y="206" width="1340" height="64" rx="10" fill="#1C2434" stroke="#1C2434" stroke-width="1.2"/>
+<text x="296" y="247" font-family="'Noto Sans CJK SC',sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="start">从软件工程师 → 能扛追问、能量化、能上线的 AI / Agent 工程师</text>
+<rect x="1052" y="219" width="104" height="38" rx="19" fill="#2E3A52"/>
+<text x="1104.0" y="245" font-family="'Noto Sans CJK SC',sans-serif" font-size="19" font-weight="600" fill="#FFFFFF" text-anchor="middle">AI 应用</text>
+<rect x="1168" y="219" width="92" height="38" rx="19" fill="#2E3A52"/>
+<text x="1214.0" y="245" font-family="'Noto Sans CJK SC',sans-serif" font-size="19" font-weight="600" fill="#FFFFFF" text-anchor="middle">Agent</text>
+<rect x="1272" y="219" width="76" height="38" rx="19" fill="#2E3A52"/>
+<text x="1310.0" y="245" font-family="'Noto Sans CJK SC',sans-serif" font-size="19" font-weight="600" fill="#FFFFFF" text-anchor="middle">FDE</text>
+<rect x="1360" y="219" width="104" height="38" rx="19" fill="#2E3A52"/>
+<text x="1412.0" y="245" font-family="'Noto Sans CJK SC',sans-serif" font-size="19" font-weight="600" fill="#FFFFFF" text-anchor="middle">AI 平台</text>
+<rect x="1476" y="219" width="104" height="38" rx="19" fill="#2E3A52"/>
+<text x="1528.0" y="245" font-family="'Noto Sans CJK SC',sans-serif" font-size="19" font-weight="600" fill="#FFFFFF" text-anchor="middle">端侧 AI</text>
+<text x="72" y="302" font-family="'Noto Sans CJK SC',sans-serif" font-size="15" font-weight="800" fill="#C2410C" text-anchor="start" letter-spacing="1">L4</text>
+<text x="72" y="330" font-family="'Noto Sans CJK SC',sans-serif" font-size="21" font-weight="800" fill="#1C2434" text-anchor="start">五卷</text>
+<text x="72" y="356" font-family="'Noto Sans CJK SC',sans-serif" font-size="14" font-weight="400" fill="#6B7280" text-anchor="start">内容架构</text>
+<rect x="268.0" y="296" width="255.2" height="132" rx="10" fill="#FFFFFF" stroke="#D8D2C4" stroke-width="1.2"/>
+<rect x="268.0" y="296" width="255.2" height="6" rx="3" fill="#0F766E"/>
+<text x="288.0" y="340" font-family="'Noto Sans CJK SC',sans-serif" font-size="24" font-weight="800" fill="#1C2434" text-anchor="start">地基卷</text>
+<text x="288.0" y="366" font-family="'Noto Sans CJK SC',sans-serif" font-size="15" font-weight="600" fill="#0F766E" text-anchor="start">必考地基</text>
+<text x="288.0" y="394" font-family="'Noto Sans CJK SC',sans-serif" font-size="15.5" font-weight="400" fill="#6B7280" text-anchor="start">LLM 直觉 · RAG 全链路</text>
+<text x="288.0" y="418" font-family="'Noto Sans CJK SC',sans-serif" font-size="15.5" font-weight="400" fill="#6B7280" text-anchor="start">工具调用 · 后端地基</text>
+<rect x="539.2" y="296" width="255.2" height="132" rx="10" fill="#FFFFFF" stroke="#D8D2C4" stroke-width="1.2"/>
+<rect x="539.2" y="296" width="255.2" height="6" rx="3" fill="#C2410C"/>
+<text x="559.2" y="340" font-family="'Noto Sans CJK SC',sans-serif" font-size="24" font-weight="800" fill="#1C2434" text-anchor="start">区分卷</text>
+<text x="559.2" y="366" font-family="'Noto Sans CJK SC',sans-serif" font-size="15" font-weight="600" fill="#C2410C" text-anchor="start">拉开差距</text>
+<text x="559.2" y="394" font-family="'Noto Sans CJK SC',sans-serif" font-size="15.5" font-weight="400" fill="#6B7280" text-anchor="start">Eval 深水区 · 上下文工程</text>
+<text x="559.2" y="418" font-family="'Noto Sans CJK SC',sans-serif" font-size="15.5" font-weight="400" fill="#6B7280" text-anchor="start">Harness · 成本工程</text>
+<rect x="810.4" y="296" width="255.2" height="132" rx="10" fill="#FFFFFF" stroke="#D8D2C4" stroke-width="1.2"/>
+<rect x="810.4" y="296" width="255.2" height="6" rx="3" fill="#1C2434"/>
+<text x="830.4" y="340" font-family="'Noto Sans CJK SC',sans-serif" font-size="24" font-weight="800" fill="#1C2434" text-anchor="start">分轨卷</text>
+<text x="830.4" y="366" font-family="'Noto Sans CJK SC',sans-serif" font-size="15" font-weight="600" fill="#1C2434" text-anchor="start">按岗位选修</text>
+<text x="830.4" y="394" font-family="'Noto Sans CJK SC',sans-serif" font-size="15.5" font-weight="400" fill="#6B7280" text-anchor="start">应用 / Agent / FDE</text>
+<text x="830.4" y="418" font-family="'Noto Sans CJK SC',sans-serif" font-size="15.5" font-weight="400" fill="#6B7280" text-anchor="start">平台 / 端侧 五轨</text>
+<rect x="1081.6" y="296" width="255.2" height="132" rx="10" fill="#FFFFFF" stroke="#D8D2C4" stroke-width="1.2"/>
+<rect x="1081.6" y="296" width="255.2" height="6" rx="3" fill="#B45309"/>
+<text x="1101.6" y="340" font-family="'Noto Sans CJK SC',sans-serif" font-size="24" font-weight="800" fill="#1C2434" text-anchor="start">转型卷</text>
+<text x="1101.6" y="366" font-family="'Noto Sans CJK SC',sans-serif" font-size="15" font-weight="600" fill="#B45309" text-anchor="start">按出身分流</text>
+<text x="1101.6" y="394" font-family="'Noto Sans CJK SC',sans-serif" font-size="15.5" font-weight="400" fill="#6B7280" text-anchor="start">iOS · 前端 · 后端</text>
+<text x="1101.6" y="418" font-family="'Noto Sans CJK SC',sans-serif" font-size="15.5" font-weight="400" fill="#6B7280" text-anchor="start">测试 · 运维 · 数据 六条路</text>
+<rect x="1352.8" y="296" width="255.2" height="132" rx="10" fill="#FFFFFF" stroke="#D8D2C4" stroke-width="1.2"/>
+<rect x="1352.8" y="296" width="255.2" height="6" rx="3" fill="#0F766E"/>
+<text x="1372.8" y="340" font-family="'Noto Sans CJK SC',sans-serif" font-size="24" font-weight="800" fill="#1C2434" text-anchor="start">验真卷</text>
+<text x="1372.8" y="366" font-family="'Noto Sans CJK SC',sans-serif" font-size="15" font-weight="600" fill="#0F766E" text-anchor="start">项目与模拟面</text>
+<text x="1372.8" y="394" font-family="'Noto Sans CJK SC',sans-serif" font-size="15.5" font-weight="400" fill="#6B7280" text-anchor="start">追问链预演 · 证据链</text>
+<text x="1372.8" y="418" font-family="'Noto Sans CJK SC',sans-serif" font-size="15.5" font-weight="400" fill="#6B7280" text-anchor="start">失败叙事 · 成本账</text>
+<text x="72" y="460" font-family="'Noto Sans CJK SC',sans-serif" font-size="15" font-weight="800" fill="#C2410C" text-anchor="start" letter-spacing="1">L3</text>
+<text x="72" y="488" font-family="'Noto Sans CJK SC',sans-serif" font-size="21" font-weight="800" fill="#1C2434" text-anchor="start">题目单元</text>
+<text x="72" y="514" font-family="'Noto Sans CJK SC',sans-serif" font-size="14" font-weight="400" fill="#6B7280" text-anchor="start">每题五件套</text>
+<rect x="268.0" y="454" width="255.2" height="112" rx="10" fill="#FFFDF8" stroke="#D8D2C4" stroke-width="1.2"/>
+<text x="395.6" y="494" font-family="'Noto Sans CJK SC',sans-serif" font-size="20" font-weight="800" fill="#1C2434" text-anchor="middle">30 秒速答</text>
+<text x="395.6" y="522" font-family="'Noto Sans CJK SC',sans-serif" font-size="15" font-weight="400" fill="#6B7280" text-anchor="middle">面试现场</text>
+<text x="395.6" y="545" font-family="'Noto Sans CJK SC',sans-serif" font-size="15" font-weight="400" fill="#6B7280" text-anchor="middle">脱口而出</text>
+<text x="531.2" y="516" font-family="'Noto Sans CJK SC',sans-serif" font-size="22" font-weight="700" fill="#C2410C" text-anchor="middle">›</text>
+<rect x="539.2" y="454" width="255.2" height="112" rx="10" fill="#FFFDF8" stroke="#D8D2C4" stroke-width="1.2"/>
+<text x="666.8000000000001" y="494" font-family="'Noto Sans CJK SC',sans-serif" font-size="20" font-weight="800" fill="#1C2434" text-anchor="middle">原理图解</text>
+<text x="666.8000000000001" y="522" font-family="'Noto Sans CJK SC',sans-serif" font-size="15" font-weight="400" fill="#6B7280" text-anchor="middle">为什么这么</text>
+<text x="666.8000000000001" y="545" font-family="'Noto Sans CJK SC',sans-serif" font-size="15" font-weight="400" fill="#6B7280" text-anchor="middle">设计，不背定义</text>
+<text x="802.4000000000001" y="516" font-family="'Noto Sans CJK SC',sans-serif" font-size="22" font-weight="700" fill="#C2410C" text-anchor="middle">›</text>
+<rect x="810.4" y="454" width="255.2" height="112" rx="10" fill="#FFFDF8" stroke="#D8D2C4" stroke-width="1.2"/>
+<text x="938.0" y="494" font-family="'Noto Sans CJK SC',sans-serif" font-size="20" font-weight="800" fill="#1C2434" text-anchor="middle">可运行 Lab</text>
+<text x="938.0" y="522" font-family="'Noto Sans CJK SC',sans-serif" font-size="15" font-weight="400" fill="#6B7280" text-anchor="middle">代码能跑</text>
+<text x="938.0" y="545" font-family="'Noto Sans CJK SC',sans-serif" font-size="15" font-weight="400" fill="#6B7280" text-anchor="middle">自检脚本验证</text>
+<text x="1073.6" y="516" font-family="'Noto Sans CJK SC',sans-serif" font-size="22" font-weight="700" fill="#C2410C" text-anchor="middle">›</text>
+<rect x="1081.6" y="454" width="255.2" height="112" rx="10" fill="#FFFDF8" stroke="#D8D2C4" stroke-width="1.2"/>
+<text x="1209.1999999999998" y="494" font-family="'Noto Sans CJK SC',sans-serif" font-size="20" font-weight="800" fill="#1C2434" text-anchor="middle">追问链 L1–L3</text>
+<text x="1209.1999999999998" y="522" font-family="'Noto Sans CJK SC',sans-serif" font-size="15" font-weight="400" fill="#6B7280" text-anchor="middle">面试官连环问</text>
+<text x="1209.1999999999998" y="545" font-family="'Noto Sans CJK SC',sans-serif" font-size="15" font-weight="400" fill="#6B7280" text-anchor="middle">提前预演</text>
+<text x="1344.8" y="516" font-family="'Noto Sans CJK SC',sans-serif" font-size="22" font-weight="700" fill="#C2410C" text-anchor="middle">›</text>
+<rect x="1352.8" y="454" width="255.2" height="112" rx="10" fill="#FFFDF8" stroke="#D8D2C4" stroke-width="1.2"/>
+<text x="1480.3999999999999" y="494" font-family="'Noto Sans CJK SC',sans-serif" font-size="20" font-weight="800" fill="#1C2434" text-anchor="middle">证据与来源</text>
+<text x="1480.3999999999999" y="522" font-family="'Noto Sans CJK SC',sans-serif" font-size="15" font-weight="400" fill="#6B7280" text-anchor="middle">一手源链接</text>
+<text x="1480.3999999999999" y="545" font-family="'Noto Sans CJK SC',sans-serif" font-size="15" font-weight="400" fill="#6B7280" text-anchor="middle">证据分级标注</text>
+<text x="72" y="598" font-family="'Noto Sans CJK SC',sans-serif" font-size="15" font-weight="800" fill="#C2410C" text-anchor="start" letter-spacing="1">L2</text>
+<text x="72" y="626" font-family="'Noto Sans CJK SC',sans-serif" font-size="21" font-weight="800" fill="#1C2434" text-anchor="start">机制层</text>
+<text x="72" y="652" font-family="'Noto Sans CJK SC',sans-serif" font-size="14" font-weight="400" fill="#6B7280" text-anchor="start">独一无二靠这里</text>
+<rect x="268.0" y="592" width="255.2" height="104" rx="10" fill="#1C2434" stroke="#1C2434" stroke-width="1.2"/>
+<text x="395.6" y="630" font-family="'Noto Sans CJK SC',sans-serif" font-size="20" font-weight="800" fill="#FFFFFF" text-anchor="middle">掌握门禁</text>
+<text x="395.6" y="656" font-family="'Noto Sans CJK SC',sans-serif" font-size="14.5" font-weight="400" fill="#C9D2E0" text-anchor="middle">过关才推进</text>
+<text x="395.6" y="678" font-family="'Noto Sans CJK SC',sans-serif" font-size="14.5" font-weight="400" fill="#C9D2E0" text-anchor="middle">不按日期赶</text>
+<rect x="539.2" y="592" width="255.2" height="104" rx="10" fill="#1C2434" stroke="#1C2434" stroke-width="1.2"/>
+<text x="666.8000000000001" y="630" font-family="'Noto Sans CJK SC',sans-serif" font-size="20" font-weight="800" fill="#FFFFFF" text-anchor="middle">保质期</text>
+<text x="666.8000000000001" y="656" font-family="'Noto Sans CJK SC',sans-serif" font-size="14.5" font-weight="400" fill="#C9D2E0" text-anchor="middle">每题 verified_at</text>
+<text x="666.8000000000001" y="678" font-family="'Noto Sans CJK SC',sans-serif" font-size="14.5" font-weight="400" fill="#C9D2E0" text-anchor="middle">过期扫描标红</text>
+<rect x="810.4" y="592" width="255.2" height="104" rx="10" fill="#1C2434" stroke="#1C2434" stroke-width="1.2"/>
+<text x="938.0" y="630" font-family="'Noto Sans CJK SC',sans-serif" font-size="20" font-weight="800" fill="#FFFFFF" text-anchor="middle">证据分级</text>
+<text x="938.0" y="656" font-family="'Noto Sans CJK SC',sans-serif" font-size="14.5" font-weight="400" fill="#C9D2E0" text-anchor="middle">官方 / 面经 / 推断</text>
+<text x="938.0" y="678" font-family="'Noto Sans CJK SC',sans-serif" font-size="14.5" font-weight="400" fill="#C9D2E0" text-anchor="middle">不收无源真题</text>
+<rect x="1081.6" y="592" width="255.2" height="104" rx="10" fill="#1C2434" stroke="#1C2434" stroke-width="1.2"/>
+<text x="1209.1999999999998" y="630" font-family="'Noto Sans CJK SC',sans-serif" font-size="20" font-weight="800" fill="#FFFFFF" text-anchor="middle">面经回流</text>
+<text x="1209.1999999999998" y="656" font-family="'Noto Sans CJK SC',sans-serif" font-size="14.5" font-weight="400" fill="#C9D2E0" text-anchor="middle">真实面试反馈</text>
+<text x="1209.1999999999998" y="678" font-family="'Noto Sans CJK SC',sans-serif" font-size="14.5" font-weight="400" fill="#C9D2E0" text-anchor="middle">反哺题库修订</text>
+<rect x="1352.8" y="592" width="255.2" height="104" rx="10" fill="#1C2434" stroke="#1C2434" stroke-width="1.2"/>
+<text x="1480.3999999999999" y="630" font-family="'Noto Sans CJK SC',sans-serif" font-size="20" font-weight="800" fill="#FFFFFF" text-anchor="middle">版本化修订</text>
+<text x="1480.3999999999999" y="656" font-family="'Noto Sans CJK SC',sans-serif" font-size="14.5" font-weight="400" fill="#C9D2E0" text-anchor="middle">答案变更有记录</text>
+<text x="1480.3999999999999" y="678" font-family="'Noto Sans CJK SC',sans-serif" font-size="14.5" font-weight="400" fill="#C9D2E0" text-anchor="middle">旧版可追溯</text>
+<text x="72" y="728" font-family="'Noto Sans CJK SC',sans-serif" font-size="15" font-weight="800" fill="#C2410C" text-anchor="start" letter-spacing="1">L1</text>
+<text x="72" y="756" font-family="'Noto Sans CJK SC',sans-serif" font-size="21" font-weight="800" fill="#1C2434" text-anchor="start">信息底座</text>
+<text x="72" y="782" font-family="'Noto Sans CJK SC',sans-serif" font-size="14" font-weight="400" fill="#6B7280" text-anchor="start">一手源优先</text>
+<rect x="268" y="722" width="1340" height="62" rx="10" fill="#F4EFE3" stroke="#D8D2C4" stroke-width="1.2"/>
+<text x="296" y="761" font-family="'Noto Sans CJK SC',sans-serif" font-size="17" font-weight="600" fill="#1C2434" text-anchor="start">Anthropic / OpenAI 官方工程博客</text>
+<text x="600.5" y="761" font-family="'Noto Sans CJK SC',sans-serif" font-size="18" font-weight="700" fill="#C2410C" text-anchor="start">·</text>
+<text x="630.5" y="761" font-family="'Noto Sans CJK SC',sans-serif" font-size="17" font-weight="600" fill="#1C2434" text-anchor="start">大厂 JD 与真实面经</text>
+<text x="809.5" y="761" font-family="'Noto Sans CJK SC',sans-serif" font-size="18" font-weight="700" fill="#C2410C" text-anchor="start">·</text>
+<text x="839.5" y="761" font-family="'Noto Sans CJK SC',sans-serif" font-size="17" font-weight="600" fill="#1C2434" text-anchor="start">框架源码与官方文档</text>
+<text x="1014.5" y="761" font-family="'Noto Sans CJK SC',sans-serif" font-size="18" font-weight="700" fill="#C2410C" text-anchor="start">·</text>
+<text x="1044.5" y="761" font-family="'Noto Sans CJK SC',sans-serif" font-size="17" font-weight="600" fill="#1C2434" text-anchor="start">论文与课程大纲</text>
+<text x="1185.5" y="761" font-family="'Noto Sans CJK SC',sans-serif" font-size="18" font-weight="700" fill="#C2410C" text-anchor="start">·</text>
+<text x="1215.5" y="761" font-family="'Noto Sans CJK SC',sans-serif" font-size="17" font-weight="600" fill="#1C2434" text-anchor="start">社区一线实践</text>
+<line x1="72" y1="816" x2="1608" y2="816" stroke="#D8D2C4" stroke-width="1.2"/>
+<text x="72" y="858" font-family="'Noto Sans CJK SC',sans-serif" font-size="21" font-weight="800" fill="#1C2434" text-anchor="start">保鲜飞轮</text>
+<rect x="268" y="830" width="131" height="38" rx="19" fill="#0F766E"/>
+<text x="333.5" y="856" font-family="'Noto Sans CJK SC',sans-serif" font-size="17" font-weight="600" fill="#FFFFFF" text-anchor="middle">一手源监测</text>
+<text x="412" y="856" font-family="'Noto Sans CJK SC',sans-serif" font-size="18" font-weight="700" fill="#C2410C" text-anchor="middle">→</text>
+<rect x="425" y="830" width="150" height="38" rx="19" fill="#1C2434"/>
+<text x="500.0" y="856" font-family="'Noto Sans CJK SC',sans-serif" font-size="17" font-weight="600" fill="#FFFFFF" text-anchor="middle">判断是否收录</text>
+<text x="588" y="856" font-family="'Noto Sans CJK SC',sans-serif" font-size="18" font-weight="700" fill="#C2410C" text-anchor="middle">→</text>
+<rect x="601" y="830" width="302" height="38" rx="19" fill="#0F766E"/>
+<text x="752.0" y="856" font-family="'Noto Sans CJK SC',sans-serif" font-size="17" font-weight="600" fill="#FFFFFF" text-anchor="middle">出题 + Lab + 追问链</text>
+<text x="916" y="856" font-family="'Noto Sans CJK SC',sans-serif" font-size="18" font-weight="700" fill="#C2410C" text-anchor="middle">→</text>
+<rect x="929" y="830" width="112" height="38" rx="19" fill="#1C2434"/>
+<text x="985.0" y="856" font-family="'Noto Sans CJK SC',sans-serif" font-size="17" font-weight="600" fill="#FFFFFF" text-anchor="middle">自检验证</text>
+<text x="1054" y="856" font-family="'Noto Sans CJK SC',sans-serif" font-size="18" font-weight="700" fill="#C2410C" text-anchor="middle">→</text>
+<rect x="1067" y="830" width="150" height="38" rx="19" fill="#0F766E"/>
+<text x="1142.0" y="856" font-family="'Noto Sans CJK SC',sans-serif" font-size="17" font-weight="600" fill="#FFFFFF" text-anchor="middle">读者实战反馈</text>
+<text x="1230" y="856" font-family="'Noto Sans CJK SC',sans-serif" font-size="18" font-weight="700" fill="#C2410C" text-anchor="middle">→</text>
+<rect x="1243" y="830" width="188" height="38" rx="19" fill="#1C2434"/>
+<text x="1337.0" y="856" font-family="'Noto Sans CJK SC',sans-serif" font-size="17" font-weight="600" fill="#FFFFFF" text-anchor="middle">修订 / 标过期</text>
+<line x1="72" y1="912" x2="1608" y2="912" stroke="#1C2434" stroke-width="2"/>
+<text x="72" y="964" font-family="'Noto Serif CJK SC',serif" font-size="28" font-weight="800" fill="#C2410C" text-anchor="start">每道题都能跑 · 能追问 · 能溯源 · 不过期</text>
+<text x="1608" y="964" font-family="'Noto Sans CJK SC',sans-serif" font-size="17" font-weight="400" fill="#6B7280" text-anchor="end">不堆题量 · 不承诺包过 · 吃透 120 题，够打一场硬仗</text>
+<text x="72" y="1004" font-family="'Noto Sans CJK SC',sans-serif" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start" letter-spacing="1">github.com/luckyhong/awesome-ai-agent-interview</text>
+<text x="1608" y="1004" font-family="'Noto Sans CJK SC',sans-serif" font-size="15" font-weight="400" fill="#6B7280" text-anchor="end">MIT · 持续更新</text>
+</svg>
