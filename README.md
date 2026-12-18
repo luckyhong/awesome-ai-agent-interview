@@ -86,7 +86,7 @@
 
 - **30 秒速答**：三层指标一句话收尾——「没有评测集的 Agent 优化都是玄学」
 - **可运行 Lab**：[labs/evl-001](labs/evl-001/lab.py) 亲手算 pass@k 与 pass^k——单次成功率 80% 的 Agent，连续 5 次全对只有 33%
-- **交互式学习页**：[interactive/evl-001-pass-k.html](interactive/evl-001-pass-k.html) 先预测再揭晓，滑杆实时探索
+- **交互式学习页**：[点开直接玩](https://raw.githack.com/luckyhong/awesome-ai-agent-interview/main/interactive/evl-001-pass-k.html) 先预测再揭晓，滑杆实时探索
 - **追问链 L3**：「你简历上准确率提升 15%，分母是什么？」——答不出，前面概念分清零
 
 ## 题库导航
@@ -138,8 +138,8 @@
 **120 题真的够吗？**
 一场完整面试 4–6 轮，独立考点去重后一百出头。120 题覆盖地基、区分、分轨、转型、验真全链路。再往上是变体和框架细节，边际收益断崖式下跌。
 
-**我不是 iOS 出身，能用吗？**
-能。主干对所有软件工程师一样，转型卷按六种出身分流，iOS 只是作者亲测的那条路，写得最实。
+**我的出身不在列表里，能用吗？**
+能。主干对所有软件工程师一样，转型卷按六种出身分流，找到最接近你的那条即可。
 
 **题目会过期吗？**
 会，所以每题有保质期。框架题 90 天一复核，原理题一年。过期未复核的题会被扫描标出，不装新鲜。
@@ -178,4 +178,4 @@ awesome-ai-agent-interview/
 
 ## License
 
-[MIT](LICENSE) · 作者 [luckyhong](https://github.com/luckyhong)——十年 iOS 开发，正在亲身走这条转型路，这个仓库就是我的训练记录与证据链。
+[MIT](LICENSE) · 作者 [luckyhong](https://github.com/luckyhong)——正在亲身走这条转型路，这个仓库就是我的训练记录与证据链。

@@ -44,7 +44,7 @@ iOS, Android, frontend, backend, QA, or SRE — the spine is the same: **Foundat
 | **Transition** | How does my background transfer, and what's my story? | A written transition narrative + evidence chain |
 | **Verification** | Do your projects survive relentless follow-ups? | One full mock interview, recorded and reviewed |
 
-Start with the flagship sample: [EVL-001 — How do you evaluate an Agent system?](questions/11-evaluation-observability/01-how-to-evaluate-agents.md), with a [runnable Lab](labs/evl-001/lab.py) and an [interactive page](interactive/).
+Start with the flagship sample: [EVL-001 — How do you evaluate an Agent system?](questions/11-evaluation-observability/01-how-to-evaluate-agents.md), with a [runnable Lab](labs/evl-001/lab.py) and an [interactive page](https://raw.githack.com/luckyhong/awesome-ai-agent-interview/main/interactive/evl-001-pass-k.html).
 
 ## How to use
 
@@ -81,4 +81,4 @@ Three kinds of contributions, in order of value: **interview feedback** (questio
 
 ## License
 
-[MIT](LICENSE) · By [luckyhong](https://github.com/luckyhong) — ten years of iOS development, walking this transition myself; this repo is my training record and evidence chain.
+[MIT](LICENSE) · By [luckyhong](https://github.com/luckyhong) — walking this transition myself; this repo is my training record and evidence chain.
