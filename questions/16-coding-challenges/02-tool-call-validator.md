@@ -1,99 +1,141 @@
+---
+id: COD-002
+volume: 地基卷
+chapter: 手写代码题
+tracks: [agent, 应用]
+difficulty: 3
+evidence_level: official
+verified_at: 2026-12-18
+half_life_days: 180
+asked_in_interviews: 0
+---
+
 # Q2. 手写一个 Function Calling 参数校验器
 
-`难度` ⭐⭐⭐ · `标签` #代码题 #Schema校验 #手写实现 · `更新` 2026-09-02 · `来源` 综合
+`地基卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-18 核验
 
 ## 30 秒速答
 
-> 一个基础的参数校验器需要检查三件事：必填字段是否齐全、字段类型是否匹配、枚举字段的取值是否在允许范围内。核心思路是拿到工具的 JSON Schema 定义和模型实际生成的参数字典，逐字段比对，收集所有校验错误（而不是发现第一个错误就返回，这样模型能一次性看到所有问题、一轮修正到位，减少反复试错的轮次）。
+> 我的思路一句话：拿工具的 JSON Schema 和模型给的参数逐字段比对——必填齐不齐、类型对不对、枚举在不在范围内——把所有错误攒成一个列表一次返回。攒齐了再报是关键：模型一轮就能把问题全改完，遇错即停只会让它来回试三四轮，每轮都烧一次调用。
 
-## 详细解析
+## 原理图解
+
+我把校验拆成三步：先查必填，再逐字段查类型和枚举，最后按 schema 的 `additionalProperties` 决定多出来的字段算不算错。第三步最容易写错，我下面单独说。
 
 ```python
-def validate_tool_call(schema: dict, args: dict) -> list[str]:
-    """
-    schema 示例:
-    {
-        "type": "object",
-        "properties": {
-            "city": {"type": "string"},
-            "unit": {"type": "string", "enum": ["celsius", "fahrenheit"]},
-            "days": {"type": "integer"}
-        },
-        "required": ["city"]
-    }
-    返回值：错误信息列表，空列表表示校验通过
-    """
+def _type_ok(expected, value):
+    # Python 里 bool 是 int 的子类，isinstance(True, int) 为 True。
+    # 不先把 bool 摘出来，days=True 就能冒充 integer 蒙混过关。
+    if expected == "boolean":
+        return isinstance(value, bool)
+    if isinstance(value, bool):
+        return False
+    if expected == "string":
+        return isinstance(value, str)
+    if expected == "integer":
+        # JSON Schema 里 1.0 这种小数部分为零的数也算 integer
+        return isinstance(value, int) or (
+            isinstance(value, float) and value.is_integer())
+    if expected == "number":
+        return isinstance(value, (int, float))
+    if expected == "array":
+        return isinstance(value, list)
+    if expected == "object":
+        return isinstance(value, dict)
+    if expected == "null":
+        return value is None
+    return True  # 不认识的类型名不拦，交给上层 schema 检查
+
+
+def validate_tool_call(schema, args):
+    """schema 示例：
+    {"type": "object",
+     "properties": {"city": {"type": "string"},
+                    "unit": {"type": "string",
+                             "enum": ["celsius", "fahrenheit"]},
+                    "days": {"type": "integer"}},
+     "required": ["city"],
+     "additionalProperties": False}
+    返回错误列表，空列表表示通过。"""
+    if not isinstance(args, dict):
+        return [f"参数必须是对象，实际收到 {type(args).__name__}"]
+
     errors = []
     properties = schema.get("properties", {})
-    required_fields = schema.get("required", [])
 
-    # 1. 检查必填字段是否齐全
-    for field in required_fields:
+    # 1. 必填字段齐不齐
+    for field in schema.get("required", []):
         if field not in args:
             errors.append(f"缺少必填字段：'{field}'")
 
-    # 2. 逐字段检查类型和枚举取值（只检查实际传入的字段）
-    type_map = {
-        "string": str,
-        "integer": int,
-        "number": (int, float),
-        "boolean": bool,
-        "array": list,
-        "object": dict,
-    }
-
+    # 2. 逐字段查类型和枚举，只查实际传了的
     for field, value in args.items():
         if field not in properties:
-            errors.append(f"未知字段：'{field}'（不在工具定义的参数列表中）")
+            # 3. 多出来的字段算不算错，看 schema 怎么写：
+            #    additionalProperties=False 才报错；不写按规范是允许的，
+            #    自己发明一条更严的规则，只会误杀合法调用。
+            if schema.get("additionalProperties") is False:
+                errors.append(f"未知字段：'{field}'（工具定义里没有这个参数）")
             continue
 
         field_schema = properties[field]
-        expected_type = field_schema.get("type")
-
-        if expected_type and expected_type in type_map:
-            py_type = type_map[expected_type]
-            if not isinstance(value, py_type):
-                errors.append(
-                    f"字段 '{field}' 类型错误：期望 {expected_type}，"
-                    f"实际收到 {type(value).__name__}"
-                )
-                continue  # 类型都不对，跳过枚举检查避免重复报错
+        expected = field_schema.get("type")
+        if expected and not _type_ok(expected, value):
+            errors.append(
+                f"字段 '{field}' 类型错误：期望 {expected}，"
+                f"实际收到 {type(value).__name__}")
+            continue  # 类型都不对，跳过枚举检查，免得一条错报两遍
 
         if "enum" in field_schema and value not in field_schema["enum"]:
             errors.append(
                 f"字段 '{field}' 取值不合法：应为 {field_schema['enum']} 之一，"
-                f"实际收到 '{value}'"
-            )
+                f"实际收到 '{value}'")
 
     return errors
 
 
-def execute_tool_call(tool_name: str, args: dict, schema: dict, tool_fn) -> str:
+def execute_tool_call(args, schema, tool_fn):
     errors = validate_tool_call(schema, args)
     if errors:
-        # 把具体错误原因返回给模型，而不是笼统的"调用失败"
-        # （对应 05-tool-use-function-calling/04 里"反馈式重试"的思路）
+        # 把具体错误喂回模型，它才知道改哪儿（反馈式重试，
+        # 见 05-tool-use-function-calling/04）
         return "参数校验未通过：\n" + "\n".join(f"- {e}" for e in errors)
-
     try:
-        return tool_fn(**args)
+        return str(tool_fn(**args))
     except Exception as e:
         return f"工具执行出错：{e}"
 ```
 
-**这段实现体现的几个关键设计点**：
+我写的时候盯住四件事：
 
-1. **收集所有错误而非遇错即停**：一次性把所有问题都报告给模型，让模型能一轮修正到位，而不是"改一个错误、发现还有下一个错误、再改"这样低效地来回试探（对应 [05-tool-use-function-calling/04](../05-tool-use-function-calling/04-error-retry-fallback.md) 提到的反馈式重试思路）
-2. **错误信息具体、可操作**：不是笼统的"参数错误"，而是明确指出"哪个字段、期望什么、实际收到什么"，这类具体信息才能真正帮模型自我纠正
-3. **未知字段也要报错**：如果模型传了一个 Schema 里没定义的字段，说明它可能理解错了工具的参数结构，应该明确指出而不是静默忽略
-4. **校验和执行分离**：`validate_tool_call` 是纯函数（不依赖外部状态，容易单元测试），执行逻辑单独封装在 `execute_tool_call` 里，符合关注点分离的原则，也方便在其他地方（比如批量校验一批历史调用记录）复用校验逻辑
+1. **错误攒齐再报**：模型改参数靠的是错误信息。一次只报一条，它就得试一轮、发现下一条、再试一轮。攒齐了，一轮到位。
+2. **错误信息要能直接照着改**：哪个字段、期望什么、实际收到什么，三样齐全。「参数错误」这种话对模型毫无用处。
+3. **`bool` 的坑必须堵**：`isinstance(True, int)` 在 Python 里是 `True`，不摘出来，`days=True` 就通过了 integer 检查。这是手写校验器最经典的翻车点，面试官多半会拿它试你。
+4. **未知字段听 schema 的，不听我的**：JSON Schema 默认允许额外字段，写了 `additionalProperties: false` 才禁止。工具定义里我建议都写上 `false`（strict 模式也要求这么写），但校验器本身不能自作主张加规则——schema 没禁的，我不拦。
 
-## 面试官可能追问
+校验和执行我分开写：`validate_tool_call` 是纯函数，不碰外部状态，单测好写，批量回放历史调用记录也能复用。
 
-- 追问 1：这个校验器怎么支持嵌套的复杂 Schema（比如 `object` 类型字段内部还有自己的 `properties`）？（答题方向：需要把校验逻辑改成递归——检测到某个字段的 `type` 是 `object` 且定义了自己的 `properties`/`required` 时，递归调用 `validate_tool_call` 处理这个子对象，把子对象的错误信息加上字段路径前缀（如 `address.city`）后合并进外层的错误列表，`array` 类型如果 `items` 定义了 Schema 也需要对数组里的每个元素做类似的递归校验）
-- 追问 2：真实生产环境会自己手写这套校验逻辑吗，还是有现成的库？（答题方向：生产环境通常直接用成熟的 JSON Schema 校验库（Python 里如 `jsonschema`、`pydantic`），手写版本主要是用于面试/理解原理——现成库覆盖了 JSON Schema 规范里更完整的特性（比如数值范围约束 `minimum`/`maximum`、字符串正则匹配 `pattern`、字段之间的条件依赖等），手写一个简化版本容易遗漏边界情况，不建议在生产系统里从零造轮子）
+## 追问链
 
-## 参考资料
+**L1（概念层）**：厂商都有 strict 模式保证参数合 schema，为什么还要自己校验？
+→ strict 保证的是「形状对」，保证不了「值对」。`city` 是字符串没错，填的是个不存在的城市照样过。何况不是所有模型和厂商都支持 strict，参数从日志回放、从别的系统转手时也没有那层保证。校验器是最后一道闸，闸门不能因为上游说「我保证」就拆掉。
 
-- [JSON Schema 官方规范](https://json-schema.org/) — 完整的 Schema 校验规则定义
-- [Pydantic 官方文档](https://docs.pydantic.dev/) — Python 生态里最常用的结构化数据校验库
+**L2（工程层）**：复杂度？嵌套 schema 怎么支持？
+→ 这版是 O(字段数)，字段就那么几个，成本可以忽略。嵌套就改递归：字段类型是 `object` 且带自己的 `properties`/`required` 时，递归校验子对象，错误信息带上路径前缀，比如 `address.city`；`array` 带 `items` schema 时逐元素递归。数值范围 `minimum`/`maximum`、字符串 `pattern` 也是同样的加法，一条规则一个分支。真到生产，我不会手写到底——`jsonschema` 或 `pydantic` 覆盖的规则比我全得多，手写版的价值是面试时证明我懂原理、以及出错时我知道去哪查。
+
+**L3（限时与边界验真）**：面试官当场加边界——`args` 传进来是个字符串怎么办？必填字段传了 `None` 呢？枚举字段传 `True`、枚举里正好有 `1` 呢？超长字符串要不要拦？
+→ `args` 不是 dict 我入口就返回一条错误，不让它在 `.items()` 上崩。必填传 `None`：字段在，所以必填检查过，但类型检查会报——除非 schema 允许 `null`，那就该过。枚举里有 `1` 而传 `True`：`True == 1` 在 Python 里成立，`in` 判断会误判通过，真要较真得先比类型再比值，我会当场把这点说出来并补上。超长字符串属于业务约束，schema 里写 `maxLength` 我就查，没写我不发明上限，但执行层对结果截断是另一回事。限时手写我先写必填+类型+枚举三件套，`bool` 坑和 `additionalProperties` 是我预备好主动展示的两个细节。
+
+## 证据与来源
+
+- [JSON Schema — Draft 2020-12](https://json-schema.org/draft/2020-12) — 规范一手源：`required`、`enum`、`additionalProperties` 的语义以它为准
+- [OpenAI — Function calling](https://developers.openai.com/api/docs/guides/function-calling) — 官方一手：工具参数用 JSON Schema 定义、strict 模式的约束条件
+- [Pydantic — Models](https://pydantic.dev/docs/validation/2.10/concepts/models/) — 官方文档：生产环境用模型做校验的参考实现
+- 证据等级说明：schema 语义为规范一手；「错误攒齐再报」是我基于反馈式重试的工程取舍
+
+## 过关标准（掌握门禁）
+
+- [ ] 闭卷口述 30 秒速答，不卡壳
+- [ ] 限时 20 分钟手写校验器：必填、类型、枚举、`additionalProperties` 四件齐全
+- [ ] 亲手验三个坑：`days=True` 被拦、`1.0` 过 integer、没写 `additionalProperties` 时额外字段不报错
+- [ ] L3 四个边界（非 dict、`None`、枚举撞 `True`、超长字符串）能逐个说清处理

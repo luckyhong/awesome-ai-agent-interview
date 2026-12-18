@@ -1,6 +1,18 @@
+---
+id: MAS-001
+volume: 分轨卷
+chapter: 多智能体协作系统
+tracks: [agent, 应用]
+difficulty: 3
+evidence_level: official
+verified_at: 2026-12-18
+half_life_days: 180
+asked_in_interviews: 0
+---
+
 # Q1. 多智能体协作有哪些常见架构模式？
 
-`难度` ⭐⭐⭐ · `标签` #多智能体 #架构模式 · `更新` 2026-09-02 · `来源` 综合
+`分轨卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-18 核验
 
 ## 30 秒速答
 
@@ -17,6 +29,8 @@
 **Peer-to-peer / 辩论模式**：多个平等地位的 Agent 就同一个问题分别给出观点，再互相质疑/校验彼此的输出（比如让两个 Agent 分别写代码和挑刺、或多个 Agent 独立推理再投票取多数结果）。价值在于**用多视角互相校验降低单一模型的系统性偏差**，常见于需要高可靠性判断的场景（代码审查、内容审核），代价是成本成倍上升。
 
 **怎么选**：任务能清楚拆解成几个专职角色、需要中心协调 → Supervisor；任务本身是线性流水作业 → Pipeline；任务探索性强、边界模糊、需要多方灵活协作 → Blackboard；需要多视角互相校验提高可靠性 → 辩论模式。工程实践中 Supervisor 模式因为可控性和可调试性最好，是大多数生产系统的默认选择。
+
+**2026 年的共识收窄了**：模式还是这几种，但哪种真在生产里跑，答案比两年前清楚得多。Anthropic 的研究系统是 Supervisor（他们叫 orchestrator-worker）的标杆案例；Cognition 在 2026 年 4 月复盘说，真正跑通的是「多个 Agent 贡献判断、写操作保持单线程」的窄形态，无结构的 swarm 协商基本是干扰项。Blackboard 和纯辩论在生产里很少见，面试时提可以，别当主推方案。
 
 ## 图解
 
@@ -43,11 +57,25 @@ flowchart TB
     end
 ```
 
-## 面试官可能追问
+## 追问链
 
-- 追问 1：Supervisor 本身会不会成为性能瓶颈？（答题方向：会——所有协调都经过一个节点，子 Agent 之间无法直接协作，任务并行度受限；对高吞吐场景可以考虑分层 Supervisor（Supervisor 之下再分多个小组各有自己的子 Supervisor），或者对明确无依赖关系的子任务允许 Supervisor 一次性并行分发而不是逐个串行等待）
-- 追问 2：子 Agent 该用同一个模型还是不同模型？（答题方向：取决于子任务的难度和成本敏感度——简单确定性强的子任务可以用更小更便宜的模型，复杂推理型子任务用更强的模型，Supervisor 本身因为要做全局判断和路由，通常建议用能力较强的模型）
+**L1（概念层）**：Supervisor 和 Pipeline 的本质区别是什么？
+→ 谁决定下一步。Pipeline 的顺序是写死的，Supervisor 是运行时由中心 Agent 决定分给谁、要不要再来一轮。顺序能提前定死的任务，用 Pipeline 更便宜也更可测；别为了显得智能硬上 Supervisor。
 
-## 参考资料
+**L2（工程层）**：Supervisor 会不会成为瓶颈？子 Agent 用同一个模型吗？
+→ 会，所有协调都过它。解法是无依赖子任务并行分发、必要时分层 Supervisor。模型选型按子任务难度分：Supervisor 做全局判断用强模型，简单确定的子任务用便宜模型。Anthropic 的实测就是强模型带队、次一档模型做子 Agent。
 
-- [LangGraph - Multi-agent Systems](https://langchain-ai.github.io/langgraph/concepts/multi_agent/) — 官方文档对 Supervisor / Swarm 等多智能体模式的分类
+**L3（验真层）**：你说用了 Supervisor 架构，子 Agent 之间出过什么问题？怎么发现的？
+→ 要讲得出真实事故：子任务拆重了、结果互相矛盾、某个子 Agent 绕圈子。还要有观测手段——每个子 Agent 的输入输出和耗时能不能追溯。讲不出事故的，要么没上线，要么没看过日志。
+
+## 证据与来源
+
+- [Anthropic Engineering — Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) — 官方一手：orchestrator-workers 等模式的官方分类；其研究系统的生产实测另见 Anthropic 工程博客《How we built our multi-agent research system》（2025-06）
+- [Cognition — Don't Build Multi-Agents（2025-06）及 2026-04 复盘](https://cognition.ai/blog/dont-build-multi-agents) — 一线复盘：写操作单线程、多 Agent 贡献判断才是跑通的形态
+- 证据等级说明：模式分类是框架文档与学界共识；哪种真在生产跑，依据上述两家 2025–2026 年的公开复盘
+
+## 过关标准（掌握门禁）
+
+- [ ] 闭卷说清四种模式的适用条件和翻车点
+- [ ] 能为一个真实任务选模式并说清为什么不用其他三种
+- [ ] L3 追问能讲出一次子 Agent 协作事故和排查过程

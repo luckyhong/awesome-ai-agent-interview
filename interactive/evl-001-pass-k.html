@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EVL-001 · pass@k vs pass^k — 怎么评估一个 Agent</title>
+<meta name="description" content="单次成功率 80% 的 Agent，连续 5 次全对的概率只有 33%。拖动滑杆，亲手感受 pass@k 与 pass^k 的落差。">
+<style>
+  :root{
+    --paper:#FAF6EF; --paper-2:#F3EDDF; --card:#FFFDF8;
+    --ink:#1C2434; --ink-2:#475069; --muted:#7A8194;
+    --accent:#C2410C; --accent-soft:#FBE9DD;
+    --teal:#0F766E; --teal-soft:#DDEEEA;
+    --line:#DED5C2; --grid:#E9E1CF;
+    --shadow:0 1px 2px rgba(28,36,52,.05),0 12px 32px -16px rgba(28,36,52,.18);
+    --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --paper:#14181F; --paper-2:#1A1F29; --card:#1E242F;
+      --ink:#EDE7DA; --ink-2:#B9BFCB; --muted:#8A91A1;
+      --accent:#F0763A; --accent-soft:#3A2417;
+      --teal:#2FB3A3; --teal-soft:#173330;
+      --line:#333B4A; --grid:#262D3A;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 32px -16px rgba(0,0,0,.6);
+    }
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);color:var(--ink);font-family:var(--sans);
+    line-height:1.65;-webkit-font-smoothing:antialiased;
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:56px 56px;background-position:center top;
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:0 22px 72px}
+
+  /* ---------- header ---------- */
+  header{padding:52px 0 8px}
+  .kicker{display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.32em;color:var(--accent);font-weight:700;text-transform:uppercase}
+  .kicker::after{content:"";flex:1;height:1px;background:var(--line)}
+  .kicker .id{font-family:var(--mono);letter-spacing:.12em;color:var(--muted);font-weight:500}
+  h1{font-family:var(--serif);font-weight:900;font-size:clamp(34px,6.2vw,58px);line-height:1.16;margin:20px 0 6px;letter-spacing:.01em}
+  h1 .at{color:var(--teal)} h1 .pow{color:var(--accent)}
+  .lede{font-size:clamp(16px,2.4vw,19px);color:var(--ink-2);max-width:40em}
+  .lede strong{color:var(--ink)}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 4px}
+  .meta span{font-size:12.5px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink-2);background:var(--card)}
+  .meta b{color:var(--accent);font-weight:700}
+  .rule{height:2px;background:var(--ink);margin:26px 0 0}
+
+  /* ---------- prediction ---------- */
+  section{margin-top:44px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:16px}
+  .sec-no{font-family:var(--mono);font-size:13px;color:var(--accent);font-weight:700;letter-spacing:.1em}
+  h2{font-family:var(--serif);font-size:clamp(22px,3.6vw,29px);font-weight:900;line-height:1.3}
+  .sec-sub{color:var(--muted);font-size:14.5px;margin-left:auto;text-align:right}
+  @media(max-width:640px){.sec-sub{display:none}}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+  .predict{padding:26px 28px}
+  .predict p.q{font-size:17.5px}
+  .predict p.q b{font-family:var(--mono);font-weight:700}
+  .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+  @media(max-width:640px){.opts{grid-template-columns:1fr}}
+  .opt{
+    appearance:none;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);
+    border-radius:12px;padding:16px 14px;cursor:pointer;text-align:left;font-family:var(--sans);
+    transition:border-color .18s,transform .18s,background .18s;
+  }
+  .opt:hover{border-color:var(--ink-2);transform:translateY(-2px)}
+  .opt .big{font-family:var(--serif);font-size:30px;font-weight:900;display:block;line-height:1.1}
+  .opt .why{font-size:13px;color:var(--muted);display:block;margin-top:5px}
+  .opt.picked-wrong{border-color:var(--accent);background:var(--accent-soft)}
+  .opt.picked-right{border-color:var(--teal);background:var(--teal-soft)}
+  .opt.dim{opacity:.45}
+  .reveal{display:none;margin-top:20px;padding:18px 20px;border-left:3px solid var(--accent);background:var(--paper-2);border-radius:0 12px 12px 0;font-size:15.5px;color:var(--ink-2)}
+  .reveal.show{display:block;animation:rise .45s ease both}
+  .reveal strong{color:var(--ink)}
+  .reveal .num{font-family:var(--mono);font-weight:700;color:var(--accent)}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  /* ---------- lab ---------- */
+  .lab{padding:26px 28px 22px}
+  .presets{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+  .preset{
+    appearance:none;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);
+    padding:9px 18px;border-radius:999px;font-size:14.5px;font-weight:600;cursor:pointer;font-family:var(--sans);
+    transition:all .18s;
+  }
+  .preset small{color:var(--muted);font-weight:400;margin-left:6px;font-family:var(--mono);font-size:12px}
+  .preset:hover{border-color:var(--ink-2)}
+  .preset.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .preset.active small{color:var(--muted)}
+
+  .sliders{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  @media(max-width:640px){.sliders{grid-template-columns:1fr;gap:18px}}
+  .slider label{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--ink-2);margin-bottom:8px}
+  .slider label .val{font-family:var(--mono);font-size:21px;font-weight:700;color:var(--ink)}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:34px;background:transparent;cursor:pointer}
+  input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--teal) var(--fill,50%),var(--line) var(--fill,50%))}
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:26px;height:26px;border-radius:50%;margin-top:-11px;
+    background:var(--card);border:2.5px solid var(--ink);box-shadow:0 2px 8px rgba(28,36,52,.25);
+    transition:transform .15s;
+  }
+  input[type=range]:active::-webkit-slider-thumb{transform:scale(1.18)}
+  input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--line)}
+  input[type=range]::-moz-range-progress{height:4px;border-radius:2px;background:var(--teal)}
+  input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--card);border:2.5px solid var(--ink)}
+  .ticks{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:2px}
+
+  .stage{display:grid;grid-template-columns:1.55fr 1fr;gap:26px;margin-top:26px;align-items:start}
+  @media(max-width:760px){.stage{grid-template-columns:1fr}}
+  .chart-box{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:14px 10px 6px}
+  .chart-box svg{display:block;width:100%;height:auto}
+  .legend{display:flex;gap:20px;padding:6px 12px 10px;font-size:13px;color:var(--ink-2)}
+  .legend i{display:inline-block;width:22px;height:3px;border-radius:2px;vertical-align:middle;margin-right:7px}
+  .legend .l-at i{background:var(--teal)} .legend .l-pow i{background:var(--accent)}
+
+  .readout{display:grid;gap:14px}
+  .metric{border:1px solid var(--line);border-radius:12px;padding:16px 18px 14px;background:var(--paper);position:relative;overflow:hidden}
+  .metric::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px}
+  .metric.at::before{background:var(--teal)} .metric.pow::before{background:var(--accent)}
+  .metric .name{font-family:var(--mono);font-size:14px;font-weight:700;letter-spacing:.04em}
+  .metric.at .name{color:var(--teal)} .metric.pow .name{color:var(--accent)}
+  .metric .name span{font-family:var(--sans);font-weight:400;color:var(--muted);font-size:13px;margin-left:8px;letter-spacing:0}
+  .metric .num{font-family:var(--serif);font-size:clamp(40px,6vw,54px);font-weight:900;line-height:1.08;font-variant-numeric:tabular-nums}
+  .metric .bar{height:7px;border-radius:4px;background:var(--paper-2);margin:9px 0 8px;overflow:hidden}
+  .metric .bar i{display:block;height:100%;border-radius:4px;width:0;transition:width .55s cubic-bezier(.22,1,.36,1)}
+  .metric.at .bar i{background:var(--teal)} .metric.pow .bar i{background:var(--accent)}
+  .metric .formula{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+  .verdict{
+    margin-top:22px;padding:18px 20px;border-radius:12px;background:var(--ink);color:var(--paper);
+    font-size:16px;line-height:1.7;
+  }
+  .verdict b{color:#F5B98A}
+  @media (prefers-color-scheme:dark){.verdict{background:var(--paper-2);color:var(--ink)}.verdict b{color:var(--accent)}}
+  .verdict .tag{font-size:11.5px;letter-spacing:.28em;opacity:.65;display:block;margin-bottom:5px;font-weight:700}
+
+  /* ---------- three layers ---------- */
+  .layers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:760px){.layers{grid-template-columns:1fr}}
+  .layer{padding:22px 22px 18px;position:relative}
+  .layer .no{font-family:var(--serif);font-size:15px;color:var(--accent);font-weight:900;letter-spacing:.2em}
+  .layer h3{font-family:var(--serif);font-size:21px;font-weight:900;margin:6px 0 2px}
+  .layer .ask{font-size:13.5px;color:var(--muted);margin-bottom:12px}
+  .layer ul{list-style:none;font-size:14.5px;color:var(--ink-2)}
+  .layer li{padding:5px 0;border-top:1px dashed var(--line)}
+  .layer li b{color:var(--ink);font-weight:600}
+
+  /* ---------- checklist ---------- */
+  .check{padding:24px 28px}
+  .check ul{list-style:none}
+  .check li{border-top:1px solid var(--line)}
+  .check li:first-child{border-top:none}
+  .check label{display:flex;gap:14px;align-items:flex-start;padding:14px 2px;cursor:pointer;font-size:15.5px;color:var(--ink-2);transition:color .2s}
+  .check input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;margin-top:2px;border:2px solid var(--muted);border-radius:6px;cursor:pointer;position:relative;transition:all .18s;background:var(--paper)}
+  .check input:checked{background:var(--teal);border-color:var(--teal)}
+  .check input:checked::after{content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}
+  .check label:has(input:checked){color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
+  .progress{display:flex;align-items:center;gap:14px;margin-top:16px;font-size:13.5px;color:var(--muted)}
+  .progress .track{flex:1;height:6px;border-radius:3px;background:var(--paper-2);overflow:hidden}
+  .progress .track i{display:block;height:100%;width:0;background:var(--teal);border-radius:3px;transition:width .5s cubic-bezier(.22,1,.36,1)}
+  .done-msg{display:none;margin-top:16px;padding:16px 18px;border-radius:12px;background:var(--teal-soft);color:var(--teal);font-weight:700;font-size:15.5px;text-align:center}
+  .done-msg.show{display:block;animation:rise .45s ease both}
+
+  footer{margin-top:52px;border-top:2px solid var(--ink);padding-top:22px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted)}
+  footer a{color:var(--accent);font-weight:700;text-decoration:none;border-bottom:1.5px solid var(--accent-soft)}
+  footer a:hover{border-bottom-color:var(--accent)}
+  .slogan{font-family:var(--serif);font-weight:900;color:var(--accent);font-size:17px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">Awesome AI Agent Interview <span class="id">EVL-001</span></div>
+    <h1>怎么评估一个 Agent？<br>先分清 <span class="at">pass@k</span> 与 <span class="pow">pass^k</span></h1>
+    <p class="lede">单次成功率 80% 的 Agent，听起来不错。但用户要的是<strong>每次都对</strong>，不是<strong>试五次总有一次对</strong>。这两个数之间，隔着整个可靠性工程。</p>
+    <div class="meta">
+      <span>卷别 <b>区分卷</b></span><span>难度 <b>★★★★</b></span>
+      <span>轨道 Agent / 应用 / FDE / 平台</span><span>证据等级 官方一手</span>
+    </div>
+    <div class="rule"></div>
+  </header>
+
+  <!-- 01 prediction -->
+  <section>
+    <div class="sec-head"><span class="sec-no">01</span><h2>先预测，再揭晓</h2><span class="sec-sub">猜错的落差，就是这道题要教的东西</span></div>
+    <div class="card predict">
+      <p class="q">一个 Agent 单次成功率 <b>p = 0.80</b>。让它连续跑 <b>5</b> 次，<strong>五次全部成功</strong>的概率是多少？先凭直觉选一个——</p>
+      <div class="opts" id="opts">
+        <button class="opt" data-v="0.80"><span class="big">80%</span><span class="why">成功率就是成功率，跑几次都一样</span></button>
+        <button class="opt" data-v="0.65"><span class="big">约 65%</span><span class="why">多次运行会打点折，但不至于太惨</span></button>
+        <button class="opt" data-v="0.33"><span class="big">约 33%</span><span class="why">每次都在乘以 0.8，衰减很快</span></button>
+      </div>
+      <div class="reveal" id="reveal"></div>
+    </div>
+  </section>
+
+  <!-- 02 lab -->
+  <section>
+    <div class="sec-head"><span class="sec-no">02</span><h2>亲手拖一拖</h2><span class="sec-sub">公式与 lab/lab.py 一致，实时计算</span></div>
+    <div class="card lab">
+      <div class="presets" id="presets">
+        <button class="preset" data-p="0.92" data-k="10">客服 Agent<small>p=.92 · k=10</small></button>
+        <button class="preset" data-p="0.60" data-k="10">代码生成<small>p=.60 · k=10</small></button>
+        <button class="preset" data-p="0.75" data-k="5">研究助手<small>p=.75 · k=5</small></button>
+      </div>
+
+      <div class="sliders">
+        <div class="slider">
+          <label>单次成功率 p <span class="val" id="pVal">0.80</span></label>
+          <input type="range" id="pSlider" min="0.5" max="0.99" step="0.01" value="0.8" aria-label="单次成功率 p">
+          <div class="ticks"><span>0.50</span><span>0.75</span><span>0.99</span></div>
+        </div>
+        <div class="slider">
+          <label>尝试次数 k <span class="val" id="kVal">5</span></label>
+          <input type="range" id="kSlider" min="1" max="20" step="1" value="5" aria-label="尝试次数 k">
+          <div class="ticks"><span>1</span><span>10</span><span>20</span></div>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="chart-box">
+          <svg id="chart" viewBox="0 0 560 330" role="img" aria-label="pass@k 与 pass^k 随 k 变化的曲线"></svg>
+          <div class="legend">
+            <span class="l-at"><i></i>pass@k · 至少成功一次</span>
+            <span class="l-pow"><i></i>pass^k · 全部成功</span>
+          </div>
+        </div>
+        <div class="readout">
+          <div class="metric at">
+            <div class="name">pass@<span id="atK">5</span><span>可重试、可挑选时看它</span></div>
+            <div class="num" id="atNum">99.97%</div>
+            <div class="bar"><i id="atBar"></i></div>
+            <div class="formula" id="atFormula">1 − (1 − 0.80)^5</div>
+          </div>
+          <div class="metric pow">
+            <div class="name">pass^<span id="powK">5</span><span>生产可靠性看它</span></div>
+            <div class="num" id="powNum">32.77%</div>
+            <div class="bar"><i id="powBar"></i></div>
+            <div class="formula" id="powFormula">0.80^5</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="verdict"><span class="tag">结论</span><span id="verdictText"></span></div>
+    </div>
+  </section>
+
+  <!-- 03 three layers -->
+  <section>
+    <div class="sec-head"><span class="sec-no">03</span><h2>三层指标速览</h2><span class="sec-sub">30 秒速答的骨架</span></div>
+    <div class="layers">
+      <div class="card layer">
+        <div class="no">第一层</div><h3>结果层</h3><div class="ask">用户目标达成了吗？</div>
+        <ul>
+          <li><b>任务完成率</b> · 端到端达成率</li>
+          <li><b>pass^k</b> · 连续 k 次全对的概率</li>
+          <li><b>回归集通过率</b> · 历史翻车不再犯</li>
+        </ul>
+      </div>
+      <div class="card layer">
+        <div class="no">第二层</div><h3>过程层</h3><div class="ask">死在哪一步？</div>
+        <ul>
+          <li><b>工具选择准确率</b> · 该调的调对没有</li>
+          <li><b>参数正确率</b> · 填对没有</li>
+          <li><b>检索召回</b> · 该找的找到没有</li>
+        </ul>
+      </div>
+      <div class="card layer">
+        <div class="no">第三层</div><h3>效率层</h3><div class="ask">代价值不值？</div>
+        <ul>
+          <li><b>单任务成本</b> · token 与调用账</li>
+          <li><b>P95 延迟</b> · 用户等不等得起</li>
+          <li><b>平均步数</b> · 绕路就是烧钱</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 checklist -->
+  <section>
+    <div class="sec-head"><span class="sec-no">04</span><h2>过关自查</h2><span class="sec-sub">掌握门禁 · 全勾才算吃透</span></div>
+    <div class="card check">
+      <ul id="checklist">
+        <li><label><input type="checkbox">闭卷口述 30 秒速答：三层指标 + 「没有评测集的优化都是玄学」，不卡壳</label></li>
+        <li><label><input type="checkbox">能解释 pass@5 与 pass^5 为什么差这么多，并说清各自适用场景</label></li>
+        <li><label><input type="checkbox">能为自己做过的一个系统写出一页评测方案：测试集构成、评分方式、CI 门禁阈值</label></li>
+        <li><label><input type="checkbox">L3 验真追问能接住：「准确率提升 15%」的分母、样本量、基线、标注方式都答得出</label></li>
+      </ul>
+      <div class="progress"><span id="progText">0 / 4</span><div class="track"><i id="progBar"></i></div></div>
+      <div class="done-msg" id="doneMsg">✓ EVL-001 过关。下一站：LLM-as-Judge 怎么校准（EVL-002）</div>
+    </div>
+  </section>
+
+  <footer>
+    <span class="slogan">每道题都能跑 · 能追问 · 能溯源 · 不过期</span>
+    <span><a href="../questions/11-evaluation-observability/01-how-to-evaluate-agents.md">← 回到题目原文（30 秒速答 / 追问链 L1–L3 / 证据来源）</a></span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var passAtK  = function(p,k){ return 1 - Math.pow(1-p,k); };
+  var passPowK = function(p,k){ return Math.pow(p,k); };
+  var pct = function(x){ return (x*100).toFixed(2) + "%"; };
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ---------- prediction ---------- */
+  var answered = false;
+  $("opts").addEventListener("click", function(e){
+    var btn = e.target.closest(".opt"); if(!btn || answered) return;
+    answered = true;
+    var correct = Math.abs(parseFloat(btn.dataset.v) - 0.33) < 0.01;
+    Array.prototype.forEach.call(document.querySelectorAll(".opt"), function(o){
+      var isRight = Math.abs(parseFloat(o.dataset.v) - 0.33) < 0.01;
+      if(o === btn) o.classList.add(correct ? "picked-right" : "picked-wrong");
+      else if(isRight) o.classList.add("picked-right");
+      else o.classList.add("dim");
+    });
+    var r = $("reveal");
+    r.innerHTML = (correct
+      ? "<strong>答对了。</strong>"
+      : "<strong>大多数人都猜高了——这正是这道题的考点。</strong>")
+      + " 答案是 <span class=\"num\">0.80^5 = 32.77%</span>。每多跑一次，就再乘一个 0.8："
+      + "0.80 → 0.64 → 0.51 → 0.41 → <span class=\"num\">0.33</span>。"
+      + "而「五次里至少成功一次」是 <span class=\"num\">99.97%</span>——同一个 Agent，两个数都对，"
+      + "区别只在于<strong>你的产品允不允许重试</strong>。面试里主动区分 pass@k 与 pass^k，就是区分项信号。"
+      + "下面拖滑杆，把这个落差拖到你自己的场景里看看。";
+    r.classList.add("show");
+  });
+
+  /* ---------- chart ---------- */
+  var svg = $("chart"), NS = "http://www.w3.org/2000/svg";
+  var W=560,H=330,PL=44,PR=18,PT=18,PB=36;
+  var x = function(k){ return PL + (k-1)/19*(W-PL-PR); };
+  var y = function(v){ return PT + (1-v)*(H-PT-PB); };
+  function el(name, attrs){
+    var n = document.createElementNS(NS,name);
+    for(var a in attrs) n.setAttribute(a,attrs[a]);
+    svg.appendChild(n); return n;
+  }
+  [0,.25,.5,.75,1].forEach(function(v){
+    el("line",{x1:PL,y1:y(v),x2:W-PR,y2:y(v),stroke:"var(--grid)","stroke-width":1});
+    var t = el("text",{x:PL-8,y:y(v)+4,"text-anchor":"end","font-size":11,fill:"var(--muted)","font-family":"ui-monospace,Menlo,monospace"});
+    t.textContent = Math.round(v*100)+"%";
+  });
+  [1,5,10,15,20].forEach(function(k){
+    var t = el("text",{x:x(k),y:H-12,"text-anchor":"middle","font-size":11,fill:"var(--muted)","font-family":"ui-monospace,Menlo,monospace"});
+    t.textContent = "k="+k;
+  });
+  var areaAt  = el("path",{fill:"var(--teal)",opacity:.10});
+  var areaPow = el("path",{fill:"var(--accent)",opacity:.10});
+  var lineAt  = el("path",{fill:"none",stroke:"var(--teal)","stroke-width":3,"stroke-linecap":"round"});
+  var linePow = el("path",{fill:"none",stroke:"var(--accent)","stroke-width":3,"stroke-linecap":"round"});
+  var guide   = el("line",{stroke:"var(--muted)","stroke-width":1,"stroke-dasharray":"4 4"});
+  var dotAt   = el("circle",{r:6,fill:"var(--card)",stroke:"var(--teal)","stroke-width":3});
+  var dotPow  = el("circle",{r:6,fill:"var(--card)",stroke:"var(--accent)","stroke-width":3});
+
+  function pathFor(fn,p){
+    var d="",a="";
+    for(var k=1;k<=20;k++){
+      var px=x(k).toFixed(1), py=y(fn(p,k)).toFixed(1);
+      d += (k===1?"M":"L")+px+","+py+" ";
+    }
+    a = d + "L"+x(20).toFixed(1)+","+y(0)+" L"+x(1).toFixed(1)+","+y(0)+" Z";
+    return {line:d, area:a};
+  }
+
+  /* ---------- state + animation ---------- */
+  var cur = {p:0.80, k:5}, shown = {at:passAtK(.8,5), pow:passPowK(.8,5)}, raf=null;
+  var pSlider=$("pSlider"), kSlider=$("kSlider");
+
+  function verdict(p,k,at,pow){
+    if(k===1) return "k = 1 时两个数相等——只跑一次，你根本分不清「能力」和「运气」。评测的第一课：<b>同一任务跑多次</b>。";
+    if(pow >= 0.9) return "pass^"+k+" 还有 <b>"+pct(pow)+"</b>，这个 Agent 已经摸到生产可靠的门槛。下一步别再堆成功率，去看成本账和长尾失败。";
+    if(at >= 0.99 && pow < 0.5) return "典型的「demo 惊艳、生产翻车」：pass@"+k+" 高达 <b>"+pct(at)+"</b>，pass^"+k+" 却只有 <b>"+pct(pow)+"</b>。能重试的场景（代码生成、候选挑选）没问题；直面用户的场景，这就是事故率。";
+    if(pow < 0.2) return "pass^"+k+" 只剩 <b>"+pct(pow)+"</b>。单次成功率 "+p.toFixed(2)+" 撑不起连续 "+k+" 次可靠运行——要么把 p 往上提，要么给每一步加校验与兜底，把「全对」改成「错了能纠」。";
+    return "pass@"+k+" = <b>"+pct(at)+"</b>，pass^"+k+" = <b>"+pct(pow)+"</b>。报哪个数，取决于产品形态：可重试看前者，直面用户看后者。面试时两个都报、并说明取舍，就是专业。";
+  }
+
+  function render(){
+    var p=cur.p, k=cur.k, at=passAtK(p,k), pow=passPowK(p,k);
+    $("pVal").textContent = p.toFixed(2);
+    $("kVal").textContent = k;
+    pSlider.style.setProperty("--fill", ((p-0.5)/0.49*100)+"%");
+    kSlider.style.setProperty("--fill", ((k-1)/19*100)+"%");
+    $("atK").textContent = k; $("powK").textContent = k;
+    $("atFormula").textContent  = "1 − (1 − "+p.toFixed(2)+")^"+k;
+    $("powFormula").textContent = p.toFixed(2)+"^"+k;
+    $("atBar").style.width  = (at*100)+"%";
+    $("powBar").style.width = (pow*100)+"%";
+    $("verdictText").innerHTML = verdict(p,k,at,pow);
+
+    var pa=pathFor(passAtK,p), pp=pathFor(passPowK,p);
+    lineAt.setAttribute("d",pa.line);  areaAt.setAttribute("d",pa.area);
+    linePow.setAttribute("d",pp.line); areaPow.setAttribute("d",pp.area);
+    guide.setAttribute("x1",x(k)); guide.setAttribute("x2",x(k));
+    guide.setAttribute("y1",PT);   guide.setAttribute("y2",H-PB);
+    dotAt.setAttribute("cx",x(k));  dotAt.setAttribute("cy",y(at));
+    dotPow.setAttribute("cx",x(k)); dotPow.setAttribute("cy",y(pow));
+
+    if(raf) cancelAnimationFrame(raf);
+    var from={at:shown.at,pow:shown.pow}, t0=performance.now();
+    (function step(t){
+      var s=Math.min(1,(t-t0)/420), e=1-Math.pow(1-s,3);
+      shown.at  = from.at  + (at -from.at )*e;
+      shown.pow = from.pow + (pow-from.pow)*e;
+      $("atNum").textContent  = pct(shown.at);
+      $("powNum").textContent = pct(shown.pow);
+      if(s<1) raf=requestAnimationFrame(step);
+    })(t0);
+  }
+
+  function clearPresets(){
+    Array.prototype.forEach.call(document.querySelectorAll(".preset"),function(b){b.classList.remove("active");});
+  }
+  pSlider.addEventListener("input",function(){ cur.p=parseFloat(this.value); clearPresets(); render(); });
+  kSlider.addEventListener("input",function(){ cur.k=parseInt(this.value,10); clearPresets(); render(); });
+
+  $("presets").addEventListener("click",function(e){
+    var btn=e.target.closest(".preset"); if(!btn) return;
+    clearPresets(); btn.classList.add("active");
+    cur.p=parseFloat(btn.dataset.p); cur.k=parseInt(btn.dataset.k,10);
+    pSlider.value=cur.p; kSlider.value=cur.k;
+    render();
+  });
+
+  /* ---------- checklist ---------- */
+  var boxes=document.querySelectorAll("#checklist input");
+  function syncCheck(){
+    var done=0;
+    boxes.forEach(function(b){ if(b.checked) done++; });
+    $("progText").textContent = done+" / "+boxes.length;
+    $("progBar").style.width = (done/boxes.length*100)+"%";
+    $("doneMsg").classList.toggle("show", done===boxes.length);
+  }
+  boxes.forEach(function(b){ b.addEventListener("change",syncCheck); });
+
+  render();
+})();
+</script>
+</body>
+</html>

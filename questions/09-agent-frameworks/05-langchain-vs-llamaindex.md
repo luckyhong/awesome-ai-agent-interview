@@ -1,14 +1,26 @@
+---
+id: FRM-005
+volume: 分轨卷
+chapter: 主流 Agent 框架
+tracks: [agent, 应用]
+difficulty: 2
+evidence_level: official
+verified_at: 2026-12-18
+half_life_days: 90
+asked_in_interviews: 0
+---
+
 # Q5. LangChain 和 LlamaIndex 有什么区别？做 RAG 应该选哪个？
 
-`难度` ⭐⭐ · `标签` #框架 #LlamaIndex #选型对比 #基础高频 · `更新` 2026-09-02 · `来源` 综合
+`难度` ⭐⭐ · `标签` #框架 #LlamaIndex #选型对比 #基础高频 · `更新` 2026-12-18 · `来源` 综合
 
 ## 30 秒速答
 
-> 两者定位有侧重差异：**LangChain** 是更通用的 LLM 应用开发框架，覆盖面广（模型封装、Prompt 管理、工具集成、Agent 编排、RAG 都做），生态和集成组件数量是优势；**LlamaIndex** 起家于、也更专注于"把数据接入 LLM"这条线——文档加载、索引构建、检索策略上提供了更多开箱即用的高级能力（多种索引结构、丰富的检索模式、更细致的数据连接器）。做纯 RAG 场景、且需要用到比较高级的检索/索引策略，LlamaIndex 通常上手更快；做的是包含 RAG 但更综合的应用（RAG + 工具调用 + 多步 Agent 编排），LangChain/LangGraph 的整体覆盖面更合适。两者也可以混用（用 LlamaIndex 做检索层，LangGraph 做整体编排）。
+> 先更新两个 2026 年的事实。**LangChain** 在 2025 年 10 月发了 1.0，定位收窄成 agent 框架：核心是 `create_agent`（跑在 LangGraph 上），旧的链和 retriever 挪去了 `langchain-classic`，它已经不是当年那个什么都装的大杂烩了。**LlamaIndex** 的公司重心也移了：商业上主推 LlamaParse 文档解析，开源框架还在，但编排层变成了事件驱动的 Workflows，RAG 只是其中一种用法。所以这道题的答法要改：做文档密集型应用（解析、抽取、检索一条龙），LlamaIndex 还是顺手；做综合型 Agent 应用，LangChain/LangGraph 这套更完整。混用依然常见——LlamaIndex 管检索，LangGraph 管编排。
 
 ## 详细解析
 
-**LangChain 的定位**：一个覆盖面很广的 LLM 应用开发框架——统一封装不同厂商的模型调用接口、Prompt 模板管理、大量第三方工具和数据源的集成组件、以及配套的编排能力（LangGraph，详见 [01-langgraph-core-concepts.md](01-langgraph-core-concepts.md)）。RAG 只是它覆盖的众多能力之一。优势是**生态广、集成多**（需要接某个数据源/工具时，大概率已经有现成组件）；代价是抽象层次较多，学习曲线相对陡，且因为要覆盖的场景广，某些垂直方向的深度不如专注型框架。
+**LangChain 的定位（1.0 后）**：2025 年 10 月 1.0 发布后，它收窄成一个 agent 框架。核心 API `create_agent` 跑在 LangGraph 运行时上，middleware 管护栏、摘要、人工审批；旧的链、retrievers 等挪到 `langchain-classic` 包继续维护。生态和集成数量还是它的长处，需要接某个数据源或工具，大概率有现成组件。但要注意：老教程里那种"LangChain 做 RAG"的写法，很多已经是 classic 包里的东西了，面试时提 RAG，最好说清你用的是哪一层。
 
 **LlamaIndex 的定位**：从名字就能看出侧重——**索引（Index）**，核心关注"怎么把各种形态的数据高效地接入 LLM 并检索出来"。在 RAG 链路的各个环节上提供了更多现成的高级能力：
 
@@ -17,23 +29,33 @@
 - 更细致的检索策略封装（父子块检索、递归检索、多路检索融合等）
 - 针对 RAG 的评估工具链
 
-如果需求就是"把一堆企业文档做成一个高质量的问答系统"，且需要用到比较讲究的检索策略，LlamaIndex 的开箱即用程度通常更高，实现同样的功能写的代码更少。
+如果需求就是"把一堆企业文档做成一个高质量的问答系统"，且需要讲究的检索策略，LlamaIndex 开箱即用程度更高，代码写得更少。
+
+**LlamaIndex 这两年的变化**：公司商业重心转到了文档解析（LlamaParse，主打复杂版式、表格、扫描件的解析和结构化抽取），开源框架的编排层是事件驱动的 **Workflows**——步骤之间靠事件触发，能做分支、并行、人工介入，RAG 只是其中一种流程。核心包还停在 0.14 一带，Workflows 是独立包、已经 2.x。我的读法是：它在文档处理这条线上越来越强，但开源框架本身的迭代节奏明显慢于解析产品，选型时把这点算进去，检索层最好包在自己定义的接口后面。
 
 **怎么选的实用判断**：
 
 1. **纯 RAG 场景、检索策略是核心难点** → LlamaIndex 通常更省事
-2. **综合型应用**（RAG 只是其中一环，还需要工具调用、多步 Agent 决策、复杂的控制流） → LangChain + LangGraph 的整体覆盖面更合适
+2. **综合型应用**（RAG 只是其中一环，还需要工具调用、多步 Agent 决策、复杂的控制流） → LangChain `create_agent` 起步、复杂了下沉 LangGraph，整体更完整
 3. **团队已有的技术栈和熟悉度** → 这个因素在实际项目里往往比框架的理论优劣更影响落地效率
-4. **两者混用也很常见**：用 LlamaIndex 构建和管理检索层（发挥它在索引/检索上的优势），把检索封装成一个工具，交给 LangGraph 做上层的 Agent 编排——这在实际项目里是相当常见的组合
+4. **两者混用也很常见**：用 LlamaIndex 管检索层（发挥它在索引/检索上的优势），把检索封装成一个工具，交给 LangGraph 做上层的 Agent 编排——这在实际项目里是相当常见的组合
 
 **别忽略"不用框架"这个选项**：如果 RAG 需求很简单（一个向量库 + 基础的相似度检索 + 拼进 Prompt），直接用向量数据库的官方 SDK + 几十行代码就能实现，引入一整套框架反而增加了学习成本和依赖负担。框架的价值在于处理复杂场景下的通用问题，简单场景不一定需要为此买单（这和 [04-build-vs-use-framework.md](04-build-vs-use-framework.md) 里讨论的判断逻辑是一致的）。
 
-## 面试官可能追问
+## 追问链
 
-- 追问 1：这两个框架迭代都很快，选型时怎么降低"框架大版本升级导致代码大改"的风险？（答题方向：核心是做好分层——把业务逻辑（Prompt 内容、检索策略的业务规则、工具的实际实现）和框架特定的 API 调用尽量隔离开，框架只作为"胶水层"存在；这样即使框架大版本变更或者需要更换框架，需要重写的主要是薄薄的适配层，而不是整个业务逻辑）
-- 追问 2：LlamaIndex 提供了很多种索引结构，实际项目里最常用的是哪种？（答题方向：绝大多数场景下最基础的向量索引就够用了——其他更复杂的索引结构（树形、图谱等）是为特定需求设计的（比如需要层次化摘要、需要多跳关系推理），如果没有明确遇到基础向量索引解决不了的问题，不建议一上来就用复杂索引结构，那会增加不必要的构建成本和维护复杂度）
+**L1（概念层）**：LlamaIndex 那么多索引结构，实际项目里最常用哪种？
+→ 最基础的向量索引，绝大多数场景够用。树形、图谱那些是给层次化摘要、多跳关系推理这类特定需求的。没撞上向量索引解决不了的问题，就别上复杂结构，建索引和维护的成本都是白付的。
 
-## 参考资料
+**L2（工程层）**：两个框架迭代都快，怎么降低大版本升级导致代码大改的风险？
+→ 分层。业务逻辑——Prompt、检索策略的业务规则、工具实现——和框架 API 隔离开，框架只当胶水。LangChain 1.0 把旧链挪进 classic 包就是现成的例子：分层做得好的人改的是适配层，没分层的人全仓搜索替换。
 
-- [LlamaIndex 官方文档](https://docs.llamaindex.ai/) — 索引结构与检索策略的完整能力说明
-- [LangChain 官方文档](https://python.langchain.com/docs/introduction/) — 框架整体能力覆盖范围
+**L3（验真层）**：你的 RAG 用的什么索引、什么切块策略？召回率测过吗，多少？
+→ 说不出召回数字的，选型理由讲得再顺也是背的。
+
+## 证据与来源
+
+- [LangChain 官方博客：双 1.0 发布](https://www.langchain.com/blog/langchain-langgraph-1dot0) — `create_agent`、旧功能迁入 `langchain-classic`
+- [LlamaIndex 官方文档：高层概念](https://developers.llamaindex.ai/python/framework/getting_started/concepts/) — Workflows 作为核心编排抽象的官方表述
+- [LlamaIndex 官方文档：LlamaAgents 总览](https://developers.llamaindex.ai/python/llamaagents/overview/) — Parse、Extract 与 Agent Workflows 的产品组合
+- 证据等级：框架定位与版本事实为官方一手；"重心转移"的判断基于公开版本节奏，是我自己的读法。

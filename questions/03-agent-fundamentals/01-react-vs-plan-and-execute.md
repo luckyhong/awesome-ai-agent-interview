@@ -1,6 +1,18 @@
+---
+id: AGT-001
+volume: 地基卷
+chapter: Agent 核心架构
+tracks: [agent, 应用]
+difficulty: 3
+evidence_level: official
+verified_at: 2026-12-18
+half_life_days: 365
+asked_in_interviews: 0
+---
+
 # Q1. ReAct 和 Plan-and-Execute 两种 Agent 范式有什么区别？
 
-`难度` ⭐⭐⭐ · `标签` #Agent架构 #ReAct #规划 · `更新` 2026-09-02 · `来源` 综合
+`地基卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-18 核验
 
 ## 30 秒速答
 
@@ -49,12 +61,25 @@ flowchart TB
     end
 ```
 
-## 面试官可能追问
+## 追问链
 
-- 追问 1：LangGraph 里怎么同时支持这两种模式？（答题方向：LangGraph 是图结构，ReAct 是一个"条件循环边"回到同一个节点，Plan-and-Execute 是先经过 planner 节点生成状态里的 step 列表，再逐个节点执行，两者都能用同一套图原语表达）
-- 追问 2：Plan-and-Execute 的 re-planning 什么时候触发？怎么判断"结果不符合预期"？（答题方向：可以用规则判断如工具报错/返回为空，也可以用一次额外的 LLM 判断调用做"结果是否满足该 step 目标"的校验，本质是引入了一个轻量的评估环节）
+**L1（概念层）**：推理模型自带长思考了，ReAct 的 Thought 还需要显式写出来吗？
+→ 形式变了，循环没变。现在的模型把推理放在内部完成，你看到的 Thought 可能只剩摘要；但「行动—观察—再决策」的骨架还在。面试里说清这一点，比背 Thought/Action/Observation 三个词管用。
 
-## 参考资料
+**L2（工程层）**：Plan-and-Execute 的 re-planning 什么时候触发？怎么判断计划已经不对了？
+→ 两类信号：硬信号是工具报错、返回为空、参数校验不过；软信号要加一次校验调用，判断这一步的结果满不满足子目标。我自己的做法是硬信号自动 re-plan，软信号只记日志、攒够样本再决定要不要上校验——校验调用本身也要花钱和时间。
 
-- [ReAct 论文](https://arxiv.org/abs/2210.03629) — ReAct 范式的原始出处
-- [LangGraph 官方文档 - Plan and Execute](https://langchain-ai.github.io/langgraph/tutorials/plan-and-execute/plan-and-execute/) — 官方给出的 Plan-and-Execute 参考实现
+**L3（验真层）**：你说项目里用了 Plan-and-Execute，计划平均几步？re-plan 触发率多少？比纯 ReAct 省了多少调用？
+→ 答不出步数和触发率，说明没真跑过。准备好三个数：平均步数、re-plan 率、单任务平均模型调用次数，再补一句为什么这个任务适合先规划。
+
+## 证据与来源
+
+- [ReAct 论文（Yao et al., 2022）](https://arxiv.org/abs/2210.03629) — 官方一手：ReAct 循环的原始出处
+- [Plan-and-Solve 论文（Wang et al., ACL 2023）](https://arxiv.org/abs/2305.04091) — 官方一手：「先拆计划再逐步执行」思路的论文源头；工程里的 Plan-and-Execute 是它的工具化变体
+- 证据等级说明：两种范式的定义有论文支撑；「顶层规划、子任务内 ReAct」的混用建议是我的工程判断
+
+## 过关标准（掌握门禁）
+
+- [ ] 闭卷口述 30 秒速答，不卡壳
+- [ ] 能画出两种范式的循环图，并说清各自的失败长什么样
+- [ ] L3 追问能用自己的项目数字回答

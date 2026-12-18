@@ -1,6 +1,18 @@
+---
+id: AGT-004
+volume: 地基卷
+chapter: Agent 核心架构
+tracks: [agent, 应用]
+difficulty: 3
+evidence_level: official
+verified_at: 2026-12-18
+half_life_days: 365
+asked_in_interviews: 0
+---
+
 # Q4. Agent 和 Workflow（固定流程编排）的边界怎么划？
 
-`难度` ⭐⭐⭐ · `标签` #Agent架构 #Workflow #架构选型 · `更新` 2026-09-02 · `来源` 国外（Anthropic）
+`地基卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-18 核验
 
 ## 30 秒速答
 
@@ -17,7 +29,7 @@ Anthropic 在 *Building Effective Agents* 里给出了一个被广泛引用的�
 
 **什么时候真的需要 Agent**：任务的步骤数和顺序本身**无法提前枚举**——比如"帮我调研一个开放性问题并给出结论"，需要几次搜索、搜什么关键词、要不要追问，都取决于中间结果，这种开放性是 Workflow 的固定 DAG 结构无法覆盖的，才值得引入 Agent 的自主决策能力（以及随之而来的不确定性和调试成本）。
 
-一个实用的经验法则：**从 Workflow 开始，只在明确遇到"固定路径覆盖不了的分支爆炸"时，再局部引入 Agent 子模块**，而不是一上来就用一个大 Agent 兜住整个系统。
+我的经验法则：**从 Workflow 开始，只在明确遇到"固定路径覆盖不了的分支爆炸"时，再局部引入 Agent 子模块**，而不是一上来就用一个大 Agent 兜住整个系统。
 
 ## 图解
 
@@ -42,11 +54,25 @@ flowchart TB
     end
 ```
 
-## 面试官可能追问
+## 追问链
 
-- 追问 1：能不能举一个"看起来需要 Agent，实际上 Workflow 就够"的反例？（答题方向：比如"客服工单自动分类并回复"，看似需要"智能判断"，但分类类别、每类的处理话术都是有限且提前可枚举的，用固定分类节点 + 路由链就够，没必要让 LLM 自主决定要不要调用工具/调几次）
-- 追问 2：Workflow 和 Agent 可以混合吗？怎么混合？（答题方向：可以——顶层用 Workflow 编排大的业务阶段，某个不确定性高的节点内部封装成一个 Agent 子任务，对外表现为 Workflow 里的一个"黑盒节点"，这样兼顾整体可控性和局部灵活性）
+**L1（概念层）**：用了 LLM 的系统就叫 Agent 吗？
+→ 不叫。看控制流归谁：路径写死在代码里、LLM 只填内容，是 Workflow；下一步做什么由模型运行时决定，才是 Agent。名字不重要，边界要划得清。
 
-## 参考资料
+**L2（工程层）**：Workflow 和 Agent 怎么混合？边界画在哪？
+→ 顶层 Workflow 编排业务阶段，不确定性高的那一步封成 Agent 子模块，对外就是一个节点。边界画在「这一步的路径能不能提前枚举」：能枚举的归代码，不能的才归模型。子模块要给步数上限和超时，别让它把整个流程拖死。
 
-- [Anthropic - Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) — Workflow vs Agent 区分的权威出处，附带多种 Workflow 模式（Prompt Chaining、Routing、Parallelization、Orchestrator-Workers、Evaluator-Optimizer）
+**L3（验真层）**：举一个你砍掉 Agent、改回 Workflow 的例子。当时为什么砍？砍完指标怎么变？
+→ 这题考的是判断力，不是技术。能讲出「原来想上 Agent，拆完发现只有三个固定分支，改回 Workflow 后延迟和成本降了多少」，比讲十个 Agent 架构都加分。
+
+## 证据与来源
+
+- [Anthropic — Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) — 官方一手：Workflow 与 Agent 的区分、五种 Workflow 模式（Prompt Chaining / Routing / Parallelization / Orchestrator-Workers / Evaluator-Optimizer）都出自这篇
+- [OpenAI — A Practical Guide to Building Agents](https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf) — 官方一手：什么情况才值得做 Agent 的三条判据
+- 证据等级说明：定义与判据有官方出处；「从 Workflow 开始、局部引入 Agent」是两家官方建议一致的方向，我照此执行
+
+## 过关标准（掌握门禁）
+
+- [ ] 闭卷口述 30 秒速答，不卡壳
+- [ ] 拿到一个需求，能在两分钟内判断该用 Workflow 还是 Agent，并说清理由
+- [ ] L3 追问能用自己的项目数字回答

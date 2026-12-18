@@ -1,6 +1,18 @@
+---
+id: RAG-004
+volume: 地基卷
+chapter: 检索增强生成 RAG
+tracks: [agent, 应用]
+difficulty: 2
+evidence_level: official
+verified_at: 2026-12-18
+half_life_days: 180
+asked_in_interviews: 0
+---
+
 # Q4. Rerank（重排序）在 RAG 里起什么作用？为什么初筛之后还要再排一次？
 
-`难度` ⭐⭐ · `标签` #RAG #Rerank · `更新` 2026-09-02 · `来源` 综合
+`地基卷` · `难度` ⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-18 核验
 
 ## 30 秒速答
 
@@ -14,13 +26,21 @@
 
 **两阶段设计的必要性**：如果直接对全量文档库跑 Cross-Encoder，百万级文档下的计算量不可接受；如果只用双塔检索不做 Rerank，Top-K 里混入不够相关的噪声文档的概率明显更高，会拉低最终生成质量。"双塔粗筛 + Cross-Encoder 精排"的两阶段结构，本质是搜索引擎领域"召回-排序"分层思路在 RAG 里的直接复用。
 
-**要不要一定加 Rerank**：不是必需项，是性价比很高的可选增强。对延迟极度敏感、或者初筛的 Top-K 本身已经足够干净（比如知识库本身很小、话题单一）的场景，可以跳过；对知识库大、话题混杂、初筛结果里噪声较多的场景，加 Rerank 通常能明显提升最终回答质量，是常见的"低成本高收益"优化项。
+**要不要一定加 Rerank**：不是必需项，是性价比很高的可选增强。对延迟极度敏感、或者初筛的 Top-K 本身已经足够干净（比如知识库本身很小、话题单一）的场景，可以跳过；对知识库大、话题混杂、初筛结果里噪声较多的场景，加 Rerank 通常能明显提升最终回答质量。Anthropic 的实测里，上下文增强+BM25 之上再加 Rerank（候选 150 精排到 20），top-20 检索失败率从 2.9% 进一步降到 1.9%。我的经验排序也一样：RAG 效果差，先加 Rerank，通常比换 Embedding 模型见效快。
 
-## 面试官可能追问
+## 追问链
 
-- 追问 1：常见的 Rerank 模型有哪些？（答题方向：Cohere Rerank、BGE-Reranker、Jina Reranker 等是常见的开箱即用选择，也可以直接用 LLM 做 Rerank（把候选文档列表和查询一起丢给 LLM 判断相关性排序），精度可能更高但延迟和成本也更高，需要权衡）
-- 追问 2：Rerank 要不要考虑除了相关性之外的因素，比如文档新鲜度、权威性？（答题方向：可以——很多生产系统的最终排序分数是"语义相关性 + 业务信号（新鲜度、来源权威度、用户历史偏好）"的加权组合，Cross-Encoder 只负责语义相关性这一项，业务信号需要单独引入并和语义分数做融合）
+**L1（概念层）**：现在有哪些 Rerank 模型可选？
+→ 托管 API 看 Cohere Rerank（现行 v5 分 pro/fast 两档，上下文 32k）和 Voyage rerank；自托管默认 bge-reranker-v2-m3，Apache 2.0、多语言、单卡能跑；Jina 的 reranker 走 listwise 路线，一次读完整个候选列表再排序。也可以直接让 LLM 排序，精度可能更高，延迟和成本也更高。厂商自测的榜单看看就好，拿自己的评估集测。
 
-## 参考资料
+**L2（工程层）**：排序只看相关性吗？新鲜度、权威性要不要进？
+→ 要进，但分开算。Cross-Encoder 只负责语义相关性；新鲜度、来源权威度、权限是业务信号，单独算分再融合。权限这类硬约束更不能进融合——先过滤，再排序。
 
-- [Cohere - Rerank Overview](https://docs.cohere.com/docs/reranking) — Cross-Encoder Rerank 的工程说明
+**L3（验真层）**：你加 Rerank 后，指标涨了多少？延迟加了多少？
+→ 要答得出：候选数从多少精排到多少、Recall@K 或 nDCG 的前后数字、p95 延迟多了多少毫秒、每千次查询成本多少。只说「效果变好了」不算做过。
+
+## 证据与来源
+
+- [Anthropic — Contextual Retrieval](https://www.anthropic.com/engineering/contextual-retrieval) — 官方一手：加 Rerank 后检索失败率 2.9%→1.9% 的实测（候选 150→20）
+- [Cohere Rerank 官方文档](https://docs.cohere.com/docs/rerank) — 官方一手：现行模型档位与上下文长度
+- 证据等级说明：两阶段原理与实测数字为一手源；「先加 Rerank 再换 Embedding」的顺序是我的经验

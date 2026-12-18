@@ -6,8 +6,8 @@
 
 | # | 题目 | 难度 | 标签 | 更新日期 |
 | --- | --- | --- | --- | --- |
-| 1 | [多智能体协作有哪些常见架构模式？](01-multi-agent-architecture-patterns.md) | ⭐⭐⭐ | #多智能体 #架构模式 | 2026-09-02 |
-| 2 | [什么时候该用多智能体系统，而不是单个 Agent + 多个工具？](02-when-to-use-multi-agent.md) | ⭐⭐⭐ | #多智能体 #架构选型 | 2026-09-02 |
-| 3 | [多智能体系统常见的失败模式有哪些？](03-common-failure-modes.md) | ⭐⭐⭐⭐ | #多智能体 #可靠性 #调试 | 2026-09-02 |
-| 4 | [多智能体之间怎么通信？消息传递和共享状态有什么区别？](04-agent-communication.md) | ⭐⭐⭐ | #多智能体 #通信协议 | 2026-09-02 |
-| 5 | [A2A（Agent2Agent）协议是什么，解决了什么问题？](05-a2a-protocol.md) | ⭐⭐⭐ | #多智能体 #A2A #协议 | 2026-09-02 |
+| 1 | [多智能体协作有哪些常见架构模式？](01-multi-agent-architecture-patterns.md) |  |  |  |
+| 2 | [什么时候该用多智能体系统，而不是单个 Agent + 多个工具？](02-when-to-use-multi-agent.md) |  |  |  |
+| 3 | [多智能体系统常见的失败模式有哪些？](03-common-failure-modes.md) |  |  |  |
+| 4 | [多智能体之间怎么通信？消息传递和共享状态有什么区别？](04-agent-communication.md) |  |  |  |
+| 5 | [A2A（Agent2Agent）协议是什么，解决了什么问题？](05-a2a-protocol.md) |  |  |  |
