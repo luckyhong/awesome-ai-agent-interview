@@ -1,0 +1,66 @@
+# Transition paths · pick the one that matches where you came from
+
+> Whatever role you came from, the spine is the same: **Foundations → Differentiators → Role Track (pick one) → Verification**.
+> Three things change: how your existing skills transfer, where you are likely to get stuck, and which angle the interviewer will use to test you.
+> Find your background, read that section, then enter the spine.
+
+The Chinese original is [LEARNING-PATHS.md](LEARNING-PATHS.md). The study order for the questions themselves is in [README.en.md](../README.en.md#learning-path).
+
+---
+
+## iOS / Android → on-device plus cloud AI engineer
+
+- **What you already have**: on-device experience, performance and memory sense, shipping an app end to end, judgment about user experience.
+- **Where people get stuck**: backend basics (API design, databases, concurrency, deploy) and data / evaluation. Interviews often expose this.
+- **Catch-up order**: backend basics → LLM intuition → RAG / Agent → evaluation throughout → on-device AI as the difference (quantization, on-device vs cloud routing, privacy).
+- **Story**: not "an engineer who glues Agents together", but someone who ships an AI product across device and cloud. On-device work is the part others cannot copy quickly.
+- **How they will test you**: "You came from mobile. Why can you build an Agent?" Answer with a backend project and evaluation numbers, not a slogan.
+
+## Frontend → AI application engineer
+
+- **What you already have**: interaction and streaming UX, the TypeScript ecosystem, shipping a product UI quickly.
+- **Where people get stuck**: server depth (queues, cache, auth, deploy) and model intuition (tokens, context, hallucination).
+- **Catch-up order**: ship one backend service with auth and a database → structured output and streaming → RAG → evaluation.
+- **Story**: you own the experience layer of an AI product, and you can deliver the whole path. Streaming render and tool-call visualization are home ground.
+- **How they will test you**: "Besides a chat wrapper, what have you built?" Answer with RAG quality numbers and a cost calculation.
+
+## Backend (Java / Go / Python) → Agent / platform engineer
+
+- **What you already have**: distributed systems, concurrency, stability, engineering habits. Agent engineering is short on exactly these.
+- **Where people get stuck**: model intuition and evaluation thinking. It is easy to treat an Agent like an ordinary microservice and underestimate uncertainty.
+- **Catch-up order**: LLM intuition → tool calling / MCP → context engineering → deeper evaluation → harness and runtime.
+- **Story**: you are the person who turns an unstable model into a stable system. A Java background can map onto Spring AI; reuse the old foundations in this setting.
+- **How they will test you**: "What if the Agent runs away?" Answer with rate limits, circuit breakers, sandboxes, and a human fallback — the stability work you already know.
+
+## QA → evaluation engineer
+
+- **What you already have**: test-case design, regression sense, quality gates. That is the evaluation skill the field is short on.
+- **Where people get stuck**: enough development depth to write an evaluation harness and read Agent code, plus model basics.
+- **Catch-up order**: Python engineering → LLM intuition → golden set and grader design → Judge calibration → CI gates.
+- **Story**: this is not "changing careers". It is moving quality engineering onto AI systems. Evaluation is one of the fastest-rising interview topics in 2026.
+- **How they will test you**: "Can you write code?" Answer with a runnable evaluation scaffold in a repo.
+
+## Ops / SRE → AI platform / inference engineer
+
+- **What you already have**: deploy, monitoring, cost, incident handling. That maps onto the platform track and the inference track.
+- **Where people get stuck**: the application picture (how RAG / Agent actually work) and model-serving details (vLLM, quantization, batching).
+- **Catch-up order**: a fast pass over the application picture → model gateway and routing → inference optimization → observability and cost attribution.
+- **Story**: you keep reliability and cost in check. Multi-tenant limits, rate limits, and degradation are already your language.
+- **How they will test you**: "How do you cut GPU cost in half?" Walk through routing, cache, quantization, and batching, and do the arithmetic in the room.
+
+## Data / applied ML → Agent engineer
+
+- **What you already have**: data processing, feature and metric sense, model intuition.
+- **Where people get stuck**: software engineering (services, APIs, tests, delivery) and the pace of shipping a product.
+- **Catch-up order**: a fast pass over backend basics → Agent architecture → tools / MCP → system design and a polished project.
+- **Story**: someone who understands data and can also ship an Agent is closer to the business than a pure modeling background.
+- **How they will test you**: "Has this been in production? Who uses it?" Answer with deploy evidence and user feedback.
+
+---
+
+## Shared rules
+
+1. **Advance by the pass criteria, not by the calendar.** If you cannot meet a volume's bar, stay and practice. Do not carry the gap forward.
+2. **Evaluation runs through the whole path.** From the first project, keep a golden set. "How do you know it works" should always have an answer.
+3. **Leave a trail.** Notes, Labs, and evaluation reports go on GitHub, so every resume line can be opened and checked.
+4. **Frameworks are vehicles.** You have learned it when you can switch frameworks. Memorized APIs have a half-life of about 90 days.

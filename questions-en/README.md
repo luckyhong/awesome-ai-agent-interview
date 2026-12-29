@@ -1,0 +1,16 @@
+# English questions
+
+These are full translations of flagship questions. The Chinese files remain the source of truth. If the two drift, fix the English to match the Chinese, or update both in the same change.
+
+| ID | English | Chinese original |
+|---|---|---|
+| AGT-007 | [What is an AI Agent?](03-agent-fundamentals/07-what-is-an-agent.md) | [原文](../questions/03-agent-fundamentals/07-what-is-an-agent.md) |
+| AGT-001 | [ReAct vs Plan-and-Execute](03-agent-fundamentals/01-react-vs-plan-and-execute.md) | [原文](../questions/03-agent-fundamentals/01-react-vs-plan-and-execute.md) |
+| TOL-001 | [How Function Calling works](05-tool-use-function-calling/01-function-calling-mechanism.md) | [原文](../questions/05-tool-use-function-calling/01-function-calling-mechanism.md) |
+| RAG-001 | [The full RAG pipeline](07-rag/01-rag-pipeline-overview.md) | [原文](../questions/07-rag/01-rag-pipeline-overview.md) |
+| MCP-001 | [What MCP is](08-mcp-protocol/01-what-is-mcp.md) | [原文](../questions/08-mcp-protocol/01-what-is-mcp.md) |
+| EVL-001 | [How to evaluate an Agent](11-evaluation-observability/01-how-to-evaluate-agents.md) | [原文](../questions/11-evaluation-observability/01-how-to-evaluate-agents.md) |
+
+Progress and what is still untranslated: [docs/TRANSLATION.md](../docs/TRANSLATION.md).
+
+Language: [中文 README](../README.md) · [English README](../README.en.md)

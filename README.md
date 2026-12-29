@@ -4,7 +4,7 @@
 
 ### 给要去面 AI Agent 岗的软件工程师。题不多，但每道都能讲清楚。
 
-[English](README.en.md) · [学习路线](#学习路线) · [题库导航](#题库导航) · [怎么用](#怎么用) · [面经回流](interviews/README.md) · [贡献](CONTRIBUTING.md) · [更新日志](CHANGELOG.md)
+[English](README.en.md) · [README_EN](README_EN.md) · [学习路线](#学习路线) · [题库导航](#题库导航) · [怎么用](#怎么用) · [面经回流](interviews/README.md) · [贡献](CONTRIBUTING.md) · [更新日志](CHANGELOG.md)
 
 <!-- STATS_START -->
 ![Questions](https://img.shields.io/badge/题目总数-123-blueviolet)

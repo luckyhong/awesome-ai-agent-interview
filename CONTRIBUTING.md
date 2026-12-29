@@ -55,6 +55,10 @@ python3 scripts/validate_format.py
 
 开 Issue，用「内容纠错」「新题目建议」或「面经回流」。写清文件路径、哪一句有问题、你依据的链接。
 
+## 英译
+
+中文是正文。英译放在 `questions-en/`，文件名和中文原题对齐，并在文首链回原文。进度记在 [docs/TRANSLATION.md](docs/TRANSLATION.md)。没译完的题不要放机翻草稿。
+
 ## 质量要求
 
 - 不确定就写不确定，不要编论文、链接或分数。
