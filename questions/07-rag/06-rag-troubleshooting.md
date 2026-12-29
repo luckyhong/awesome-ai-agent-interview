@@ -50,7 +50,7 @@ asked_in_interviews: 0
 - **模型编造了材料里没有的内容**：属于忠实性幻觉，可以通过要求模型标注引用出处来缓解和检测（详见 [01-llm-fundamentals/06](../01-llm-fundamentals/06-hallucination.md)）
 - **多个检索片段互相矛盾**：知识库里存在过时和最新版本共存的情况，需要在数据治理层面解决（清理过时文档、或用元数据标注时效性让模型优先采信最新的）
 
-**建立可量化的排查基础**：上面的排查方法能定位单个失败案例，但要判断"改动是否真的有效"，需要把检索和生成分别量化——检索侧用 Recall@K、MRR 等指标衡量"正确文档有没有被召回、排在第几"，生成侧单独评估"给定正确材料时回答质量如何"，详见 [11-evaluation-observability/05](../11-evaluation-observability/05-rag-evaluation.md)。
+**建立可量化的排查基础**：上面的排查方法能定位单个失败案例。要判断改动有没有用，再用 Recall@K、MRR 这些尺子，详见 [11-evaluation-observability/05](../11-evaluation-observability/05-rag-evaluation.md)。这题管查法，那题管量法，所以没有合成一题。
 
 ## 图解
 

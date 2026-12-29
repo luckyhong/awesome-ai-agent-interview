@@ -480,6 +480,148 @@ def guardrail_layers():
     b.save("sec-006-guardrails")
 
 
+def memory_conflict():
+    b = Board(1400, 820, 176, "记忆写入：先问值不值得记，冲突了就覆盖")
+    steps = [
+        (50, 140, "1 提取", "只记以后还用得上的。偏好、纠正、长期约束。今天天气这种一次性的事不记。"),
+        (390, 140, "2 存储", "城市、会员等级这种明确事实，用能精确查的库。模糊倾向再考虑向量。"),
+        (730, 140, "3 检索", "新会话开始时，只把和眼前问题相关的几条捞回来，别把全部历史塞进去。"),
+        (1070, 140, "4 更新", "用户改口了，新的盖掉旧的。两条相反的偏好同时留着，模型会左右为难。"),
+    ]
+    for x, y, t, body in steps:
+        b.box_text(x, y, 290, 200, t, body, fill="#eef3fb", stroke=BLUE)
+    b.arrow(340, 240, 390, 240, BLUE)
+    b.arrow(680, 240, 730, 240, BLUE)
+    b.arrow(1020, 240, 1070, 240, BLUE)
+    b.box_text(50, 400, 1300, 160, "冲突长什么样",
+               "库里还写着「吃辣」，用户刚说「我现在不吃辣」。正确做法是覆盖。追加一条新的，下次检索可能两条都回来。",
+               fill="#fff4e8", stroke=ACCENT, title_size=22)
+    b.box_text(50, 600, 1300, 170, "别和前几题搅在一起",
+               "分层、向量还是表格、怎么遗忘，前面几题讲过。这一题只盯个性化：什么值得记，记错了怎么改，用户能不能删。",
+               fill="#fffaf1", title_size=22)
+    b.save("mem-005-write-conflict")
+
+
+def hybrid_search():
+    b = Board(1400, 820, 187, "混合检索：一路找意思，一路找字面，再按名次合并")
+    b.box_text(50, 140, 400, 200, "向量检索", "问「怎么退货」，文档写「退款流程」，意思近也能碰上。错误码、型号这种字面，它经常漏。", fill="#e7f4f1", stroke=TEAL, title_size=22)
+    b.box_text(500, 140, 400, 200, "关键词检索", "ERR_504 这种字，它很稳。同义词、换个说法，它就找不到。", fill="#fff4e8", stroke=ACCENT, title_size=22)
+    b.box_text(950, 140, 400, 200, "RRF 合并", "不把两种分数硬凑到一起。只看各自排第几，名次越靠前贡献越大。常见 k 取 60。", fill="#eef3fb", stroke=BLUE, title_size=22)
+    b.arrow(450, 240, 500, 240, INK)
+    b.arrow(900, 240, 950, 240, INK)
+    b.box_text(50, 400, 1300, 160, "什么时候收益最大",
+               "问题里有型号、错误码、人名、代码。纯聊天式的问答，向量单独用往往也差不多。",
+               fill="#fffaf1", title_size=22)
+    b.box_text(50, 600, 1300, 170, "权限不是融合能解决的",
+               "不该看的文档，先过滤掉，再检索。不能指望它在融合分数里「大概排后面」。",
+               fill="#fff4e8", stroke=ACCENT, title_size=22)
+    b.save("rag-003-hybrid")
+
+
+def computer_use_loop():
+    b = Board(1400, 860, 198, "Computer Use：看屏幕，动手，再看一眼")
+    steps = [
+        (50, 140, "1 看", "拿到当前屏幕或页面。能读页面结构，就别每步都截全屏。"),
+        (390, 140, "2 决定", "点哪里、输入什么、要不要再看一张。这一步还没真的点下去。"),
+        (730, 140, "3 在沙箱里做", "点击、输入、滚动。失败把原样结果送回，别让程序自己猜。"),
+        (1070, 140, "4 再看", "界面变了，带着新屏幕进入下一轮。没变，也要知道动作没生效。"),
+    ]
+    for x, y, t, body in steps:
+        b.box_text(x, y, 290, 180, t, body, fill="#eef3fb", stroke=BLUE)
+    b.arrow(340, 230, 390, 230, BLUE)
+    b.arrow(680, 230, 730, 230, BLUE)
+    b.arrow(1020, 230, 1070, 230, BLUE)
+    b.box_text(50, 380, 1300, 180, "碰到这些先停",
+               "登录、付款、对外发送、接受条款。页面上的字也可能是冲着模型来的指令，所以环境要隔离，域名要限制。",
+               fill="#fff4e8", stroke=ACCENT, title_size=22)
+    b.box_text(50, 600, 1300, 200, "先选工具",
+               "事情只发生在网页里，优先用浏览器工具。真要动桌面软件，再上 Computer Use。",
+               fill="#fffaf1", title_size=22)
+    b.save("sys-006-computer-use")
+
+
+def rag_eval_split():
+    b = Board(1400, 780, 209, "RAG 评估：先分开算，再决定改哪一头")
+    b.box_text(50, 140, 620, 240, "检索侧", "该找的文档进没进前 K 个，看 Recall@K。第一个正确结果排第几，看 MRR。小 K 低、大 K 高，多半是排序问题。", fill="#e7f4f1", stroke=TEAL, title_size=22)
+    b.box_text(730, 140, 620, 240, "生成侧", "回答有没有超出材料，看忠实性。切不切题，看答案相关性。忠实性高，不等于材料本身是对的。", fill="#fff4e8", stroke=ACCENT, title_size=22)
+    b.box_text(50, 430, 1300, 280, "和排查题怎么分工",
+               "评估题回答「用什么尺子」。排查题回答「这道错题先查检索还是先查生成」。尺子和查法分开讲，面试时不容易搅在一起。",
+               fill="#fffaf1", title_size=22)
+    b.save("evl-005-rag-metrics")
+
+
+def skills_layers():
+    b = Board(1400, 780, 220, "Skill 分三层加载，别一上来把整本说明书塞进窗口")
+    b.box_text(50, 140, 400, 240, "1 名字和描述", "启动就在。描述要写清做什么、什么时候用。写含糊，模型不会去翻这个文件夹。", fill="#eef3fb", stroke=BLUE, title_size=22)
+    b.box_text(500, 140, 400, 240, "2 正文", "任务对上了，才读 SKILL.md。这里放步骤和口径。", fill="#e7f4f1", stroke=TEAL, title_size=22)
+    b.box_text(950, 140, 400, 240, "3 附件", "参考文档用到再读。脚本直接跑，代码本身不必进窗口。", fill="#fff4e8", stroke=ACCENT, title_size=22)
+    b.arrow(450, 260, 500, 260, INK)
+    b.arrow(900, 260, 950, 260, INK)
+    b.box_text(50, 440, 1300, 280, "和 MCP、系统提示的分工",
+               "Skill 管这类活该怎么干。MCP 管怎么连上外部工具和数据。系统提示是每轮都在的固定规矩。",
+               fill="#fffaf1", title_size=22)
+    b.save("frm-006-skills")
+
+
+def failure_spread():
+    b = Board(1400, 860, 231, "多 Agent 失败，多半是错的东西被当成事实传下去")
+    b.box_text(50, 140, 300, 180, "1 上游出错", "研究员搜到一条过时信息，却写成了确定结论。", fill="#fff4e8", stroke=ACCENT, title_size=22)
+    b.box_text(390, 140, 300, 180, "2 摘要丢掉细节", "传下去的是三句话，数字和限制条件没了。", fill="#eef3fb", stroke=BLUE, title_size=22)
+    b.box_text(730, 140, 300, 180, "3 下游接着写", "写作的人没去核对原文，就在错的基础上继续。", fill="#eef3fb", stroke=BLUE, title_size=22)
+    b.box_text(1070, 140, 280, 180, "4 没人收尾", "两边都以为对方在做，或者互相等，停不下来。", fill="#fff4e8", stroke=ACCENT, title_size=22)
+    b.arrow(350, 230, 390, 230, INK)
+    b.arrow(690, 230, 730, 230, INK)
+    b.arrow(1030, 230, 1070, 230, INK)
+    b.box_text(50, 380, 1300, 180, "先防这几手",
+               "关键结论带来源。数字和约束原样传，不要摘要掉。任务写清归谁。协商设轮数上限，到点交给规则或人拍板。",
+               fill="#e7f4f1", stroke=TEAL, title_size=22)
+    b.box_text(50, 600, 1300, 200, "别先怪模型笨",
+               "很多失败是重复做同一步、不知道何时停、说的和做的对不上。这是工程纪律，不是再换一个更大的模型就能消失。",
+               fill="#fffaf1", title_size=22)
+    b.save("mas-003-failure-spread")
+
+
+def vector_choice():
+    b = Board(1400, 820, 242, "向量库先问三件事：数据在哪、有多大、谁来运维")
+    b.box_text(50, 140, 400, 260, "已经在用 PostgreSQL", "规模还不大，先看 pgvector。业务数据和向量放一起，少养一套系统。过滤条件也能跟 SQL 写在一次查询里。", fill="#e7f4f1", stroke=TEAL, title_size=22)
+    b.box_text(500, 140, 400, 260, "规模大、要专门调", "千万级往上，或者过滤很苛刻，再看 Milvus、Qdrant、Weaviate 这类专用库。代价是多一套要部署的东西。", fill="#eef3fb", stroke=BLUE, title_size=22)
+    b.box_text(950, 140, 400, 260, "不想自己运维", "托管服务省事，按用量付钱。敏感数据要先问能不能放出去。", fill="#fff4e8", stroke=ACCENT, title_size=22)
+    b.box_text(50, 450, 1300, 300, "别只比谁的广告快",
+               "还要看过滤、混合检索、更新删除、备份。换 Embedding 模型，旧向量通常要整库重做，这件事选型时就要算进去。",
+               fill="#fffaf1", title_size=22)
+    b.save("vdb-001-selection")
+
+
+def mcp_vs_fc():
+    b = Board(1400, 780, 253, "Function Calling 和 MCP 不是二选一")
+    b.box_text(50, 140, 620, 260, "Function Calling", "模型和你的代码之间的事。模型写出「我想调哪个、传什么」。真正执行的还是你的代码。", fill="#eef3fb", stroke=BLUE, title_size=22)
+    b.box_text(730, 140, 620, 260, "MCP", "你的应用和外部工具服务之间的约定。工具怎么被发现、怎么描述、怎么调用，大家按同一套来。", fill="#e7f4f1", stroke=TEAL, title_size=22)
+    b.box_text(50, 450, 1300, 270, "接上之后还是 Function Calling",
+               "MCP Server 把工具清单交给应用，应用再把这些工具交给模型。模型仍然只是提出调用，不会因为用了 MCP 就自己去执行。",
+               fill="#fffaf1", title_size=22)
+    b.save("mcp-003-vs-function-calling")
+
+
+def agentic_rag():
+    b = Board(1400, 800, 264, "普通 RAG 查一次就答。Agentic RAG 会决定要不要再查")
+    b.box_text(50, 140, 620, 240, "普通 RAG", "问题进来，检索一次，把结果塞给模型，生成答案。检索偏了，它也照样往下写。", fill="#fff4e8", stroke=ACCENT, title_size=22)
+    b.box_text(730, 140, 620, 240, "Agentic RAG", "模型自己决定查不查、查什么、够不够。不够就改写问题再查，复杂问题可以拆开分别查。", fill="#e7f4f1", stroke=TEAL, title_size=22)
+    b.box_text(50, 430, 1300, 300, "代价",
+               "多几轮就多几次调用，又慢又贵。问题简单、一次检索就够时，别为了显得智能硬上多轮。",
+               fill="#fffaf1", title_size=22)
+    b.save("rag-005-agentic")
+
+
+def kv_cache():
+    b = Board(1400, 800, 275, "KV Cache：历史的 Key 和 Value 算过就留下，别每步重算")
+    b.box_text(50, 140, 620, 240, "没有缓存", "每生成一个新字，前面所有字的 Key、Value 再算一遍。越写越慢，重复劳动很多。", fill="#fff4e8", stroke=ACCENT, title_size=22)
+    b.box_text(730, 140, 620, 240, "有缓存", "只算新字自己的 Key、Value，旧的从缓存里拿。省的是重算，不是这一步对历史的注意力。", fill="#e7f4f1", stroke=TEAL, title_size=22)
+    b.box_text(50, 430, 1300, 300, "代价是显存",
+               "缓存随长度涨。上下文越长、并发越多，显存越先不够。所以长上下文和同时服务多少人，抢的是同一块地方。",
+               fill="#fffaf1", title_size=22)
+    b.save("llm-008-kv-cache")
+
+
 def main():
     react_vs_plan()
     agent_loop()
@@ -496,6 +638,16 @@ def main():
     workflow_boundary()
     rag_debug()
     guardrail_layers()
+    memory_conflict()
+    hybrid_search()
+    computer_use_loop()
+    rag_eval_split()
+    skills_layers()
+    failure_spread()
+    vector_choice()
+    mcp_vs_fc()
+    agentic_rag()
+    kv_cache()
 
 
 if __name__ == "__main__":

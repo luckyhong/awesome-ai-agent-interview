@@ -7,6 +7,7 @@ difficulty: 4
 evidence_level: official
 verified_at: 2026-12-18
 half_life_days: 180
+lab: labs/sec-001/lab.py
 asked_in_interviews: 0
 ---
 
@@ -40,6 +41,10 @@ asked_in_interviews: 0
 **真实案例**：EchoLeak（CVE-2025-32711，2025 年 6 月披露）是间接注入打进生产系统的标志性事件——一封藏了指令的普通邮件被 Copilot 检索进上下文，内部数据经图片链接零点击外泄，CVSS 9.3。Simon Willison 把这类事故的配方总结成「致命三要素」：能读私有数据、会接触不可信内容、能对外通信，三样凑齐就危险，拆掉任意一样就安全得多。
 
 **核心认知**：目前业界普遍认为，Prompt Injection（尤其是间接注入）**没有能做到 100% 可靠防御的方案**——这和传统安全领域"没有绝对安全的系统"的认知是一致的。设计系统时应该假设"注入攻击有一定概率会成功欺骗模型的判断"，并据此设计纵深防御，而不是寄希望于找到一个"一劳永逸"的防御方案。
+
+## 可运行 Lab
+
+`labs/sec-001/lab.py` 零依赖，本地直接跑。旁边的 `test_lab.py` 是自检。不连付费 API。
 
 ## 追问链
 

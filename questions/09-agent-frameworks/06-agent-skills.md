@@ -20,6 +20,12 @@ asked_in_interviews: 0
 
 ## 原理图解
 
+先看三层加载：名字一直在，正文用到才读，附件更晚。
+
+![Agent Skills 的三层加载](../../assets/diagrams/frm-006-skills.png)
+
+源文件：[frm-006-skills.excalidraw](../../assets/diagrams/frm-006-skills.excalidraw)。
+
 Anthropic 把加载拆成三层，这个设计值得讲清楚：
 
 1. **元数据一直在**。`name` 和 `description` 启动就进系统提示。描述必须写清做什么、什么时候用，否则模型不会去翻这个文件夹。

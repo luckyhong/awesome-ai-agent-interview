@@ -7,6 +7,7 @@ difficulty: 3
 evidence_level: inference
 verified_at: 2026-12-18
 half_life_days: 180
+lab: labs/mem-005/lab.py
 asked_in_interviews: 0
 ---
 
@@ -19,6 +20,12 @@ asked_in_interviews: 0
 > 核心流程是四步：**提取**（从对话中识别出值得长期记住的用户信息——偏好、身份属性、明确的约束）→ **存储**（写入跨会话持久化的存储，明确结构化的事实用数据库、模糊的语义化记忆用向量库，详见 [02-vector-vs-structured-memory.md](02-vector-vs-structured-memory.md)）→ **检索**（新会话开始或对话中需要时，把相关的用户记忆加载进上下文）→ **更新**（用户偏好变化时覆盖旧记忆，而不是简单追加导致新旧矛盾）。最容易被忽视也最容易出问题的是"提取"和"更新"这两步——提取没有筛选标准会让记忆库塞满噪声，更新处理不好会让模型看到互相冲突的记忆。
 
 ## 原理图解
+
+先顺着四步走：提取、存储、检索、更新。用户改口时，新偏好要盖掉旧的。
+
+![个性化记忆的写入和冲突覆盖](../../assets/diagrams/mem-005-write-conflict.png)
+
+源文件：[mem-005-write-conflict.excalidraw](../../assets/diagrams/mem-005-write-conflict.excalidraw)。
 
 **第一步：提取（决定"什么值得记"）**
 
@@ -63,6 +70,10 @@ flowchart LR
     Insert --> DB
     DB -->|新会话/按需检索| Ctx[加载进上下文]
 ```
+
+## 可运行 Lab
+
+`labs/mem-005/lab.py` 零依赖，本地直接跑。旁边的 `test_lab.py` 是自检。不连付费 API。
 
 ## 追问链
 

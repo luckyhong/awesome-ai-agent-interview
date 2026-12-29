@@ -7,6 +7,7 @@ difficulty: 3
 evidence_level: official
 verified_at: 2026-12-18
 half_life_days: 180
+lab: labs/tol-003/lab.py
 asked_in_interviews: 0
 ---
 
@@ -29,6 +30,10 @@ asked_in_interviews: 0
 **方案三：多 Agent 架构分散工具**：如果工具数量多到即使做了筛选，单个 Agent 依然要在很多领域间切换、难以保持每个领域都足够专精，可以直接用 Supervisor 模式（详见 [06-multi-agent-systems](../06-multi-agent-systems/) 分类）把工具分散到多个专职子 Agent，每个子 Agent 只需要理解和使用自己领域内的少量工具，Supervisor 负责判断任务该路由给哪个子 Agent。这是更彻底的架构级解决方案，代价是引入了多智能体系统本身的复杂度。
 
 **这三种方案不是互斥的**：我一般组合使用——比如顶层用多 Agent 按大领域拆分，每个子 Agent 内部如果工具依然较多，再叠加一层工具检索做进一步筛选。核心原则始终是**模型在任意一次决策时，面对的候选工具集合应该尽量小且高度相关**，而不是无差别地暴露全部能力。
+
+## 可运行 Lab
+
+`labs/tol-003/lab.py` 零依赖，本地直接跑。旁边的 `test_lab.py` 是自检。不连付费 API。
 
 ## 追问链
 
