@@ -10,7 +10,7 @@
 [English](README.en.md) · [设计总纲](docs/DESIGN.md) · [转型分流路径](docs/LEARNING-PATHS.md) · [贡献指南](CONTRIBUTING.md) · [更新日志](CHANGELOG.md)
 
 <!-- STATS_START -->
-![Questions](https://img.shields.io/badge/题目总数-120-blueviolet)
+![Questions](https://img.shields.io/badge/题目总数-124-blueviolet)
 ![Categories](https://img.shields.io/badge/分类-20-blue)
 ![Last Update](https://img.shields.io/badge/最近更新-2026-12-29-green)
 <!-- STATS_END -->
@@ -102,13 +102,13 @@
 | [多智能体协作系统](questions/06-multi-agent-systems/) | 5 |
 | [检索增强生成 RAG](questions/07-rag/) | 6 |
 | [MCP 协议与生态](questions/08-mcp-protocol/) | 5 |
-| [主流 Agent 框架](questions/09-agent-frameworks/) | 5 |
-| [上下文工程 Context Engineering](questions/10-context-engineering/) | 5 |
+| [主流 Agent 框架](questions/09-agent-frameworks/) | 6 |
+| [上下文工程 Context Engineering](questions/10-context-engineering/) | 6 |
 | [评估与可观测性](questions/11-evaluation-observability/) | 5 |
 | [向量数据库与 Embedding](questions/12-vector-db-embedding/) | 5 |
 | [微调与对齐](questions/13-fine-tuning-alignment/) | 5 |
-| [开放性系统设计题](questions/14-system-design/) | 5 |
-| [Agent 安全与红队](questions/15-safety-security/) | 5 |
+| [开放性系统设计题](questions/14-system-design/) | 6 |
+| [Agent 安全与红队](questions/15-safety-security/) | 6 |
 | [手写代码题](questions/16-coding-challenges/) | 5 |
 | [后端地基](questions/17-backend-foundations/) | 12 |
 | [转型卷](questions/18-transition/) | 8 |

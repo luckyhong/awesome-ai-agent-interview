@@ -2,7 +2,7 @@
 
 [← 返回总目录](../../README.md)
 
-共 **5** 题。持续更新中——按 [CONTRIBUTING.md](../../CONTRIBUTING.md) 的模板即可新增。
+共 **6** 题。持续更新中——按 [CONTRIBUTING.md](../../CONTRIBUTING.md) 的模板即可新增。
 
 | # | 题目 | 难度 | 轨道 | 核验日期 |
 | --- | --- | --- | --- | --- |
@@ -11,3 +11,4 @@
 | 3 | [OpenAI Agents SDK 有什么特点，和其他框架比核心差异在哪？](03-openai-agents-sdk.md) | ⭐⭐ | agent, 应用 | 2026-12-29 |
 | 4 | [什么情况下应该自己写 Agent Loop，而不是直接用现成框架？](04-build-vs-use-framework.md) | ⭐⭐⭐ | agent, 应用 | 2026-12-18 |
 | 5 | [LangChain 和 LlamaIndex 有什么区别？做 RAG 应该选哪个？](05-langchain-vs-llamaindex.md) | ⭐⭐ | agent, 应用 | 2026-12-18 |
+| 6 | [Agent Skills 是什么？和 MCP、一段很长的系统提示有什么区别？](06-agent-skills.md) | ⭐⭐⭐ | agent, 应用 | 2026-12-29 |
