@@ -186,7 +186,7 @@ Lab 不是每题都有。有 Lab 的题，先猜一个结果再跑。
 
 ## 手绘图解
 
-难题配了白板图。PNG 可以直接看，`.excalidraw` 可以再改。完整 25 张的目录在 [assets/diagrams/README.md](assets/diagrams/README.md)。
+难题配了白板图。PNG 可以直接看，`.excalidraw` 可以再改。完整目录在 [assets/diagrams/README.md](assets/diagrams/README.md)。
 
 学习路线第 2 段先看这几张：
 
@@ -226,12 +226,12 @@ awesome-ai-agent-interview/
 
 ## 路线图
 
-已经做完的：123 题、30 个 Lab、25 张手绘图、面经回流入口、英文 README 和 6 道旗舰题。明细在 [CHANGELOG.md](CHANGELOG.md)。
+已经做完的：123 题、30 个 Lab、27 张手绘图、面经回流入口、英文 README 和旗舰题英译。明细在 [CHANGELOG.md](CHANGELOG.md)。
 
 还没做完的：
 
 - [ ] 其余题目英译，进度见 [docs/TRANSLATION.md](docs/TRANSLATION.md)
-- [ ] 继续给 A2A 与 MCP 的分工、微调还是 RAG 配图
+- [ ] 继续给工具 Schema、上下文窗口配图
 - [ ] 学习路线上还没 Lab 的题，能做成实验的再补
 
 ## 参与贡献

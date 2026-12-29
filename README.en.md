@@ -188,7 +188,7 @@ The full path is a bit over 120 questions. Getting stage 2 fluent beats bookmark
 
 ## Whiteboard diagrams
 
-Hard topics have whiteboard figures. The PNG is enough to read. The `.excalidraw` file is there if you want to edit. The full list of 25 is in [assets/diagrams/README.md](assets/diagrams/README.md).
+Hard topics have whiteboard figures. The PNG is enough to read. The `.excalidraw` file is there if you want to edit. The full list is in [assets/diagrams/README.md](assets/diagrams/README.md).
 
 Start with the stage-2 figures:
 
@@ -230,12 +230,12 @@ awesome-ai-agent-interview/
 
 ## Roadmap
 
-Already done: 123 questions, 30 Labs, 25 whiteboard figures, an interview-report intake, the English README, and 6 flagship translations. Details are in [CHANGELOG.md](CHANGELOG.md).
+Already done: 123 questions, 30 Labs, 27 whiteboard figures, an interview-report intake, the English README, and flagship translations. Details are in [CHANGELOG.md](CHANGELOG.md).
 
 Still open:
 
 - [ ] Translate the remaining questions. Progress: [docs/TRANSLATION.md](docs/TRANSLATION.md)
-- [ ] Diagrams for A2A vs MCP, and for fine-tune vs RAG
+- [ ] Diagrams for tool schema design, and for why the context window cannot grow forever
 - [ ] Labs for learning-path questions that can actually be run as experiments
 
 ## Contributing
