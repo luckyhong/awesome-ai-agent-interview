@@ -14,7 +14,7 @@
 
 Because every other bank competes on volume — 10,000 questions, 5,000 questions — far more than anyone can master, with no guarantee the answers are right, the code runs, or the content is still current.
 
-This project goes the other way: **a core path of about 124 questions, capped at 150, each one a complete training unit** with five parts:
+This project goes the other way: **a core path of about 123 questions, capped at 150, each one a complete training unit** with five parts:
 
 | Part | What it does |
 |---|---|

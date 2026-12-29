@@ -7,11 +7,11 @@
 [English](README.en.md) · [学习路线](#学习路线) · [题库导航](#题库导航) · [怎么用](#怎么用) · [贡献](CONTRIBUTING.md) · [更新日志](CHANGELOG.md)
 
 <!-- STATS_START -->
-![Questions](https://img.shields.io/badge/题目总数-124-blueviolet)
+![Questions](https://img.shields.io/badge/题目总数-123-blueviolet)
 ![Categories](https://img.shields.io/badge/分类-20-blue)
 ![Last Update](https://img.shields.io/badge/最近更新-2026-12-29-green)
 <!-- STATS_END -->
-![Labs](https://img.shields.io/badge/可运行_Lab-10-teal)
+![Labs](https://img.shields.io/badge/可运行_Lab-22-teal)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey)
 ![Stars](https://img.shields.io/github/stars/luckyhong/awesome-ai-agent-interview?style=flat&color=yellow)
 
@@ -130,7 +130,7 @@ Lab 在 [labs/](labs/)。看懂和跑通之间，隔着一场面试。
 | --- | --- |
 | [LLM 基础必备](questions/01-llm-fundamentals/) | 8 |
 | [Prompt 工程](questions/02-prompt-engineering/) | 6 |
-| [Agent 核心架构](questions/03-agent-fundamentals/) | 7 |
+| [Agent 核心架构](questions/03-agent-fundamentals/) | 6 |
 | [Agent 记忆机制](questions/04-agent-memory/) | 5 |
 | [工具调用 / Function Calling](questions/05-tool-use-function-calling/) | 5 |
 | [多智能体协作系统](questions/06-multi-agent-systems/) | 5 |
@@ -189,6 +189,14 @@ Lab 不是每题都有。有 Lab 的题，先猜一个结果再跑。
 - [MCP 架构](assets/diagrams/mcp-002-architecture.png)
 - [记忆分层](assets/diagrams/mem-001-hierarchy.png)
 - [多 Agent Supervisor](assets/diagrams/mas-001-supervisor.png)
+- [Workflow 和 Agent 的边界](assets/diagrams/agt-004-workflow-boundary.png)
+- [上下文压缩顺序](assets/diagrams/ctx-002-compression.png)
+- [Prompt Caching 命中条件](assets/diagrams/ctx-006-cache-hit.png)
+- [评测三层指标](assets/diagrams/evl-001-three-layers.png)
+- [Prompt Injection 路径](assets/diagrams/sec-001-injection-path.png)
+- [Guardrails 三层](assets/diagrams/sec-006-guardrails.png)
+- [Coding Agent 沙箱](assets/diagrams/sys-002-coding-sandbox.png)
+- [RAG 排查二分](assets/diagrams/rag-006-bisect.png)
 
 说明见 [assets/diagrams/README.md](assets/diagrams/README.md)。
 
@@ -215,12 +223,12 @@ awesome-ai-agent-interview/
 
 - [x] 五卷结构和核心题
 - [x] 追问链、证据分级、保质期扫描
-- [x] 10 个可运行 Lab
-- [x] 七道核心难题的手绘图
+- [x] 可运行 Lab 补到 22 个
+- [x] 核心难题的手绘图补到 15 张
 - [x] 补上 Caching、Skills、Guardrails、Computer Use
-- [ ] 继续给这些题配图：上下文压缩、评测三层指标、Prompt Injection 路径、Coding Agent 沙箱、缓存命中条件
-- [ ] Lab 从 10 个往 30 个补，优先手写代码题和 RAG
-- [ ] 合并明显重复的题，比如 Agent 定义和「什么时候不该用 Agent」
+- [x] 把「什么时候不该用 Agent」并进 Workflow 边界那一题
+- [ ] Lab 继续往 30 个补
+- [ ] 继续配图：记忆写入冲突、混合检索、Computer Use 循环
 - [ ] 面经回流：把真实被问到的题记回题库
 - [ ] 题目英译
 
