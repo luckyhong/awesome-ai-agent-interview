@@ -20,6 +20,13 @@ asked_in_interviews: 0
 
 ## 原理图解
 
+先分清两层：Function Calling 是模型和代码之间的事，MCP 是应用和外部工具之间的约定。接上 MCP 之后，模型仍然只是提出调用。
+
+![MCP 和 Function Calling 不是替代关系](../../assets/diagrams/mcp-003-vs-function-calling.png)
+
+源文件：[mcp-003-vs-function-calling.excalidraw](../../assets/diagrams/mcp-003-vs-function-calling.excalidraw)。
+
+
 **两者所处的层次不同**：
 
 - **Function Calling**：模型能力层面的特性。给模型传入一份工具的 Schema 描述，模型能理解并在需要时生成符合该 Schema 的结构化调用请求。这个能力和工具具体是怎么接入应用的（是硬编码在代码里的一个函数，还是通过 MCP Server 动态获取的）完全无关——模型不关心工具描述是从哪来的，只要格式符合它认识的 Schema

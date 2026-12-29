@@ -21,6 +21,12 @@ asked_in_interviews: 0
 
 ## 原理图解
 
+先看缓存省的是什么：历史的 Key 和 Value 不用重算。这一步对历史做注意力，仍然随长度变贵。
+
+![KV Cache 省的是重算，代价是显存](../../assets/diagrams/llm-008-kv-cache.png)
+
+源文件：[llm-008-kv-cache.excalidraw](../../assets/diagrams/llm-008-kv-cache.excalidraw)。
+
 **没有 KV Cache 会怎样**：自回归生成第 n 个 token 时，模型需要用第 n 个位置的 Query 向量，去和序列中第 1 到第 n 个位置的所有 Key 向量做注意力计算，再对所有 Value 向量加权求和。如果不做任何缓存，每生成一个新 token，都要把从第 1 个 token 到当前位置的所有 Key、Value **重新计算一遍**——但实际上，前面 n-1 个 token 的 Key、Value 计算结果和上一步生成时完全一样（这些 token 的内容没有变化），重新计算是完全冗余的。
 
 **KV Cache 的做法**：把每一步计算出的 Key、Value 向量缓存下来，生成下一个 token 时，只需要计算**新增的这一个 token**的 Key、Value，然后直接从缓存里读取之前所有 token 已经算好的 Key、Value 拼接起来。省掉的是历史 K/V 的重算。这一步的注意力本身还是要拿新 Query 去对全部历史 Key 做，序列越长这一下越贵——别把「不用重算历史 K/V」说成「这一步变成只处理一个 token」。它大幅减少了自回归生成里的冗余计算，是几乎所有生产级 LLM 推理服务的标准优化手段。

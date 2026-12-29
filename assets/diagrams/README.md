@@ -36,5 +36,10 @@ python3 scripts/render_diagrams.py
 | SYS-006 Computer Use 循环 | `sys-006-computer-use.png` |
 | EVL-005 RAG 评估拆分 | `evl-005-rag-metrics.png` |
 | FRM-006 Skills 三层加载 | `frm-006-skills.png` |
+| MAS-003 多 Agent 失败传递 | `mas-003-failure-spread.png` |
+| VDB-001 向量库选型 | `vdb-001-selection.png` |
+| MCP-003 MCP 和 Function Calling | `mcp-003-vs-function-calling.png` |
+| RAG-005 Agentic RAG | `rag-005-agentic.png` |
+| LLM-008 KV Cache | `llm-008-kv-cache.png` |
 
-还值得继续画的：多 Agent 失败怎么传、向量库选型。
+还值得继续画的：A2A 和 MCP 的分工、微调还是 RAG 的判断顺序。

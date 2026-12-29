@@ -20,6 +20,13 @@ asked_in_interviews: 0
 
 ## 原理图解
 
+普通 RAG 查一次就答。Agentic RAG 会决定要不要改写问题再查。多轮有代价。
+
+![普通 RAG 和 Agentic RAG](../../assets/diagrams/rag-005-agentic.png)
+
+源文件：[rag-005-agentic.excalidraw](../../assets/diagrams/rag-005-agentic.excalidraw)。
+
+
 **传统 RAG 的局限**：固定的"检索一次 + 生成一次"流程，对简单事实性问题（"XX 产品的退款政策是什么"）效果不错，但遇到以下情况会力不从心：
 
 - **复杂多跳问题**：需要综合多个不同来源信息才能回答（"A 产品和 B 产品在 XX 方面有什么区别"），单次检索很难同时召回两边都相关的内容

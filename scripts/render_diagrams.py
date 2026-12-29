@@ -563,6 +563,65 @@ def skills_layers():
     b.save("frm-006-skills")
 
 
+def failure_spread():
+    b = Board(1400, 860, 231, "多 Agent 失败，多半是错的东西被当成事实传下去")
+    b.box_text(50, 140, 300, 180, "1 上游出错", "研究员搜到一条过时信息，却写成了确定结论。", fill="#fff4e8", stroke=ACCENT, title_size=22)
+    b.box_text(390, 140, 300, 180, "2 摘要丢掉细节", "传下去的是三句话，数字和限制条件没了。", fill="#eef3fb", stroke=BLUE, title_size=22)
+    b.box_text(730, 140, 300, 180, "3 下游接着写", "写作的人没去核对原文，就在错的基础上继续。", fill="#eef3fb", stroke=BLUE, title_size=22)
+    b.box_text(1070, 140, 280, 180, "4 没人收尾", "两边都以为对方在做，或者互相等，停不下来。", fill="#fff4e8", stroke=ACCENT, title_size=22)
+    b.arrow(350, 230, 390, 230, INK)
+    b.arrow(690, 230, 730, 230, INK)
+    b.arrow(1030, 230, 1070, 230, INK)
+    b.box_text(50, 380, 1300, 180, "先防这几手",
+               "关键结论带来源。数字和约束原样传，不要摘要掉。任务写清归谁。协商设轮数上限，到点交给规则或人拍板。",
+               fill="#e7f4f1", stroke=TEAL, title_size=22)
+    b.box_text(50, 600, 1300, 200, "别先怪模型笨",
+               "很多失败是重复做同一步、不知道何时停、说的和做的对不上。这是工程纪律，不是再换一个更大的模型就能消失。",
+               fill="#fffaf1", title_size=22)
+    b.save("mas-003-failure-spread")
+
+
+def vector_choice():
+    b = Board(1400, 820, 242, "向量库先问三件事：数据在哪、有多大、谁来运维")
+    b.box_text(50, 140, 400, 260, "已经在用 PostgreSQL", "规模还不大，先看 pgvector。业务数据和向量放一起，少养一套系统。过滤条件也能跟 SQL 写在一次查询里。", fill="#e7f4f1", stroke=TEAL, title_size=22)
+    b.box_text(500, 140, 400, 260, "规模大、要专门调", "千万级往上，或者过滤很苛刻，再看 Milvus、Qdrant、Weaviate 这类专用库。代价是多一套要部署的东西。", fill="#eef3fb", stroke=BLUE, title_size=22)
+    b.box_text(950, 140, 400, 260, "不想自己运维", "托管服务省事，按用量付钱。敏感数据要先问能不能放出去。", fill="#fff4e8", stroke=ACCENT, title_size=22)
+    b.box_text(50, 450, 1300, 300, "别只比谁的广告快",
+               "还要看过滤、混合检索、更新删除、备份。换 Embedding 模型，旧向量通常要整库重做，这件事选型时就要算进去。",
+               fill="#fffaf1", title_size=22)
+    b.save("vdb-001-selection")
+
+
+def mcp_vs_fc():
+    b = Board(1400, 780, 253, "Function Calling 和 MCP 不是二选一")
+    b.box_text(50, 140, 620, 260, "Function Calling", "模型和你的代码之间的事。模型写出「我想调哪个、传什么」。真正执行的还是你的代码。", fill="#eef3fb", stroke=BLUE, title_size=22)
+    b.box_text(730, 140, 620, 260, "MCP", "你的应用和外部工具服务之间的约定。工具怎么被发现、怎么描述、怎么调用，大家按同一套来。", fill="#e7f4f1", stroke=TEAL, title_size=22)
+    b.box_text(50, 450, 1300, 270, "接上之后还是 Function Calling",
+               "MCP Server 把工具清单交给应用，应用再把这些工具交给模型。模型仍然只是提出调用，不会因为用了 MCP 就自己去执行。",
+               fill="#fffaf1", title_size=22)
+    b.save("mcp-003-vs-function-calling")
+
+
+def agentic_rag():
+    b = Board(1400, 800, 264, "普通 RAG 查一次就答。Agentic RAG 会决定要不要再查")
+    b.box_text(50, 140, 620, 240, "普通 RAG", "问题进来，检索一次，把结果塞给模型，生成答案。检索偏了，它也照样往下写。", fill="#fff4e8", stroke=ACCENT, title_size=22)
+    b.box_text(730, 140, 620, 240, "Agentic RAG", "模型自己决定查不查、查什么、够不够。不够就改写问题再查，复杂问题可以拆开分别查。", fill="#e7f4f1", stroke=TEAL, title_size=22)
+    b.box_text(50, 430, 1300, 300, "代价",
+               "多几轮就多几次调用，又慢又贵。问题简单、一次检索就够时，别为了显得智能硬上多轮。",
+               fill="#fffaf1", title_size=22)
+    b.save("rag-005-agentic")
+
+
+def kv_cache():
+    b = Board(1400, 800, 275, "KV Cache：历史的 Key 和 Value 算过就留下，别每步重算")
+    b.box_text(50, 140, 620, 240, "没有缓存", "每生成一个新字，前面所有字的 Key、Value 再算一遍。越写越慢，重复劳动很多。", fill="#fff4e8", stroke=ACCENT, title_size=22)
+    b.box_text(730, 140, 620, 240, "有缓存", "只算新字自己的 Key、Value，旧的从缓存里拿。省的是重算，不是这一步对历史的注意力。", fill="#e7f4f1", stroke=TEAL, title_size=22)
+    b.box_text(50, 430, 1300, 300, "代价是显存",
+               "缓存随长度涨。上下文越长、并发越多，显存越先不够。所以长上下文和同时服务多少人，抢的是同一块地方。",
+               fill="#fffaf1", title_size=22)
+    b.save("llm-008-kv-cache")
+
+
 def main():
     react_vs_plan()
     agent_loop()
@@ -584,6 +643,11 @@ def main():
     computer_use_loop()
     rag_eval_split()
     skills_layers()
+    failure_spread()
+    vector_choice()
+    mcp_vs_fc()
+    agentic_rag()
+    kv_cache()
 
 
 if __name__ == "__main__":
