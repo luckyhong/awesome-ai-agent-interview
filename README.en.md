@@ -27,7 +27,7 @@ This is a Chinese-first interview bank, and also a sequence you can study in ord
 
 This repo does not promise you will pass. What it does promise: frequent questions have an answer, follow-ups, and a source. When an answer goes stale, a script can flag it.
 
-The question text is still mostly Chinese. This page is the English entry: the full learning path, how to read a question, and six flagship questions translated in [questions-en/](questions-en/). Translation progress is in [docs/TRANSLATION.md](docs/TRANSLATION.md).
+The question text is still mostly Chinese. This page is the English entry: the full learning path, how to read a question, and nine flagship questions translated in [questions-en/](questions-en/). Translation progress is in [docs/TRANSLATION.md](docs/TRANSLATION.md).
 
 ## Contents
 
@@ -80,13 +80,13 @@ Goal for this stage: when someone says "context", "hallucination", or "sampling"
 
 These are the mechanisms interviewers drill. Several have whiteboard diagrams. Look at the picture before the paragraph.
 
-1. [Agent Loop](questions/03-agent-fundamentals/02-agent-loop-state-machine.md)
+1. [Agent Loop](questions-en/03-agent-fundamentals/02-agent-loop-state-machine.md) — Chinese original: [02-agent-loop-state-machine.md](questions/03-agent-fundamentals/02-agent-loop-state-machine.md)
 2. [ReAct and Plan-and-Execute](questions-en/03-agent-fundamentals/01-react-vs-plan-and-execute.md) — Chinese original: [01-react-vs-plan-and-execute.md](questions/03-agent-fundamentals/01-react-vs-plan-and-execute.md)
 3. [Function Calling](questions-en/05-tool-use-function-calling/01-function-calling-mechanism.md) — Chinese original: [01-function-calling-mechanism.md](questions/05-tool-use-function-calling/01-function-calling-mechanism.md)
 4. [The full RAG pipeline](questions-en/07-rag/01-rag-pipeline-overview.md) — Chinese original: [01-rag-pipeline-overview.md](questions/07-rag/01-rag-pipeline-overview.md)
-5. [How memory is layered](questions/04-agent-memory/01-memory-hierarchy.md)
+5. [How memory is layered](questions-en/04-agent-memory/01-memory-hierarchy.md) — Chinese original: [01-memory-hierarchy.md](questions/04-agent-memory/01-memory-hierarchy.md)
 6. [What MCP is](questions-en/08-mcp-protocol/01-what-is-mcp.md) — Chinese original: [01-what-is-mcp.md](questions/08-mcp-protocol/01-what-is-mcp.md)
-7. [MCP Host, Client, and Server](questions/08-mcp-protocol/02-mcp-architecture.md)
+7. [MCP Host, Client, and Server](questions-en/08-mcp-protocol/02-mcp-architecture.md) — Chinese original: [02-mcp-architecture.md](questions/08-mcp-protocol/02-mcp-architecture.md)
 
 Goal for this stage: you can draw the loop, the retrieval path, and a tool call on a whiteboard.
 
