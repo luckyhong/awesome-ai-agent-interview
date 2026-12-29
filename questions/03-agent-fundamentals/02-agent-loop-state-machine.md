@@ -18,7 +18,7 @@ asked_in_interviews: 0
 
 > 一个 Agent 是一个循环：感知当前状态（用户输入 + 历史上下文 + 工具返回结果）→ 让 LLM 决定下一步动作（调用某个工具，还是直接回答）→ 执行这个动作 → 把结果写回状态 → 判断是否达到终止条件（任务完成 / 达到最大步数 / 需要人工介入）→ 没结束就回到第一步。工程实现上就是一个带终止条件的 while 循环 + 一份不断增长的状态（通常是消息列表）。
 
-## 详细解析
+## 原理图解
 
 拆开来看，Agent Loop 有四个必需组件：
 
@@ -30,6 +30,12 @@ asked_in_interviews: 0
 一个常见的误区是把 Agent Loop 想象成"更聪明的 if-else"，但它是**把"决定下一步做什么"这件事从硬编码的分支逻辑，转移给了 LLM 在运行时动态决定**——这也是 Agent 和传统固定流程 Workflow 最核心的区别（详见 [Q4：Agent 和 Workflow 的边界](04-agent-vs-workflow.md)）。
 
 ## 图解
+
+按编号走：先看状态，模型决定，代码执行，结果写回。没踩到刹车，就回到第 1 步。
+
+![Agent Loop 的五步手绘图](../../assets/diagrams/agt-002-agent-loop.png)
+
+源文件：[agt-002-agent-loop.excalidraw](../../assets/diagrams/agt-002-agent-loop.excalidraw)。
 
 ```mermaid
 stateDiagram-v2

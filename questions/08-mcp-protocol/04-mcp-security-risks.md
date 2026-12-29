@@ -5,14 +5,14 @@ chapter: MCP 协议与生态
 tracks: [agent, 应用]
 difficulty: 4
 evidence_level: official
-verified_at: 2026-12-18
+verified_at: 2026-12-29
 half_life_days: 180
 asked_in_interviews: 0
 ---
 
 # Q4. 接入第三方 MCP Server 有哪些安全风险？怎么防范？
 
-`分轨卷` · `难度` ⭐⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-18 核验
+`分轨卷` · `难度` ⭐⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-29 核验
 
 ## 30 秒速答
 
@@ -48,7 +48,8 @@ asked_in_interviews: 0
 
 ## 证据与来源
 
-- [MCP 官方文档 — Security Best Practices](https://modelcontextprotocol.io/docs/concepts/security) — 官方安全实践指引，含工具标注不可信、调用前需用户同意等要求
+- [MCP 官方文档 — Security Best Practices（2026-07-28）](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices) — 官方安全实践：confused deputy、token passthrough、最小权限
+- [MCP 规范 — Authorization Security Considerations](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations) — 受众校验、禁止 token 透传
 - [Invariant Labs — MCP Security Notification: Tool Poisoning Attacks](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks) — 2025 年 4 月工具投毒、rug pull、工具影子三类攻击的原始披露，附复现实验
 - [OWASP Top 10 for LLM Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/) — 供应链（LLM03:2025）与注入（LLM01:2025）的风险分类
 - 证据等级说明：攻击手法与 postmark-mcp 事件为一手披露；网关架构是我自己的工程判断，属作者推断

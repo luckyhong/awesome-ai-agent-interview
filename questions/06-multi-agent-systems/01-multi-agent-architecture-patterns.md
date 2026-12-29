@@ -5,20 +5,20 @@ chapter: 多智能体协作系统
 tracks: [agent, 应用]
 difficulty: 3
 evidence_level: official
-verified_at: 2026-12-18
+verified_at: 2026-12-29
 half_life_days: 180
 asked_in_interviews: 0
 ---
 
 # Q1. 多智能体协作有哪些常见架构模式？
 
-`分轨卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-18 核验
+`分轨卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-29 核验
 
 ## 30 秒速答
 
 > 最常见的是 **Supervisor（主从/编排者）模式**：一个中心 Agent 负责拆解任务、分配给专职子 Agent、汇总结果，子 Agent 之间不直接通信，所有协调经过 Supervisor，结构清晰、易调试，是目前工程落地最多的模式。此外还有 **Pipeline（流水线）模式**（Agent 按固定顺序接力处理，上一个的输出是下一个的输入）、**Blackboard（黑板）模式**（多个 Agent 共享一块公共状态区，谁看到有能处理的信息谁就介入）、**Peer-to-peer/辩论模式**（多个 Agent 平等对话、互相质疑校验，常用于需要多视角审阅的场景，如代码评审）。
 
-## 详细解析
+## 原理图解
 
 **Supervisor 模式**：中心 Supervisor Agent 拿到任务后做拆解和路由，把子任务分发给对应领域的子 Agent（比如"研究员 Agent"负责搜索资料、"写作 Agent"负责整理成文），子 Agent 完成后把结果返回给 Supervisor，由 Supervisor 决定下一步（继续分发给别的子 Agent，还是汇总输出）。这是目前**工程落地最广泛**的模式，因为控制流集中在一个节点，调试和权限控制都更简单——子 Agent 犯错的影响范围可控，不会像去中心化架构那样扩散不可预测。
 
@@ -33,6 +33,12 @@ asked_in_interviews: 0
 **2026 年的共识收窄了**：模式还是这几种，但哪种真在生产里跑，答案比两年前清楚得多。Anthropic 的研究系统是 Supervisor（他们叫 orchestrator-worker）的标杆案例；Cognition 在 2026 年 4 月复盘说，真正跑通的是「多个 Agent 贡献判断、写操作保持单线程」的窄形态，无结构的 swarm 协商基本是干扰项。Blackboard 和纯辩论在生产里很少见，面试时提可以，别当主推方案。
 
 ## 图解
+
+先看 Supervisor：主管派活，子 Agent 把结果交回来，彼此不直接改同一份东西。写操作尽量留在一条线上。
+
+![Supervisor 多 Agent 协作](../../assets/diagrams/mas-001-supervisor.png)
+
+源文件：[mas-001-supervisor.excalidraw](../../assets/diagrams/mas-001-supervisor.excalidraw)。
 
 ```mermaid
 flowchart TB
@@ -71,7 +77,8 @@ flowchart TB
 ## 证据与来源
 
 - [Anthropic Engineering — Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) — 官方一手：orchestrator-workers 等模式的官方分类；其研究系统的生产实测另见 Anthropic 工程博客《How we built our multi-agent research system》（2025-06）
-- [Cognition — Don't Build Multi-Agents（2025-06）及 2026-04 复盘](https://cognition.ai/blog/dont-build-multi-agents) — 一线复盘：写操作单线程、多 Agent 贡献判断才是跑通的形态
+- [Cognition — Don't Build Multi-Agents（2025-06）](https://cognition.ai/blog/dont-build-multi-agents) — 一线反方：并行写作者会做出互相冲突的隐含决定
+- [Cognition — Multi-Agents: What's Actually Working（2026-04）](https://cognition.com/blog/multi-agents-working) — 复盘：写操作保持单线程、其他 Agent 只贡献判断，这类窄形态才跑通
 - 证据等级说明：模式分类是框架文档与学界共识；哪种真在生产跑，依据上述两家 2025–2026 年的公开复盘
 
 ## 过关标准（掌握门禁）

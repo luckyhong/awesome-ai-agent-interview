@@ -2,6 +2,17 @@
 
 本项目按天更新，记录每次新增/修订的内容。格式：`YYYY-MM-DD`。
 
+## 2026-12-29 · 校对、补题、重写入口、核心题配图
+
+- 通读全库，分析写在 [docs/ANALYSIS.md](docs/ANALYSIS.md)
+- 修正采样参数顺序、Plan-and-Execute 溯源、RAG 失败率分层、KV Cache 表述、MCP 安全断链与握手残留、OpenAI 微调已关停、Agents SDK 版本号，以及若干外链
+- 索引脚本改为读取 frontmatter，分类目录重新显示难度和核验日期
+- 过渡题正文标题统一为「原理图解」
+- 新增 Prompt Caching、Agent Skills、Guardrails、Computer Use 四题，题量 124
+- 为 ReAct、Agent Loop、Function Calling、RAG、MCP、记忆、多 Agent 补手绘白板图（PNG + `.excalidraw`）
+- README 改成按学习路线进入：零基础、核心原理、工程实战、系统设计、模拟面试
+- CONTRIBUTING 同步到 20 个分类和现行题目结构
+
 ## 2026-12-18 · v2 训练系统升级
 
 - 定位升级：从题库改为「可验证面试训练系统」——五卷架构（地基/区分/分轨/转型/验真）、题目五件套标准、核心精选封顶约 150 题，设计总纲见 docs/DESIGN.md

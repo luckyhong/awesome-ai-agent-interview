@@ -5,7 +5,7 @@ chapter: LLM 基础必备
 tracks: [agent, 应用]
 difficulty: 2
 evidence_level: official
-verified_at: 2026-12-18
+verified_at: 2026-12-29
 half_life_days: 365
 lab: labs/llm-002/lab.py
 asked_in_interviews: 0
@@ -13,13 +13,13 @@ asked_in_interviews: 0
 
 # Q2. Temperature、Top-p、Top-k 这些采样参数分别是什么，怎么调？
 
-`难度` ⭐⭐ · `标签` #采样参数 #推理 · `更新` 2026-12-18 · `证据` 官方一手
+`难度` ⭐⭐ · `标签` #采样参数 #推理 · `更新` 2026-12-29 · `证据` 官方一手
 
 ## 30 秒速答
 
 > 模型每一步预测的是下一个 token 的概率分布，采样参数控制"怎么从这个分布里选出实际输出的 token"。**Temperature** 控制分布的"陡峭程度"——值越低分布越尖锐（模型更倾向选概率最高的 token，输出更确定/保守），值越高分布越平缓（更多低概率 token 也有机会被选中，输出更多样/更有创造性但也更容易跑偏）。**Top-k** 只在概率最高的 k 个 token 里采样，截断掉长尾里概率很低的选项。**Top-p（核采样，Nucleus Sampling）** 动态选取累积概率达到 p 的最小 token 集合再采样，比固定的 Top-k 更能适应不同上下文下概率分布的形状差异。三者可以组合使用，Agent/工具调用场景通常倾向用较低的 Temperature 保证输出的确定性和可控性。
 
-## 详细解析
+## 原理图解
 
 **Temperature**：数学上是在 softmax 计算前把 logits 除以 Temperature 值。Temperature 趋近于 0 时，概率分布会变得极度尖锐，几乎等价于每次都选概率最高的那个 token（贪婪解码，Greedy Decoding）——输出高度确定、可复现，但也可能显得刻板重复。Temperature 升高，分布变得更平缓，原本概率较低的 token 也有实际被采样到的机会，输出更多样，但过高的 Temperature 会明显增加输出不连贯、"胡言乱语"的风险。
 
@@ -49,7 +49,7 @@ asked_in_interviews: 0
 → 数学上趋近贪婪解码，每步选概率最高的 token。但工程上别把话说满：浮点误差、批处理顺序、服务端实现差异，都可能让两次调用结果不完全一致。需要严格可复现时，除了温度为 0，还要固定种子（如果接口支持）并做结果校验。
 
 **L2（工程层）**：三个参数同时开，顺序是什么？你实际项目里怎么配？
-→ 常见实现先用 Top-k/Top-p 砍掉长尾候选，再用 Temperature 缩放分布采样。我的配法：工具调用和结构化输出温度压到 0 附近，Top-p 不动；生成文案才放温度到 0.7 上下。还有个新情况：不少推理模型对温度等参数做了限制甚至不开放，接入前先看接口文档，别假设参数一定生效。
+→ 主流实现（Hugging Face、vLLM）是先用 Temperature 缩放 logits，再 Top-k，再 Top-p。顺序反了，Top-p 看到的概率分布就不是你以为的那条。我的配法：工具调用和结构化输出温度压到 0 附近，Top-p 不动；生成文案才放温度到 0.7 上下。还有个新情况：不少推理模型对温度等参数做了限制甚至不开放，接入前先看接口文档，别假设参数一定生效。
 
 **L3（验真层）**：你说调低温度后工具调用更稳了——稳了多少？测了多少条？怎么定义的「稳」？
 → 答法要点：给出样本量和指标，比如 200 条用例里参数格式错误从几次降到几次，同一输入重复跑 5 次结果一致的比例是多少。说不出样本量和口径，「更稳了」就是感觉，不是结论。
@@ -57,4 +57,5 @@ asked_in_interviews: 0
 ## 证据与来源
 
 - [The Curious Case of Neural Text Degeneration（Holtzman et al., 2019）](https://arxiv.org/abs/1904.09751) — 官方一手：Top-p 核采样的原始论文，讲清了为什么长尾要截断
-- 证据等级说明：Top-p 的定义与动机为官方一手；Agent 场景的参数配法是我自己的实践经验，属作者推断，换个模型要重新测
+- [Hugging Face Transformers — generation utilities](https://github.com/huggingface/transformers/blob/main/src/transformers/generation/utils.py) — 官方实现：`_get_logits_processor` 里 Temperature 在 Top-k / Top-p 之前
+- 证据等级说明：Top-p 的定义与动机为官方一手；采样顺序以主流推理库实现为准；Agent 场景的参数配法是我自己的实践经验，属作者推断，换个模型要重新测

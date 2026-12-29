@@ -76,9 +76,9 @@ sequenceDiagram
 
 ## 证据与来源
 
-- [AWS — Uploading objects with presigned URLs](https://docs.amazonaws.cn/en_us/AmazonS3/latest/userguide/PresignedUrlUploadObject.html) — 官方一手：预签名 URL 的权限边界与过期机制
+- [AWS — Uploading objects with presigned URLs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/PresignedUrlUploadObject.html) — 官方一手：预签名 URL 的权限边界与过期机制
 - [AWS — Uploading and copying objects using multipart upload](https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html) — 官方一手：分片上传流程、100 MB 建议线、未完成分片计费
-- [AWS CloudFront — Use signed URLs](http://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-signed-urls.html) — 官方一手：CDN 签名 URL 与私有内容分发
+- [AWS CloudFront — Use signed URLs](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-signed-urls.html) — 官方一手：CDN 签名 URL 与私有内容分发
 - 证据等级说明：机制事实为官方一手；选型与防坑清单是我的工程推断
 
 ## 过关标准（掌握门禁）
