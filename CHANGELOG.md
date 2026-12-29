@@ -2,6 +2,13 @@
 
 本项目按天更新，记录每次新增/修订的内容。格式：`YYYY-MM-DD`。
 
+## 2026-12-29 · 第四轮：配图、面经回流、英文入口
+
+- 再补 5 张手绘图：多 Agent 失败传递、向量库选型、MCP 和 Function Calling、Agentic RAG、KV Cache
+- 面经回流：Issue 模板、`interviews/` 目录和映射规则。`reports/` 保持为空，不收录编造的公司面经
+- 英文入口：完整 README 和学习路线；`README_EN.md` 指向 `README.en.md`
+- 英译 6 道旗舰题，进度记在 `docs/TRANSLATION.md`
+
 ## 2026-12-29 · 第三轮：Lab 到 30、继续配图、RAG 两题不合并
 
 - Lab 从 22 个补到 30 个，新增记忆冲突、Computer Use 循环、相似度、裁判位置偏差、工具筛选、玩具分词、注入隔离、按需取上下文

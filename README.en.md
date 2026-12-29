@@ -1,86 +1,267 @@
+<div align="center">
+
 # Awesome AI Agent Interview
 
-### Not a question bank. A training system.
+### For software engineers interviewing for AI Agent roles. Few questions. Each one you can actually explain.
 
-**A verifiable interview training system for software engineers transitioning into AI / Agent roles — every question runs, withstands follow-ups, traces to sources, and never silently expires.**
+[中文](README.md) · [Learning path](#learning-path) · [Question index](#question-index) · [How to use](#how-to-use) · [Interview reports](interviews/README.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
-[中文](README.md) · [Design Charter](docs/DESIGN.md) · [Transition Paths by Background](docs/LEARNING-PATHS.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+<!-- STATS_START -->
+![Questions](https://img.shields.io/badge/题目总数-123-blueviolet)
+![Categories](https://img.shields.io/badge/分类-20-blue)
+![Last Update](https://img.shields.io/badge/最近更新-2026-12-29-green)
+<!-- STATS_END -->
+![Labs](https://img.shields.io/badge/可运行_Lab-30-teal)
+![License](https://img.shields.io/badge/License-MIT-lightgrey)
+![Stars](https://img.shields.io/github/stars/luckyhong/awesome-ai-agent-interview?style=flat&color=yellow)
 
 ![Architecture](assets/architecture.svg)
 
----
+</div>
 
-## Why another interview repo?
+This is a Chinese-first interview bank, and also a sequence you can study in order. Some readers have spent years on mobile, frontend, or backend. Some are just starting with large models. The first time a term shows up, it gets a one-line explanation.
 
-Because every other bank competes on volume — 10,000 questions, 5,000 questions — far more than anyone can master, with no guarantee the answers are right, the code runs, or the content is still current.
+**Agent** here means: the model does more than answer. It decides the next step — look something up, call a tool, change the plan.  
+**RAG** (retrieval-augmented generation) means: find the relevant passages in your own documents, then answer from those passages.  
+**MCP** (Model Context Protocol) means: a standard way for an AI app to connect to outside tools and data.
 
-This project goes the other way: **a core path of about 123 questions, capped at 150, each one a complete training unit** with five parts:
+This repo does not promise you will pass. What it does promise: frequent questions have an answer, follow-ups, and a source. When an answer goes stale, a script can flag it.
 
-| Part | What it does |
+The question text is still mostly Chinese. This page is the English entry: the full learning path, how to read a question, and six flagship questions translated in [questions-en/](questions-en/). Translation progress is in [docs/TRANSLATION.md](docs/TRANSLATION.md).
+
+## Contents
+
+- [What is in this repo](#what-is-in-this-repo)
+- [Learning path](#learning-path)
+- [Question index](#question-index)
+- [How to read a question](#how-to-read-a-question)
+- [How to use](#how-to-use)
+- [Whiteboard diagrams](#whiteboard-diagrams)
+- [Interview reports](#interview-reports)
+- [How quality is kept](#how-quality-is-kept)
+- [Layout](#layout)
+- [Roadmap](#roadmap)
+- [Contributing](#contributing)
+- [License](#license)
+
+## What is in this repo
+
+| You want | Go here |
 |---|---|
-| **30-second answer** | What you actually say in the interview — conclusion first |
-| **Principle diagram** | Why it's designed this way, with figures for hard concepts — no rote definitions |
-| **Runnable Lab** | Code that runs and is self-test verified; predict first, then run — the gap is the lesson |
-| **Follow-up chain L1–L3** | Concept → engineering → verification, rehearsing the interviewer's drill-down |
-| **Evidence & sources** | Primary-source links with evidence grading, so you know what you can safely quote |
+| Study in order | [Learning path](#learning-path) below |
+| Drill by topic | [Question index](#question-index) |
+| Switch from a specific background | [docs/LEARNING-PATHS.en.md](docs/LEARNING-PATHS.en.md) |
+| Whiteboard diagrams for hard topics | [assets/diagrams/](assets/diagrams/) |
+| Code you can run | [labs/](labs/) |
+| Send a real interview report | [interviews/](interviews/) |
+| Translated flagship questions | [questions-en/](questions-en/) |
+| The problem list from before this rewrite | [docs/ANALYSIS.md](docs/ANALYSIS.md) |
 
-Plus three mechanisms rarely seen anywhere: **every question has a shelf life** (`verified_at` + concept half-life, a freshness checker flags expired ones), **mastery gates** (advance when you've passed, not by calendar), and **interview feedback reflux** (real interview reports feed back into the bank as a true frequency signal).
+The difference from a "10,000 questions" dump is concrete. The bank is capped around 150. Answers should trace to official docs or papers. Some questions ship a Lab you can run. Every question has a verification date, and a script marks the ones that expired.
 
-> No promise of passing. The promise: master this set and you'll walk in with a system, evidence, and feel — enough for a hard fight.
+## Learning path
 
-## Enter from wherever you are
+Walk this order. If the previous stage is still fuzzy, do not jump to system design.
 
-iOS, Android, frontend, backend, QA, or SRE — the spine is the same: **Foundations → Differentiators → Role Track → Verification**. What differs is how your existing assets transfer, where your blind spots are, and from which angle interviewers will test you.
+### 1. Basics, from zero
 
-👉 Start with [Transition Paths by Background](docs/LEARNING-PATHS.md) — find your section (5 minutes), then enter the spine.
+Build the intuition first. Do not rush to memorize framework names.
 
-## The five volumes
+1. [What an AI Agent is](questions-en/03-agent-fundamentals/07-what-is-an-agent.md) — Chinese original: [07-what-is-an-agent.md](questions/03-agent-fundamentals/07-what-is-an-agent.md)
+2. [What self-attention is doing](questions/01-llm-fundamentals/01-self-attention-mechanism.md)
+3. [Tokens and the context window](questions/01-llm-fundamentals/04-tokenization-bpe.md)
+4. [Why hallucination happens](questions/01-llm-fundamentals/06-hallucination.md)
+5. [How temperature and top-p change the output](questions/01-llm-fundamentals/02-sampling-parameters.md)
 
-| Volume | Question it answers | Mastery gate |
-|---|---|---|
-| **Foundations** | Are the must-know basics solid? (LLM intuition, RAG, tool use, backend basics) | Recite 30-second answers closed-book + timed coding |
-| **Differentiators** | Can you stand out? (Eval depth, context engineering, harness, cost engineering) | Write an eval plan for a real system and do the cost math |
-| **Role Tracks** | Depth for your target role (App / Agent / FDE / Platform / On-device — pick one) | Map a JD line-by-line to questions, no blind spots |
-| **Transition** | How does my background transfer, and what's my story? | A written transition narrative + evidence chain |
-| **Verification** | Do your projects survive relentless follow-ups? | One full mock interview, recorded and reviewed |
+Goal for this stage: when someone says "context", "hallucination", or "sampling", you know what they mean.
 
-Start with the flagship sample: [EVL-001 — How do you evaluate an Agent system?](questions/11-evaluation-observability/01-how-to-evaluate-agents.md), with a [runnable Lab](labs/evl-001/lab.py) and an [interactive page](https://raw.githack.com/luckyhong/awesome-ai-agent-interview/main/interactive/evl-001-pass-k.html).
+### 2. Core mechanisms
+
+These are the mechanisms interviewers drill. Several have whiteboard diagrams. Look at the picture before the paragraph.
+
+1. [Agent Loop](questions/03-agent-fundamentals/02-agent-loop-state-machine.md)
+2. [ReAct and Plan-and-Execute](questions-en/03-agent-fundamentals/01-react-vs-plan-and-execute.md) — Chinese original: [01-react-vs-plan-and-execute.md](questions/03-agent-fundamentals/01-react-vs-plan-and-execute.md)
+3. [Function Calling](questions-en/05-tool-use-function-calling/01-function-calling-mechanism.md) — Chinese original: [01-function-calling-mechanism.md](questions/05-tool-use-function-calling/01-function-calling-mechanism.md)
+4. [The full RAG pipeline](questions-en/07-rag/01-rag-pipeline-overview.md) — Chinese original: [01-rag-pipeline-overview.md](questions/07-rag/01-rag-pipeline-overview.md)
+5. [How memory is layered](questions/04-agent-memory/01-memory-hierarchy.md)
+6. [MCP Host, Client, and Server](questions-en/08-mcp-protocol/01-what-is-mcp.md) — Chinese original: [01-what-is-mcp.md](questions/08-mcp-protocol/01-what-is-mcp.md)
+
+Goal for this stage: you can draw the loop, the retrieval path, and a tool call on a whiteboard.
+
+### 3. Engineering practice
+
+This is where things break: too many tools, retrieval misses, context that keeps growing, a cache that never hits.
+
+1. [How to write a tool schema](questions/05-tool-use-function-calling/02-tool-schema-design.md)
+2. [RAG is weak. How do you locate the cause?](questions/07-rag/06-rag-troubleshooting.md)
+3. [How to manage the context window](questions/10-context-engineering/02-context-window-management.md)
+4. [When Prompt Caching actually saves money](questions/10-context-engineering/06-prompt-caching.md)
+5. [Backend foundations](questions/17-backend-foundations/): HTTP, auth, cache, queues, streaming
+6. [Coding questions](questions/16-coding-challenges/): write it yourself, then check the answer
+
+Labs live in [labs/](labs/). The gap between "I get it" and "it runs" is one interview.
+
+### 4. System design and harder topics
+
+Put the earlier pieces into a system that can go live.
+
+1. [How to evaluate an Agent](questions-en/11-evaluation-observability/01-how-to-evaluate-agents.md) — Chinese original: [01-how-to-evaluate-agents.md](questions/11-evaluation-observability/01-how-to-evaluate-agents.md)
+2. [When multi-agent is worth it](questions/06-multi-agent-systems/02-when-to-use-multi-agent.md)
+3. [How to defend against prompt injection](questions/15-safety-security/01-prompt-injection-taxonomy.md)
+4. [Where Guardrails sit](questions/15-safety-security/06-guardrails.md)
+5. [Design a customer-service Agent](questions/14-system-design/01-design-customer-service-agent.md)
+6. [Design an Agent that can operate a computer](questions/14-system-design/06-design-computer-use-agent.md)
+7. [How Agent Skills and MCP split the work](questions/09-agent-frameworks/06-agent-skills.md)
+
+Role-track questions are in [questions/20-role-tracks/](questions/20-role-tracks/): FDE, on-device, model gateway, inference. Pick the ones that match the job you are interviewing for.
+
+### 5. Mock interviews
+
+Knowing the concept is not enough. It has to survive follow-ups.
+
+1. [Project deep dive](questions/19-verification/01-project-deep-dive.md)
+2. [How to verify a metric](questions/19-verification/03-metrics-verification.md)
+3. [How to run a mock interview](questions/19-verification/04-mock-interview-protocol.md)
+4. [How to defend a system design under challenge](questions/19-verification/06-system-design-defense.md)
+
+The drill is plain: have someone ask you down the follow-up chain, record it, and listen for where you stall. If you stall at L3, go back and fill in the project numbers. Do not memorize another definition.
+
+Background changes the catch-up order. iOS, frontend, backend, QA, ops, and data each have a path in [docs/LEARNING-PATHS.en.md](docs/LEARNING-PATHS.en.md).
+
+## Question index
+
+The live index is generated into the Chinese [README](README.md#题库导航). Counts as of this rewrite:
+
+| Category | Questions |
+|---|---|
+| [LLM fundamentals](questions/01-llm-fundamentals/) | 8 |
+| [Prompt engineering](questions/02-prompt-engineering/) | 6 |
+| [Agent fundamentals](questions/03-agent-fundamentals/) | 6 |
+| [Agent memory](questions/04-agent-memory/) | 5 |
+| [Tool use / Function Calling](questions/05-tool-use-function-calling/) | 5 |
+| [Multi-agent systems](questions/06-multi-agent-systems/) | 5 |
+| [RAG](questions/07-rag/) | 6 |
+| [MCP](questions/08-mcp-protocol/) | 5 |
+| [Agent frameworks](questions/09-agent-frameworks/) | 6 |
+| [Context engineering](questions/10-context-engineering/) | 6 |
+| [Evaluation and observability](questions/11-evaluation-observability/) | 5 |
+| [Vector DB and embeddings](questions/12-vector-db-embedding/) | 5 |
+| [Fine-tuning and alignment](questions/13-fine-tuning-alignment/) | 5 |
+| [System design](questions/14-system-design/) | 6 |
+| [Safety and security](questions/15-safety-security/) | 6 |
+| [Coding challenges](questions/16-coding-challenges/) | 5 |
+| [Backend foundations](questions/17-backend-foundations/) | 12 |
+| [Transition](questions/18-transition/) | 8 |
+| [Verification](questions/19-verification/) | 7 |
+| [Role tracks](questions/20-role-tracks/) | 6 |
+
+Open a category folder to see difficulty and the last verification date. Those tables are still in Chinese.
+
+## How to read a question
+
+Start with the flagship sample: [How do you evaluate an Agent system?](questions-en/11-evaluation-observability/01-how-to-evaluate-agents.md)
+
+Most questions try to keep these parts:
+
+| Part | What it is for |
+|---|---|
+| 30-second answer | The version you say out loud in the room |
+| Principle diagram | Why it is designed this way. Hard topics get a whiteboard figure |
+| Follow-up chain L1 to L3 | Concept, engineering, then "show me the project numbers" |
+| Evidence and sources | Which sentence has an official source, and which is the author's judgment |
+| Pass criteria | Can you explain it with the book closed |
+
+Not every question has a Lab. If it does, guess a result before you run it.
 
 ## How to use
 
-- **Systematic transition** (recommended): go volume by volume, pass each gate before advancing; read Transition alongside Foundations.
-- **Last-minute prep**: 30-second answers + L1 follow-ups cover the basics — but L3 verification is unavoidable, so prepare your project numbers.
-- **Gap filling**: drill weak categories; always run the Labs yourself — the distance between "I get it" and "it runs" is one interview.
+| Where you are | Suggestion |
+|---|---|
+| Just starting the switch | Walk the learning path from stage 1 to stage 5 |
+| Interview next week | Walk the diagrams in stage 2, then the 30-second answers for the role you want. Write the project numbers down first |
+| Filling one weak spot | Enter from the question index. If a question has a diagram, look at the diagram first |
 
-## Quality & freshness
+The full path is a bit over 120 questions. Getting stage 2 fluent beats bookmarking every category.
 
-- **Research before writing**: official primary sources (Anthropic / OpenAI / framework docs), real JDs and interview reports, frontline community practice — cross-checked before a word is written.
-- **Evidence grading**: `official` / `interview` / `inference`, labeled per question; unsourced "real questions" are rejected.
-- **Shelf life**: `verified_at` + half-life per question (principles 365d / protocols 180d / frameworks 90d), scanned by a freshness checker.
-- **Continuous updates**: sources tracked in [sources/SOURCES.md](sources/SOURCES.md), every revision logged in [CHANGELOG.md](CHANGELOG.md).
+## Whiteboard diagrams
 
-Start with the Chinese [learning path](README.md#学习路线): basics, core mechanisms, engineering practice, system design, then mock interviews. Hard topics such as ReAct, RAG, MCP, and memory now have whiteboard diagrams under [assets/diagrams/](assets/diagrams/).
+These questions have whiteboard figures. The PNG is enough to read. The `.excalidraw` file is there if you want to edit.
 
-> Question text is in Chinese. This README is the English entry. Translations are welcome.
+- [ReAct vs Plan-and-Execute](assets/diagrams/agt-001-react-vs-plan.png)
+- [Agent Loop](assets/diagrams/agt-002-agent-loop.png)
+- [Function Calling](assets/diagrams/tol-001-function-calling.png)
+- [RAG pipeline](assets/diagrams/rag-001-pipeline.png)
+- [MCP architecture](assets/diagrams/mcp-002-architecture.png)
+- [Memory layers](assets/diagrams/mem-001-hierarchy.png)
+- [Multi-agent Supervisor](assets/diagrams/mas-001-supervisor.png)
+- [Workflow vs Agent](assets/diagrams/agt-004-workflow-boundary.png)
+- [Context compression order](assets/diagrams/ctx-002-compression.png)
+- [Prompt Caching hit rules](assets/diagrams/ctx-006-cache-hit.png)
+- [Three layers of evaluation](assets/diagrams/evl-001-three-layers.png)
+- [Prompt injection path](assets/diagrams/sec-001-injection-path.png)
+- [Guardrails, three layers](assets/diagrams/sec-006-guardrails.png)
+- [Coding Agent sandbox](assets/diagrams/sys-002-coding-sandbox.png)
+- [RAG troubleshooting bisect](assets/diagrams/rag-006-bisect.png)
+- [Memory write and conflict](assets/diagrams/mem-005-write-conflict.png)
+- [Hybrid search](assets/diagrams/rag-003-hybrid.png)
+- [Computer Use loop](assets/diagrams/sys-006-computer-use.png)
+- [RAG evaluation split](assets/diagrams/evl-005-rag-metrics.png)
+- [Skills, three-level load](assets/diagrams/frm-006-skills.png)
+- [How multi-agent failures spread](assets/diagrams/mas-003-failure-spread.png)
+- [Vector database selection](assets/diagrams/vdb-001-selection.png)
+- [MCP vs Function Calling](assets/diagrams/mcp-003-vs-function-calling.png)
+- [Agentic RAG](assets/diagrams/rag-005-agentic.png)
+- [KV Cache](assets/diagrams/llm-008-kv-cache.png)
 
-## Repository layout
+Notes: [assets/diagrams/README.md](assets/diagrams/README.md). The figures themselves are drawn in Chinese, matching the question text.
+
+## Interview reports
+
+A question you were actually asked is more useful than ten more written questions. How to send one: [interviews/README.md](interviews/README.md). Open an Issue, or drop a file that follows the template into `interviews/reports/`.
+
+A maintainer maps the original question onto an existing item. Only after that mapping does `asked_in_interviews` go up by 1. If nothing matches, the next step is a discussion about a new question. This repo does not publish invented company reports. `reports/` is empty on purpose.
+
+## How quality is kept
+
+- Check official docs, papers, and interview reports you can actually verify, then write the question.
+- Evidence has three grades: official primary source, real interview report, author's inference. Inference is labeled.
+- Every question has `verified_at` and a shelf life. Framework questions expire sooner than principle questions. Scan with [scripts/check_freshness.py](scripts/check_freshness.py).
+- The source list is [sources/SOURCES.md](sources/SOURCES.md). Changes go in [CHANGELOG.md](CHANGELOG.md).
+
+## Layout
 
 ```
 awesome-ai-agent-interview/
-├── questions/          # Core bank (five volumes, 20 categories)
-├── labs/               # Runnable Labs, self-test verified
-├── interactive/        # Interactive HTML pages for hard concepts
-├── docs/               # Design charter · transition paths
-├── assets/             # Architecture diagram & visual assets (hand-drawn SVG source)
-├── templates/          # New-question template (five parts)
-├── scripts/            # Index builder / format validator / freshness checker
-└── sources/            # Primary-source tracking list
+├── questions/          questions, in 20 categories
+├── questions-en/       flagship questions translated into English
+├── interviews/         interview-report intake: template and inbox
+├── labs/               small experiments you can run
+├── assets/diagrams/    whiteboard figures: PNG + Excalidraw source
+├── docs/               design notes, learning paths, analysis
+├── scripts/            index, format check, freshness, diagram render
+└── sources/            sources we keep watching
 ```
+
+## Roadmap
+
+- [x] Five-volume structure and the core questions
+- [x] Follow-up chains, evidence grades, freshness scan
+- [x] Runnable Labs brought to 30
+- [x] Whiteboard diagrams for hard topics, now 25
+- [x] Caching, Skills, Guardrails, Computer Use
+- [x] "When not to use an Agent" merged into the Workflow boundary question
+- [x] RAG troubleshooting and RAG evaluation stay separate: one is how to debug, one is how to measure
+- [x] Interview-report intake: Issue template, folder, mapping rules. No real reports collected yet
+- [x] English README, learning path, and 6 flagship questions
+- [ ] Translate the remaining questions. Progress: [docs/TRANSLATION.md](docs/TRANSLATION.md)
+- [ ] Diagrams for A2A vs MCP, and for fine-tune vs RAG
 
 ## Contributing
 
-Three kinds of contributions, in order of value: **interview feedback** (questions you were actually asked), **corrections & freshness** (expired answers you spotted), **new questions & Labs** (follow the five-part template). See [CONTRIBUTING.md](CONTRIBUTING.md).
+Three kinds of contribution, most useful first: a question you were actually asked (see [interview reports](interviews/README.md)), a stale or wrong answer you spotted, a new question or Lab that follows the template. Steps: [CONTRIBUTING.md](CONTRIBUTING.md).
+
+If this is useful, a Star is enough. It is the signal that the repo is still being maintained.
 
 ## License
 
-[MIT](LICENSE) · By [luckyhong](https://github.com/luckyhong) — walking this transition myself; this repo is my training record and evidence chain.
+[MIT](LICENSE). By [luckyhong](https://github.com/luckyhong).
