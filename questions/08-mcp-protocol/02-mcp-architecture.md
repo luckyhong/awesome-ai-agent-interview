@@ -34,6 +34,12 @@ asked_in_interviews: 0
 
 ## 图解
 
+先看角色：Host 是用户打开的应用，里面每个 Client 只连一个 Server。一个 Server 挂了，不该把整个 Host 拖死。
+
+![MCP Host、Client、Server 关系](../../assets/diagrams/mcp-002-architecture.png)
+
+源文件：[mcp-002-architecture.excalidraw](../../assets/diagrams/mcp-002-architecture.excalidraw)。
+
 ```mermaid
 flowchart TB
     subgraph Host["Host（如 Claude Code / IDE 插件）"]

@@ -31,6 +31,12 @@ asked_in_interviews: 0
 
 ## 图解
 
+按编号走：先看状态，模型决定，代码执行，结果写回。没踩到刹车，就回到第 1 步。
+
+![Agent Loop 的五步手绘图](../../assets/diagrams/agt-002-agent-loop.png)
+
+源文件：[agt-002-agent-loop.excalidraw](../../assets/diagrams/agt-002-agent-loop.excalidraw)。
+
 ```mermaid
 stateDiagram-v2
     [*] --> 感知状态

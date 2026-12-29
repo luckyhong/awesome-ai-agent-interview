@@ -20,6 +20,12 @@ asked_in_interviews: 0
 
 ## 原理图解
 
+先看这张图。四步走完，没结束就带着结果回到第 2 步。关键是第 3 步：真正执行的是你的代码，不是模型。
+
+![Function Calling 四步往返](../../assets/diagrams/tol-001-function-calling.png)
+
+源文件：[tol-001-function-calling.excalidraw](../../assets/diagrams/tol-001-function-calling.excalidraw)。
+
 **完整流程拆解**：
 
 1. **工具注册**：开发者把可用工具描述成标准格式（通常是 JSON Schema），包括工具名、一段自然语言描述"这个工具是做什么的、什么时候该用它"、参数列表（每个参数的名字、类型、是否必填、取值范围/枚举）

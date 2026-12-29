@@ -1,0 +1,702 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "awesome-ai-agent-interview",
+  "elements": [
+    {
+      "id": "el1",
+      "type": "text",
+      "x": 36,
+      "y": 22,
+      "width": 728,
+      "height": 36,
+      "strokeColor": "#2b2a28",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "多 Agent：先问写操作能不能拆开，再谈要几个角色",
+      "fontSize": 28,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el2",
+      "type": "line",
+      "x": 502,
+      "y": 121,
+      "width": 396,
+      "height": -0.28212311411985525,
+      "strokeColor": "#1d4e89",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          396,
+          -0.28212311411985525
+        ]
+      ]
+    },
+    {
+      "id": "el3",
+      "type": "rectangle",
+      "x": 500,
+      "y": 120,
+      "width": 400,
+      "height": 100,
+      "strokeColor": "#1d4e89",
+      "backgroundColor": "#eef3fb",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "el4",
+      "type": "text",
+      "x": 514,
+      "y": 130,
+      "width": 260,
+      "height": 28,
+      "strokeColor": "#1d4e89",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "Supervisor 主管",
+      "fontSize": 20,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el5",
+      "type": "line",
+      "x": 82,
+      "y": 361,
+      "width": 356,
+      "height": -2.0646550388064497,
+      "strokeColor": "#0f6e62",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          356,
+          -2.0646550388064497
+        ]
+      ]
+    },
+    {
+      "id": "el6",
+      "type": "rectangle",
+      "x": 80,
+      "y": 360,
+      "width": 360,
+      "height": 120,
+      "strokeColor": "#0f6e62",
+      "backgroundColor": "#e7f4f1",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "el7",
+      "type": "text",
+      "x": 94,
+      "y": 370,
+      "width": 60,
+      "height": 28,
+      "strokeColor": "#0f6e62",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "研究员",
+      "fontSize": 20,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el8",
+      "type": "line",
+      "x": 522,
+      "y": 361,
+      "width": 356,
+      "height": -1.2633793358601224,
+      "strokeColor": "#b45309",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          356,
+          -1.2633793358601224
+        ]
+      ]
+    },
+    {
+      "id": "el9",
+      "type": "rectangle",
+      "x": 520,
+      "y": 360,
+      "width": 360,
+      "height": 120,
+      "strokeColor": "#b45309",
+      "backgroundColor": "#fff4e8",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "el10",
+      "type": "text",
+      "x": 534,
+      "y": 370,
+      "width": 60,
+      "height": 28,
+      "strokeColor": "#b45309",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "写作者",
+      "fontSize": 20,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el11",
+      "type": "line",
+      "x": 962,
+      "y": 361,
+      "width": 356,
+      "height": -1.734413757134348,
+      "strokeColor": "#2b2a28",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          356,
+          -1.734413757134348
+        ]
+      ]
+    },
+    {
+      "id": "el12",
+      "type": "rectangle",
+      "x": 960,
+      "y": 360,
+      "width": 360,
+      "height": 120,
+      "strokeColor": "#2b2a28",
+      "backgroundColor": "#fffaf1",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "el13",
+      "type": "text",
+      "x": 974,
+      "y": 370,
+      "width": 60,
+      "height": 28,
+      "strokeColor": "#2b2a28",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "校验者",
+      "fontSize": 20,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el14",
+      "type": "line",
+      "x": 560,
+      "y": 220,
+      "width": -300,
+      "height": 140,
+      "strokeColor": "#0f6e62",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -300,
+          140
+        ]
+      ]
+    },
+    {
+      "id": "el15",
+      "type": "arrow",
+      "x": 560,
+      "y": 220,
+      "width": -300,
+      "height": 140,
+      "strokeColor": "#0f6e62",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -300,
+          140
+        ]
+      ]
+    },
+    {
+      "id": "el16",
+      "type": "line",
+      "x": 700,
+      "y": 220,
+      "width": 0,
+      "height": 140,
+      "strokeColor": "#b45309",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          140
+        ]
+      ]
+    },
+    {
+      "id": "el17",
+      "type": "arrow",
+      "x": 700,
+      "y": 220,
+      "width": 0,
+      "height": 140,
+      "strokeColor": "#b45309",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          140
+        ]
+      ]
+    },
+    {
+      "id": "el18",
+      "type": "line",
+      "x": 840,
+      "y": 220,
+      "width": 300,
+      "height": 140,
+      "strokeColor": "#2b2a28",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          300,
+          140
+        ]
+      ]
+    },
+    {
+      "id": "el19",
+      "type": "arrow",
+      "x": 840,
+      "y": 220,
+      "width": 300,
+      "height": 140,
+      "strokeColor": "#2b2a28",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          300,
+          140
+        ]
+      ]
+    },
+    {
+      "id": "el20",
+      "type": "text",
+      "x": 300,
+      "y": 280,
+      "width": 40,
+      "height": 24,
+      "strokeColor": "#b45309",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "派活",
+      "fontSize": 16,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el21",
+      "type": "text",
+      "x": 710,
+      "y": 280,
+      "width": 40,
+      "height": 24,
+      "strokeColor": "#b45309",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "派活",
+      "fontSize": 16,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el22",
+      "type": "text",
+      "x": 1000,
+      "y": 280,
+      "width": 40,
+      "height": 24,
+      "strokeColor": "#b45309",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "派活",
+      "fontSize": 16,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el23",
+      "type": "line",
+      "x": 260,
+      "y": 360,
+      "width": 280,
+      "height": -140,
+      "strokeColor": "#0f6e62",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          280,
+          -140
+        ]
+      ]
+    },
+    {
+      "id": "el24",
+      "type": "arrow",
+      "x": 260,
+      "y": 360,
+      "width": 280,
+      "height": -140,
+      "strokeColor": "#0f6e62",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          280,
+          -140
+        ]
+      ]
+    },
+    {
+      "id": "el25",
+      "type": "line",
+      "x": 700,
+      "y": 360,
+      "width": 0,
+      "height": -140,
+      "strokeColor": "#b45309",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -140
+        ]
+      ]
+    },
+    {
+      "id": "el26",
+      "type": "arrow",
+      "x": 700,
+      "y": 360,
+      "width": 0,
+      "height": -140,
+      "strokeColor": "#b45309",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -140
+        ]
+      ]
+    },
+    {
+      "id": "el27",
+      "type": "line",
+      "x": 1140,
+      "y": 360,
+      "width": -280,
+      "height": -140,
+      "strokeColor": "#2b2a28",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -280,
+          -140
+        ]
+      ]
+    },
+    {
+      "id": "el28",
+      "type": "arrow",
+      "x": 1140,
+      "y": 360,
+      "width": -280,
+      "height": -140,
+      "strokeColor": "#2b2a28",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -280,
+          -140
+        ]
+      ]
+    },
+    {
+      "id": "el29",
+      "type": "line",
+      "x": 82,
+      "y": 541,
+      "width": 1236,
+      "height": -1.9815311619814793,
+      "strokeColor": "#2b2a28",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1236,
+          -1.9815311619814793
+        ]
+      ]
+    },
+    {
+      "id": "el30",
+      "type": "rectangle",
+      "x": 80,
+      "y": 540,
+      "width": 1240,
+      "height": 140,
+      "strokeColor": "#2b2a28",
+      "backgroundColor": "#fffaf1",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "el31",
+      "type": "text",
+      "x": 94,
+      "y": 550,
+      "width": 264,
+      "height": 30,
+      "strokeColor": "#2b2a28",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "另外三种，面试提一句就行",
+      "fontSize": 22,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el32",
+      "type": "line",
+      "x": 82,
+      "y": 711,
+      "width": 1236,
+      "height": -2.0210615589844565,
+      "strokeColor": "#b45309",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1236,
+          -2.0210615589844565
+        ]
+      ]
+    },
+    {
+      "id": "el33",
+      "type": "rectangle",
+      "x": 80,
+      "y": 710,
+      "width": 1240,
+      "height": 130,
+      "strokeColor": "#b45309",
+      "backgroundColor": "#fff4e8",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "el34",
+      "type": "text",
+      "x": 94,
+      "y": 720,
+      "width": 264,
+      "height": 30,
+      "strokeColor": "#b45309",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "2026 年更要紧的一句",
+      "fontSize": 22,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    }
+  ],
+  "appState": {
+    "viewBackgroundColor": "#f6f0e4",
+    "gridSize": null
+  },
+  "files": {}
+}

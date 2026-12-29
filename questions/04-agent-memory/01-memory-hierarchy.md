@@ -32,6 +32,12 @@ asked_in_interviews: 0
 
 ## 图解
 
+从上往下看：模型当场看见的只有工作记忆。装不下的沉到短期记忆，值得留下的再沉淀到长期记忆。要用的时候，再检索回最上面那一层。
+
+![Agent 记忆三层](../../assets/diagrams/mem-001-hierarchy.png)
+
+源文件：[mem-001-hierarchy.excalidraw](../../assets/diagrams/mem-001-hierarchy.excalidraw)。
+
 ```mermaid
 flowchart TB
     LTM[(长期记忆<br/>跨会话持久化<br/>向量库/结构化DB)]

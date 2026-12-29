@@ -40,6 +40,12 @@ Thought → Action → Observation → Thought → Action → Observation → ..
 
 ## 图解
 
+先顺着这张白板图走一遍。左边是 ReAct：想、做、看、再想。右边是 Plan-and-Execute：先把计划写完，再逐步做，对不上就重来。
+
+![ReAct 与 Plan-and-Execute 的手绘对照](../../assets/diagrams/agt-001-react-vs-plan.png)
+
+源文件：[agt-001-react-vs-plan.excalidraw](../../assets/diagrams/agt-001-react-vs-plan.excalidraw)。下面这张是同一件事的结构图，方便对照。
+
 ```mermaid
 flowchart TB
     subgraph ReAct["ReAct：边想边做"]

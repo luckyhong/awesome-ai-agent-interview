@@ -40,6 +40,12 @@ asked_in_interviews: 0
 
 ## 图解
 
+上面四步是离线建库，下面四步是用户来问时走的路。第 6 步检索，要从上面建好的库里取。
+
+![RAG 离线建库与在线问答](../../assets/diagrams/rag-001-pipeline.png)
+
+源文件：[rag-001-pipeline.excalidraw](../../assets/diagrams/rag-001-pipeline.excalidraw)。
+
 ```mermaid
 flowchart TB
     subgraph Offline["离线：索引构建"]

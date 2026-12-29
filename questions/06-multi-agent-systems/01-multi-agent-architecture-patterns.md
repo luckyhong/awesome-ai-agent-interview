@@ -34,6 +34,12 @@ asked_in_interviews: 0
 
 ## 图解
 
+先看 Supervisor：主管派活，子 Agent 把结果交回来，彼此不直接改同一份东西。写操作尽量留在一条线上。
+
+![Supervisor 多 Agent 协作](../../assets/diagrams/mas-001-supervisor.png)
+
+源文件：[mas-001-supervisor.excalidraw](../../assets/diagrams/mas-001-supervisor.excalidraw)。
+
 ```mermaid
 flowchart TB
     subgraph SUP["Supervisor 模式"]
