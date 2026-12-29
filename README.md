@@ -2,12 +2,9 @@
 
 # Awesome AI Agent Interview
 
-### 不是题库，是训练系统。
+### 给要去面 AI Agent 岗的软件工程师。题不多，但每道都能讲清楚。
 
-**为软件工程师转型 AI / Agent 而生的可验证面试训练系统**
-**每道题都能跑、能追问、能溯源、不过期。**
-
-[English](README.en.md) · [设计总纲](docs/DESIGN.md) · [转型分流路径](docs/LEARNING-PATHS.md) · [贡献指南](CONTRIBUTING.md) · [更新日志](CHANGELOG.md)
+[English](README.en.md) · [学习路线](#学习路线) · [题库导航](#题库导航) · [怎么用](#怎么用) · [贡献](CONTRIBUTING.md) · [更新日志](CHANGELOG.md)
 
 <!-- STATS_START -->
 ![Questions](https://img.shields.io/badge/题目总数-124-blueviolet)
@@ -22,72 +19,109 @@
 
 </div>
 
----
+这是一份中文为主的面试题库，也是一份可以按顺序学的材料。读者里有写了很多年客户端、前端、后端的人，也有刚开始碰大模型的人。所以术语第一次出现时会解释一句。
+
+**Agent**（智能体）在这里指：模型不只回答问题，还会自己决定下一步要不要查资料、调工具、改计划。  
+**RAG**（检索增强生成）指：先从你的资料库里找出相关段落，再让模型根据这些段落回答。  
+**MCP**（Model Context Protocol）指：一套让 AI 应用连接外部工具和数据的标准接口。
+
+不承诺看完就能过面试。能做到的是：高频题有答案、有追问、有出处，过时了能被扫出来。
 
 ## 目录
 
-- [为什么又一个面试题库](#为什么又一个面试题库)
-- [你从哪来，就从哪进](#你从哪来就从哪进)
-- [五卷地图](#五卷地图)
-- [一道题长什么样](#一道题长什么样)
+- [这份仓库里有什么](#这份仓库里有什么)
+- [学习路线](#学习路线)
 - [题库导航](#题库导航)
+- [一道题怎么读](#一道题怎么读)
 - [怎么用](#怎么用)
-- [质量与保鲜](#质量与保鲜)
-- [常见问题](#常见问题)
+- [手绘图解](#手绘图解)
+- [质量怎么保证](#质量怎么保证)
+- [项目结构](#项目结构)
 - [路线图](#路线图)
 - [参与贡献](#参与贡献)
+- [License](#license)
 
-## 为什么又一个面试题库
+## 这份仓库里有什么
 
-因为全网题库都在拼题量——一万题、五千题，堆到没人吃得透。答案对不对没人验，代码跑不跑没人管，去年写的框架用法今年已经过期，还在那儿挂着。你背了一肚子，面试官追问两句就露馅：题库只给了答案，没给追问。
-
-这个项目反着来：**核心路径 120 题，封顶 150**。一场面试真正考的独立知识点就一百出头，再加题加的只是变体。吃透 120 题，比收藏一万题有用。
-
-| | 万题库 | 这个项目 |
-|---|---|---|
-| 题量 | 5000–15000，刷不完 | **120 题核心路径**，封顶 150 |
-| 答案 | 对不对靠作者自觉 | 一手源链接 + 证据等级标注 |
-| 代码 | 贴出来没人跑 | **10 个可运行 Lab**，自检脚本验证 |
-| 追问 | 没有，背完就完 | **L1–L3 追问链**，预演连环追问 |
-| 过期 | 写完就不管了 | **每题保质期**，过期扫描标红 |
-| 转型路径 | 按知识点堆 | **按出身分流**，六条迁移路线 |
-
-每道题是一个训练单元，五件套齐备：
-
-| 件 | 干什么 |
+| 你想找的 | 去哪 |
 |---|---|
-| **30 秒速答** | 面试现场脱口而出的版本，先结论后理由 |
-| **原理图解** | 讲清「为什么这么设计」，晦涩概念配图，不背定义 |
-| **可运行 Lab** | 代码能跑、自检验证；先预测再运行，落差就是教学点 |
-| **追问链 L1–L3** | 概念层 → 工程层 → 验真层，预演面试官连环追问 |
-| **证据与来源** | 一手源链接 + 证据等级标注，知道哪句能放心背 |
+| 按顺序学 | 下面的 [学习路线](#学习路线) |
+| 按主题刷题 | [题库导航](#题库导航) |
+| 不同出身怎么转 | [docs/LEARNING-PATHS.md](docs/LEARNING-PATHS.md) |
+| 难题的白板图 | [assets/diagrams/](assets/diagrams/) |
+| 能跑的代码 | [labs/](labs/) |
+| 这轮改之前的问题清单 | [docs/ANALYSIS.md](docs/ANALYSIS.md) |
 
-> 不承诺包过，谁承诺谁骗你。能承诺的是：吃透这 120 题，你对 AI / Agent 面试有体系、有证据、有手感，够打一场硬仗。
+和常见「一万道题」的差别很具体：题量封顶大约 150；答案尽量能追到官方文档或论文；一部分题带着能跑的 Lab；每题有核验日期，过期会被脚本标出来。
 
-## 你从哪来，就从哪进
+## 学习路线
 
-不管你是 iOS、Android、前端、后端、测试、运维还是数据，主干只有一条：**地基卷 → 区分卷 → 分轨卷 → 验真卷**。区别在存量资产怎么迁移、暗坑在哪、面试官从哪个角度验你。
+按这个顺序走。前一段没讲清楚，先别跳到系统设计。
 
-👉 先读 [转型分流路径](docs/LEARNING-PATHS.md)，找到你的出身那一节（5 分钟），再进主干。转型卷里每种出身还有一整道题，带 90 天补齐清单。
+### 1. 零基础概念
 
-## 五卷地图
+先建立直觉，不急着背框架名。
 
-| 卷 | 回答的问题 | 过关标准 |
-|---|---|---|
-| **地基卷** | 必考地基扎不扎实（LLM 直觉、RAG、工具调用、后端地基） | 闭卷口述速答 + 手写题限时跑通 |
-| **区分卷** | 能不能拉开差距（Eval 深水区、上下文工程、Harness、成本工程） | 为真实系统写评测方案并算清成本账 |
-| **分轨卷** | 目标岗位专属深度（应用 / Agent / FDE / 平台 / 端侧，选一轨） | JD 逐条映射到题目，无盲区 |
-| **转型卷** | 我的出身怎么迁移、叙事怎么讲 | 写出转型叙事 + 证据链清单 |
-| **验真卷** | 项目经不经得起连环追问 | 一次全真模拟面试录音复盘通过 |
+1. [什么是 AI Agent](questions/03-agent-fundamentals/07-what-is-an-agent.md)
+2. [自注意力在做什么](questions/01-llm-fundamentals/01-self-attention-mechanism.md)
+3. [Token 和上下文窗口](questions/01-llm-fundamentals/04-tokenization-bpe.md)
+4. [幻觉为什么会出现](questions/01-llm-fundamentals/06-hallucination.md)
+5. [Temperature、Top-p 怎么影响输出](questions/01-llm-fundamentals/02-sampling-parameters.md)
 
-## 一道题长什么样
+这一段的目标：别人说「上下文」「幻觉」「采样」，你知道他在指什么。
 
-先看旗舰样板：[EVL-001 怎么评估一个 Agent 系统的效果？](questions/11-evaluation-observability/01-how-to-evaluate-agents.md)
+### 2. 核心原理
 
-- **30 秒速答**：三层指标一句话收尾——「没有评测集的 Agent 优化都是玄学」
-- **可运行 Lab**：[labs/evl-001](labs/evl-001/lab.py) 亲手算 pass@k 与 pass^k——单次成功率 80% 的 Agent，连续 5 次全对只有 33%
-- **交互式学习页**：[点开直接玩](https://raw.githack.com/luckyhong/awesome-ai-agent-interview/main/interactive/evl-001-pass-k.html) 先预测再揭晓，滑杆实时探索
-- **追问链 L3**：「你简历上准确率提升 15%，分母是什么？」——答不出，前面概念分清零
+面试里最常被追问的机制。这几道配了手绘图，建议先看图再看字。
+
+1. [Agent Loop](questions/03-agent-fundamentals/02-agent-loop-state-machine.md)
+2. [ReAct 和 Plan-and-Execute](questions/03-agent-fundamentals/01-react-vs-plan-and-execute.md)
+3. [Function Calling](questions/05-tool-use-function-calling/01-function-calling-mechanism.md)
+4. [RAG 整条链路](questions/07-rag/01-rag-pipeline-overview.md)
+5. [记忆怎么分层](questions/04-agent-memory/01-memory-hierarchy.md)
+6. [MCP 的 Host、Client、Server](questions/08-mcp-protocol/02-mcp-architecture.md)
+
+这一段的目标：能在白板上把循环、检索、工具调用画出来。
+
+### 3. 工程实战
+
+开始碰会翻车的地方：工具太多、检索不准、上下文越跑越长、缓存没命中。
+
+1. [工具 Schema 怎么写](questions/05-tool-use-function-calling/02-tool-schema-design.md)
+2. [RAG 效果差，怎么定位](questions/07-rag/06-rag-troubleshooting.md)
+3. [上下文窗口怎么管](questions/10-context-engineering/02-context-window-management.md)
+4. [Prompt Caching 什么时候真省钱](questions/10-context-engineering/06-prompt-caching.md)
+5. [后端地基](questions/17-backend-foundations/)：HTTP、鉴权、缓存、队列、流式输出
+6. [手写代码题](questions/16-coding-challenges/)：先自己写，再对答案
+
+Lab 在 [labs/](labs/)。看懂和跑通之间，隔着一场面试。
+
+### 4. 系统设计与高阶
+
+能把前面的零件装成一个能上线的系统。
+
+1. [怎么评估一个 Agent](questions/11-evaluation-observability/01-how-to-evaluate-agents.md)
+2. [多 Agent 什么时候值得上](questions/06-multi-agent-systems/02-when-to-use-multi-agent.md)
+3. [Prompt Injection 怎么防](questions/15-safety-security/01-prompt-injection-taxonomy.md)
+4. [Guardrails 挡在哪几层](questions/15-safety-security/06-guardrails.md)
+5. [设计客服 Agent](questions/14-system-design/01-design-customer-service-agent.md)
+6. [设计能操作电脑的 Agent](questions/14-system-design/06-design-computer-use-agent.md)
+7. [Agent Skills 和 MCP 的分工](questions/09-agent-frameworks/06-agent-skills.md)
+
+分轨题在 [questions/20-role-tracks/](questions/20-role-tracks/)：FDE、端侧、模型网关、推理优化。按你要面的岗位挑。
+
+### 5. 模拟面试
+
+概念会了，还要经得起追问。
+
+1. [项目深挖](questions/19-verification/01-project-deep-dive.md)
+2. [指标怎么验真](questions/19-verification/03-metrics-verification.md)
+3. [模拟面试怎么练](questions/19-verification/04-mock-interview-protocol.md)
+4. [系统设计被挑战时怎么守](questions/19-verification/06-system-design-defense.md)
+
+练法很土：找人按追问链问你，录音，听自己卡在哪。卡在 L3 的，回去补项目数字，别再背定义。
+
+出身不同，补课顺序不同。iOS、前端、后端、测试、运维、数据，见 [转型分流路径](docs/LEARNING-PATHS.md)。
 
 ## 题库导航
 
@@ -116,66 +150,86 @@
 | [分轨卷](questions/20-role-tracks/) | 6 |
 <!-- INDEX_END -->
 
+点进分类目录，能看到每题的难度和最近核验日期。
+
+## 一道题怎么读
+
+先看旗舰样板：[怎么评估一个 Agent 系统](questions/11-evaluation-observability/01-how-to-evaluate-agents.md)。
+
+每道题尽量齐这几块：
+
+| 块 | 干什么 |
+|---|---|
+| 30 秒速答 | 面试现场先说出口的版本 |
+| 原理图解 | 讲为什么这样设计。难题配手绘图 |
+| 追问链 L1 到 L3 | 概念、工程、拿项目数字验真 |
+| 证据与来源 | 哪句有官方出处，哪句是作者判断 |
+| 过关标准 | 合上书能不能讲出来 |
+
+Lab 不是每题都有。有 Lab 的题，先猜一个结果再跑。
+
 ## 怎么用
 
-| 你的情况 | 怎么走 |
+| 你现在的情况 | 建议 |
 |---|---|
-| **系统转型**（推荐） | 按五卷顺序走，每卷过门禁再推进；转型卷与地基卷并行读 |
-| **临场突击** | 只看「30 秒速答」+ 追问链 L1；但 L3 验真躲不掉，项目数字提前备好 |
-| **查漏补缺** | 按分类刷薄弱项，Lab 必须亲手跑——看懂和跑通之间隔着一场面试 |
+| 刚开始转 | 按学习路线从第 1 段走到第 5 段 |
+| 下周就面试 | 先过第 2 段的图，再把目标岗位相关分类的 30 秒速答过一遍。项目数字提前写下来 |
+| 只补一块短板 | 从题库导航进对应分类。有图的先看图 |
 
-分三档说人话：**60 题**（地基 + 区分核心）够投简历过初筛；**100 题**（走完自己的完整路径）够和科班候选人同台；**120 题**吃透，够打硬仗。按每天晚上吃透 1 题算，约四个月。
+完整路径大约一百二十多题。先把第 2 段讲顺，比把所有分类收藏起来有用。
 
-## 质量与保鲜
+## 手绘图解
 
-- **先调研后出题**：官方一手源（Anthropic / OpenAI / 框架官方）、真实 JD 与面经、社区一线实践，交叉核对后才动笔。
-- **证据分级**：`official` 官方一手 / `interview` 真实面经 / `inference` 作者推断，逐题标注；无来源的「真题」不收。
-- **保质期**：每题 `verified_at` + 概念半衰期（原理 365 天 / 协议 180 天 / 框架 90 天），[保质期检查脚本](scripts/check_freshness.py) 扫描过期题。首跑就抓出 5 道框架题过期——AutoGen 都归档了，旧题还在教人选它。
-- **持续更新**：信息源追踪见 [sources/SOURCES.md](sources/SOURCES.md)，每次修订记入 [CHANGELOG.md](CHANGELOG.md)。
+下面这些题配了白板图。PNG 可以直接看，`.excalidraw` 可以再改。
 
-## 常见问题
+- [ReAct 和 Plan-and-Execute](assets/diagrams/agt-001-react-vs-plan.png)
+- [Agent Loop](assets/diagrams/agt-002-agent-loop.png)
+- [Function Calling](assets/diagrams/tol-001-function-calling.png)
+- [RAG 链路](assets/diagrams/rag-001-pipeline.png)
+- [MCP 架构](assets/diagrams/mcp-002-architecture.png)
+- [记忆分层](assets/diagrams/mem-001-hierarchy.png)
+- [多 Agent Supervisor](assets/diagrams/mas-001-supervisor.png)
 
-**120 题真的够吗？**
-一场完整面试 4–6 轮，独立考点去重后一百出头。120 题覆盖地基、区分、分轨、转型、验真全链路。再往上是变体和框架细节，边际收益断崖式下跌。
+说明见 [assets/diagrams/README.md](assets/diagrams/README.md)。
 
-**我的出身不在列表里，能用吗？**
-能。主干对所有软件工程师一样，转型卷按六种出身分流，找到最接近你的那条即可。
+## 质量怎么保证
 
-**题目会过期吗？**
-会，所以每题有保质期。框架题 90 天一复核，原理题一年。过期未复核的题会被扫描标出，不装新鲜。
-
-**为什么有些题证据等级是「作者推断」？**
-因为那部分确实是经验判断，没有一手源背书。标出来，你才知道哪句能放心背、哪句要自己验证。
-
-## 路线图
-
-- [x] 五卷架构与 120 题核心路径
-- [x] 存量题追问链与证据升级
-- [x] 10 个可运行 Lab + 交互式学习页
-- [ ] 核心题 Lab 继续补（目标 30 个）
-- [ ] 面经回流专区与真实频率统计
-- [ ] 英文版题目
+- 先对官方文档、论文和能核对的面经，再写进题里。
+- 证据分成三档：官方一手、真实面经、作者推断。推断会标明。
+- 每题有 `verified_at` 和保质期。框架题短，原理题长。用 [scripts/check_freshness.py](scripts/check_freshness.py) 扫描。
+- 信息源清单在 [sources/SOURCES.md](sources/SOURCES.md)。改动记在 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 项目结构
 
 ```
 awesome-ai-agent-interview/
-├── questions/          # 核心题库（五卷编组，20 分类）
-├── labs/               # 可运行 Lab，自检脚本验证
-├── interactive/        # 交互式 HTML 学习页（晦涩概念专用）
-├── docs/               # 设计总纲 · 转型分流路径 · 写作规范
-├── assets/             # 架构图（手绘 SVG 源文件）
-├── templates/          # 新题模板（五件套）
-├── scripts/            # 索引生成 / 格式校验 / 保质期检查
-└── sources/            # 一手信息源追踪清单
+├── questions/          题目，按 20 个分类放
+├── labs/               能跑的小实验
+├── assets/diagrams/    手绘图：PNG + Excalidraw 源文件
+├── docs/               设计说明、学习路径、本轮分析
+├── scripts/            索引、格式检查、保质期、出图
+└── sources/            平时盯着的信息源
 ```
+
+## 路线图
+
+- [x] 五卷结构和核心题
+- [x] 追问链、证据分级、保质期扫描
+- [x] 10 个可运行 Lab
+- [x] 七道核心难题的手绘图
+- [x] 补上 Caching、Skills、Guardrails、Computer Use
+- [ ] 继续给这些题配图：上下文压缩、评测三层指标、Prompt Injection 路径、Coding Agent 沙箱、缓存命中条件
+- [ ] Lab 从 10 个往 30 个补，优先手写代码题和 RAG
+- [ ] 合并明显重复的题，比如 Agent 定义和「什么时候不该用 Agent」
+- [ ] 面经回流：把真实被问到的题记回题库
+- [ ] 题目英译
 
 ## 参与贡献
 
-欢迎三种贡献，价值从高到低：**面经回流**（你真实被问到的题）、**纠错与保鲜**（发现过期答案）、**新题与 Lab**（按五件套模板）。流程见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+欢迎三类贡献，按有用程度排：你面试里真被问到的题、指出过时或写错的答案、按模板补新题或 Lab。步骤见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
-如果这个项目帮到了你，点个 Star 就是最好的支持——也是让我知道该继续更新下去的信号。
+觉得有用，点个 Star 就行。这是仓库还在更新的信号。
 
 ## License
 
-[MIT](LICENSE) · 作者 [luckyhong](https://github.com/luckyhong)——正在亲身走这条转型路，这个仓库就是我的训练记录与证据链。
+[MIT](LICENSE)。作者 [luckyhong](https://github.com/luckyhong)。

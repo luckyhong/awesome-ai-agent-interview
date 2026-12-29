@@ -1,51 +1,79 @@
 # 贡献指南
 
-这个项目的目标是维护一份**持续更新、可信赖**的 AI / Agent 开发面试题库。欢迎任何形式的贡献：新增题目、修正答案、补充图解、反馈过时内容。
+这份仓库收的是能拿去面试、也能讲清楚的题。欢迎改错、补题、补图、补 Lab。
 
-## 贡献方式
+## 先看这三份
 
-### 1. 新增一道题目
+- 题目长什么样：[templates/question-template.md](templates/question-template.md)
+- 文字怎么写：[docs/WRITING-STYLE.md](docs/WRITING-STYLE.md)
+- 分类和难度从哪来：各题文件头的 YAML
 
-1. 确定分类：查看 [questions/](questions/) 下的 16 个分类目录，选一个最贴切的；如果都不合适，欢迎在 Issue 里提议新分类
-2. 复制 [templates/question-template.md](templates/question-template.md) 到目标目录，按 `NN-kebab-case-slug.md` 命名（`NN` 是该分类下的两位数序号，接着现有最大编号往后排）
-3. 按模板结构填写：30 秒速答 → 详细解析 → 图解（可选）→ 追问 → 参考资料
-4. 运行 `python3 scripts/build_index.py` 自动刷新各分类 README 和根目录的题目索引/计数
-5. 提 PR
+现在一共 20 个分类，目录在 [questions/](questions/)。
 
-### 2. 修正/更新已有题目
+## 改一道已有的题
 
-直接编辑对应文件，在题目头部的 `更新` 字段改成今天的日期。如果是因为官方文档/框架版本变化导致答案过时，请在 PR 描述里注明信息来源。
+1. 直接改对应的 markdown。
+2. 把文件头的 `verified_at` 改成你核对的日期。
+3. 如果是框架或协议变了，在 PR 里写上来源链接。
+4. 如果动了题目数量或标题，运行 `python3 scripts/build_index.py`。
 
-### 3. 只是发现问题，不想自己写
+## 新增一道题
 
-开一个 Issue，用 `新题目建议` 或 `内容纠错` 模板，写清楚题目和你了解的背景，会有人跟进补全。
+1. 选一个最贴的分类。都不合适，先开 Issue 商量，不要擅自加第 21 个目录。
+2. 复制模板，文件名用 `NN-kebab-case-slug.md`，序号接着该分类现有最大号。
+3. 按这个顺序写：30 秒速答、原理图解、追问链、证据与来源、过关标准。有 Lab 再加 Lab。
+4. 运行：
 
-## 内容质量要求
+```bash
+python3 scripts/build_index.py
+python3 scripts/validate_format.py
+```
 
-- **诚实**：不确定的内容标注"待验证"，不要为了显得完整而编造细节
-- **可复现**：涉及代码/命令的，确保能跑通，标注版本号（框架迭代快，版本号很重要）
-- **来源可追溯**：参考资料给真实链接，不是"据说""网上有人说"
-- **图解只在真正需要时加**：不是所有题目都需要画图，讲清楚概念、涉及多个组件交互/状态流转的题目才值得画
+5. 提 PR。
+
+核心路径希望保持精。新题最好能说出：它补的是哪一个现有题目讲不清的考点。
+
+## 补一张手绘图
+
+复杂流程优先画白板图，不要只丢一张精致流程图。
+
+1. 改 [scripts/render_diagrams.py](scripts/render_diagrams.py)，或直接改 `assets/diagrams/*.excalidraw`。
+2. 导出 PNG，保证中文是画进图片里的。
+3. 在题目里按步骤引用这张图。
+4. 源文件和 PNG 一起提交。
+
+## 只发现问题、暂时不想改
+
+开 Issue，用「内容纠错」或「新题目建议」。写清文件路径、哪一句有问题、你依据的链接。
+
+## 质量要求
+
+- 不确定就写不确定，不要编论文、链接或分数。
+- 代码要能跑。框架题写明你核对时的版本或日期。
+- 外链用还能打开的官方地址。
+- 图只给真正绕的题。三句话能讲清的，不必配图。
 
 ## 分类速查
 
-| 目录 | 覆盖范围 |
-| --- | --- |
-| `01-llm-fundamentals` | LLM 基础：Transformer、Tokenization、采样参数、上下文窗口 |
-| `02-prompt-engineering` | Prompt 设计模式、Few-shot、CoT、结构化输出 |
-| `03-agent-fundamentals` | Agent 核心概念：ReAct、Plan-and-Execute、Reflexion、状态机 |
-| `04-agent-memory` | 短期/长期记忆、记忆压缩、遗忘策略 |
-| `05-tool-use-function-calling` | Function Calling、工具选择、Schema 设计、错误重试 |
-| `06-multi-agent-systems` | 多智能体协作模式、Supervisor、通信协议 |
-| `07-rag` | 检索增强生成、Chunking、混合检索、Rerank |
-| `08-mcp-protocol` | Model Context Protocol 协议细节与生态 |
-| `09-agent-frameworks` | LangGraph / AutoGen / CrewAI / OpenAI Agents SDK 等对比 |
-| `10-context-engineering` | 上下文工程：窗口管理、压缩、注入攻击防御 |
-| `11-evaluation-observability` | Agent 评估指标、Trace、可观测性工具链 |
-| `12-vector-db-embedding` | 向量数据库选型、Embedding 模型、索引算法 |
-| `13-fine-tuning-alignment` | 微调方法、RLHF/DPO、对齐 |
-| `14-system-design` | 开放性系统设计题（"设计一个 XXX Agent 系统"） |
-| `15-safety-security` | Prompt 注入、越权工具调用、红队测试 |
-| `16-coding-challenges` | 手写代码题：简易 Agent Loop、Function Calling 解析器等 |
-
-感谢每一位贡献者，让这份题库对更多转型 AI 开发的程序员有用。
+| 目录 | 放什么 |
+|---|---|
+| `01-llm-fundamentals` | 注意力、采样、上下文、幻觉、量化、KV Cache |
+| `02-prompt-engineering` | CoT、示例、结构化输出、系统提示 |
+| `03-agent-fundamentals` | Agent 定义、循环、ReAct、和 Workflow 的边界 |
+| `04-agent-memory` | 工作记忆、短期、长期、遗忘 |
+| `05-tool-use-function-calling` | 工具调用、Schema、重试、长任务 |
+| `06-multi-agent-systems` | 多 Agent 模式、失败、A2A |
+| `07-rag` | 切块、混合检索、重排、排查 |
+| `08-mcp-protocol` | MCP 架构、安全、怎么写 Server |
+| `09-agent-frameworks` | LangGraph、框架选型、Skills |
+| `10-context-engineering` | 上下文管理、按需检索、缓存 |
+| `11-evaluation-observability` | 评测、Judge、Trace |
+| `12-vector-db-embedding` | 向量库、Embedding、索引 |
+| `13-fine-tuning-alignment` | 何时微调、LoRA、对齐 |
+| `14-system-design` | 开放设计题 |
+| `15-safety-security` | 注入、越权、护栏、隐私 |
+| `16-coding-challenges` | 手写循环、校验、裁剪、重试 |
+| `17-backend-foundations` | 做 Agent 也要会的后端基础 |
+| `18-transition` | 不同出身怎么转 |
+| `19-verification` | 项目追问和模拟面试 |
+| `20-role-tracks` | FDE、端侧、平台 |

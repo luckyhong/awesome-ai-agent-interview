@@ -14,7 +14,7 @@
 
 Because every other bank competes on volume — 10,000 questions, 5,000 questions — far more than anyone can master, with no guarantee the answers are right, the code runs, or the content is still current.
 
-This project goes the other way: **a core path of ~120 questions, capped at 150, each one a complete training unit** with five parts:
+This project goes the other way: **a core path of about 124 questions, capped at 150, each one a complete training unit** with five parts:
 
 | Part | What it does |
 |---|---|
@@ -59,7 +59,9 @@ Start with the flagship sample: [EVL-001 — How do you evaluate an Agent system
 - **Shelf life**: `verified_at` + half-life per question (principles 365d / protocols 180d / frameworks 90d), scanned by a freshness checker.
 - **Continuous updates**: sources tracked in [sources/SOURCES.md](sources/SOURCES.md), every revision logged in [CHANGELOG.md](CHANGELOG.md).
 
-> Note: question content is currently in Chinese; this README and the design docs are the English entry point. Contributions of English translations are welcome.
+Start with the Chinese [learning path](README.md#学习路线): basics, core mechanisms, engineering practice, system design, then mock interviews. Hard topics such as ReAct, RAG, MCP, and memory now have whiteboard diagrams under [assets/diagrams/](assets/diagrams/).
+
+> Question text is in Chinese. This README is the English entry. Translations are welcome.
 
 ## Repository layout
 
