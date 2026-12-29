@@ -20,6 +20,12 @@ asked_in_interviews: 0
 
 ## 原理图解
 
+先看沙箱循环：看仓库、改代码、真跑测试、把报错送回去。模型自己说成功不算数。
+
+![Coding Agent 的沙箱循环](../../assets/diagrams/sys-002-coding-sandbox.png)
+
+源文件：[sys-002-coding-sandbox.excalidraw](../../assets/diagrams/sys-002-coding-sandbox.excalidraw)。
+
 **先澄清需求。**我先问：服务个人开发者还是企业团队；代码能不能出内网（决定模型和沙箱部署在哪）；目标任务是补全、修 bug 还是跨文件改需求；验收标准是测试全绿、PR 被合并，还是人主观满意。这四件事决定了沙箱隔离强度和权限模型，跳过它们直接画模块，画出来的是玩具。
 
 ```mermaid

@@ -20,6 +20,12 @@ asked_in_interviews: 0
 
 ## 原理图解
 
+先做一次二分：把正确段落亲手塞进提示词。能答对，去查检索；还是答不对，去查生成。
+
+![RAG 排查的二分法](../../assets/diagrams/rag-006-bisect.png)
+
+源文件：[rag-006-bisect.excalidraw](../../assets/diagrams/rag-006-bisect.excalidraw)。
+
 **第一步：先分清是检索问题还是生成问题**
 
 这是整个排查里最关键的一步，方法很简单：拿几个失败案例，**人工找出正确答案所在的原始文档片段，直接手动拼进 Prompt** 喂给模型，看模型这次能不能答对。

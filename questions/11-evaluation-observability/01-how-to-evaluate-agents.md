@@ -21,6 +21,12 @@ asked_in_interviews: 0        # 面经回流计数，读者反馈后更新
 
 ## 原理图解
 
+先看三层：结果、过程、效率。只问最后一句对不对，失败了你不知道死在哪。
+
+![评测的三层指标](../../assets/diagrams/evl-001-three-layers.png)
+
+源文件：[evl-001-three-layers.excalidraw](../../assets/diagrams/evl-001-three-layers.excalidraw)。
+
 为什么只看最终结果不够？Agent 是多步过程，黑盒指标失败了你不知道死在哪一步：
 
 ```mermaid

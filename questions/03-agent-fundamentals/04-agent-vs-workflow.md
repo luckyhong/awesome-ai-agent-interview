@@ -20,6 +20,12 @@ asked_in_interviews: 0
 
 ## 原理图解
 
+先问一句：下一步谁说了算。代码说了算，是 Workflow；模型当场决定，才是 Agent。
+
+![Workflow 和 Agent 的边界](../../assets/diagrams/agt-004-workflow-boundary.png)
+
+源文件：[agt-004-workflow-boundary.excalidraw](../../assets/diagrams/agt-004-workflow-boundary.excalidraw)。
+
 Anthropic 在 *Building Effective Agents* 里给出了一个被广泛引用的区分：
 
 - **Workflow**：LLM 和工具按照**预先写好的代码路径**编排，比如"先做意图分类 → 根据分类结果路由到对应的固定处理链 → 生成最终回复"。即使每一步都调用 LLM，整体的**控制流是确定的**，开发者知道执行到第几步、下一步是什么。

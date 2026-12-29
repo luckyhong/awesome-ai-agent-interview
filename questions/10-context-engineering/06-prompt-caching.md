@@ -20,6 +20,12 @@ asked_in_interviews: 0
 
 ## 原理图解
 
+先看命中条件。缓存认的是开头那段没改过的前缀，不是两句话意思像不像。
+
+![Prompt Caching 什么时候能命中](../../assets/diagrams/ctx-006-cache-hit.png)
+
+源文件：[ctx-006-cache-hit.excalidraw](../../assets/diagrams/ctx-006-cache-hit.excalidraw)。
+
 把它想成复印：第一页印好了，后面的人只要第一页没改，就不用重新排版。改了一个字，这页作废。
 
 命中要同时满足三件事：

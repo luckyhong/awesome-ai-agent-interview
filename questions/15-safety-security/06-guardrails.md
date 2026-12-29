@@ -20,6 +20,12 @@ asked_in_interviews: 0
 
 ## 原理图解
 
+三道门：输入、工具、输出。提示词是软的，这三道要写在代码里。
+
+![Guardrails 的三个检查点](../../assets/diagrams/sec-006-guardrails.png)
+
+源文件：[sec-006-guardrails.excalidraw](../../assets/diagrams/sec-006-guardrails.excalidraw)。
+
 OpenAI Agents SDK 把这三层写进了运行时，拿来当面试骨架刚好：
 
 - **输入护栏**：用户这句话该不该进系统。可以和主流程并行跑，省延迟；但并行意味着主流程可能已经花了 token、甚至已经调了工具。要省钱或避免副作用，就改成先检查再放行。
