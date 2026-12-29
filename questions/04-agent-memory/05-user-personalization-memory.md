@@ -7,6 +7,7 @@ difficulty: 3
 evidence_level: inference
 verified_at: 2026-12-18
 half_life_days: 180
+lab: labs/mem-005/lab.py
 asked_in_interviews: 0
 ---
 
@@ -63,6 +64,10 @@ flowchart LR
     Insert --> DB
     DB -->|新会话/按需检索| Ctx[加载进上下文]
 ```
+
+## 可运行 Lab
+
+`labs/mem-005/lab.py` 零依赖，本地直接跑。旁边的 `test_lab.py` 是自检。不连付费 API。
 
 ## 追问链
 

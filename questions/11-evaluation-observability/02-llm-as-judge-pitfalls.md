@@ -7,6 +7,7 @@ difficulty: 3
 evidence_level: official
 verified_at: 2026-12-18
 half_life_days: 180
+lab: labs/evl-002/lab.py
 asked_in_interviews: 0
 ---
 
@@ -43,6 +44,10 @@ asked_in_interviews: 0
 3. **达标才进日常回归，定期复校。** 被测模型、裁判模型、提示词任何一个变了，重新校准。高风险的发布决策保留人工复核，裁判只负责高频快速反馈。
 
 一句话：能用规则判的先用规则判（单测、schema、金额对账），开放式质量才交给裁判，人工负责校准裁判和兜底。
+
+## 可运行 Lab
+
+`labs/evl-002/lab.py` 零依赖，本地直接跑。旁边的 `test_lab.py` 是自检。不连付费 API。
 
 ## 追问链
 
