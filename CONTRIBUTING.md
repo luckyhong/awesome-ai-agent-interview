@@ -42,9 +42,18 @@ python3 scripts/validate_format.py
 3. 在题目里按步骤引用这张图。
 4. 源文件和 PNG 一起提交。
 
+## 交一份面经
+
+面经是频率信号，不是答案。规则写在 [interviews/README.md](interviews/README.md)。
+
+1. 用 Issue 模板「面经回流」，或按 [interviews/TEMPLATE.md](interviews/TEMPLATE.md) 写进 `interviews/reports/`。
+2. 写原题、年月、岗位方向。公司名可以不写。
+3. 不要编造任何公司问过什么，也不要整段粘贴无法核对的「真题合集」。
+4. 维护者对上已有题之后，才把该题的 `asked_in_interviews` 加 1。对不上就先讨论要不要新开题。
+
 ## 只发现问题、暂时不想改
 
-开 Issue，用「内容纠错」或「新题目建议」。写清文件路径、哪一句有问题、你依据的链接。
+开 Issue，用「内容纠错」「新题目建议」或「面经回流」。写清文件路径、哪一句有问题、你依据的链接。
 
 ## 质量要求
 

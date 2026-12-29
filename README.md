@@ -4,7 +4,7 @@
 
 ### 给要去面 AI Agent 岗的软件工程师。题不多，但每道都能讲清楚。
 
-[English](README.en.md) · [学习路线](#学习路线) · [题库导航](#题库导航) · [怎么用](#怎么用) · [贡献](CONTRIBUTING.md) · [更新日志](CHANGELOG.md)
+[English](README.en.md) · [学习路线](#学习路线) · [题库导航](#题库导航) · [怎么用](#怎么用) · [面经回流](interviews/README.md) · [贡献](CONTRIBUTING.md) · [更新日志](CHANGELOG.md)
 
 <!-- STATS_START -->
 ![Questions](https://img.shields.io/badge/题目总数-123-blueviolet)
@@ -35,6 +35,7 @@
 - [一道题怎么读](#一道题怎么读)
 - [怎么用](#怎么用)
 - [手绘图解](#手绘图解)
+- [面经怎么回流](#面经怎么回流)
 - [质量怎么保证](#质量怎么保证)
 - [项目结构](#项目结构)
 - [路线图](#路线图)
@@ -50,6 +51,8 @@
 | 不同出身怎么转 | [docs/LEARNING-PATHS.md](docs/LEARNING-PATHS.md) |
 | 难题的白板图 | [assets/diagrams/](assets/diagrams/) |
 | 能跑的代码 | [labs/](labs/) |
+| 交一份真实面经 | [interviews/](interviews/) |
+| 英文入口和学习路线 | [README.en.md](README.en.md) |
 | 这轮改之前的问题清单 | [docs/ANALYSIS.md](docs/ANALYSIS.md) |
 
 和常见「一万道题」的差别很具体：题量封顶大约 150；答案尽量能追到官方文档或论文；一部分题带着能跑的 Lab；每题有核验日期，过期会被脚本标出来。
@@ -202,8 +205,19 @@ Lab 不是每题都有。有 Lab 的题，先猜一个结果再跑。
 - [Computer Use 循环](assets/diagrams/sys-006-computer-use.png)
 - [RAG 评估拆分](assets/diagrams/evl-005-rag-metrics.png)
 - [Skills 三层加载](assets/diagrams/frm-006-skills.png)
+- [多 Agent 失败怎么传递](assets/diagrams/mas-003-failure-spread.png)
+- [向量库选型](assets/diagrams/vdb-001-selection.png)
+- [MCP 和 Function Calling](assets/diagrams/mcp-003-vs-function-calling.png)
+- [Agentic RAG](assets/diagrams/rag-005-agentic.png)
+- [KV Cache](assets/diagrams/llm-008-kv-cache.png)
 
 说明见 [assets/diagrams/README.md](assets/diagrams/README.md)。
+
+## 面经怎么回流
+
+面试里真被问到的题，比再多写十道题更有用。交法见 [interviews/README.md](interviews/README.md)：开 Issue，或按模板放进 `interviews/reports/`。
+
+维护者按原题映射到已有题目，对上了才给 `asked_in_interviews` 加 1。对不上再讨论要不要新开题。仓库不收录编造的公司面经，`reports/` 现在是空的。
 
 ## 质量怎么保证
 
@@ -217,6 +231,8 @@ Lab 不是每题都有。有 Lab 的题，先猜一个结果再跑。
 ```
 awesome-ai-agent-interview/
 ├── questions/          题目，按 20 个分类放
+├── questions-en/       已译成英文的旗舰题
+├── interviews/         面经回流：模板和收录目录
 ├── labs/               能跑的小实验
 ├── assets/diagrams/    手绘图：PNG + Excalidraw 源文件
 ├── docs/               设计说明、学习路径、本轮分析
@@ -229,17 +245,18 @@ awesome-ai-agent-interview/
 - [x] 五卷结构和核心题
 - [x] 追问链、证据分级、保质期扫描
 - [x] 可运行 Lab 补到 30 个
-- [x] 核心难题的手绘图补到 20 张
+- [x] 核心难题的手绘图补到 25 张
 - [x] 补上 Caching、Skills、Guardrails、Computer Use
 - [x] 把「什么时候不该用 Agent」并进 Workflow 边界那一题
 - [x] RAG 排查和 RAG 评估保持分开：一个管查法，一个管量法
-- [ ] 面经回流：把真实被问到的题记回题库
-- [ ] 题目英译
-- [ ] 继续给多 Agent 失败传播、向量库选型配图
+- [x] 面经回流机制：Issue 模板、目录、映射规则。尚无收录的真实面经
+- [x] 英文 README、学习路线，以及 6 道旗舰题英译
+- [ ] 其余题目英译，进度见 [docs/TRANSLATION.md](docs/TRANSLATION.md)
+- [ ] 继续给 A2A 与 MCP 的分工、微调还是 RAG 配图
 
 ## 参与贡献
 
-欢迎三类贡献，按有用程度排：你面试里真被问到的题、指出过时或写错的答案、按模板补新题或 Lab。步骤见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+欢迎三类贡献，按有用程度排：你面试里真被问到的题（见 [面经回流](interviews/README.md)）、指出过时或写错的答案、按模板补新题或 Lab。步骤见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 觉得有用，点个 Star 就行。这是仓库还在更新的信号。
 
