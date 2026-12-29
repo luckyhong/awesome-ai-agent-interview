@@ -42,16 +42,66 @@ TITLE_RE = re.compile(r"^#\s*(Q\d+\.\s*.+)$", re.MULTILINE)
 META_RE = re.compile(
     r"`难度`\s*(?P<diff>[^\s`]+)\s*·\s*`标签`\s*(?P<tags>.+?)\s*·\s*`更新`\s*(?P<date>[\d-]+)"
 )
+V2_META_RE = re.compile(
+    r"`难度`\s*(?P<diff>⭐+)\s*·\s*`轨道`\s*(?P<tracks>.+?)\s*·\s*`证据`\s*(?P<evidence>.+?)\s*·\s*`保质期`\s*(?P<date>[\d-]+)"
+)
+FRONTMATTER_RE = re.compile(r"^---\n(.*?)\n---", re.DOTALL)
+
+
+def parse_frontmatter(text: str) -> dict:
+    match = FRONTMATTER_RE.match(text)
+    if not match:
+        return {}
+    fm = {}
+    for line in match.group(1).splitlines():
+        item = re.match(r"^([\w-]+):\s*(.*)$", line)
+        if item:
+            fm[item.group(1)] = item.group(2).split(" #")[0].strip()
+    return fm
+
+
+def stars(difficulty) -> str:
+    try:
+        n = int(str(difficulty).strip())
+    except (TypeError, ValueError):
+        text = str(difficulty or "")
+        return text if "⭐" in text else ""
+    n = max(1, min(5, n))
+    return "⭐" * n
 
 
 def parse_question_file(path: Path):
     text = path.read_text(encoding="utf-8")
     title_match = TITLE_RE.search(text)
-    meta_match = META_RE.search(text)
     title = title_match.group(1).strip() if title_match else path.stem
-    difficulty = meta_match.group("diff") if meta_match else ""
-    tags = meta_match.group("tags") if meta_match else ""
-    date = meta_match.group("date") if meta_match else ""
+    fm = parse_frontmatter(text)
+    meta_match = META_RE.search(text)
+    v2_match = V2_META_RE.search(text)
+
+    difficulty = ""
+    tags = ""
+    date = ""
+    if fm.get("difficulty"):
+        difficulty = stars(fm["difficulty"])
+    elif v2_match:
+        difficulty = v2_match.group("diff")
+    elif meta_match:
+        difficulty = meta_match.group("diff")
+
+    if fm.get("tracks"):
+        tags = fm["tracks"].strip("[]")
+    elif v2_match:
+        tags = v2_match.group("tracks")
+    elif meta_match:
+        tags = meta_match.group("tags")
+
+    if fm.get("verified_at"):
+        date = fm["verified_at"]
+    elif v2_match:
+        date = v2_match.group("date")
+    elif meta_match:
+        date = meta_match.group("date")
+
     return {"file": path.name, "title": title, "difficulty": difficulty, "tags": tags, "date": date}
 
 
@@ -63,7 +113,7 @@ def build_category_readme(cat_dir: Path, title: str, items):
         "",
         f"共 **{len(items)}** 题。持续更新中——按 [CONTRIBUTING.md](../../CONTRIBUTING.md) 的模板即可新增。",
         "",
-        "| # | 题目 | 难度 | 标签 | 更新日期 |",
+        "| # | 题目 | 难度 | 轨道 | 核验日期 |",
         "| --- | --- | --- | --- | --- |",
     ]
     for i, item in enumerate(items, 1):
