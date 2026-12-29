@@ -19,7 +19,7 @@ asked_in_interviews: 0
 
 > 模型每一步预测的是下一个 token 的概率分布，采样参数控制"怎么从这个分布里选出实际输出的 token"。**Temperature** 控制分布的"陡峭程度"——值越低分布越尖锐（模型更倾向选概率最高的 token，输出更确定/保守），值越高分布越平缓（更多低概率 token 也有机会被选中，输出更多样/更有创造性但也更容易跑偏）。**Top-k** 只在概率最高的 k 个 token 里采样，截断掉长尾里概率很低的选项。**Top-p（核采样，Nucleus Sampling）** 动态选取累积概率达到 p 的最小 token 集合再采样，比固定的 Top-k 更能适应不同上下文下概率分布的形状差异。三者可以组合使用，Agent/工具调用场景通常倾向用较低的 Temperature 保证输出的确定性和可控性。
 
-## 详细解析
+## 原理图解
 
 **Temperature**：数学上是在 softmax 计算前把 logits 除以 Temperature 值。Temperature 趋近于 0 时，概率分布会变得极度尖锐，几乎等价于每次都选概率最高的那个 token（贪婪解码，Greedy Decoding）——输出高度确定、可复现，但也可能显得刻板重复。Temperature 升高，分布变得更平缓，原本概率较低的 token 也有实际被采样到的机会，输出更多样，但过高的 Temperature 会明显增加输出不连贯、"胡言乱语"的风险。
 

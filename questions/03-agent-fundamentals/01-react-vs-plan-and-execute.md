@@ -18,7 +18,7 @@ asked_in_interviews: 0
 
 > ReAct 是"边想边做"：每一步都交替做"推理（Reasoning）"和"行动（Acting）"，看到工具返回结果再决定下一步。Plan-and-Execute 是"先规划再执行"：先把任务拆成一个完整的步骤列表，再按顺序（或并行）执行，中途一般不重新规划，除非引入 re-planning 机制。前者灵活、适合探索性强的任务；后者可控、适合步骤明确、需要提前评估成本的任务。
 
-## 详细解析
+## 原理图解
 
 **ReAct（Reasoning + Acting）**，出自论文 *ReAct: Synergizing Reasoning and Acting in Language Models*（2022），核心循环是：
 

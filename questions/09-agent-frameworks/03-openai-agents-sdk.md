@@ -18,7 +18,7 @@ asked_in_interviews: 0
 
 > OpenAI Agents SDK 定位是"轻量级、生产可用的最小化框架"，核心抽象只有几个：Agent（模型+指令+工具的组合）、Handoff（一个 Agent 把任务转交给另一个 Agent 的机制）、Guardrails（输入输出的校验护栏）、Session（跨轮次的对话状态管理），后来又长出了 Sandbox Agent（在隔离工作区里干长任务）、Realtime 语音 Agent 和默认开启的 Tracing。相比 LangGraph 那种通用图编排引擎，它的抽象层级更贴近"Agent 场景本身"而不是通用工作流引擎，学习成本更低、心智模型更直接，代价是灵活性和适用范围不如通用图框架广（更适合相对标准的多 Agent 协作场景，遇到非常规控制流需求时定制空间较小）。
 
-## 详细解析
+## 原理图解
 
 **核心抽象**：
 

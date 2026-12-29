@@ -18,7 +18,7 @@ asked_in_interviews: 0
 
 > RAG（Retrieval-Augmented Generation）分两条线：离线的**索引构建**（文档 → 切块 Chunking → 向量化 Embedding → 存入向量库）和在线的**检索增强生成**（用户问题向量化 → 检索相关片段 → 可选 Rerank 精排 → 把片段拼进 Prompt → LLM 基于这些片段生成回答）。核心目的是让模型的回答有据可查，减少幻觉，同时不需要把私有知识微调进模型参数。
 
-## 详细解析
+## 原理图解
 
 **离线阶段（索引构建）**：
 

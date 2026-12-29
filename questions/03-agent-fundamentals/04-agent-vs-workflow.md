@@ -18,7 +18,7 @@ asked_in_interviews: 0
 
 > 判断标准是"下一步做什么，是代码里写死的，还是由 LLM 在运行时动态决定的"。Workflow 是预先定义好的固定路径（DAG），LLM 只负责填充某些节点里的内容；Agent 是路径本身也由 LLM 决定，包括要不要调用工具、调用哪个、调用几次。工程上优先选 Workflow，因为更可控、可测试、成本可预测；只有任务的不确定性/开放性高到用固定流程无法覆盖时，才升级到 Agent。
 
-## 详细解析
+## 原理图解
 
 Anthropic 在 *Building Effective Agents* 里给出了一个被广泛引用的区分：
 

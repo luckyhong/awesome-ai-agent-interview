@@ -18,7 +18,7 @@ asked_in_interviews: 0
 
 > Reflexion 让 Agent 在一次尝试失败后，先生成一段"复盘"（哪里错了、为什么错、下次该怎么改），把这段复盘作为额外上下文加入下一次尝试，而不是直接重跑一遍一模一样的流程。它是用语言模型自己的语言能力做"事后诸葛亮"式的经验积累，替代了传统强化学习里需要梯度更新的做法。
 
-## 详细解析
+## 原理图解
 
 Reflexion 出自论文 *Reflexion: Language Agents with Verbal Reinforcement Learning*（2023），做法是给 Agent 加一个"反思"角色，形成三元组循环：
 

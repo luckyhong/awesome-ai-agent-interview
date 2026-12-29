@@ -18,7 +18,7 @@ asked_in_interviews: 0
 
 > 先更新两个 2026 年的事实。**LangChain** 在 2025 年 10 月发了 1.0，定位收窄成 agent 框架：核心是 `create_agent`（跑在 LangGraph 上），旧的链和 retriever 挪去了 `langchain-classic`，它已经不是当年那个什么都装的大杂烩了。**LlamaIndex** 的公司重心也移了：商业上主推 LlamaParse 文档解析，开源框架还在，但编排层变成了事件驱动的 Workflows，RAG 只是其中一种用法。所以这道题的答法要改：做文档密集型应用（解析、抽取、检索一条龙），LlamaIndex 还是顺手；做综合型 Agent 应用，LangChain/LangGraph 这套更完整。混用依然常见——LlamaIndex 管检索，LangGraph 管编排。
 
-## 详细解析
+## 原理图解
 
 **LangChain 的定位（1.0 后）**：2025 年 10 月 1.0 发布后，它收窄成一个 agent 框架。核心 API `create_agent` 跑在 LangGraph 运行时上，middleware 管护栏、摘要、人工审批；旧的链、retrievers 等挪到 `langchain-classic` 包继续维护。生态和集成数量还是它的长处，需要接某个数据源或工具，大概率有现成组件。但要注意：老教程里那种"LangChain 做 RAG"的写法，很多已经是 classic 包里的东西了，面试时提 RAG，最好说清你用的是哪一层。
 
