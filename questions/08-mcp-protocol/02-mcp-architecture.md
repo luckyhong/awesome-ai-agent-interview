@@ -5,14 +5,14 @@ chapter: MCP 协议与生态
 tracks: [agent, 应用]
 difficulty: 3
 evidence_level: official
-verified_at: 2026-12-18
+verified_at: 2026-12-29
 half_life_days: 180
 asked_in_interviews: 0
 ---
 
 # Q2. MCP 的架构组成是怎样的？Host、Client、Server 各自的角色是什么？
 
-`分轨卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-18 核验
+`分轨卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-29 核验
 
 ## 30 秒速答
 
@@ -22,7 +22,7 @@ asked_in_interviews: 0
 
 **Host**：终端用户实际使用的应用程序，比如 Claude Code、某个支持 MCP 的 IDE 插件、聊天客户端。Host 负责整体的用户交互、权限管理（决定允许连接哪些 Server、某个操作是否需要用户确认）、以及把多个 Server 提供的能力汇总后交给底层的 LLM 使用。
 
-**Client**：存在于 Host 内部，每个 Client 实例负责和**一个** Server 维持一对一的连接（协议层面的会话管理、消息收发）。一个 Host 如果要同时使用多个 Server 的能力（比如同时连接一个 GitHub MCP Server 和一个本地文件系统 MCP Server），会维护多个 Client 实例，分别对应每个连接。
+**Client**：存在于 Host 内部，每个 Client 实例负责和**一个** Server 维持一对一的连接，负责消息收发。现行规范已经没有协议会话，连接不等于旧版那种 initialize 会话。一个 Host 如果要同时使用多个 Server 的能力（比如同时连接一个 GitHub MCP Server 和一个本地文件系统 MCP Server），会维护多个 Client 实例，分别对应每个连接。
 
 **Server**：实际提供具体能力的一方，独立于 Host 运行（可以是本地进程，也可以是远程服务）。Server 对外暴露三类核心能力：
 
@@ -30,7 +30,7 @@ asked_in_interviews: 0
 - **Resources**：可供读取的结构化上下文数据，比如"某个文件的内容""某张数据库表的记录"，性质上更接近"喂给模型的背景信息"而非"要执行的动作"
 - **Prompts**：预定义的、参数化的 Prompt 模板，方便用户/应用复用某个 Server 提供的标准化交互模式
 
-**连接与能力发现的流程**：Host 指定要连接哪些 Server，为每个 Server 创建一个 Client。现行规范（2026-07-28）已经取消了 initialize 握手和协议会话：每个请求自带协议版本与客户端能力，能力发现走 `server/discover`，Server 返回自己支持的版本、能力和身份。老教程里那套握手流程是 2025 版的，面试时提版本能显出你跟得上。需要某个能力时，Host 通过对应 Client 发调用，Server 执行后返回结果。
+**连接与能力发现的流程**：Host 指定要连接哪些 Server，为每个 Server 创建一个 Client。现行规范（2026-07-28）已经取消了 initialize 握手和协议会话：每个请求自带协议版本与客户端能力。Server 必须实现 `server/discover`，用来返回自己支持的版本、能力和身份。客户端可以先调它，也可以直接发别的请求。老教程里那套握手流程是 2025 版的，面试时提版本能显出你跟得上。需要某个能力时，Host 通过对应 Client 发调用，Server 执行后返回结果。
 
 ## 图解
 

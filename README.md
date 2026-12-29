@@ -4,7 +4,7 @@
 
 ### 给要去面 AI Agent 岗的软件工程师。题不多，但每道都能讲清楚。
 
-[English](README.en.md) · [README_EN](README_EN.md) · [学习路线](#学习路线) · [题库导航](#题库导航) · [怎么用](#怎么用) · [面经回流](interviews/README.md) · [贡献](CONTRIBUTING.md) · [更新日志](CHANGELOG.md)
+[English](README.en.md) · [学习路线](#学习路线) · [题库导航](#题库导航) · [怎么用](#怎么用) · [面经回流](interviews/README.md) · [贡献](CONTRIBUTING.md) · [更新日志](CHANGELOG.md)
 
 <!-- STATS_START -->
 ![Questions](https://img.shields.io/badge/题目总数-123-blueviolet)
@@ -53,7 +53,7 @@
 | 能跑的代码 | [labs/](labs/) |
 | 交一份真实面经 | [interviews/](interviews/) |
 | 英文入口和学习路线 | [README.en.md](README.en.md) |
-| 这轮改之前的问题清单 | [docs/ANALYSIS.md](docs/ANALYSIS.md) |
+| 第一轮通读时记下的问题 | [docs/ANALYSIS.md](docs/ANALYSIS.md) |
 
 和常见「一万道题」的差别很具体：题量封顶大约 150；答案尽量能追到官方文档或论文；一部分题带着能跑的 Lab；每题有核验日期，过期会被脚本标出来。
 
@@ -67,9 +67,10 @@
 
 1. [什么是 AI Agent](questions/03-agent-fundamentals/07-what-is-an-agent.md)
 2. [自注意力在做什么](questions/01-llm-fundamentals/01-self-attention-mechanism.md)
-3. [Token 和上下文窗口](questions/01-llm-fundamentals/04-tokenization-bpe.md)
-4. [幻觉为什么会出现](questions/01-llm-fundamentals/06-hallucination.md)
-5. [Temperature、Top-p 怎么影响输出](questions/01-llm-fundamentals/02-sampling-parameters.md)
+3. [Token 怎么切](questions/01-llm-fundamentals/04-tokenization-bpe.md)
+4. [上下文窗口为什么不能无限大](questions/01-llm-fundamentals/03-context-window-and-long-text.md)
+5. [幻觉为什么会出现](questions/01-llm-fundamentals/06-hallucination.md)
+6. [Temperature、Top-p 怎么影响输出](questions/01-llm-fundamentals/02-sampling-parameters.md)
 
 这一段的目标：别人说「上下文」「幻觉」「采样」，你知道他在指什么。
 
@@ -82,7 +83,8 @@
 3. [Function Calling](questions/05-tool-use-function-calling/01-function-calling-mechanism.md)
 4. [RAG 整条链路](questions/07-rag/01-rag-pipeline-overview.md)
 5. [记忆怎么分层](questions/04-agent-memory/01-memory-hierarchy.md)
-6. [MCP 的 Host、Client、Server](questions/08-mcp-protocol/02-mcp-architecture.md)
+6. [MCP 是什么](questions/08-mcp-protocol/01-what-is-mcp.md)
+7. [MCP 的 Host、Client、Server](questions/08-mcp-protocol/02-mcp-architecture.md)
 
 这一段的目标：能在白板上把循环、检索、工具调用画出来。
 
@@ -120,7 +122,8 @@ Lab 在 [labs/](labs/)。看懂和跑通之间，隔着一场面试。
 1. [项目深挖](questions/19-verification/01-project-deep-dive.md)
 2. [指标怎么验真](questions/19-verification/03-metrics-verification.md)
 3. [模拟面试怎么练](questions/19-verification/04-mock-interview-protocol.md)
-4. [系统设计被挑战时怎么守](questions/19-verification/06-system-design-defense.md)
+4. [现场能用 AI 写代码时怎么查错](questions/19-verification/05-live-coding-with-ai.md)
+5. [系统设计被挑战时怎么守](questions/19-verification/06-system-design-defense.md)
 
 练法很土：找人按追问链问你，录音，听自己卡在哪。卡在 L3 的，回去补项目数字，别再背定义。
 
@@ -183,35 +186,16 @@ Lab 不是每题都有。有 Lab 的题，先猜一个结果再跑。
 
 ## 手绘图解
 
-下面这些题配了白板图。PNG 可以直接看，`.excalidraw` 可以再改。
+难题配了白板图。PNG 可以直接看，`.excalidraw` 可以再改。完整 25 张的目录在 [assets/diagrams/README.md](assets/diagrams/README.md)。
 
-- [ReAct 和 Plan-and-Execute](assets/diagrams/agt-001-react-vs-plan.png)
+学习路线第 2 段先看这几张：
+
 - [Agent Loop](assets/diagrams/agt-002-agent-loop.png)
+- [ReAct 和 Plan-and-Execute](assets/diagrams/agt-001-react-vs-plan.png)
 - [Function Calling](assets/diagrams/tol-001-function-calling.png)
 - [RAG 链路](assets/diagrams/rag-001-pipeline.png)
-- [MCP 架构](assets/diagrams/mcp-002-architecture.png)
 - [记忆分层](assets/diagrams/mem-001-hierarchy.png)
-- [多 Agent Supervisor](assets/diagrams/mas-001-supervisor.png)
-- [Workflow 和 Agent 的边界](assets/diagrams/agt-004-workflow-boundary.png)
-- [上下文压缩顺序](assets/diagrams/ctx-002-compression.png)
-- [Prompt Caching 命中条件](assets/diagrams/ctx-006-cache-hit.png)
-- [评测三层指标](assets/diagrams/evl-001-three-layers.png)
-- [Prompt Injection 路径](assets/diagrams/sec-001-injection-path.png)
-- [Guardrails 三层](assets/diagrams/sec-006-guardrails.png)
-- [Coding Agent 沙箱](assets/diagrams/sys-002-coding-sandbox.png)
-- [RAG 排查二分](assets/diagrams/rag-006-bisect.png)
-- [记忆写入与冲突](assets/diagrams/mem-005-write-conflict.png)
-- [混合检索](assets/diagrams/rag-003-hybrid.png)
-- [Computer Use 循环](assets/diagrams/sys-006-computer-use.png)
-- [RAG 评估拆分](assets/diagrams/evl-005-rag-metrics.png)
-- [Skills 三层加载](assets/diagrams/frm-006-skills.png)
-- [多 Agent 失败怎么传递](assets/diagrams/mas-003-failure-spread.png)
-- [向量库选型](assets/diagrams/vdb-001-selection.png)
-- [MCP 和 Function Calling](assets/diagrams/mcp-003-vs-function-calling.png)
-- [Agentic RAG](assets/diagrams/rag-005-agentic.png)
-- [KV Cache](assets/diagrams/llm-008-kv-cache.png)
-
-说明见 [assets/diagrams/README.md](assets/diagrams/README.md)。
+- [MCP 架构](assets/diagrams/mcp-002-architecture.png)
 
 ## 面经怎么回流
 
@@ -242,17 +226,13 @@ awesome-ai-agent-interview/
 
 ## 路线图
 
-- [x] 五卷结构和核心题
-- [x] 追问链、证据分级、保质期扫描
-- [x] 可运行 Lab 补到 30 个
-- [x] 核心难题的手绘图补到 25 张
-- [x] 补上 Caching、Skills、Guardrails、Computer Use
-- [x] 把「什么时候不该用 Agent」并进 Workflow 边界那一题
-- [x] RAG 排查和 RAG 评估保持分开：一个管查法，一个管量法
-- [x] 面经回流机制：Issue 模板、目录、映射规则。尚无收录的真实面经
-- [x] 英文 README、学习路线，以及 6 道旗舰题英译
+已经做完的：123 题、30 个 Lab、25 张手绘图、面经回流入口、英文 README 和 6 道旗舰题。明细在 [CHANGELOG.md](CHANGELOG.md)。
+
+还没做完的：
+
 - [ ] 其余题目英译，进度见 [docs/TRANSLATION.md](docs/TRANSLATION.md)
 - [ ] 继续给 A2A 与 MCP 的分工、微调还是 RAG 配图
+- [ ] 学习路线上还没 Lab 的题，能做成实验的再补
 
 ## 参与贡献
 

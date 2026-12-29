@@ -45,8 +45,8 @@
 <line x1="0" y1="960" x2="1680" y2="960" stroke="#EFE8DA" stroke-width="0.7"/>
 <line x1="0" y1="1020" x2="1680" y2="1020" stroke="#EFE8DA" stroke-width="0.7"/>
 <text x="72" y="64" font-family="'Noto Sans CJK SC',sans-serif" font-size="15" font-weight="700" fill="#C2410C" text-anchor="start" letter-spacing="3">AWESOME AI AGENT INTERVIEW</text>
-<text x="72" y="116" font-family="'Noto Serif CJK SC',serif" font-size="44" font-weight="800" fill="#1C2434" text-anchor="start">不是题库，是训练系统</text>
-<text x="72" y="152" font-family="'Noto Sans CJK SC',sans-serif" font-size="20" font-weight="400" fill="#6B7280" text-anchor="start">为软件工程师转型 AI / Agent 而生的可验证面试训练系统</text>
+<text x="72" y="116" font-family="'Noto Serif CJK SC',serif" font-size="44" font-weight="800" fill="#1C2434" text-anchor="start">题不多，但每道都能讲清楚</text>
+<text x="72" y="152" font-family="'Noto Sans CJK SC',sans-serif" font-size="20" font-weight="400" fill="#6B7280" text-anchor="start">给要去面 AI Agent 岗的软件工程师</text>
 <text x="1608" y="64" font-family="'Noto Sans CJK SC',sans-serif" font-size="15" font-weight="600" fill="#6B7280" text-anchor="end" letter-spacing="2">123 题 · 20 分类 · 30 Lab</text>
 <text x="1608" y="116" font-family="'Noto Sans CJK SC',sans-serif" font-size="30" font-weight="800" fill="#1C2434" text-anchor="end">123 题核心路径</text>
 <text x="1608" y="148" font-family="'Noto Sans CJK SC',sans-serif" font-size="16" font-weight="400" fill="#6B7280" text-anchor="end">封顶 150：不在多，在吃透</text>
@@ -182,7 +182,7 @@
 <rect x="1243" y="830" width="188" height="38" rx="19" fill="#1C2434"/>
 <text x="1337.0" y="856" font-family="'Noto Sans CJK SC',sans-serif" font-size="17" font-weight="600" fill="#FFFFFF" text-anchor="middle">修订 / 标过期</text>
 <line x1="72" y1="912" x2="1608" y2="912" stroke="#1C2434" stroke-width="2"/>
-<text x="72" y="964" font-family="'Noto Serif CJK SC',serif" font-size="28" font-weight="800" fill="#C2410C" text-anchor="start">每道题都能跑 · 能追问 · 能溯源 · 不过期</text>
+<text x="72" y="964" font-family="'Noto Serif CJK SC',serif" font-size="28" font-weight="800" fill="#C2410C" text-anchor="start">能讲清 · 能追问 · 能溯源 · 不过期</text>
 <text x="1608" y="964" font-family="'Noto Sans CJK SC',sans-serif" font-size="17" font-weight="400" fill="#6B7280" text-anchor="end">不堆题量 · 不承诺包过 · 吃透核心题，够打一场硬仗</text>
 <text x="72" y="1004" font-family="'Noto Sans CJK SC',sans-serif" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start" letter-spacing="1">github.com/luckyhong/awesome-ai-agent-interview</text>
 <text x="1608" y="1004" font-family="'Noto Sans CJK SC',sans-serif" font-size="15" font-weight="400" fill="#6B7280" text-anchor="end">MIT · 持续更新</text>
