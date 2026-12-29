@@ -7,6 +7,7 @@ difficulty: 3
 evidence_level: official
 verified_at: 2026-12-18
 half_life_days: 180
+lab: labs/rag-006/lab.py
 asked_in_interviews: 0
 ---
 
@@ -67,6 +68,10 @@ flowchart TB
     G1 --> G2[材料是否过多导致关键信息被淹没]
     G2 --> G3[是否存在忠实性幻觉]
 ```
+
+## 可运行 Lab
+
+`labs/rag-006/lab.py` 零依赖，本地直接跑。旁边的 `test_lab.py` 是自检。不连付费 API。
 
 ## 追问链
 

@@ -7,6 +7,7 @@ difficulty: 3
 evidence_level: official
 verified_at: 2026-12-18
 half_life_days: 180
+lab: labs/evl-005/lab.py
 asked_in_interviews: 0
 ---
 
@@ -49,6 +50,10 @@ asked_in_interviews: 0
 3. **线上流量沉淀**：真实问题加人工标注的正确答案，最贴近真实分布。差评和人工介入过的案例优先标。
 
 最后一条纪律：生成侧指标靠裁判打分，裁判的偏差它全继承（见 [02-llm-as-judge-pitfalls.md](02-llm-as-judge-pitfalls.md)）。定期拿人工标注校准，别把自动化分数当真值供着。
+
+## 可运行 Lab
+
+`labs/evl-005/lab.py` 零依赖，本地直接跑。旁边的 `test_lab.py` 是自检。不连付费 API。
 
 ## 追问链
 

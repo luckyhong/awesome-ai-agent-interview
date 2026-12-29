@@ -7,6 +7,7 @@ difficulty: 3
 evidence_level: official
 verified_at: 2026-12-18
 half_life_days: 180
+lab: labs/cod-002/lab.py
 asked_in_interviews: 0
 ---
 
@@ -114,6 +115,10 @@ def execute_tool_call(args, schema, tool_fn):
 4. **未知字段听 schema 的，不听我的**：JSON Schema 默认允许额外字段，写了 `additionalProperties: false` 才禁止。工具定义里我建议都写上 `false`（strict 模式也要求这么写），但校验器本身不能自作主张加规则——schema 没禁的，我不拦。
 
 校验和执行我分开写：`validate_tool_call` 是纯函数，不碰外部状态，单测好写，批量回放历史调用记录也能复用。
+
+## 可运行 Lab
+
+`labs/cod-002/lab.py` 零依赖，本地直接跑。旁边的 `test_lab.py` 是自检。不连付费 API。
 
 ## 追问链
 

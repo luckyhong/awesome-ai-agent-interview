@@ -7,6 +7,7 @@ difficulty: 3
 evidence_level: official
 verified_at: 2026-12-18
 half_life_days: 180
+lab: labs/cod-004/lab.py
 asked_in_interviews: 0
 ---
 
@@ -78,6 +79,10 @@ def trim_history(messages, max_tokens, count_tokens, keep_recent_pairs=1):
 5. **计数函数从外面传**：每个模型的分词器不一样，硬编码计数等于绑死一家。传进来之后测试也好写，塞个 `len` 就能跑逻辑。
 
 还有一个我故意写明的限制：`content` 不是字符串（图片、工具结果这类内容块）我直接抛 `TypeError`。默默 `str()` 一下计数，数字全是错的，还不如当场暴露。
+
+## 可运行 Lab
+
+`labs/cod-004/lab.py` 零依赖，本地直接跑。旁边的 `test_lab.py` 是自检。不连付费 API。
 
 ## 追问链
 

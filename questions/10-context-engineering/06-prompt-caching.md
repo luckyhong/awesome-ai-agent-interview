@@ -7,6 +7,7 @@ difficulty: 3
 evidence_level: official
 verified_at: 2026-12-29
 half_life_days: 180
+lab: labs/ctx-006/lab.py
 asked_in_interviews: 0
 ---
 
@@ -39,6 +40,10 @@ asked_in_interviews: 0
 工程上我先做三件事：把不变的内容挪到最前；把会变的字段挪出前缀；上线后看命中率，不看「我开了缓存」这个开关。
 
 和语义缓存不是一回事。语义缓存是「这两句话意思差不多，复用上次的答案」，错了会答非所问。Prompt Caching 错了通常只是没命中，答案还是重新算的。
+
+## 可运行 Lab
+
+`labs/ctx-006/lab.py` 零依赖，本地直接跑。旁边的 `test_lab.py` 是自检。不连付费 API。
 
 ## 追问链
 

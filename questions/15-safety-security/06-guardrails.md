@@ -7,6 +7,7 @@ difficulty: 3
 evidence_level: official
 verified_at: 2026-12-29
 half_life_days: 180
+lab: labs/sec-006/lab.py
 asked_in_interviews: 0
 ---
 
@@ -35,6 +36,10 @@ OpenAI Agents SDK 把这三层写进了运行时，拿来当面试骨架刚好�
 护栏返回的是「过」或「绊线触发」，不是再让模型商量一次。触发之后走哪条分支，由你的代码决定。
 
 和前面几道安全题的分工：Prompt Injection 讲攻击怎么进来，最小权限讲工具能碰什么，这一题讲检查点放在哪。三道都要能画出来。
+
+## 可运行 Lab
+
+`labs/sec-006/lab.py` 零依赖，本地直接跑。旁边的 `test_lab.py` 是自检。不连付费 API。
 
 ## 追问链
 
