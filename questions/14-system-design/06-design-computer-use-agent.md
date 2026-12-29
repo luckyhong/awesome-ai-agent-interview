@@ -21,6 +21,12 @@ asked_in_interviews: 0
 
 ## 原理图解
 
+先看循环：看屏幕，决定动作，在沙箱里做，再看一眼。付款和对外发送先停。
+
+![Computer Use 的看做循环](../../assets/diagrams/sys-006-computer-use.png)
+
+源文件：[sys-006-computer-use.excalidraw](../../assets/diagrams/sys-006-computer-use.excalidraw)。
+
 循环其实不新，还是看、做、再看：
 
 1. 环境给出当前屏幕或页面。

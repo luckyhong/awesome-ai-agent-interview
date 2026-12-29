@@ -1,0 +1,510 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "awesome-ai-agent-interview",
+  "elements": [
+    {
+      "id": "el1",
+      "type": "text",
+      "x": 36,
+      "y": 22,
+      "width": 672,
+      "height": 36,
+      "strokeColor": "#2b2a28",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "Computer Use：看屏幕，动手，再看一眼",
+      "fontSize": 28,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el2",
+      "type": "line",
+      "x": 52,
+      "y": 141,
+      "width": 286,
+      "height": -2.0728512840434234,
+      "strokeColor": "#1d4e89",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          286,
+          -2.0728512840434234
+        ]
+      ]
+    },
+    {
+      "id": "el3",
+      "type": "rectangle",
+      "x": 50,
+      "y": 140,
+      "width": 290,
+      "height": 180,
+      "strokeColor": "#1d4e89",
+      "backgroundColor": "#eef3fb",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "el4",
+      "type": "text",
+      "x": 64,
+      "y": 150,
+      "width": 60,
+      "height": 28,
+      "strokeColor": "#1d4e89",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "1 看",
+      "fontSize": 20,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el5",
+      "type": "line",
+      "x": 392,
+      "y": 141,
+      "width": 286,
+      "height": -2.0650829479285733,
+      "strokeColor": "#1d4e89",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          286,
+          -2.0650829479285733
+        ]
+      ]
+    },
+    {
+      "id": "el6",
+      "type": "rectangle",
+      "x": 390,
+      "y": 140,
+      "width": 290,
+      "height": 180,
+      "strokeColor": "#1d4e89",
+      "backgroundColor": "#eef3fb",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "el7",
+      "type": "text",
+      "x": 404,
+      "y": 150,
+      "width": 80,
+      "height": 28,
+      "strokeColor": "#1d4e89",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "2 决定",
+      "fontSize": 20,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el8",
+      "type": "line",
+      "x": 732,
+      "y": 141,
+      "width": 286,
+      "height": -0.7866323309436609,
+      "strokeColor": "#1d4e89",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          286,
+          -0.7866323309436609
+        ]
+      ]
+    },
+    {
+      "id": "el9",
+      "type": "rectangle",
+      "x": 730,
+      "y": 140,
+      "width": 290,
+      "height": 180,
+      "strokeColor": "#1d4e89",
+      "backgroundColor": "#eef3fb",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "el10",
+      "type": "text",
+      "x": 744,
+      "y": 150,
+      "width": 140,
+      "height": 28,
+      "strokeColor": "#1d4e89",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "3 在沙箱里做",
+      "fontSize": 20,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el11",
+      "type": "line",
+      "x": 1072,
+      "y": 141,
+      "width": 286,
+      "height": 0.15862836660144808,
+      "strokeColor": "#1d4e89",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          286,
+          0.15862836660144808
+        ]
+      ]
+    },
+    {
+      "id": "el12",
+      "type": "rectangle",
+      "x": 1070,
+      "y": 140,
+      "width": 290,
+      "height": 180,
+      "strokeColor": "#1d4e89",
+      "backgroundColor": "#eef3fb",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "el13",
+      "type": "text",
+      "x": 1084,
+      "y": 150,
+      "width": 80,
+      "height": 28,
+      "strokeColor": "#1d4e89",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "4 再看",
+      "fontSize": 20,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el14",
+      "type": "line",
+      "x": 340,
+      "y": 230,
+      "width": 50,
+      "height": 0,
+      "strokeColor": "#1d4e89",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          50,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "el15",
+      "type": "arrow",
+      "x": 340,
+      "y": 230,
+      "width": 50,
+      "height": 0,
+      "strokeColor": "#1d4e89",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          50,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "el16",
+      "type": "line",
+      "x": 680,
+      "y": 230,
+      "width": 50,
+      "height": 0,
+      "strokeColor": "#1d4e89",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          50,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "el17",
+      "type": "arrow",
+      "x": 680,
+      "y": 230,
+      "width": 50,
+      "height": 0,
+      "strokeColor": "#1d4e89",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          50,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "el18",
+      "type": "line",
+      "x": 1020,
+      "y": 230,
+      "width": 50,
+      "height": 0,
+      "strokeColor": "#1d4e89",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          50,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "el19",
+      "type": "arrow",
+      "x": 1020,
+      "y": 230,
+      "width": 50,
+      "height": 0,
+      "strokeColor": "#1d4e89",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          50,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "el20",
+      "type": "line",
+      "x": 52,
+      "y": 381,
+      "width": 1296,
+      "height": -0.21261261576262314,
+      "strokeColor": "#b45309",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1296,
+          -0.21261261576262314
+        ]
+      ]
+    },
+    {
+      "id": "el21",
+      "type": "rectangle",
+      "x": 50,
+      "y": 380,
+      "width": 1300,
+      "height": 180,
+      "strokeColor": "#b45309",
+      "backgroundColor": "#fff4e8",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "el22",
+      "type": "text",
+      "x": 64,
+      "y": 390,
+      "width": 132,
+      "height": 30,
+      "strokeColor": "#b45309",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "碰到这些先停",
+      "fontSize": 22,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el23",
+      "type": "line",
+      "x": 52,
+      "y": 601,
+      "width": 1296,
+      "height": -1.8077426730779962,
+      "strokeColor": "#2b2a28",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1296,
+          -1.8077426730779962
+        ]
+      ]
+    },
+    {
+      "id": "el24",
+      "type": "rectangle",
+      "x": 50,
+      "y": 600,
+      "width": 1300,
+      "height": 200,
+      "strokeColor": "#2b2a28",
+      "backgroundColor": "#fffaf1",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "el25",
+      "type": "text",
+      "x": 64,
+      "y": 610,
+      "width": 88,
+      "height": 30,
+      "strokeColor": "#2b2a28",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "先选工具",
+      "fontSize": 22,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    }
+  ],
+  "appState": {
+    "viewBackgroundColor": "#f6f0e4",
+    "gridSize": null
+  },
+  "files": {}
+}

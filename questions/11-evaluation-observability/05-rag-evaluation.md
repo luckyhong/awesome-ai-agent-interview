@@ -21,6 +21,12 @@ asked_in_interviews: 0
 
 ## 原理图解
 
+这题讲尺子。错题怎么查，见 [RAG 排查](../07-rag/06-rag-troubleshooting.md)。两题不合并：一个管怎么量，一个管怎么定位。
+
+![RAG 评估要拆开检索和生成](../../assets/diagrams/evl-005-rag-metrics.png)
+
+源文件：[evl-005-rag-metrics.excalidraw](../../assets/diagrams/evl-005-rag-metrics.excalidraw)。
+
 为什么必须拆开？最终回答错了，两种病因长得一模一样：检索没找到正确材料，或者材料就在上下文里、模型没用好。前者要改解析、切块、Embedding、排序；后者要改提示词或换模型。只看端到端分数，你连往哪使劲都不知道（排查顺序见 [07-rag/06](../07-rag/06-rag-troubleshooting.md)）。
 
 **检索侧指标**（前提：有标注，知道每个问题对应的正确文档是哪些）：

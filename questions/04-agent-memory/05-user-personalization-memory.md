@@ -21,6 +21,12 @@ asked_in_interviews: 0
 
 ## 原理图解
 
+先顺着四步走：提取、存储、检索、更新。用户改口时，新偏好要盖掉旧的。
+
+![个性化记忆的写入和冲突覆盖](../../assets/diagrams/mem-005-write-conflict.png)
+
+源文件：[mem-005-write-conflict.excalidraw](../../assets/diagrams/mem-005-write-conflict.excalidraw)。
+
 **第一步：提取（决定"什么值得记"）**
 
 不是对话里的所有内容都值得沉淀成长期记忆。需要明确的筛选标准，常见的高价值记忆类型：

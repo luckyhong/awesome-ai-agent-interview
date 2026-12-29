@@ -31,5 +31,10 @@ python3 scripts/render_diagrams.py
 | SEC-001 Prompt Injection 路径 | `sec-001-injection-path.png` |
 | SEC-006 Guardrails 三层 | `sec-006-guardrails.png` |
 | SYS-002 Coding Agent 沙箱 | `sys-002-coding-sandbox.png` |
+| MEM-005 记忆写入与冲突 | `mem-005-write-conflict.png` |
+| RAG-003 混合检索 | `rag-003-hybrid.png` |
+| SYS-006 Computer Use 循环 | `sys-006-computer-use.png` |
+| EVL-005 RAG 评估拆分 | `evl-005-rag-metrics.png` |
+| FRM-006 Skills 三层加载 | `frm-006-skills.png` |
 
-还值得继续画的：记忆写入与冲突覆盖、混合检索两路合并、Computer Use 的看-做循环。
+还值得继续画的：多 Agent 失败怎么传、向量库选型。

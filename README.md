@@ -11,7 +11,7 @@
 ![Categories](https://img.shields.io/badge/分类-20-blue)
 ![Last Update](https://img.shields.io/badge/最近更新-2026-12-29-green)
 <!-- STATS_END -->
-![Labs](https://img.shields.io/badge/可运行_Lab-22-teal)
+![Labs](https://img.shields.io/badge/可运行_Lab-30-teal)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey)
 ![Stars](https://img.shields.io/github/stars/luckyhong/awesome-ai-agent-interview?style=flat&color=yellow)
 
@@ -197,6 +197,11 @@ Lab 不是每题都有。有 Lab 的题，先猜一个结果再跑。
 - [Guardrails 三层](assets/diagrams/sec-006-guardrails.png)
 - [Coding Agent 沙箱](assets/diagrams/sys-002-coding-sandbox.png)
 - [RAG 排查二分](assets/diagrams/rag-006-bisect.png)
+- [记忆写入与冲突](assets/diagrams/mem-005-write-conflict.png)
+- [混合检索](assets/diagrams/rag-003-hybrid.png)
+- [Computer Use 循环](assets/diagrams/sys-006-computer-use.png)
+- [RAG 评估拆分](assets/diagrams/evl-005-rag-metrics.png)
+- [Skills 三层加载](assets/diagrams/frm-006-skills.png)
 
 说明见 [assets/diagrams/README.md](assets/diagrams/README.md)。
 
@@ -223,14 +228,14 @@ awesome-ai-agent-interview/
 
 - [x] 五卷结构和核心题
 - [x] 追问链、证据分级、保质期扫描
-- [x] 可运行 Lab 补到 22 个
-- [x] 核心难题的手绘图补到 15 张
+- [x] 可运行 Lab 补到 30 个
+- [x] 核心难题的手绘图补到 20 张
 - [x] 补上 Caching、Skills、Guardrails、Computer Use
 - [x] 把「什么时候不该用 Agent」并进 Workflow 边界那一题
-- [ ] Lab 继续往 30 个补
-- [ ] 继续配图：记忆写入冲突、混合检索、Computer Use 循环
+- [x] RAG 排查和 RAG 评估保持分开：一个管查法，一个管量法
 - [ ] 面经回流：把真实被问到的题记回题库
 - [ ] 题目英译
+- [ ] 继续给多 Agent 失败传播、向量库选型配图
 
 ## 参与贡献
 
