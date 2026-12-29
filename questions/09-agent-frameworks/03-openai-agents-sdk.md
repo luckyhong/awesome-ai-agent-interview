@@ -5,14 +5,14 @@ chapter: 主流 Agent 框架
 tracks: [agent, 应用]
 difficulty: 2
 evidence_level: official
-verified_at: 2026-12-18
+verified_at: 2026-12-29
 half_life_days: 90
 asked_in_interviews: 0
 ---
 
 # Q3. OpenAI Agents SDK 有什么特点，和其他框架比核心差异在哪？
 
-`难度` ⭐⭐ · `标签` #框架 #OpenAI · `更新` 2026-12-18 · `来源` 国外（OpenAI）
+`难度` ⭐⭐ · `标签` #框架 #OpenAI · `更新` 2026-12-29 · `来源` 国外（OpenAI）
 
 ## 30 秒速答
 
@@ -29,7 +29,7 @@ asked_in_interviews: 0
 - **Sandbox Agent / Realtime**：前者在隔离工作区（本地、Docker 或托管环境）里跑文件和命令类的长任务，后者是低延迟语音。核心原语没变，周围的生产件在补齐
 - **Tracing**：默认开启，模型调用、工具调用、handoff、guardrail 都记到 OpenAI 的 Traces 面板。注意数据会出到 OpenAI，敏感场景记得关掉敏感数据记录
 
-**一个容易被忽略的现状**：这 SDK 到 2026 年底还是 0.x 版本（Python 版 0.26/0.27 一带），小版本就可能有破坏性变更，生产里必须锁版本。TypeScript 版 `@openai/agents` 独立发版。默认走 Responses API，接其他厂商模型要靠 LiteLLM 之类的适配层，官方标注是尽力而为的 beta——说"不锁定厂商"之前先想清楚这一层。
+**一个容易被忽略的现状**：这 SDK 到 2026 年底还是 0.x 版本。2026-12-29 看 PyPI，Python 包 `openai-agents` 最新是 0.30.0（12 月 24 日发布）。小版本就可能有破坏性变更，生产里必须锁版本。TypeScript 版 `@openai/agents` 独立发版。默认走 Responses API，接其他厂商模型要靠 LiteLLM 之类的适配层，官方标注是尽力而为的 beta——说"不锁定厂商"之前先想清楚这一层。
 
 **设计哲学上的差异**：相比 LangGraph 提供通用的图编排能力（节点可以是任意逻辑，图结构可以表达几乎任何控制流），OpenAI Agents SDK 的抽象更收敛、更贴合"多个专职 Agent 互相协作处理对话式任务"这个具体场景，好处是新手上手更快、心智负担更小（不需要理解图、边、状态合并这些相对底层的概念），代价是遇到标准抽象覆盖不了的定制需求时，扩展空间不如通用图框架大。
 

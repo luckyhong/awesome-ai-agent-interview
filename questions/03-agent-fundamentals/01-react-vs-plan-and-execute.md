@@ -5,14 +5,14 @@ chapter: Agent 核心架构
 tracks: [agent, 应用]
 difficulty: 3
 evidence_level: official
-verified_at: 2026-12-18
+verified_at: 2026-12-29
 half_life_days: 365
 asked_in_interviews: 0
 ---
 
 # Q1. ReAct 和 Plan-and-Execute 两种 Agent 范式有什么区别？
 
-`地基卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-18 核验
+`地基卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-29 核验
 
 ## 30 秒速答
 
@@ -28,7 +28,7 @@ Thought → Action → Observation → Thought → Action → Observation → ..
 
 每一次 Action 执行完，模型都会看到真实的 Observation（工具返回结果），再重新推理下一步该做什么。好处是**能根据实际执行结果动态调整**，比如搜索工具第一次没搜到有用信息，模型可以换个关键词重试。代价是**每一步都要一次 LLM 调用**，步数多的任务延迟和成本都会明显上升，而且容易在信息不足时"想当然"地瞎猜下一步。
 
-**Plan-and-Execute**（也叫 Plan-and-Solve），核心流程是：
+**Plan-and-Execute**，核心流程是：
 
 ```
 先生成完整计划 [step1, step2, step3, ...] → 依次执行 → 汇总结果
@@ -75,8 +75,9 @@ flowchart TB
 ## 证据与来源
 
 - [ReAct 论文（Yao et al., 2022）](https://arxiv.org/abs/2210.03629) — 官方一手：ReAct 循环的原始出处
-- [Plan-and-Solve 论文（Wang et al., ACL 2023）](https://arxiv.org/abs/2305.04091) — 官方一手：「先拆计划再逐步执行」思路的论文源头；工程里的 Plan-and-Execute 是它的工具化变体
-- 证据等级说明：两种范式的定义有论文支撑；「顶层规划、子任务内 ReAct」的混用建议是我的工程判断
+- [LangChain — Plan-and-Execute Agents（2023-05）](https://www.langchain.com/blog/plan-and-execute-agents) — 工程范式的出处：先规划再逐步执行，并写明受 Plan-and-Solve 与 BabyAGI 启发
+- [Plan-and-Solve 论文（Wang et al., ACL 2023）](https://arxiv.org/abs/2305.04091) — 零样本 CoT 提示技巧，不是带工具的 Agent 架构；别把它和 Plan-and-Execute 当成同一个东西
+- 证据等级说明：ReAct 定义有论文支撑；Plan-and-Execute 按工程实践与 LangChain 公开设计来讲；「顶层规划、子任务内 ReAct」的混用建议是我的工程判断
 
 ## 过关标准（掌握门禁）
 

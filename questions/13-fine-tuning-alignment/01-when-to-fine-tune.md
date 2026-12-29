@@ -5,14 +5,14 @@ chapter: 微调与对齐
 tracks: [agent, 应用, 平台]
 difficulty: 3
 evidence_level: official
-verified_at: 2026-12-18
+verified_at: 2026-12-29
 half_life_days: 180
 asked_in_interviews: 0
 ---
 
 # Q1. 什么时候该考虑微调，而不是靠 Prompt Engineering 或 RAG？
 
-`分轨卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用/平台 · `证据` 官方一手 · `保质期` 2026-12-18 核验
+`分轨卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用/平台 · `证据` 官方一手 · `保质期` 2026-12-29 核验
 
 ## 30 秒速答
 
@@ -39,7 +39,7 @@ asked_in_interviews: 0
 
 前提条件一个都不能少：有评测集能证明微调后比微调前好（还要测通用能力有没有退化，见 [05-catastrophic-forgetting.md](05-catastrophic-forgetting.md)）；有维护预算，基座升级、业务口径变化都要重训。
 
-一个 2026 年 12 月的现状提醒：OpenAI 官方文档已标注其微调平台在关停（winding down），不再对新用户开放，存量客户的训练任务和微调模型的存续都绑在基座模型的生命周期上。所以今天选型不能只问「微调效果好不好」，还要问「这个微调产物能活多久、基座下线时我迁到哪」。开源权重自己微调（LoRA/QLoRA，见 [03-lora.md](03-lora.md)、[04-full-finetune-vs-lora-vs-qlora.md](04-full-finetune-vs-lora-vs-qlora.md)）没有这个问题，代价是训练和部署的活全归自己。
+一个 2026 年 12 月的现状提醒：OpenAI 自助微调已经关了。官方 deprecations 页写明，2026-12-15 起微调 API 和控制台里的 Fine-tuning 页不可用，`/v1/fine_tuning` 下的接口返回 410，不能再新建任务。已经训好的模型还能拿来推理，直到对应基座下线——比如基于 `gpt-4.1-2025-04-14` 的微调模型，官方写的下线日是 2027-01-14。所以今天选型不能只问「微调效果好不好」，还要问「这个微调产物能活多久、基座下线时我迁到哪」。开源权重自己微调（LoRA/QLoRA，见 [03-lora.md](03-lora.md)、[04-full-finetune-vs-lora-vs-qlora.md](04-full-finetune-vs-lora-vs-qlora.md)）没有这个问题，代价是训练和部署的活全归自己。
 
 ## 追问链
 
@@ -54,7 +54,8 @@ asked_in_interviews: 0
 
 ## 证据与来源
 
-- OpenAI API 官方文档《Model optimization》与《Supervised fine-tuning》（2026-12-18 核验，文字出处）— 先评测建基线、微调的增益场景、50 条起步的口径，以及微调平台关停、不再对新用户开放的现状
+- [OpenAI — Deprecations：self-serve fine-tuning](https://developers.openai.com/api/docs/deprecations) — 2026-12-15 起自助微调 API 与控制台关闭，`/v1/fine_tuning` 返回 410
+- [OpenAI — Supervised fine-tuning](https://developers.openai.com/api/docs/guides/supervised-fine-tuning) — 已有微调模型可继续推理，直到基座下线；页面同时保留了已退役流程的说明
 - 证据等级说明：选型顺序与数据量口径为官方一手；「缺知识/缺行为」的分法是对官方文档思路的转述；成本回本的判断框架为作者推断
 
 ## 过关标准（掌握门禁）

@@ -5,7 +5,7 @@ chapter: LLM 基础必备
 tracks: [agent, 应用]
 difficulty: 3
 evidence_level: official
-verified_at: 2026-12-18
+verified_at: 2026-12-29
 half_life_days: 365
 lab: labs/llm-008/lab.py
 asked_in_interviews: 0
@@ -13,7 +13,7 @@ asked_in_interviews: 0
 
 # Q8. KV Cache 是什么？为什么能加速自回归生成？
 
-`难度` ⭐⭐⭐ · `标签` #KVCache #推理优化 #基础高频 · `更新` 2026-12-18 · `证据` 官方一手
+`难度` ⭐⭐⭐ · `标签` #KVCache #推理优化 #基础高频 · `更新` 2026-12-29 · `证据` 官方一手
 
 ## 30 秒速答
 
@@ -23,7 +23,7 @@ asked_in_interviews: 0
 
 **没有 KV Cache 会怎样**：自回归生成第 n 个 token 时，模型需要用第 n 个位置的 Query 向量，去和序列中第 1 到第 n 个位置的所有 Key 向量做注意力计算，再对所有 Value 向量加权求和。如果不做任何缓存，每生成一个新 token，都要把从第 1 个 token 到当前位置的所有 Key、Value **重新计算一遍**——但实际上，前面 n-1 个 token 的 Key、Value 计算结果和上一步生成时完全一样（这些 token 的内容没有变化），重新计算是完全冗余的。
 
-**KV Cache 的做法**：把每一步计算出的 Key、Value 向量缓存下来，生成下一个 token 时，只需要计算**新增的这一个 token**的 Key、Value，然后直接从缓存里读取之前所有 token 已经算好的 Key、Value 拼接起来，用于计算这一步的注意力，不需要重新计算历史部分。这把每一步生成的计算量从"和当前序列长度成正比"降低到"只处理新增的一个 token"，大幅减少了自回归生成过程中的冗余计算，是几乎所有生产级 LLM 推理服务的标准优化手段。
+**KV Cache 的做法**：把每一步计算出的 Key、Value 向量缓存下来，生成下一个 token 时，只需要计算**新增的这一个 token**的 Key、Value，然后直接从缓存里读取之前所有 token 已经算好的 Key、Value 拼接起来。省掉的是历史 K/V 的重算。这一步的注意力本身还是要拿新 Query 去对全部历史 Key 做，序列越长这一下越贵——别把「不用重算历史 K/V」说成「这一步变成只处理一个 token」。它大幅减少了自回归生成里的冗余计算，是几乎所有生产级 LLM 推理服务的标准优化手段。
 
 **KV Cache 带来的显存代价**：缓存本身需要占用显存，且**占用量随生成序列长度线性增长**——序列越长，需要缓存的历史 Key/Value 越多。对于需要支持长上下文、多并发请求的推理服务，KV Cache 占用的显存甚至可能超过模型参数本身占用的显存，成为限制"能同时处理多少请求""能处理多长上下文"的关键瓶颈。这也是为什么围绕 KV Cache 的显存优化（量化 KV Cache、跨注意力头共享 KV、分页式显存管理如 PagedAttention 等技术）是大模型推理工程里一个专门的重要研究方向。
 

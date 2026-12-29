@@ -5,14 +5,14 @@ chapter: MCP 协议与生态
 tracks: [agent, 应用]
 difficulty: 3
 evidence_level: official
-verified_at: 2026-12-18
+verified_at: 2026-12-29
 half_life_days: 180
 asked_in_interviews: 0
 ---
 
 # Q5. 怎么开发一个 MCP Server？核心步骤是什么？
 
-`分轨卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-18 核验
+`分轨卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-29 核验
 
 ## 30 秒速答
 
@@ -20,7 +20,7 @@ asked_in_interviews: 0
 
 ## 原理图解
 
-**第一步：初始化 Server**。官方提供了多语言 SDK（Python、TypeScript 等），封装了协议层的消息收发、握手、能力协商等细节，开发者不需要手写 JSON-RPC 报文。初始化时声明 Server 的名称、版本，以及它支持哪些能力类别（Tools / Resources / Prompts）。
+**第一步：初始化 Server**。官方提供了多语言 SDK（Python、TypeScript 等），封装了协议层的消息收发。现行规范（2026-07-28）已经取消 initialize 握手和协议会话：每个请求自带协议版本和客户端能力，能力发现走 `server/discover`。老教程里的握手流程是 2025 版的，别照着写。初始化时声明 Server 的名称、版本，以及它支持哪些能力类别（Tools / Resources / Prompts）。
 
 **第二步：定义并注册能力**。这是最需要认真对待的一步：
 

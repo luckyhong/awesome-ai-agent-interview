@@ -5,14 +5,14 @@ chapter: 多智能体协作系统
 tracks: [agent, 应用]
 difficulty: 3
 evidence_level: official
-verified_at: 2026-12-18
+verified_at: 2026-12-29
 half_life_days: 180
 asked_in_interviews: 0
 ---
 
 # Q1. 多智能体协作有哪些常见架构模式？
 
-`分轨卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-18 核验
+`分轨卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-29 核验
 
 ## 30 秒速答
 
@@ -71,7 +71,8 @@ flowchart TB
 ## 证据与来源
 
 - [Anthropic Engineering — Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) — 官方一手：orchestrator-workers 等模式的官方分类；其研究系统的生产实测另见 Anthropic 工程博客《How we built our multi-agent research system》（2025-06）
-- [Cognition — Don't Build Multi-Agents（2025-06）及 2026-04 复盘](https://cognition.ai/blog/dont-build-multi-agents) — 一线复盘：写操作单线程、多 Agent 贡献判断才是跑通的形态
+- [Cognition — Don't Build Multi-Agents（2025-06）](https://cognition.ai/blog/dont-build-multi-agents) — 一线反方：并行写作者会做出互相冲突的隐含决定
+- [Cognition — Multi-Agents: What's Actually Working（2026-04）](https://cognition.com/blog/multi-agents-working) — 复盘：写操作保持单线程、其他 Agent 只贡献判断，这类窄形态才跑通
 - 证据等级说明：模式分类是框架文档与学界共识；哪种真在生产跑，依据上述两家 2025–2026 年的公开复盘
 
 ## 过关标准（掌握门禁）

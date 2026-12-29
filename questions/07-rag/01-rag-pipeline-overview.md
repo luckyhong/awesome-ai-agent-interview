@@ -5,14 +5,14 @@ chapter: 检索增强生成 RAG
 tracks: [agent, 应用]
 difficulty: 2
 evidence_level: official
-verified_at: 2026-12-18
+verified_at: 2026-12-29
 half_life_days: 180
 asked_in_interviews: 0
 ---
 
 # Q1. RAG 的完整链路是怎样的？
 
-`地基卷` · `难度` ⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-18 核验
+`地基卷` · `难度` ⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-29 核验
 
 ## 30 秒速答
 
@@ -65,7 +65,7 @@ flowchart TB
 → 不能完全替代。长上下文解决「一次能塞多少」，RAG 解决「从海量知识里精确捞出相关的那一小块」。窗口再大，把整个知识库塞进去成本高、无关噪声还会稀释注意力。我的做法是两者结合：检索候选适当放宽，交给长上下文模型从更大的片段里提炼。
 
 **L2（工程层）**：怎么评估一个 RAG 系统？
-→ 拆开评，不要混。检索侧看 Recall@K、MRR——相关片段召回没有、排第几；生成侧看忠实度——回答有没有超出材料、引用对不对。混在一起评，出问题分不清是检索的锅还是生成的锅。Anthropic 公开过一组可参照的数：top-20 检索失败率从纯向量 5.7%，加上下文增强降到 2.9%，再加 Rerank 降到 1.9%——每一层都实打实有增益，这也是我排优化优先级时用的参照。
+→ 拆开评，不要混。检索侧看 Recall@K、MRR——相关片段召回没有、排第几；生成侧看忠实度——回答有没有超出材料、引用对不对。混在一起评，出问题分不清是检索的锅还是生成的锅。Anthropic 公开过一组可参照的数（top-20 检索失败率）：纯向量 5.7%；只加 Contextual Embeddings 降到 3.7%；再加 Contextual BM25 到 2.9%；再加 Rerank 到 1.9%。每一层都有增益，这也是我排优化优先级时用的参照。别把「上下文增强」直接说成 2.9%——那一步还没算 BM25。
 
 **L3（验真层）**：你说 RAG 减少了幻觉，减少了多少？怎么测的？
 → 要答得出：测试集多少条、谁标的、基线是裸模型还是上一版、幻觉怎么定义和判定（人工抽查还是自动校验引用）。答不出分母，「减少幻觉」就是一句口号。
@@ -73,5 +73,5 @@ flowchart TB
 ## 证据与来源
 
 - [RAG 原始论文（Lewis et al., 2020）](https://arxiv.org/abs/2005.11401) — 官方一手：RAG 概念的最初提出
-- [Anthropic — Contextual Retrieval](https://www.anthropic.com/engineering/contextual-retrieval) — 官方一手：20 万 token 以内别上 RAG 的经验线、检索失败率 5.7%→2.9%→1.9% 的实测
+- [Anthropic — Contextual Retrieval](https://www.anthropic.com/engineering/contextual-retrieval) — 官方一手：20 万 token 以内别上 RAG 的经验线；失败率 5.7%→3.7%（Contextual Embeddings）→2.9%（再加 Contextual BM25）→1.9%（再加 Rerank）
 - 证据等级说明：链路结构与数字为一手源；「候选放宽交给长上下文」是我自己的工程取舍

@@ -70,6 +70,8 @@ def classify_http_error(status_code, headers=None, error_code=None):
     """把 HTTP 状态码映射成可重试/不可重试，是重试策略的核心判断。"""
     if error_code in QUOTA_CODES:
         return NonRetryableError(f"额度或账单问题（{error_code}），重试无意义")
+    # 409 在 OpenAI SDK 里默认可重试，但官方说明是「资源被别人改过了」：
+    # 先读当前状态，再决定要不要重放，别盲着重试写操作。
     if status_code in (408, 409, 425, 429) or status_code >= 500:
         return RetryableError(f"瞬时错误：{status_code}",
                               retry_after=_parse_retry_after(headers))

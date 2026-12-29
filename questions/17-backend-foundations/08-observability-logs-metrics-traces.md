@@ -73,7 +73,7 @@ Agent 的 span 至少记这些：
 
 ## 证据与来源
 
-- [OpenTelemetry — Signals](https://opentelemetry.io/pl/docs/concepts/signals/) — 官方一手：traces/metrics/logs 三种信号的定义与分工（页面为英文内容）
+- [OpenTelemetry — Signals](https://opentelemetry.io/docs/concepts/signals/) — 官方一手：traces/metrics/logs 三种信号的定义与分工
 - 证据等级说明：三信号定义为官方文档；Agent span 字段清单、采样与告警取舍是我的工程判断
 
 ## 过关标准（掌握门禁）
