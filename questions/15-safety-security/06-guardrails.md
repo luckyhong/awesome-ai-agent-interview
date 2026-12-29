@@ -7,6 +7,7 @@ difficulty: 3
 evidence_level: official
 verified_at: 2026-12-29
 half_life_days: 180
+lab: labs/sec-006/lab.py
 asked_in_interviews: 0
 ---
 
@@ -20,6 +21,12 @@ asked_in_interviews: 0
 
 ## 原理图解
 
+三道门：输入、工具、输出。提示词是软的，这三道要写在代码里。
+
+![Guardrails 的三个检查点](../../assets/diagrams/sec-006-guardrails.png)
+
+源文件：[sec-006-guardrails.excalidraw](../../assets/diagrams/sec-006-guardrails.excalidraw)。
+
 OpenAI Agents SDK 把这三层写进了运行时，拿来当面试骨架刚好：
 
 - **输入护栏**：用户这句话该不该进系统。可以和主流程并行跑，省延迟；但并行意味着主流程可能已经花了 token、甚至已经调了工具。要省钱或避免副作用，就改成先检查再放行。
@@ -29,6 +36,10 @@ OpenAI Agents SDK 把这三层写进了运行时，拿来当面试骨架刚好�
 护栏返回的是「过」或「绊线触发」，不是再让模型商量一次。触发之后走哪条分支，由你的代码决定。
 
 和前面几道安全题的分工：Prompt Injection 讲攻击怎么进来，最小权限讲工具能碰什么，这一题讲检查点放在哪。三道都要能画出来。
+
+## 可运行 Lab
+
+`labs/sec-006/lab.py` 零依赖，本地直接跑。旁边的 `test_lab.py` 是自检。不连付费 API。
 
 ## 追问链
 

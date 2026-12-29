@@ -7,6 +7,7 @@ difficulty: 3
 evidence_level: official
 verified_at: 2026-12-18
 half_life_days: 180
+lab: labs/cod-003/lab.py
 asked_in_interviews: 0
 ---
 
@@ -137,6 +138,10 @@ class SimpleRAG:
 3. **归一化放入库时做**：查询时只剩一次矩阵乘法。点积等价于余弦相似度的前提是两边都归一化了，问题向量那侧我也做了（相似度度量见 [12-vector-db-embedding/04](../12-vector-db-embedding/04-similarity-metrics.md)）。
 4. **阈值兜底**：检索永远能返回 Top-K，哪怕全是垃圾。没有阈值，模型就会拿垃圾材料一本正经地编（排查思路见 [07-rag/06](../07-rag/06-rag-troubleshooting.md)）。阈值 0.3 只是个起点，换 embedding 模型就得重新标定。
 5. **暴力检索是有意的**：几千到几万块，numpy 一次矩阵乘法是毫秒级。引入向量数据库要付的代价是多一个要运维的服务，数据量没到那份上不值得（选型见 [12-vector-db-embedding/01](../12-vector-db-embedding/01-vector-db-selection.md)）。
+
+## 可运行 Lab
+
+`labs/cod-003/lab.py` 零依赖，本地直接跑。旁边的 `test_lab.py` 是自检。不连付费 API。
 
 ## 追问链
 

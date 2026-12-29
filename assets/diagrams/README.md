@@ -12,16 +12,24 @@ pip install pillow
 python3 scripts/render_diagrams.py
 ```
 
-本轮已配图：
+已配图：
 
 | 题 | 图 |
 |---|---|
 | AGT-001 ReAct vs Plan-and-Execute | `agt-001-react-vs-plan.png` |
 | AGT-002 Agent Loop | `agt-002-agent-loop.png` |
+| AGT-004 Workflow 和 Agent 的边界 | `agt-004-workflow-boundary.png` |
 | TOL-001 Function Calling | `tol-001-function-calling.png` |
 | RAG-001 RAG 链路 | `rag-001-pipeline.png` |
+| RAG-006 RAG 排查二分 | `rag-006-bisect.png` |
 | MCP-002 MCP 架构 | `mcp-002-architecture.png` |
 | MEM-001 记忆分层 | `mem-001-hierarchy.png` |
 | MAS-001 多 Agent Supervisor | `mas-001-supervisor.png` |
+| CTX-002 上下文压缩顺序 | `ctx-002-compression.png` |
+| CTX-006 Prompt Caching 命中条件 | `ctx-006-cache-hit.png` |
+| EVL-001 评测三层指标 | `evl-001-three-layers.png` |
+| SEC-001 Prompt Injection 路径 | `sec-001-injection-path.png` |
+| SEC-006 Guardrails 三层 | `sec-006-guardrails.png` |
+| SYS-002 Coding Agent 沙箱 | `sys-002-coding-sandbox.png` |
 
-还没配、下一轮优先画的：上下文压缩、评测三层指标、Prompt Injection 传播路径、Coding Agent 沙箱循环、Prompt Caching 命中条件。
+还值得继续画的：记忆写入与冲突覆盖、混合检索两路合并、Computer Use 的看-做循环。

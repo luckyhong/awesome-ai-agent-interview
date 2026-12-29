@@ -7,6 +7,7 @@ difficulty: 2
 evidence_level: official
 verified_at: 2026-12-18
 half_life_days: 180
+lab: labs/rag-004/lab.py
 asked_in_interviews: 0
 ---
 
@@ -27,6 +28,10 @@ asked_in_interviews: 0
 **两阶段设计的必要性**：如果直接对全量文档库跑 Cross-Encoder，百万级文档下的计算量不可接受；如果只用双塔检索不做 Rerank，Top-K 里混入不够相关的噪声文档的概率明显更高，会拉低最终生成质量。"双塔粗筛 + Cross-Encoder 精排"的两阶段结构，本质是搜索引擎领域"召回-排序"分层思路在 RAG 里的直接复用。
 
 **要不要一定加 Rerank**：不是必需项，是性价比很高的可选增强。对延迟极度敏感、或者初筛的 Top-K 本身已经足够干净（比如知识库本身很小、话题单一）的场景，可以跳过；对知识库大、话题混杂、初筛结果里噪声较多的场景，加 Rerank 通常能明显提升最终回答质量。Anthropic 的实测里，上下文增强+BM25 之上再加 Rerank（候选 150 精排到 20），top-20 检索失败率从 2.9% 进一步降到 1.9%。我的经验排序也一样：RAG 效果差，先加 Rerank，通常比换 Embedding 模型见效快。
+
+## 可运行 Lab
+
+`labs/rag-004/lab.py` 零依赖，本地直接跑。旁边的 `test_lab.py` 是自检。不连付费 API。
 
 ## 追问链
 

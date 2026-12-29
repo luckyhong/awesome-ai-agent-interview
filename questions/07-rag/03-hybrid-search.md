@@ -7,6 +7,7 @@ difficulty: 3
 evidence_level: official
 verified_at: 2026-12-18
 half_life_days: 180
+lab: labs/rag-003/lab.py
 asked_in_interviews: 0
 ---
 
@@ -40,6 +41,10 @@ flowchart LR
     B --> F
     F --> Top[最终 Top-K 结果]
 ```
+
+## 可运行 Lab
+
+`labs/rag-003/lab.py` 零依赖，本地直接跑。旁边的 `test_lab.py` 是自检。不连付费 API。
 
 ## 追问链
 

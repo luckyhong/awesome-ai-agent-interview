@@ -7,6 +7,7 @@ difficulty: 3
 evidence_level: official
 verified_at: 2026-12-18
 half_life_days: 180
+lab: labs/cod-001/lab.py
 asked_in_interviews: 0
 ---
 
@@ -104,6 +105,8 @@ def run_agent_loop(user_input, tools, call_llm,
 2. **校验在执行前**：模型幻觉出一个不存在的工具名，是常事。我的处理不是抛异常，而是把「工具不存在」当普通观察喂回去，它下一轮通常会换一个。
 3. **工具异常不崩循环**：查天气的接口超时了，这对模型来说只是一条信息——「这次没查到」。转成观察，它可以重试、换工具，或者如实告诉用户。
 4. **状态就是消息历史**：`messages` 一直在长。真实系统要配裁剪或摘要（见 [10-context-engineering/02](../10-context-engineering/02-context-window-management.md) 和本章 Q4），最简版先不加，但我会主动说出来，免得面试官以为我没意识到。
+
+本地先跑 `labs/cod-001/lab.py`。里面的 `call_llm` 是假的，不连 API。`test_lab.py` 会检查直接回答、调工具、未知工具和步数上限。
 
 `call_llm` 本身抛的网络异常我故意不吞。重试是另一层的事（本章 Q5），在这里捕获只会把问题藏起来。
 

@@ -7,6 +7,7 @@ difficulty: 3
 evidence_level: official
 verified_at: 2026-12-18
 half_life_days: 180
+lab: labs/rag-006/lab.py
 asked_in_interviews: 0
 ---
 
@@ -19,6 +20,12 @@ asked_in_interviews: 0
 > 关键是**分环节定位，而不是笼统地说"RAG 效果不好"**。先做一个决定性的判断：把正确答案所在的文档**手动**塞进上下文，看模型能不能答对——能答对，说明生成环节没问题，问题出在检索（没找到正确文档）；还是答不对，说明问题在生成环节（模型没能正确利用给定材料）。确认是检索问题后，再往前逐段排查：文档解析是否正确 → 切块是否切坏了语义 → Embedding 是否适配这个领域/语言 → 检索方式是否需要混合检索 → 是否缺少 Rerank。这个"二分定位"的思路能快速把排查范围缩小一半，是面试中很能体现工程素养的回答。
 
 ## 原理图解
+
+先做一次二分：把正确段落亲手塞进提示词。能答对，去查检索；还是答不对，去查生成。
+
+![RAG 排查的二分法](../../assets/diagrams/rag-006-bisect.png)
+
+源文件：[rag-006-bisect.excalidraw](../../assets/diagrams/rag-006-bisect.excalidraw)。
 
 **第一步：先分清是检索问题还是生成问题**
 
@@ -61,6 +68,10 @@ flowchart TB
     G1 --> G2[材料是否过多导致关键信息被淹没]
     G2 --> G3[是否存在忠实性幻觉]
 ```
+
+## 可运行 Lab
+
+`labs/rag-006/lab.py` 零依赖，本地直接跑。旁边的 `test_lab.py` 是自检。不连付费 API。
 
 ## 追问链
 

@@ -7,6 +7,7 @@ difficulty: 2
 evidence_level: official
 verified_at: 2026-12-29
 half_life_days: 180
+lab: labs/rag-001/lab.py
 asked_in_interviews: 0
 ---
 
@@ -64,6 +65,10 @@ flowchart TB
         CTX --> LLM[LLM 生成回答]
     end
 ```
+
+## 可运行 Lab
+
+`labs/rag-001/lab.py` 零依赖，本地直接跑。旁边的 `test_lab.py` 是自检。不连付费 API。
 
 ## 追问链
 

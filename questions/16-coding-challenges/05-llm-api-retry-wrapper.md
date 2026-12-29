@@ -7,6 +7,7 @@ difficulty: 2
 evidence_level: official
 verified_at: 2026-12-18
 half_life_days: 180
+lab: labs/cod-005/lab.py
 asked_in_interviews: 0
 ---
 
@@ -120,6 +121,10 @@ def call_llm_with_retry(call_fn, max_retries=3, base_delay=1.0,
 5. **次数用尽要带上最后一次错误**：上层拿到异常得判断是降级、告警还是告诉用户，只给一句「失败了」不够。`sleep_fn` 可注入也是同理：不注入，单测就得真等十几秒，没人会写这种测试。
 
 真实调用里 key 从 `os.environ` 读，不写进代码；这层封装只管重试，不管鉴权。
+
+## 可运行 Lab
+
+`labs/cod-005/lab.py` 零依赖，本地直接跑。旁边的 `test_lab.py` 是自检。不连付费 API。
 
 ## 追问链
 

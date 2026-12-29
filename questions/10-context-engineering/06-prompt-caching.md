@@ -7,6 +7,7 @@ difficulty: 3
 evidence_level: official
 verified_at: 2026-12-29
 half_life_days: 180
+lab: labs/ctx-006/lab.py
 asked_in_interviews: 0
 ---
 
@@ -19,6 +20,12 @@ asked_in_interviews: 0
 > 缓存的是提示词**开头那段没变的前缀**，不是整段对话的语义相似。系统提示、工具定义、固定资料放前面，用户这轮的新话放后面。前缀差一个 token，后面全部重算。Anthropic 这边默认大约 5 分钟，写入比普通输入贵一截，命中才便宜；只用一次就开缓存，账单可能更高。OpenAI 是支持的模型默认就开，同样要求前缀完全一致。
 
 ## 原理图解
+
+先看命中条件。缓存认的是开头那段没改过的前缀，不是两句话意思像不像。
+
+![Prompt Caching 什么时候能命中](../../assets/diagrams/ctx-006-cache-hit.png)
+
+源文件：[ctx-006-cache-hit.excalidraw](../../assets/diagrams/ctx-006-cache-hit.excalidraw)。
 
 把它想成复印：第一页印好了，后面的人只要第一页没改，就不用重新排版。改了一个字，这页作废。
 
@@ -33,6 +40,10 @@ asked_in_interviews: 0
 工程上我先做三件事：把不变的内容挪到最前；把会变的字段挪出前缀；上线后看命中率，不看「我开了缓存」这个开关。
 
 和语义缓存不是一回事。语义缓存是「这两句话意思差不多，复用上次的答案」，错了会答非所问。Prompt Caching 错了通常只是没命中，答案还是重新算的。
+
+## 可运行 Lab
+
+`labs/ctx-006/lab.py` 零依赖，本地直接跑。旁边的 `test_lab.py` 是自检。不连付费 API。
 
 ## 追问链
 
