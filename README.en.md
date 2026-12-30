@@ -55,7 +55,7 @@ The question text is still mostly Chinese. This page is the English entry: the f
 | Code you can run | [labs/](labs/) |
 | Send a real interview report | [interviews/](interviews/) |
 | Translated flagship questions | [questions-en/](questions-en/) |
-| The problem list from before this rewrite | [docs/ANALYSIS.md](docs/ANALYSIS.md) |
+| The 2026-12-30 quality review | [docs/ANALYSIS.md](docs/ANALYSIS.md) |
 
 The difference from a "10,000 questions" dump is concrete. The bank is capped around 150. Answers should trace to official docs or papers. Some questions ship a Lab you can run. Every question has a verification date, and a script marks the ones that expired.
 

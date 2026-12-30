@@ -62,7 +62,7 @@ flowchart TB
 ## 证据与来源
 
 - [OpenAI — Rate limits](https://developers.openai.com/api/docs/guides/rate-limits) — 官方一手：RPM/TPM 等限流维度、配额按组织与项目计的规则
-- [vLLM — OpenAI-Compatible Server](https://docs.vllm.ai/en/v0.19.0/serving/openai_compatible_server/) — 官方文档：自部署推理服务的形态；连续批处理与显存管理为其核心机制
+- [vLLM — OpenAI-Compatible Server](https://docs.vllm.ai/en/latest/serving/online_serving/openai_compatible_server/) — 官方文档：自部署推理服务的形态。旧路径 `.../v0.19.0/serving/openai_compatible_server/` 今天还能打开，现行文档已经迁到这条路径
 - 证据等级说明：限流规则与自部署服务形态为官方文档；队列、熔断、降级顺序与容量估算为我的设计推断，数字为标注假设的量级估算，单卡吞吐须按实际模型与卡型实测
 
 ## 过关标准（掌握门禁）
