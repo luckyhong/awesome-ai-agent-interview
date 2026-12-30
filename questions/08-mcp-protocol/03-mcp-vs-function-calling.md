@@ -47,6 +47,12 @@ asked_in_interviews: 0
 **L3（验真层）**：你系统里的工具是手写的还是走 MCP 的？为什么这么选？工具调用成功率多少？
 → 能讲清取舍理由（几个工具、要不要跨应用复用、谁维护）和一个成功率数字，说明真做过选型。张口就说「MCP 是未来所以全用 MCP」的，面试官会追问工具数量和延迟，答不上来就被动了。
 
+## 常见踩坑
+
+- 把 MCP 说成替代了 Function Calling。模型看到的仍然是工具 schema，MCP 管的是这些描述从哪来。
+- 只有一个内部工具，也硬上 MCP，接入成本比手写还高。
+- Server 的工具描述写得很含糊，却指望协议本身提高调用准确率。
+
 ## 证据与来源
 
 - [Model Context Protocol 官方文档](https://modelcontextprotocol.io/) — MCP 与模型底层能力（Function Calling）的分层关系

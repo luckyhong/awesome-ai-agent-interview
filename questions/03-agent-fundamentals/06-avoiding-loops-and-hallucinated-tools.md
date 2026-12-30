@@ -59,6 +59,12 @@ flowchart TD
 **L3（验真层）**：你线上 Agent 的死循环发生率多少？靠哪条防线拦下的最多？误拦过正常任务吗？
 → 答不出发生率，说明没做过监控。这题要的不是方案清单，是你那套防线的实际战绩：拦了多少、误拦多少、哪条最有用。
 
+## 常见踩坑
+
+- 模型编了个不存在的工具名，系统直接崩掉。应该把可用工具列表作为错误喂回去。
+- 一上来就做语义相似的打转检测。先做工具名加参数的精确匹配，误报更少。
+- 说防住了死循环，却报不出发生率和误拦次数。
+
 ## 证据与来源
 
 - [Anthropic — Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) — 官方一手：给 Agent 设护栏、工具设计要防呆（poka-yoke）的讨论

@@ -58,6 +58,12 @@ asked_in_interviews: 0
 **L3（验真层）**：你线上工具调用失败率多少？重试救回了多少？有没有重试把故障放大的事故？
 → 三个数：失败率、重试成功率、最坏一次的放大倍数。讲得出事故复盘的，比方案背得溜的可信得多。
 
+## 常见踩坑
+
+- 参数写错了还重试。同样的错误参数，重试一百次还是错。
+- 每一层都重试，故障时把下游打穿。重试只放在一层，并给整个任务设总预算。
+- 只看平均成功率。走满重试的请求，P99 延迟会被拉得很长。
+
 ## 证据与来源
 
 - [AWS Architecture Blog — Exponential Backoff and Jitter](https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/) — 官方一手：指数退避加抖动的经典出处，通用于分布式调用

@@ -52,6 +52,12 @@ asked_in_interviews: 0
 **L3（验真层）**：你产品被越狱成功过吗？怎么发现的？误伤率多少？
 → 讲得出一次真实事件（或红队测出的成功率）和误伤数据，说明真运营过。答「我们模型对齐做得很好没被越狱过」的，要么没人攻击过你，要么你没发现，两种都不是好答案。
 
+## 常见踩坑
+
+- 把安全边界建立在「模型不会被骗」上。越狱防的是提高成本、缩小危害，不是一次做完。
+- 输入检测只看最后一轮。长上下文里的 many-shot 越狱，最后一轮看不出来。
+- 说从来没被越狱成功过。要么没人打过，要么没发现。
+
 ## 证据与来源
 
 - [OWASP Top 10 for LLM Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/) — LLM01:2025 把越狱归为 Prompt Injection 的一种

@@ -44,7 +44,19 @@ Function Calling / Tool Use 也是结构化输出的一种应用——工具的�
 **L3（验真层）**：你系统里 JSON 解析失败率是多少？重试几次？重试的成本和延迟你算过吗？
 → 备好：上线前后的解析失败率、重试上限、重试带来的 P95 延迟增量。答「用了 structured outputs 就没失败过」的，面试官会追问拒绝和截断你怎么处理——那正是分水岭。
 
+## 常见踩坑
+
+- 停在 JSON mode，以为字段结构也被保证了。JSON mode 只保证是合法 JSON。
+- 用了约束解码就不再做应用层校验。拒绝、截断和业务规则，schema 都管不了。
+- 把「字段齐全」当成「内容是真的」。编造的数据照样能过校验。
+
 ## 证据与来源
 
 - [OpenAI — Structured model outputs](https://platform.openai.com/docs/guides/structured-outputs) — 官方一手：schema 约束、拒绝与截断的处理、JSON mode 与 structured outputs 的区别，我 2026-12-18 核过原文
 - 证据等级说明：机制与逃逸口为官方一手；重试一次的上限是我的工程取舍，标推断
+
+## 过关标准（掌握门禁）
+
+- [ ] 闭卷讲清提示约束、JSON mode、schema 约束解码三层的差别
+- [ ] 能说出拒绝和截断这两个逃逸口，以及应用层为什么还要校验
+- [ ] L3 追问能报出解析失败率和重试上限

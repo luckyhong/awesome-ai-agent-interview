@@ -74,6 +74,12 @@ flowchart TB
 **L3（验真层）**：你说用了 Supervisor 架构，子 Agent 之间出过什么问题？怎么发现的？
 → 要讲得出真实事故：子任务拆重了、结果互相矛盾、某个子 Agent 绕圈子。还要有观测手段——每个子 Agent 的输入输出和耗时能不能追溯。讲不出事故的，要么没上线，要么没看过日志。
 
+## 常见踩坑
+
+- 顺序能提前定死的任务，硬上 Supervisor，又贵又难测。
+- 所有子任务都用同一个最强模型，成本账没算。
+- 讲得出架构图，讲不出一次子 Agent 结果互相矛盾的事故。
+
 ## 证据与来源
 
 - [Anthropic Engineering — Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) — 官方一手：orchestrator-workers 等模式的官方分类；其研究系统的生产实测另见 Anthropic 工程博客《How we built our multi-agent research system》（2025-06）

@@ -71,6 +71,12 @@ flowchart TD
 **L3（验真层）**：你说「我们有完善的可观测性」——采样率多少？失败的 Trace 留得住吗？内容记不记、谁能看、留多久？上次靠 Trace 定位到的问题是什么、耗时多久？
 → 这是验真三连。答得出采样策略、敏感数据处理、保留期，并能讲一个真实的定位案例，才算真搭过；只会报平台名字，前面讲的字段清单全是背的，概念分清零。
 
+## 常见踩坑
+
+- 用 print 打日志，事后拼不回一次任务的决策链。
+- 采样在任务开始时就决定，失败的 Trace 被采丢。
+- 生产环境默认把完整对话记进 Trace，又说不清谁能看、留多久。
+
 ## 证据与来源
 
 - [LangSmith Observability concepts（LangChain 官方文档）](https://docs.langchain.com/langsmith/observability-concepts) — 官方一手：run / trace / thread 的数据模型

@@ -44,7 +44,19 @@ asked_in_interviews: 0
 **L3（验真层）**：你的 Agent 平均跑多少步？上下文涨到多少 token 时开始出问题？你怎么测出来的？
 → 备好：平均步数、上下文 token 分布、质量开始下滑的拐点和测量方法。只会讲概念、报不出自己系统的 token 账，这一题就停在及格线。
 
+## 常见踩坑
+
+- 系统提示写得很好，就认为长任务不会翻车。跑了几十步之后，早期约束会被中间结果淹没。
+- 把上下文工程收成一句「把 prompt 写清楚」。
+- 讲得出四类动作，报不出自己系统的步数和 token 拐点。
+
 ## 证据与来源
 
 - [Anthropic — Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) — 官方一手：概念定义、context rot、注意力预算都出自这篇
 - 证据等级说明：定义与机制为官方一手；四类动作的归纳是我对官方实践的整理，标推断
+
+## 过关标准（掌握门禁）
+
+- [ ] 闭卷讲清提示词工程和上下文工程各管哪一段
+- [ ] 能举一个 prompt 没问题、上下文没人管而翻车的例子
+- [ ] L3 追问能报出平均步数和质量开始下滑的 token 位置

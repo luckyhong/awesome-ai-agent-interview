@@ -54,7 +54,19 @@ asked_in_interviews: 0
 **L3（验真层）**：你部署的服务 KV Cache 占多少显存？并发能开多大？怎么算出来的？
 → 答法要点：说得出估算公式的输入——层数、KV 头数、头维度、序列长度、精度字节数，乘出来每 token 多少 KB，再乘并发和上下文长度。报得出这个账，说明你真部署过；只会说「KV Cache 很占显存」，是背的。
 
+## 常见踩坑
+
+- 把 KV Cache 说成「把整段历史重新算一遍」。它缓存的是已经算过的 Key 和 Value，新 token 只算自己那一份。
+- 以为缓存不占显存。序列越长、并发越高，这份缓存线性涨，长上下文时常常比权重更先顶满。
+- 只说「开了缓存更快」，报不出层数、头数、序列长度乘出来的每 token 占用。
+
 ## 证据与来源
 
 - [Efficient Memory Management for Large Language Model Serving with PagedAttention（Kwon et al., 2023）](https://arxiv.org/abs/2309.06180) — 官方一手：vLLM 论文，PagedAttention 与 KV Cache 显存浪费的实测数据都在这里
 - 证据等级说明：PagedAttention 机制为官方一手；前缀缓存的适用判断是我的工程经验，属作者推断
+
+## 过关标准（掌握门禁）
+
+- [ ] 闭卷讲清 KV Cache 省掉的是哪一段重复计算
+- [ ] 能说出缓存随序列长度线性增长，并会估一笔显存账
+- [ ] L3 追问能用自己的部署数字回答；没部署过就直说

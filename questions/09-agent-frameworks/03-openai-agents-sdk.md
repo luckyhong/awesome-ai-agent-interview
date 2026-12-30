@@ -46,9 +46,21 @@ asked_in_interviews: 0
 **L3（验真层）**：你用它上线过什么？版本锁的哪个？升级踩过什么坑？
 → 0.x 的 SDK 说不出版本号和一次升级经历的，多半只跑过 quickstart。
 
+## 常见踩坑
+
+- 把 Guardrails 和单次工具参数校验当成同一层。一个管输入输出，一个管这次调用。
+- 业务逻辑写进 SDK 语法里，版本一变就整段重写。这个 SDK 还在 0.x。
+- 说上线过，却报不出锁的版本和一次升级踩的坑。
+
 ## 证据与来源
 
 - [OpenAI Agents SDK 官方文档](https://openai.github.io/openai-agents-python/beta/v0.html) — 核心原语、Sandbox Agent、Sessions、Tracing 的官方说明
 - [官方文档：Guardrails](https://openai.github.io/openai-agents-python/guardrails/) — 输入/输出/工具三层护栏与并行、阻塞两种执行模式
 - [官方文档：Handoffs](https://openai.github.io/openai-agents-python/handoffs/) — handoff 作为工具暴露给模型、input_filter 等细节
 - 证据等级：原语与功能为官方一手；版本号与 beta 适配层的提醒来自 2026 年 11–12 月的公开版本记录，选型判断是我自己的。
+
+## 过关标准（掌握门禁）
+
+- [ ] 闭卷说出 Agent、Handoff、Guardrail、Session 各自管什么
+- [ ] 能讲清三层护栏和工具前置校验的差别
+- [ ] L3 追问能报出版本号和一次升级经历；没上线过就直说

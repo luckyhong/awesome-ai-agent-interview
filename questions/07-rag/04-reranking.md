@@ -44,8 +44,20 @@ asked_in_interviews: 0
 **L3（验真层）**：你加 Rerank 后，指标涨了多少？延迟加了多少？
 → 要答得出：候选数从多少精排到多少、Recall@K 或 nDCG 的前后数字、p95 延迟多了多少毫秒、每千次查询成本多少。只说「效果变好了」不算做过。
 
+## 常见踩坑
+
+- 初筛只取很少几条就去精排。真正相关的文档如果没进候选，Rerank 救不回来。
+- 把权限、新鲜度直接塞进相关性模型。硬约束先过滤，业务信号单独算再融合。
+- 说效果变好了，却报不出候选数、指标变化和多出来的延迟。
+
 ## 证据与来源
 
 - [Anthropic — Contextual Retrieval](https://www.anthropic.com/engineering/contextual-retrieval) — 官方一手：加 Rerank 后检索失败率 2.9%→1.9% 的实测（候选 150→20）
 - [Cohere Rerank 官方文档](https://docs.cohere.com/docs/rerank) — 官方一手：现行模型档位与上下文长度
 - 证据等级说明：两阶段原理与实测数字为一手源；「先加 Rerank 再换 Embedding」的顺序是我的经验
+
+## 过关标准（掌握门禁）
+
+- [ ] 闭卷讲清为什么初筛之后还要再排一次
+- [ ] 能说出 Rerank 救不回没被召回的文档
+- [ ] L3 追问能报出候选数、指标和延迟的前后数字

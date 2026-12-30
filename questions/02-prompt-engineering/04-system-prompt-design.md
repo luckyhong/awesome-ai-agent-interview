@@ -45,8 +45,20 @@ asked_in_interviews: 0
 **L3（验真层）**：你的 system prompt 多长？改过几版？哪一版改动让哪个指标变了多少？
 → 备好：当前 token 数、版本数、最近一次改动的评测前后对比。说不清版本和数字，说明 prompt 是随手改的，不是工程。
 
+## 常见踩坑
+
+- 规则互相打架，却不写哪条优先。模型只能自己猜。
+- 同一条工具使用规则，在 system prompt 和工具描述里各写一版，还写得不一样。
+- prompt 长到自己都记不清有哪些规则，还继续往里加。
+
 ## 证据与来源
 
 - [Anthropic — Prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) — 官方一手：清晰直接、给示例、说明理由等现行官方原则
 - [Anthropic — Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) — 官方一手：system prompt 要写在「合适的高度」，出自这篇
 - 证据等级说明：官方原则为官方一手；缓存失效与拆分加载是我结合计费方式的判断，标推断
+
+## 过关标准（掌握门禁）
+
+- [ ] 闭卷说出角色边界、结构、示例、优先级这几条
+- [ ] 能讲清规则冲突时为什么必须写明优先级
+- [ ] L3 追问能报出当前 prompt 的 token 数和最近一次改动的指标变化

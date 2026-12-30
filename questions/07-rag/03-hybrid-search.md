@@ -63,9 +63,21 @@ flowchart LR
 **L3（验真层）**：你加了混合检索，召回提升了多少？哪类查询提升最明显？
 → 要能分查询类型报数：带型号、错误码的查询提升多少，纯语义查询有没有被拖累。只报一个总平均，说明没认真测过。
 
+## 常见踩坑
+
+- 知识库里全是型号、错误码，却只做向量检索，专有名词对不上。
+- 把权限过滤交给融合分数。硬约束要先过滤，不能指望它「大概率排后面」。
+- 只报一个总的召回提升，不分带型号的查询和纯语义查询。
+
 ## 证据与来源
 
 - [Reciprocal Rank Fusion 原论文（Cormack et al., SIGIR 2009）](https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf) — 官方一手：RRF 公式与 k=60 的出处
 - [Anthropic — Contextual Retrieval](https://www.anthropic.com/engineering/contextual-retrieval) — 官方一手：BM25 补向量检索精确匹配短板的实测（错误码 TS-999 的例子）
 - [BGE-M3（Chen et al., 2024）](https://arxiv.org/abs/2402.03216v4) — 官方一手：一个模型同时产出稠密、稀疏、多向量
 - 证据等级说明：方法与公式为一手源；BM25 与 BGE-M3 稀疏路怎么选是我的取舍
+
+## 过关标准（掌握门禁）
+
+- [ ] 闭卷讲清向量检索和 BM25 各自补谁的短板
+- [ ] 能写出 RRF 的公式，并说明 k=60 是怎么来的
+- [ ] L3 追问能按查询类型报召回变化
