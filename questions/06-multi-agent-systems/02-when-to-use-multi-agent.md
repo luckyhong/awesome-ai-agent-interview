@@ -47,6 +47,7 @@ asked_in_interviews: 0
 ## 证据与来源
 
 - [Anthropic Engineering — Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) — 官方一手：简单性优先、只在必要时增加复杂度的工程原则
+- [Anthropic — How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system) — 官方一手：内部研究评测里，多 Agent 比单 Agent 高 90.2%；多 Agent 大约用掉普通对话 15 倍 token，单 Agent 大约 4 倍。这是广度优先的研究任务，不能平移到所有场景
 - [Cognition — Don't Build Multi-Agents（2025-06）](https://cognition.ai/blog/dont-build-multi-agents) — 一线反方：上下文共享与隐含决策冲突，强耦合任务偏好单 Agent
 - 证据等级说明：90.2% 与 15 倍 token 是 Anthropic 自报的内部评测数字，任务是广度优先的研究，不能平移到所有场景
 

@@ -643,6 +643,31 @@ def finetune_or_rag():
     b.save("ftn-001-when-to-finetune")
 
 
+def context_window():
+    b = Board(1400, 860, 308, "窗口是上限，不是效果保证")
+    b.box_text(50, 140, 400, 230, "装得下", "窗口限制的是这一次能看多少 token，输入加输出一起算。超了就截断或报错。", fill="#eef3fb", stroke=BLUE, title_size=22)
+    b.box_text(500, 140, 400, 230, "账怎么涨", "朴素注意力随长度接近平方涨。生成时 KV Cache 随长度线性涨。两笔账不是同一笔。", fill="#fff4e8", stroke=ACCENT, title_size=22)
+    b.box_text(950, 140, 400, 230, "找得到吗", "关键句放在中间，模型更容易漏。开头和结尾通常更好找。这叫 Lost in the Middle。", fill="#e7f4f1", stroke=TEAL, title_size=22)
+    b.box_text(50, 420, 1300, 180, "工程上怎么用",
+               "窗口大，不等于该把资料全塞进去。先检索收窄，再把真正要读的放进去。中间位置的关键约束，面试时要主动提。",
+               fill="#fffaf1", title_size=22)
+    b.box_text(50, 640, 1300, 160, "别说满",
+               "「序列翻倍，计算和显存都变四倍」不准确。平方的是朴素注意力。缓存显存跟长度近似成正比。",
+               fill="#fff4e8", stroke=ACCENT, title_size=22)
+    b.save("llm-003-context-window")
+
+
+def tool_schema():
+    b = Board(1400, 820, 319, "工具 Schema 要让模型知道什么时候用、什么时候别用")
+    b.box_text(50, 140, 400, 240, "写清边界", "不只写能做什么。写清什么时候用，以及和旁边那个相似工具差在哪。", fill="#eef3fb", stroke=BLUE, title_size=22)
+    b.box_text(500, 140, 400, 240, "参数别让它猜", "名字写完整。日期写格式。能枚举的就枚举，别留自由字符串。", fill="#e7f4f1", stroke=TEAL, title_size=22)
+    b.box_text(950, 140, 400, 240, "粒度要刚好", "一个工具对应一句能说清的操作。太粗模型填不对，太细要连调好几次。", fill="#fff4e8", stroke=ACCENT, title_size=22)
+    b.box_text(50, 430, 1300, 320, "返回也要设计",
+               "别把整段原始响应丢回去。只留模型下一步要用的字段。两个工具老选错，先看能不能合并，再在描述里互相点名。",
+               fill="#fffaf1", title_size=22)
+    b.save("tol-002-schema")
+
+
 def main():
     react_vs_plan()
     agent_loop()
@@ -671,6 +696,8 @@ def main():
     kv_cache()
     a2a_vs_mcp()
     finetune_or_rag()
+    context_window()
+    tool_schema()
 
 
 if __name__ == "__main__":

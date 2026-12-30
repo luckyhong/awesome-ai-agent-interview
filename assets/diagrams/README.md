@@ -43,5 +43,7 @@ python3 scripts/render_diagrams.py
 | LLM-008 KV Cache | `llm-008-kv-cache.png` |
 | MAS-005 A2A 和 MCP 的分工 | `mas-005-a2a-vs-mcp.png` |
 | FTN-001 微调还是 RAG | `ftn-001-when-to-finetune.png` |
+| LLM-003 上下文窗口 | `llm-003-context-window.png` |
+| TOL-002 工具 Schema | `tol-002-schema.png` |
 
-还值得继续画的：工具 Schema 怎么写、上下文窗口为什么不能无限大。
+还值得继续画的：HNSW 怎么一层层找近邻。
