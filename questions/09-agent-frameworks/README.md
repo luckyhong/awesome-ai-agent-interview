@@ -6,7 +6,7 @@
 
 | # | 题目 | 难度 | 轨道 | 核验日期 |
 | --- | --- | --- | --- | --- |
-| 1 | [LangGraph 的核心概念是什么？和 LangChain 是什么关系？](01-langgraph-core-concepts.md) | ⭐⭐⭐ | agent, 应用 | 2026-12-18 |
+| 1 | [LangGraph 的核心概念是什么？和 LangChain 是什么关系？](01-langgraph-core-concepts.md) | ⭐⭐⭐ | agent, 应用 | 2026-12-30 |
 | 2 | [LangGraph / AutoGen / CrewAI 这些主流 Agent 框架该怎么选？](02-framework-comparison.md) | ⭐⭐⭐ | agent, 应用 | 2026-12-18 |
 | 3 | [OpenAI Agents SDK 有什么特点，和其他框架比核心差异在哪？](03-openai-agents-sdk.md) | ⭐⭐ | agent, 应用 | 2026-12-29 |
 | 4 | [什么情况下应该自己写 Agent Loop，而不是直接用现成框架？](04-build-vs-use-framework.md) | ⭐⭐⭐ | agent, 应用 | 2026-12-18 |

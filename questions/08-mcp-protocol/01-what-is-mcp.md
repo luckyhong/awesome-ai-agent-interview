@@ -43,6 +43,12 @@ asked_in_interviews: 0
 **L3（验真层）**：你说你接入过 MCP，接入的是哪个 Server？协议版本是多少？踩过什么坑？
 → 答得出具体 Server 名、传输方式、版本兼容问题（比如客户端还停在旧版握手流程），才算真接过。只会背「M×N 变 M+N」的，面试官下一句就会问到版本和传输，答不上来就露馅。
 
+## 常见踩坑
+
+- 把 MCP 说成 Function Calling 的替代。模型仍然靠 Function Calling 提出调用。
+- 把 2025 年的 initialize 握手，说成现行规范还在用。
+- 只背 M×N 变 M+N，说不出自己接过的 Server、传输方式和版本。
+
 ## 证据与来源
 
 - [Model Context Protocol 官方文档](https://modelcontextprotocol.io/) — 协议规范与设计动机，官方一手

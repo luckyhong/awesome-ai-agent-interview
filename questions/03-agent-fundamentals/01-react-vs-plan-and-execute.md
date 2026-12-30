@@ -78,6 +78,12 @@ flowchart TB
 **L3（验真层）**：你说项目里用了 Plan-and-Execute，计划平均几步？re-plan 触发率多少？比纯 ReAct 省了多少调用？
 → 答不出步数和触发率，说明没真跑过。准备好三个数：平均步数、re-plan 率、单任务平均模型调用次数，再补一句为什么这个任务适合先规划。
 
+## 常见踩坑
+
+- 把 Plan-and-Solve 提示论文，说成 Plan-and-Execute 架构本身。
+- 说 Plan-and-Execute 从不重规划。计划走偏时要有 re-plan，否则会硬执行错计划。
+- 讲不出平均步数和 re-plan 比例，说明没真跑过。
+
 ## 证据与来源
 
 - [ReAct 论文（Yao et al., 2022）](https://arxiv.org/abs/2210.03629) — 官方一手：ReAct 循环的原始出处

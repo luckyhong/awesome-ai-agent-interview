@@ -60,6 +60,12 @@ Anthropic 的 Computer Use 在 2026-08-19 转正，当前工具集版本是 `com
 **L3（验真层）**：你跑过多少条任务？失败主要死在看错、点错，还是被页面上的字带走？
 → 要能拆开这三类。只说「成功率 70%」但说不出失败长什么样，这题就停在演示阶段。
 
+## 常见踩坑
+
+- 把页面上的字当成可信指令。屏幕内容也可以间接注入。
+- 付款、删除这类动作没有确认门。
+- 只谈能点屏幕，不谈沙箱、域名白名单和失败后怎么停。
+
 ## 证据与来源
 
 - [Anthropic — Computer use tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool) — 截图与键鼠循环、沙箱、域名限制、人工确认

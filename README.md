@@ -9,7 +9,7 @@
 <!-- STATS_START -->
 ![Questions](https://img.shields.io/badge/题目总数-123-blueviolet)
 ![Categories](https://img.shields.io/badge/分类-20-blue)
-![Last Update](https://img.shields.io/badge/最近更新-2026-12-29-green)
+![Last Update](https://img.shields.io/badge/最近更新-2026-12-30-green)
 <!-- STATS_END -->
 ![Labs](https://img.shields.io/badge/可运行_Lab-31-teal)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey)

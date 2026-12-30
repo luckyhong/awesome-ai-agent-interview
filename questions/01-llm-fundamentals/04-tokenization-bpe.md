@@ -50,8 +50,20 @@ asked_in_interviews: 0
 **L3（验真层）**：你估过自己项目的 token 成本吗？中文文本大概多少字一个 token？你怎么测的？
 → 答法要点：说得出你用哪个分词器、拿什么样本测的、平均几个字一个 token、换算到月成本是多少。张口「中文一个字一个 token」是背的；「我拿 500 条真实工单测过，平均 1.6 个字一个 token」才是做过的。
 
+## 常见踩坑
+
+- 把玩具 Lab 的按字计数，当成某个真实模型的 token 数。
+- 张口「中文一个字一个 token」。不同分词器差很多，要拿目标模型实测。
+- 只谈词表大小，不谈它对成本和有效上下文的影响。
+
 ## 证据与来源
 
 - [Neural Machine Translation of Rare Words with Subword Units（Sennrich et al., 2016）](https://arxiv.org/pdf/1508.07909) — 官方一手：把 BPE 引入分词的原始论文
 - [Hugging Face 官方文档：Tokenization algorithms](https://huggingface.co/docs/transformers/en/tokenizer_summary.md) — 官方一手：BPE、Unigram、WordPiece、SentencePiece 的对照说明
 - 证据等级说明：算法定义为官方一手；中文 token 效率的现状判断是我的观察，属作者推断，以你实测为准
+
+## 过关标准（掌握门禁）
+
+- [ ] 闭卷口述 30 秒速答，不卡壳
+- [ ] 能讲清 BPE 为什么从高频相邻对开始合并
+- [ ] 能说出自己用哪个分词器、拿什么样本测过

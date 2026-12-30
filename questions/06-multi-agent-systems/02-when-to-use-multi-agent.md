@@ -44,6 +44,12 @@ asked_in_interviews: 0
 **L3（验真层）**：你决定上多 Agent，当时单 Agent 的瓶颈数据是什么？拆完收益多少、成本涨多少？
 → 这题没有数字就过不了关。要答得出：拆之前卡在哪（上下文超限频率、角色冲突导致的失败率）、拆之后任务成功率和单任务成本各变了多少。只说「任务复杂所以拆了」，等于承认是跟风。
 
+## 常见踩坑
+
+- 任务还没跑通，先拆多 Agent。
+- 把 90.2% 说成所有任务都能涨这么多。那是 Anthropic 内部的研究评测。
+- 只报效果，不报 token 从大约 4 倍涨到大约 15 倍。
+
 ## 证据与来源
 
 - [Anthropic Engineering — Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) — 官方一手：简单性优先、只在必要时增加复杂度的工程原则

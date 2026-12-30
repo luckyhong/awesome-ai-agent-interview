@@ -47,6 +47,12 @@ Anthropic 把加载拆成三层，这个设计值得讲清楚：
 **L3（验真层）**：你写过的 Skill，描述改过几版？改完之后误触发是变多还是变少？
 → 报得出一个具体 Skill 的名字、它替代了哪段旧提示、以及一次误触发怎么修的，才算写过。只说「我们上了 Skills」不够。
 
+## 常见踩坑
+
+- 把 Skill 和 MCP 说成同一件事。Skill 管这类活怎么干，MCP 管怎么连上外部工具。
+- 一上来就把 Skill 全文塞进系统提示，失去按需加载。
+- 脚本跑出来的长输出全部进上下文。
+
 ## 证据与来源
 
 - [Anthropic — Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) — 三层加载、目录结构、安全提醒

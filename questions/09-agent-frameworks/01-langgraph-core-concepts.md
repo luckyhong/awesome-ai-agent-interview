@@ -5,14 +5,14 @@ chapter: 主流 Agent 框架
 tracks: [agent, 应用]
 difficulty: 3
 evidence_level: official
-verified_at: 2026-12-18
+verified_at: 2026-12-30
 half_life_days: 90
 asked_in_interviews: 0
 ---
 
 # Q1. LangGraph 的核心概念是什么？和 LangChain 是什么关系？
 
-`分轨卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-18 核验
+`分轨卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-30 核验
 
 ## 30 秒速答
 
@@ -43,10 +43,22 @@ flowchart LR
     Agent -->|直接可回答| End([结束])
 ```
 
-## 面试官可能追问
+## 追问链
 
-- 追问 1：LangGraph 的 Checkpointer 在什么场景下特别重要？（答题方向：长时间运行的任务（可能耗时几分钟到几小时）需要支持中断恢复而不是从头重跑；需要人工审批的高风险操作场景，图执行到某个节点暂停，等人工确认后再从该节点继续，Checkpointer 让"暂停-恢复"成为可能而不需要重新设计一套状态管理机制）
-- 追问 2：条件边的判断逻辑放在哪里，是节点内部还是边上？（答题方向：LangGraph 里条件边对应一个独立的路由函数，输入当前 State，返回下一个应该执行的节点名称，逻辑上和普通节点是分开的，这样图的"决策发生在哪"是显式可见的，便于理解和调试整体控制流）
+**L1（概念层）**：条件边的判断逻辑放在节点里，还是放在边上？
+→ 条件边对应一个单独的路由函数。它读当前 State，返回下一个节点名。决策发生在哪，图上看得见，排查时不用钻进节点内部猜。
+
+**L2（工程层）**：Checkpointer 在什么时候特别要紧？
+→ 两种情况。任务要跑很久，中断后要从断点继续，而不是从头再跑。还有高风险操作要人批准：图停在那个节点，人确认后再走。没有检查点，暂停和恢复就得自己另做一套状态。
+
+**L3（验真层）**：你用的是 `create_agent`，还是自己画的图？为什么？中断恢复测过吗？
+→ 说得出选哪一层的理由，以及一次真实的暂停或恢复。只背 Node、Edge、State 三个词，追问就停住了。
+
+## 常见踩坑
+
+- 还按旧说法答「LangChain 是组件层、LangGraph 是编排层」，不提 1.0 之后 `create_agent` 跑在 LangGraph 上。
+- 把 `create_react_agent` 当成现行入口。它已经弃用。
+- 图画了环，却没说状态怎么合并、检查点存在哪。
 
 ## 证据与来源
 
@@ -54,3 +66,9 @@ flowchart LR
 - [LangChain 官方文档：运行时、框架与 harness 的区别](https://docs.langchain.com/oss/python/concepts/products) — LangGraph 定位为低层编排运行时、LangChain 1.0 建在其上的官方表述
 - [LangChain 官方文档：Checkpointers](https://docs.langchain.com/oss/python/langgraph/checkpointers) — 检查点、thread、人在回路与容错恢复的机制说明
 - 证据等级：框架定位与版本事实为官方一手；"面试里怎么答才准确"是我自己的判断。
+
+## 过关标准（掌握门禁）
+
+- [ ] 闭卷讲清 Node、Edge、State，以及和 LangChain 1.0 的分工
+- [ ] 能说清条件边和 Checkpointer 各解决什么
+- [ ] L3 能讲一次自己选框架或做恢复的经历
