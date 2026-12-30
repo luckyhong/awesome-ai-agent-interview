@@ -13,6 +13,9 @@ These are full translations of flagship questions. The Chinese files remain the 
 | AGT-002 | [Agent Loop](03-agent-fundamentals/02-agent-loop-state-machine.md) | [原文](../questions/03-agent-fundamentals/02-agent-loop-state-machine.md) |
 | MEM-001 | [How memory is layered](04-agent-memory/01-memory-hierarchy.md) | [原文](../questions/04-agent-memory/01-memory-hierarchy.md) |
 | MCP-002 | [MCP Host, Client, and Server](08-mcp-protocol/02-mcp-architecture.md) | [原文](../questions/08-mcp-protocol/02-mcp-architecture.md) |
+| LLM-003 | [Context window](01-llm-fundamentals/03-context-window-and-long-text.md) | [原文](../questions/01-llm-fundamentals/03-context-window-and-long-text.md) |
+| LLM-006 | [Hallucination](01-llm-fundamentals/06-hallucination.md) | [原文](../questions/01-llm-fundamentals/06-hallucination.md) |
+| LLM-002 | [Temperature, top-p, and top-k](01-llm-fundamentals/02-sampling-parameters.md) | [原文](../questions/01-llm-fundamentals/02-sampling-parameters.md) |
 
 Progress and what is still untranslated: [docs/TRANSLATION.md](../docs/TRANSLATION.md).
 

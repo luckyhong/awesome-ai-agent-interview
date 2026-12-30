@@ -27,7 +27,7 @@ This is a Chinese-first interview bank, and also a sequence you can study in ord
 
 This repo does not promise you will pass. What it does promise: frequent questions have an answer, follow-ups, and a source. When an answer goes stale, a script can flag it.
 
-The question text is still mostly Chinese. This page is the English entry: the full learning path, how to read a question, and nine flagship questions translated in [questions-en/](questions-en/). Translation progress is in [docs/TRANSLATION.md](docs/TRANSLATION.md).
+The question text is still mostly Chinese. This page is the English entry: the full learning path, how to read a question, and twelve flagship questions translated in [questions-en/](questions-en/). Translation progress is in [docs/TRANSLATION.md](docs/TRANSLATION.md).
 
 ## Contents
 
@@ -70,9 +70,9 @@ Build the intuition first. Do not rush to memorize framework names.
 1. [What an AI Agent is](questions-en/03-agent-fundamentals/07-what-is-an-agent.md) — Chinese original: [07-what-is-an-agent.md](questions/03-agent-fundamentals/07-what-is-an-agent.md)
 2. [What self-attention is doing](questions/01-llm-fundamentals/01-self-attention-mechanism.md)
 3. [How tokens are split](questions/01-llm-fundamentals/04-tokenization-bpe.md)
-4. [Why the context window cannot grow forever](questions/01-llm-fundamentals/03-context-window-and-long-text.md)
-5. [Why hallucination happens](questions/01-llm-fundamentals/06-hallucination.md)
-6. [How temperature and top-p change the output](questions/01-llm-fundamentals/02-sampling-parameters.md)
+4. [Why the context window cannot grow forever](questions-en/01-llm-fundamentals/03-context-window-and-long-text.md) — Chinese original: [03-context-window-and-long-text.md](questions/01-llm-fundamentals/03-context-window-and-long-text.md)
+5. [Why hallucination happens](questions-en/01-llm-fundamentals/06-hallucination.md) — Chinese original: [06-hallucination.md](questions/01-llm-fundamentals/06-hallucination.md)
+6. [How temperature and top-p change the output](questions-en/01-llm-fundamentals/02-sampling-parameters.md) — Chinese original: [02-sampling-parameters.md](questions/01-llm-fundamentals/02-sampling-parameters.md)
 
 Goal for this stage: when someone says "context", "hallucination", or "sampling", you know what they mean.
 
@@ -230,13 +230,13 @@ awesome-ai-agent-interview/
 
 ## Roadmap
 
-Already done: 123 questions, 30 Labs, 27 whiteboard figures, an interview-report intake, the English README, and flagship translations. Details are in [CHANGELOG.md](CHANGELOG.md).
+Already done: 123 questions, 31 Labs, 29 whiteboard figures, an interview-report intake, the English README, and 12 flagship translations. Details are in [CHANGELOG.md](CHANGELOG.md).
 
 Still open:
 
 - [ ] Translate the remaining questions. Progress: [docs/TRANSLATION.md](docs/TRANSLATION.md)
-- [ ] Diagrams for tool schema design, and for why the context window cannot grow forever
-- [ ] Labs for learning-path questions that can actually be run as experiments
+- [ ] A diagram for how HNSW walks the layers
+- [ ] Pitfalls and pass criteria for questions outside the learning path
 
 ## Contributing
 

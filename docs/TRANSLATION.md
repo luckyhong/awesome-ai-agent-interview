@@ -2,7 +2,7 @@
 
 原则：先把入口和学习路线译完，题目少译、译准。没译的题继续链到中文原文，不放机翻草稿。
 
-核验日期：2026-12-29。
+核验日期：2026-12-30。
 
 ## 已完成
 
@@ -19,11 +19,14 @@
 | AGT-002 Agent Loop | [questions-en/03-agent-fundamentals/02-agent-loop-state-machine.md](../questions-en/03-agent-fundamentals/02-agent-loop-state-machine.md) |
 | MEM-001 记忆分层 | [questions-en/04-agent-memory/01-memory-hierarchy.md](../questions-en/04-agent-memory/01-memory-hierarchy.md) |
 | MCP-002 MCP 架构 | [questions-en/08-mcp-protocol/02-mcp-architecture.md](../questions-en/08-mcp-protocol/02-mcp-architecture.md) |
+| LLM-003 上下文窗口 | [questions-en/01-llm-fundamentals/03-context-window-and-long-text.md](../questions-en/01-llm-fundamentals/03-context-window-and-long-text.md) |
+| LLM-006 幻觉 | [questions-en/01-llm-fundamentals/06-hallucination.md](../questions-en/01-llm-fundamentals/06-hallucination.md) |
+| LLM-002 采样参数 | [questions-en/01-llm-fundamentals/02-sampling-parameters.md](../questions-en/01-llm-fundamentals/02-sampling-parameters.md) |
 
-题目：9 / 123。
+题目：12 / 123。
 
 ## 还没译
 
-其余 114 道题、各分类 README、CONTRIBUTING、CHANGELOG、题目里的白板图文字。学习路线里尚未英译的步骤，英文 README 直接链到中文原题。
+其余 111 道题、各分类 README、CONTRIBUTING、CHANGELOG、题目里的白板图文字。学习路线里尚未英译的步骤，英文 README 直接链到中文原题。
 
-下一轮优先译学习路线第 1 段：注意力、Token、上下文窗口、幻觉、采样。
+下一轮优先译学习路线第 1 段剩下的题：注意力、Token。
