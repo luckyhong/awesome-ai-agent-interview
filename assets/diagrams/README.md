@@ -41,5 +41,7 @@ python3 scripts/render_diagrams.py
 | MCP-003 MCP 和 Function Calling | `mcp-003-vs-function-calling.png` |
 | RAG-005 Agentic RAG | `rag-005-agentic.png` |
 | LLM-008 KV Cache | `llm-008-kv-cache.png` |
+| MAS-005 A2A 和 MCP 的分工 | `mas-005-a2a-vs-mcp.png` |
+| FTN-001 微调还是 RAG | `ftn-001-when-to-finetune.png` |
 
-还值得继续画的：A2A 和 MCP 的分工、微调还是 RAG 的判断顺序。
+还值得继续画的：工具 Schema 怎么写、上下文窗口为什么不能无限大。

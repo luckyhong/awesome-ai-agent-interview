@@ -622,6 +622,27 @@ def kv_cache():
     b.save("llm-008-kv-cache")
 
 
+def a2a_vs_mcp():
+    b = Board(1400, 800, 286, "MCP 管怎么接工具。A2A 管怎么把活交给另一个 Agent")
+    b.box_text(50, 140, 620, 250, "MCP", "一边是你的应用，一边是工具或数据。应用去发现工具、读资料、调函数。对方通常不是另一个会自己做主的 Agent。", fill="#eef3fb", stroke=BLUE, title_size=22)
+    b.box_text(730, 140, 620, 250, "A2A", "一边是一个 Agent，一边是另一个 Agent。先看对方的名片，再把一件任务交过去，等结果或进度。对方内部用什么框架，你不用管。", fill="#e7f4f1", stroke=TEAL, title_size=22)
+    b.box_text(50, 440, 1300, 290, "可以同时用",
+               "一个 Agent 里面用 MCP 接数据库和搜索。两个 Agent 之间用 A2A 派活。这是两条边，不是二选一。公开的跨公司生产案例还不多，面试时把这句实话说出来。",
+               fill="#fffaf1", title_size=22)
+    b.save("mas-005-a2a-vs-mcp")
+
+
+def finetune_or_rag():
+    b = Board(1400, 820, 297, "先问：是不知道，还是知道但不照做")
+    b.box_text(50, 140, 400, 250, "缺知识", "事实过期、内部文档、要给出处。先检索，把材料放进上下文。别急着把知识烧进权重。", fill="#eef3fb", stroke=BLUE, title_size=22)
+    b.box_text(500, 140, 400, 250, "缺行为", "格式飘、语气不对、分类口径不稳。先改 Prompt 和示例。改不动，再考虑微调。", fill="#e7f4f1", stroke=TEAL, title_size=22)
+    b.box_text(950, 140, 400, 250, "账算得过来", "同一模式反复调用，长 Prompt 又贵又慢。或者窄任务上，小模型微调后能顶替大模型。", fill="#fff4e8", stroke=ACCENT, title_size=22)
+    b.box_text(50, 440, 1300, 310, "没有评测集就别微调",
+               "你得先能测出变好还是变坏。还要问这套微调产物能活多久。两边可以一起用：微调管怎么答，检索管这次依据什么。",
+               fill="#fffaf1", title_size=22)
+    b.save("ftn-001-when-to-finetune")
+
+
 def main():
     react_vs_plan()
     agent_loop()
@@ -648,6 +669,8 @@ def main():
     mcp_vs_fc()
     agentic_rag()
     kv_cache()
+    a2a_vs_mcp()
+    finetune_or_rag()
 
 
 if __name__ == "__main__":

@@ -2,6 +2,13 @@
 
 本项目按天更新，记录每次新增/修订的内容。格式：`YYYY-MM-DD`。
 
+## 2026-12-29 · 第五轮：通读修补、模拟面试、配图和英译
+
+- 按学习路线通读合并后的 main，修了路线漏题、README 过长、题头格式不统一、Agent Loop 图文步数不一致、MCP `server/discover` 说法不完整
+- 模拟面试补了 AI 辅助全栈 / Agent 岗的一轮时间表，并写明这不是某家公司的真实流程
+- 再补 2 张手绘图：A2A 和 MCP 的分工、微调还是 RAG
+- 英译补到 9 道：Agent Loop、记忆分层、MCP 架构
+
 ## 2026-12-29 · 第四轮：配图、面经回流、英文入口
 
 - 再补 5 张手绘图：多 Agent 失败传递、向量库选型、MCP 和 Function Calling、Agentic RAG、KV Cache

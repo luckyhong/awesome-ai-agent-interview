@@ -20,6 +20,12 @@ asked_in_interviews: 0
 
 ## 原理图解
 
+先看这张图：缺知识走检索，缺行为先改 Prompt，账算得过来再微调。没有评测集就别微调。
+
+![微调、RAG 和 Prompt 的判断顺序](../../assets/diagrams/ftn-001-when-to-finetune.png)
+
+源文件：[ftn-001-when-to-finetune.excalidraw](../../assets/diagrams/ftn-001-when-to-finetune.excalidraw)。
+
 我判断顺序就一句话：**先问模型是「不知道」，还是「知道但不照做」。**
 
 | 症状 | 问题类型 | 先试什么 | 为什么 |

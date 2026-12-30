@@ -20,6 +20,12 @@ asked_in_interviews: 0
 
 ## 原理图解
 
+先分清两条边：MCP 是应用去接工具，A2A 是一个 Agent 把任务交给另一个 Agent。
+
+![A2A 和 MCP 的分工](../../assets/diagrams/mas-005-a2a-vs-mcp.png)
+
+源文件：[mas-005-a2a-vs-mcp.excalidraw](../../assets/diagrams/mas-005-a2a-vs-mcp.excalidraw)。
+
 **要解决的问题**：企业里的 Agent 往往来自不同团队、不同厂商、用不同框架做的（可能一个用 LangGraph、一个用 AutoGen、还有厂商提供的黑盒 Agent 服务）。没有标准协议时，让这些 Agent 互相协作只能各自定制对接方式，成本高且难以扩展——新增一个外部 Agent 就要重新写一套对接逻辑。A2A 提供了一套通用协议，任何遵循 A2A 规范的 Agent 都能被其他遵循同一规范的 Agent 发现和调用，不需要关心对方内部用什么框架实现。
 
 **核心组成**：

@@ -16,11 +16,14 @@
 | RAG-001 RAG 完整链路 | [questions-en/07-rag/01-rag-pipeline-overview.md](../questions-en/07-rag/01-rag-pipeline-overview.md) |
 | MCP-001 MCP 是什么 | [questions-en/08-mcp-protocol/01-what-is-mcp.md](../questions-en/08-mcp-protocol/01-what-is-mcp.md) |
 | EVL-001 怎么评估 Agent | [questions-en/11-evaluation-observability/01-how-to-evaluate-agents.md](../questions-en/11-evaluation-observability/01-how-to-evaluate-agents.md) |
+| AGT-002 Agent Loop | [questions-en/03-agent-fundamentals/02-agent-loop-state-machine.md](../questions-en/03-agent-fundamentals/02-agent-loop-state-machine.md) |
+| MEM-001 记忆分层 | [questions-en/04-agent-memory/01-memory-hierarchy.md](../questions-en/04-agent-memory/01-memory-hierarchy.md) |
+| MCP-002 MCP 架构 | [questions-en/08-mcp-protocol/02-mcp-architecture.md](../questions-en/08-mcp-protocol/02-mcp-architecture.md) |
 
-题目：6 / 123。
+题目：9 / 123。
 
 ## 还没译
 
-其余 117 道题、各分类 README、CONTRIBUTING、CHANGELOG、题目里的白板图文字。学习路线里尚未英译的步骤，英文 README 直接链到中文原题。
+其余 114 道题、各分类 README、CONTRIBUTING、CHANGELOG、题目里的白板图文字。学习路线里尚未英译的步骤，英文 README 直接链到中文原题。
 
-下一轮优先译学习路线第 2 段剩下的题：Agent Loop、记忆分层、MCP 架构。
+下一轮优先译学习路线第 1 段：注意力、Token、上下文窗口、幻觉、采样。

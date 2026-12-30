@@ -27,7 +27,7 @@ This is a Chinese-first interview bank, and also a sequence you can study in ord
 
 This repo does not promise you will pass. What it does promise: frequent questions have an answer, follow-ups, and a source. When an answer goes stale, a script can flag it.
 
-The question text is still mostly Chinese. This page is the English entry: the full learning path, how to read a question, and six flagship questions translated in [questions-en/](questions-en/). Translation progress is in [docs/TRANSLATION.md](docs/TRANSLATION.md).
+The question text is still mostly Chinese. This page is the English entry: the full learning path, how to read a question, and nine flagship questions translated in [questions-en/](questions-en/). Translation progress is in [docs/TRANSLATION.md](docs/TRANSLATION.md).
 
 ## Contents
 
@@ -69,9 +69,10 @@ Build the intuition first. Do not rush to memorize framework names.
 
 1. [What an AI Agent is](questions-en/03-agent-fundamentals/07-what-is-an-agent.md) — Chinese original: [07-what-is-an-agent.md](questions/03-agent-fundamentals/07-what-is-an-agent.md)
 2. [What self-attention is doing](questions/01-llm-fundamentals/01-self-attention-mechanism.md)
-3. [Tokens and the context window](questions/01-llm-fundamentals/04-tokenization-bpe.md)
-4. [Why hallucination happens](questions/01-llm-fundamentals/06-hallucination.md)
-5. [How temperature and top-p change the output](questions/01-llm-fundamentals/02-sampling-parameters.md)
+3. [How tokens are split](questions/01-llm-fundamentals/04-tokenization-bpe.md)
+4. [Why the context window cannot grow forever](questions/01-llm-fundamentals/03-context-window-and-long-text.md)
+5. [Why hallucination happens](questions/01-llm-fundamentals/06-hallucination.md)
+6. [How temperature and top-p change the output](questions/01-llm-fundamentals/02-sampling-parameters.md)
 
 Goal for this stage: when someone says "context", "hallucination", or "sampling", you know what they mean.
 
@@ -79,12 +80,13 @@ Goal for this stage: when someone says "context", "hallucination", or "sampling"
 
 These are the mechanisms interviewers drill. Several have whiteboard diagrams. Look at the picture before the paragraph.
 
-1. [Agent Loop](questions/03-agent-fundamentals/02-agent-loop-state-machine.md)
+1. [Agent Loop](questions-en/03-agent-fundamentals/02-agent-loop-state-machine.md) — Chinese original: [02-agent-loop-state-machine.md](questions/03-agent-fundamentals/02-agent-loop-state-machine.md)
 2. [ReAct and Plan-and-Execute](questions-en/03-agent-fundamentals/01-react-vs-plan-and-execute.md) — Chinese original: [01-react-vs-plan-and-execute.md](questions/03-agent-fundamentals/01-react-vs-plan-and-execute.md)
 3. [Function Calling](questions-en/05-tool-use-function-calling/01-function-calling-mechanism.md) — Chinese original: [01-function-calling-mechanism.md](questions/05-tool-use-function-calling/01-function-calling-mechanism.md)
 4. [The full RAG pipeline](questions-en/07-rag/01-rag-pipeline-overview.md) — Chinese original: [01-rag-pipeline-overview.md](questions/07-rag/01-rag-pipeline-overview.md)
-5. [How memory is layered](questions/04-agent-memory/01-memory-hierarchy.md)
-6. [MCP Host, Client, and Server](questions-en/08-mcp-protocol/01-what-is-mcp.md) — Chinese original: [01-what-is-mcp.md](questions/08-mcp-protocol/01-what-is-mcp.md)
+5. [How memory is layered](questions-en/04-agent-memory/01-memory-hierarchy.md) — Chinese original: [01-memory-hierarchy.md](questions/04-agent-memory/01-memory-hierarchy.md)
+6. [What MCP is](questions-en/08-mcp-protocol/01-what-is-mcp.md) — Chinese original: [01-what-is-mcp.md](questions/08-mcp-protocol/01-what-is-mcp.md)
+7. [MCP Host, Client, and Server](questions-en/08-mcp-protocol/02-mcp-architecture.md) — Chinese original: [02-mcp-architecture.md](questions/08-mcp-protocol/02-mcp-architecture.md)
 
 Goal for this stage: you can draw the loop, the retrieval path, and a tool call on a whiteboard.
 
@@ -122,7 +124,8 @@ Knowing the concept is not enough. It has to survive follow-ups.
 1. [Project deep dive](questions/19-verification/01-project-deep-dive.md)
 2. [How to verify a metric](questions/19-verification/03-metrics-verification.md)
 3. [How to run a mock interview](questions/19-verification/04-mock-interview-protocol.md)
-4. [How to defend a system design under challenge](questions/19-verification/06-system-design-defense.md)
+4. [How to check code when the interview allows AI](questions/19-verification/05-live-coding-with-ai.md)
+5. [How to defend a system design under challenge](questions/19-verification/06-system-design-defense.md)
 
 The drill is plain: have someone ask you down the follow-up chain, record it, and listen for where you stall. If you stall at L3, go back and fill in the project numbers. Do not memorize another definition.
 
@@ -185,35 +188,18 @@ The full path is a bit over 120 questions. Getting stage 2 fluent beats bookmark
 
 ## Whiteboard diagrams
 
-These questions have whiteboard figures. The PNG is enough to read. The `.excalidraw` file is there if you want to edit.
+Hard topics have whiteboard figures. The PNG is enough to read. The `.excalidraw` file is there if you want to edit. The full list is in [assets/diagrams/README.md](assets/diagrams/README.md).
 
-- [ReAct vs Plan-and-Execute](assets/diagrams/agt-001-react-vs-plan.png)
+Start with the stage-2 figures:
+
 - [Agent Loop](assets/diagrams/agt-002-agent-loop.png)
+- [ReAct vs Plan-and-Execute](assets/diagrams/agt-001-react-vs-plan.png)
 - [Function Calling](assets/diagrams/tol-001-function-calling.png)
 - [RAG pipeline](assets/diagrams/rag-001-pipeline.png)
-- [MCP architecture](assets/diagrams/mcp-002-architecture.png)
 - [Memory layers](assets/diagrams/mem-001-hierarchy.png)
-- [Multi-agent Supervisor](assets/diagrams/mas-001-supervisor.png)
-- [Workflow vs Agent](assets/diagrams/agt-004-workflow-boundary.png)
-- [Context compression order](assets/diagrams/ctx-002-compression.png)
-- [Prompt Caching hit rules](assets/diagrams/ctx-006-cache-hit.png)
-- [Three layers of evaluation](assets/diagrams/evl-001-three-layers.png)
-- [Prompt injection path](assets/diagrams/sec-001-injection-path.png)
-- [Guardrails, three layers](assets/diagrams/sec-006-guardrails.png)
-- [Coding Agent sandbox](assets/diagrams/sys-002-coding-sandbox.png)
-- [RAG troubleshooting bisect](assets/diagrams/rag-006-bisect.png)
-- [Memory write and conflict](assets/diagrams/mem-005-write-conflict.png)
-- [Hybrid search](assets/diagrams/rag-003-hybrid.png)
-- [Computer Use loop](assets/diagrams/sys-006-computer-use.png)
-- [RAG evaluation split](assets/diagrams/evl-005-rag-metrics.png)
-- [Skills, three-level load](assets/diagrams/frm-006-skills.png)
-- [How multi-agent failures spread](assets/diagrams/mas-003-failure-spread.png)
-- [Vector database selection](assets/diagrams/vdb-001-selection.png)
-- [MCP vs Function Calling](assets/diagrams/mcp-003-vs-function-calling.png)
-- [Agentic RAG](assets/diagrams/rag-005-agentic.png)
-- [KV Cache](assets/diagrams/llm-008-kv-cache.png)
+- [MCP architecture](assets/diagrams/mcp-002-architecture.png)
 
-Notes: [assets/diagrams/README.md](assets/diagrams/README.md). The figures themselves are drawn in Chinese, matching the question text.
+The figures themselves are drawn in Chinese, matching the question text.
 
 ## Interview reports
 
@@ -244,17 +230,13 @@ awesome-ai-agent-interview/
 
 ## Roadmap
 
-- [x] Five-volume structure and the core questions
-- [x] Follow-up chains, evidence grades, freshness scan
-- [x] Runnable Labs brought to 30
-- [x] Whiteboard diagrams for hard topics, now 25
-- [x] Caching, Skills, Guardrails, Computer Use
-- [x] "When not to use an Agent" merged into the Workflow boundary question
-- [x] RAG troubleshooting and RAG evaluation stay separate: one is how to debug, one is how to measure
-- [x] Interview-report intake: Issue template, folder, mapping rules. No real reports collected yet
-- [x] English README, learning path, and 6 flagship questions
+Already done: 123 questions, 30 Labs, 27 whiteboard figures, an interview-report intake, the English README, and flagship translations. Details are in [CHANGELOG.md](CHANGELOG.md).
+
+Still open:
+
 - [ ] Translate the remaining questions. Progress: [docs/TRANSLATION.md](docs/TRANSLATION.md)
-- [ ] Diagrams for A2A vs MCP, and for fine-tune vs RAG
+- [ ] Diagrams for tool schema design, and for why the context window cannot grow forever
+- [ ] Labs for learning-path questions that can actually be run as experiments
 
 ## Contributing
 

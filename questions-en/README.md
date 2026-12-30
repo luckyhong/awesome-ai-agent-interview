@@ -10,6 +10,9 @@ These are full translations of flagship questions. The Chinese files remain the 
 | RAG-001 | [The full RAG pipeline](07-rag/01-rag-pipeline-overview.md) | [原文](../questions/07-rag/01-rag-pipeline-overview.md) |
 | MCP-001 | [What MCP is](08-mcp-protocol/01-what-is-mcp.md) | [原文](../questions/08-mcp-protocol/01-what-is-mcp.md) |
 | EVL-001 | [How to evaluate an Agent](11-evaluation-observability/01-how-to-evaluate-agents.md) | [原文](../questions/11-evaluation-observability/01-how-to-evaluate-agents.md) |
+| AGT-002 | [Agent Loop](03-agent-fundamentals/02-agent-loop-state-machine.md) | [原文](../questions/03-agent-fundamentals/02-agent-loop-state-machine.md) |
+| MEM-001 | [How memory is layered](04-agent-memory/01-memory-hierarchy.md) | [原文](../questions/04-agent-memory/01-memory-hierarchy.md) |
+| MCP-002 | [MCP Host, Client, and Server](08-mcp-protocol/02-mcp-architecture.md) | [原文](../questions/08-mcp-protocol/02-mcp-architecture.md) |
 
 Progress and what is still untranslated: [docs/TRANSLATION.md](../docs/TRANSLATION.md).
 

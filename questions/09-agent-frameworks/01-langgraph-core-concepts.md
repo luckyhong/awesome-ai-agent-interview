@@ -12,7 +12,7 @@ asked_in_interviews: 0
 
 # Q1. LangGraph 的核心概念是什么？和 LangChain 是什么关系？
 
-`难度` ⭐⭐⭐ · `标签` #框架 #LangGraph · `更新` 2026-12-18 · `来源` 国外（LangChain）
+`分轨卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-18 核验
 
 ## 30 秒速答
 
