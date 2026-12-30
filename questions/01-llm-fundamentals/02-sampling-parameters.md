@@ -54,8 +54,20 @@ asked_in_interviews: 0
 **L3（验真层）**：你说调低温度后工具调用更稳了——稳了多少？测了多少条？怎么定义的「稳」？
 → 答法要点：给出样本量和指标，比如 200 条用例里参数格式错误从几次降到几次，同一输入重复跑 5 次结果一致的比例是多少。说不出样本量和口径，「更稳了」就是感觉，不是结论。
 
+## 常见踩坑
+
+- 把 Temperature、Top-k、Top-p 的顺序说反。主流实现是先温度，再 Top-k，再 Top-p。
+- 工具调用还把温度开很高，同一输入两次决策对不上。
+- 温度设成 0 就宣称完全可复现。服务端实现和批处理仍可能让结果抖一下。
+
 ## 证据与来源
 
 - [The Curious Case of Neural Text Degeneration（Holtzman et al., 2019）](https://arxiv.org/abs/1904.09751) — 官方一手：Top-p 核采样的原始论文，讲清了为什么长尾要截断
 - [Hugging Face Transformers — generation utilities](https://github.com/huggingface/transformers/blob/main/src/transformers/generation/utils.py) — 官方实现：`_get_logits_processor` 里 Temperature 在 Top-k / Top-p 之前
 - 证据等级说明：Top-p 的定义与动机为官方一手；采样顺序以主流推理库实现为准；Agent 场景的参数配法是我自己的实践经验，属作者推断，换个模型要重新测
+
+## 过关标准（掌握门禁）
+
+- [ ] 闭卷口述 30 秒速答，不卡壳
+- [ ] 跑通 Lab，能讲清温度和 top-p 各动哪一刀
+- [ ] L3 追问能报出调参前后的错误率

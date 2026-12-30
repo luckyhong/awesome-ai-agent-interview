@@ -68,6 +68,12 @@ flowchart TB
 **L3（验真层）**：你做过的 Host 或 Client 里，连接了几个 Server？工具总数多少？模型选错工具的比例测过吗？
 → 报得出 Server 数、工具总数、选错率或至少一次真实的选错案例，才算真跑过。工具一多选择准确率就掉，这是接 MCP 之后最先撞上的墙，只谈架构图不谈这个数字的，多半没上线过。
 
+## 常见踩坑
+
+- 把 Client 说成用户打开的应用。用户打开的是 Host，Client 在 Host 里面。
+- 还按旧规范讲协议会话。现行请求是无状态的。
+- 一个慢 Server 拖住整个 Host，却说成协议本身的问题。
+
 ## 证据与来源
 
 - [MCP 官方文档 — Architecture](https://modelcontextprotocol.io/docs/learn/architecture) — Host/Client/Server 三层架构的官方说明

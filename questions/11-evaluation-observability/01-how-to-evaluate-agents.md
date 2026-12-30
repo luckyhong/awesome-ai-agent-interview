@@ -81,6 +81,12 @@ flowchart LR
 **L3（验真层）**：你简历上写「准确率提升 15%」，分母是什么？测试集多大？基线是谁？谁标注的？
 → 这是面试官验真三连。答得出（样本量、标注方式、基线版本、置信区间）才算真做过；答不出，前面所有概念分清零。**所以每道题的 Lab 和数字，都是为这一层准备的弹药。**
 
+## 常见踩坑
+
+- 只看最终答案对不对，失败了不知道死在哪一步。
+- 把 pass@k 和 pass^k 报成同一个数。
+- Judge 没和人工标注对过，就拿它的分数当结论。
+
 ## 证据与来源
 
 - [Anthropic Engineering — Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) — 官方一手：grader 三分法、pass@k/pass^k 的出处

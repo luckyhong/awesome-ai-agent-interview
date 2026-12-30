@@ -81,8 +81,20 @@ flowchart TB
 **L3（验真层）**：你说 RAG 减少了幻觉，减少了多少？怎么测的？
 → 要答得出：测试集多少条、谁标的、基线是裸模型还是上一版、幻觉怎么定义和判定（人工抽查还是自动校验引用）。答不出分母，「减少幻觉」就是一句口号。
 
+## 常见踩坑
+
+- 知识库很小还上 RAG。大约 20 万 token 以内，全文加缓存往往更简单。
+- 把 Contextual Embeddings 的 3.7% 直接说成 2.9%。2.9% 还加了 Contextual BM25。
+- 检索和生成混在一起评，出了问题分不清是哪一段。
+
 ## 证据与来源
 
 - [RAG 原始论文（Lewis et al., 2020）](https://arxiv.org/abs/2005.11401) — 官方一手：RAG 概念的最初提出
 - [Anthropic — Contextual Retrieval](https://www.anthropic.com/engineering/contextual-retrieval) — 官方一手：20 万 token 以内别上 RAG 的经验线；失败率 5.7%→3.7%（Contextual Embeddings）→2.9%（再加 Contextual BM25）→1.9%（再加 Rerank）
 - 证据等级说明：链路结构与数字为一手源；「候选放宽交给长上下文」是我自己的工程取舍
+
+## 过关标准（掌握门禁）
+
+- [ ] 闭卷画出离线建库和在线问答两条线
+- [ ] 能讲清什么时候不该上 RAG
+- [ ] L3 追问能报出幻觉或召回的分母

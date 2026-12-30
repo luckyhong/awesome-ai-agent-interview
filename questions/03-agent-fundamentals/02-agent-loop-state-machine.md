@@ -65,6 +65,12 @@ stateDiagram-v2
 **L3（验真层）**：你的 Agent 最大步数设多少？线上平均跑几步？触顶率多少？触顶之后用户看到什么？
 → 这四个数答不上来，说明循环是抄来的、没调过。触顶后的兜底话术也要能说出来：是返回中间结果，还是转人工。
 
+## 常见踩坑
+
+- 把循环说成模型自己在执行工具。真正执行的是代码。
+- 只设步数上限，不处理重复调用。模型会在同一步里打转。
+- 触顶之后没有兜底，用户只看到任务无声停掉。
+
 ## 证据与来源
 
 - [Anthropic — Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) — 官方一手：Agent 是「模型在循环里自主使用工具」的定义出处

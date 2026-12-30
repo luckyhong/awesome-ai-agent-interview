@@ -39,6 +39,12 @@ asked_in_interviews: 0
 **L3（验真层）**：你简历上写的这个「Agent」，自主决策体现在哪一步？举一次它走出你预料之外路径的例子。
 → 这是验真题。真做过的人能讲出具体的意外路径和当时怎么兜的；只会复述定义的人，这题就露馅了。提前准备一个真实案例。
 
+## 常见踩坑
+
+- 把「用了大模型」当成 Agent。路径写死、模型只填一句话，那是 Workflow。
+- 把能聊天的机器人说成 Agent。它不调工具、不改外部状态，就还是 Chatbot。
+- 简历写 Agent，追问时讲不出一次它自己改道的经历。
+
 ## 证据与来源
 
 - [Anthropic — Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) — 官方一手：Agent 的定义——模型动态主导自己的流程与工具使用

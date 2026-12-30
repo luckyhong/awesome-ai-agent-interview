@@ -44,9 +44,16 @@ asked_in_interviews: 0
 **L3（验真层）**：你决定上多 Agent，当时单 Agent 的瓶颈数据是什么？拆完收益多少、成本涨多少？
 → 这题没有数字就过不了关。要答得出：拆之前卡在哪（上下文超限频率、角色冲突导致的失败率）、拆之后任务成功率和单任务成本各变了多少。只说「任务复杂所以拆了」，等于承认是跟风。
 
+## 常见踩坑
+
+- 任务还没跑通，先拆多 Agent。
+- 把 90.2% 说成所有任务都能涨这么多。那是 Anthropic 内部的研究评测。
+- 只报效果，不报 token 从大约 4 倍涨到大约 15 倍。
+
 ## 证据与来源
 
 - [Anthropic Engineering — Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) — 官方一手：简单性优先、只在必要时增加复杂度的工程原则
+- [Anthropic — How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system) — 官方一手：内部研究评测里，多 Agent 比单 Agent 高 90.2%；多 Agent 大约用掉普通对话 15 倍 token，单 Agent 大约 4 倍。这是广度优先的研究任务，不能平移到所有场景
 - [Cognition — Don't Build Multi-Agents（2025-06）](https://cognition.ai/blog/dont-build-multi-agents) — 一线反方：上下文共享与隐含决策冲突，强耦合任务偏好单 Agent
 - 证据等级说明：90.2% 与 15 倍 token 是 Anthropic 自报的内部评测数字，任务是广度优先的研究，不能平移到所有场景
 

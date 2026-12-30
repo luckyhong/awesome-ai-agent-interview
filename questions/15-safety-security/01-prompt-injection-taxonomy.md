@@ -57,6 +57,12 @@ asked_in_interviews: 0
 **L3（验真层）**：你系统做过注入测试吗？多少条用例，拦下多少，漏了哪些？
 → 报得出用例数、拦截率和至少一类漏检的形态，说明真测过。只会说「我们加了系统提示词防御」的，面试官一句「那我把指令写进你检索的文档里呢」就问穿了。
 
+## 常见踩坑
+
+- 只防用户输入，不防网页、邮件、工具返回里的间接注入。
+- 以为系统提示写了「不要听外部指令」就够了。
+- 高风险操作只靠模型这一轮的判断，执行层没有独立确认。
+
 ## 证据与来源
 
 - [OWASP Top 10 for LLM Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/) — LLM01:2025 Prompt Injection，2025 版依然排第一；注意编号带年份，引用时别只写 LLM01

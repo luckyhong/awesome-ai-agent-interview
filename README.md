@@ -9,9 +9,9 @@
 <!-- STATS_START -->
 ![Questions](https://img.shields.io/badge/题目总数-123-blueviolet)
 ![Categories](https://img.shields.io/badge/分类-20-blue)
-![Last Update](https://img.shields.io/badge/最近更新-2026-12-29-green)
+![Last Update](https://img.shields.io/badge/最近更新-2026-12-30-green)
 <!-- STATS_END -->
-![Labs](https://img.shields.io/badge/可运行_Lab-30-teal)
+![Labs](https://img.shields.io/badge/可运行_Lab-31-teal)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey)
 ![Stars](https://img.shields.io/github/stars/luckyhong/awesome-ai-agent-interview?style=flat&color=yellow)
 
@@ -226,13 +226,13 @@ awesome-ai-agent-interview/
 
 ## 路线图
 
-已经做完的：123 题、30 个 Lab、27 张手绘图、面经回流入口、英文 README 和 9 道旗舰题英译。明细在 [CHANGELOG.md](CHANGELOG.md)。
+已经做完的：123 题、31 个 Lab、29 张手绘图、面经回流入口、英文 README 和 12 道旗舰题英译。明细在 [CHANGELOG.md](CHANGELOG.md)。
 
 还没做完的：
 
 - [ ] 其余题目英译，进度见 [docs/TRANSLATION.md](docs/TRANSLATION.md)
-- [ ] 继续给工具 Schema、上下文窗口配图
-- [ ] 学习路线上还没 Lab 的题，能做成实验的再补
+- [ ] 继续给 HNSW 配图
+- [ ] 学习路线以外、还缺踩坑和过关标准的题，按分类继续补
 
 ## 参与贡献
 

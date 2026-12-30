@@ -46,6 +46,12 @@ asked_in_interviews: 0
 **L3（验真层）**：你项目里工具调用的参数错误率多少？靠什么压下去的？strict 模式开了吗？
 → 报不出错误率，说明没量过。开了 strict 还要能说清它治什么、不治什么：治格式，不治选错工具和填错值。
 
+## 常见踩坑
+
+- 说模型「调用了函数」。模型只写出调用请求，执行在应用代码里。
+- 并行调用后漏回一个结果，下一轮请求对不上。
+- 以为开了 strict 就不会选错工具。strict 管格式，不管选对没选对。
+
 ## 证据与来源
 
 - [Claude 官方文档 — How tool use works](https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works) — 官方一手：tool_use / tool_result 的完整往返、并行调用的回传规则

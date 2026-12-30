@@ -56,8 +56,20 @@ asked_in_interviews: 0
 **L3（验真层）**：你调过 chunk size 吗？试了几组，Recall 差多少，评估集多少条？
 → 答得出对照组数字才算调过。只说「我们用的 512」不算——那是抄的默认值。
 
+## 常见踩坑
+
+- 背一个固定 chunk size，不拿自己的评估集扫。
+- 表格和代码按普通段落切。
+- 答案被切到两个块的边界上，却只加大 overlap，不看检索目标。
+
 ## 证据与来源
 
 - [Anthropic — Contextual Retrieval](https://www.anthropic.com/engineering/contextual-retrieval) — 官方一手：给 chunk 补上下文的方法与 5.7%→3.7% 实测
 - [Late Chunking（Günther et al., 2024）](https://arxiv.org/abs/2409.04701) — 官方一手：先编码整篇再切块池化的原始论文
 - 证据等级说明：两种补上下文的方法为一手源；300–800 token 起点和优化顺序是我的经验判断
+
+## 过关标准（掌握门禁）
+
+- [ ] 闭卷讲清块太大、块太小各伤在哪
+- [ ] 跑通 Lab，能解释为什么没有万能块大小
+- [ ] L3 追问能报出自己扫过的几组和 Recall 差别
