@@ -11,7 +11,7 @@
 ![Categories](https://img.shields.io/badge/分类-20-blue)
 ![Last Update](https://img.shields.io/badge/最近更新-2026-12-30-green)
 <!-- STATS_END -->
-![Labs](https://img.shields.io/badge/可运行_Lab-31-teal)
+![Labs](https://img.shields.io/badge/可运行_Lab-32-teal)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey)
 ![Stars](https://img.shields.io/github/stars/luckyhong/awesome-ai-agent-interview?style=flat&color=yellow)
 
@@ -226,13 +226,12 @@ awesome-ai-agent-interview/
 
 ## 路线图
 
-已经做完的：123 题、31 个 Lab、29 张手绘图、面经回流入口、英文 README 和 12 道旗舰题英译。明细在 [CHANGELOG.md](CHANGELOG.md)。
+已经做完的：123 题、32 个 Lab、30 张手绘图、面经回流入口、英文 README 和 14 道旗舰题英译。明细在 [CHANGELOG.md](CHANGELOG.md)。
 
 还没做完的：
 
 - [ ] 其余题目英译，进度见 [docs/TRANSLATION.md](docs/TRANSLATION.md)
-- [ ] 继续给 HNSW 配图
-- [ ] 学习路线以外、还缺踩坑和过关标准的题，按分类继续补
+- [ ] 系统设计、后端地基、手写代码、转型卷、验真卷、分轨卷，还缺踩坑的题继续补
 
 ## 参与贡献
 

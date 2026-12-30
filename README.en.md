@@ -9,9 +9,9 @@
 <!-- STATS_START -->
 ![Questions](https://img.shields.io/badge/题目总数-123-blueviolet)
 ![Categories](https://img.shields.io/badge/分类-20-blue)
-![Last Update](https://img.shields.io/badge/最近更新-2026-12-29-green)
+![Last Update](https://img.shields.io/badge/最近更新-2026-12-30-green)
 <!-- STATS_END -->
-![Labs](https://img.shields.io/badge/可运行_Lab-31-teal)
+![Labs](https://img.shields.io/badge/可运行_Lab-32-teal)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey)
 ![Stars](https://img.shields.io/github/stars/luckyhong/awesome-ai-agent-interview?style=flat&color=yellow)
 
@@ -27,7 +27,7 @@ This is a Chinese-first interview bank, and also a sequence you can study in ord
 
 This repo does not promise you will pass. What it does promise: frequent questions have an answer, follow-ups, and a source. When an answer goes stale, a script can flag it.
 
-The question text is still mostly Chinese. This page is the English entry: the full learning path, how to read a question, and twelve flagship questions translated in [questions-en/](questions-en/). Translation progress is in [docs/TRANSLATION.md](docs/TRANSLATION.md).
+The question text is still mostly Chinese. This page is the English entry: the full learning path, how to read a question, and fourteen flagship questions translated in [questions-en/](questions-en/). Translation progress is in [docs/TRANSLATION.md](docs/TRANSLATION.md).
 
 ## Contents
 
@@ -68,8 +68,8 @@ Walk this order. If the previous stage is still fuzzy, do not jump to system des
 Build the intuition first. Do not rush to memorize framework names.
 
 1. [What an AI Agent is](questions-en/03-agent-fundamentals/07-what-is-an-agent.md) — Chinese original: [07-what-is-an-agent.md](questions/03-agent-fundamentals/07-what-is-an-agent.md)
-2. [What self-attention is doing](questions/01-llm-fundamentals/01-self-attention-mechanism.md)
-3. [How tokens are split](questions/01-llm-fundamentals/04-tokenization-bpe.md)
+2. [What self-attention is doing](questions-en/01-llm-fundamentals/01-self-attention-mechanism.md)
+3. [How tokens are split](questions-en/01-llm-fundamentals/04-tokenization-bpe.md)
 4. [Why the context window cannot grow forever](questions-en/01-llm-fundamentals/03-context-window-and-long-text.md) — Chinese original: [03-context-window-and-long-text.md](questions/01-llm-fundamentals/03-context-window-and-long-text.md)
 5. [Why hallucination happens](questions-en/01-llm-fundamentals/06-hallucination.md) — Chinese original: [06-hallucination.md](questions/01-llm-fundamentals/06-hallucination.md)
 6. [How temperature and top-p change the output](questions-en/01-llm-fundamentals/02-sampling-parameters.md) — Chinese original: [02-sampling-parameters.md](questions/01-llm-fundamentals/02-sampling-parameters.md)
@@ -230,13 +230,12 @@ awesome-ai-agent-interview/
 
 ## Roadmap
 
-Already done: 123 questions, 31 Labs, 29 whiteboard figures, an interview-report intake, the English README, and 12 flagship translations. Details are in [CHANGELOG.md](CHANGELOG.md).
+Already done: 123 questions, 32 Labs, 30 whiteboard figures, an interview-report intake, the English README, and 14 flagship translations. Details are in [CHANGELOG.md](CHANGELOG.md).
 
 Still open:
 
 - [ ] Translate the remaining questions. Progress: [docs/TRANSLATION.md](docs/TRANSLATION.md)
-- [ ] A diagram for how HNSW walks the layers
-- [ ] Pitfalls and pass criteria for questions outside the learning path
+- [ ] Pitfalls for system design, backend, coding, transition, verification, and role-track questions that still lack them
 
 ## Contributing
 
