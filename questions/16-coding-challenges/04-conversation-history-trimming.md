@@ -23,6 +23,9 @@ asked_in_interviews: 0
 
 裁剪这件事，本质是在预算里做取舍：越新的对话对当前回复越重要，所以从新往旧装，装不下的旧轮次整轮丢。顺序上我分四步：摘系统消息、打包、倒序装、翻正序。
 
+<details>
+<summary>参考实现，先自己写再展开</summary>
+
 ```python
 def trim_history(messages, max_tokens, count_tokens, keep_recent_pairs=1):
     """messages: [{"role": "system"|"user"|"assistant", "content": str}, ...]，正序
@@ -69,6 +72,8 @@ def trim_history(messages, max_tokens, count_tokens, keep_recent_pairs=1):
     kept.reverse()
     return system_msgs + [m for pair in kept for m in pair]
 ```
+
+</details>
 
 我写的时候盯住五件事：
 

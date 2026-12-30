@@ -23,6 +23,9 @@ asked_in_interviews: 0
 
 我把校验拆成三步：先查必填，再逐字段查类型和枚举，最后按 schema 的 `additionalProperties` 决定多出来的字段算不算错。第三步最容易写错，我下面单独说。
 
+<details>
+<summary>参考实现，先自己写再展开</summary>
+
 ```python
 def _type_ok(expected, value):
     # Python 里 bool 是 int 的子类，isinstance(True, int) 为 True。
@@ -106,6 +109,8 @@ def execute_tool_call(args, schema, tool_fn):
     except Exception as e:
         return f"工具执行出错：{e}"
 ```
+
+</details>
 
 我写的时候盯住四件事：
 

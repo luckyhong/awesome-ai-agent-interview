@@ -37,6 +37,9 @@ flowchart LR
 
 下面这版我把模型调用做成参数 `call_llm` 传进来。好处很实在：面试时不用真连 API，塞一个假的 `call_llm` 就能跑通整条链路，测试也一样。真实项目里这个函数内部才去读 `os.environ` 里的 key、发请求、把厂商的响应格式翻译成 `ModelResponse`。
 
+<details>
+<summary>参考实现，先自己写再展开</summary>
+
 ```python
 from dataclasses import dataclass, field
 
@@ -98,6 +101,8 @@ def run_agent_loop(user_input, tools, call_llm,
 
     return "任务未能在最大步数内完成，请检查任务复杂度或调高步数上限。"
 ```
+
+</details>
 
 我盯住四个点写，其余都先砍掉：
 

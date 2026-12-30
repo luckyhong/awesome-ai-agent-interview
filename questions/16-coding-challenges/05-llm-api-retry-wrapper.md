@@ -23,6 +23,9 @@ asked_in_interviews: 0
 
 我把封装拆成两半：一半判断「这个错误该不该重试」，一半管「等多久再试」。判断错了的代价很具体：参数错重试三次，三次必然失败，白等十几秒还占配额；限流不重试，用户直接看到报错。
 
+<details>
+<summary>参考实现，先自己写再展开</summary>
+
 ```python
 import random
 import time
@@ -111,6 +114,8 @@ def call_llm_with_retry(call_fn, max_retries=3, base_delay=1.0,
         f"重试 {max_retries} 次后仍然失败，最后一次错误：{last_error}"
     ) from last_error
 ```
+
+</details>
 
 我盯住五件事：
 
