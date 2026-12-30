@@ -668,6 +668,20 @@ def tool_schema():
     b.save("tol-002-schema")
 
 
+def hnsw_layers():
+    b = Board(1400, 820, 330, "HNSW：上面稀，下面密，一层层往下找")
+    b.box_text(50, 140, 400, 220, "最上层", "点少，边长。先大步走到查询附近的区域。", fill="#eef3fb", stroke=BLUE, title_size=22)
+    b.box_text(500, 140, 400, 220, "往下走", "每层走到走不动，再降一层。范围越来越小。", fill="#e7f4f1", stroke=TEAL, title_size=22)
+    b.box_text(950, 140, 400, 220, "最底层", "点全在这一层。在附近精细比，得到近似的最近邻。", fill="#fff4e8", stroke=ACCENT, title_size=22)
+    b.box_text(50, 410, 1300, 160, "为什么不逐个比",
+               "百万条向量每次都全比，延迟扛不住。近似换速度，漏掉真正最近的那条，要用评估集量 Recall。",
+               fill="#fffaf1", title_size=22)
+    b.box_text(50, 610, 1300, 150, "三个旋钮",
+               "M 是每个点连几条边。ef_construction 管建图。ef_search 管查询时看多宽。加大通常更准，也更慢、更占地方。",
+               fill="#fff4e8", stroke=ACCENT, title_size=22)
+    b.save("vdb-003-hnsw")
+
+
 def main():
     react_vs_plan()
     agent_loop()
@@ -698,6 +712,7 @@ def main():
     finetune_or_rag()
     context_window()
     tool_schema()
+    hnsw_layers()
 
 
 if __name__ == "__main__":
