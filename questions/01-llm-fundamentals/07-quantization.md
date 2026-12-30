@@ -39,8 +39,20 @@ asked_in_interviews: 0
 **L3（验真层）**：你量化过模型吗？从多少 GB 压到多少？精度掉了多少，怎么测的？速度快了几倍？
 → 答法要点：四个数字齐全——量化前后显存、评测集上的分数变化（哪个集、多大）、吞吐或延迟的变化、测试硬件。只说「用了 INT4 量化，效果没怎么掉」，没有数字支撑，面试官不会信。
 
+## 常见踩坑
+
+- 以为 INT4 之后显存一定变成四分之一。权重变小了，KV Cache 和激活值不跟着等比例变小。
+- 只报「效果没怎么掉」，不报评测集、硬件和速度变化。
+- 把训练后量化和量化感知训练混成一件事。前者便宜，后者要再训一轮。
+
 ## 证据与来源
 
 - [LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale（Dettmers et al., 2022）](https://arxiv.org/abs/2208.07339) — 官方一手：INT8 量化做到 175B 规模不掉精度的原始工作，离群值处理是关键
 - [GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers（Frantar et al., 2022）](https://arxiv.org/abs/2210.17323) — 官方一手：4-bit 训练后量化的代表方法，论文里有显存与加速的实测数字
 - 证据等级说明：方法与论文数字为官方一手；INT8/INT4/FP8 的选型建议是我的工程判断，属作者推断，以目标硬件实测为准
+
+## 过关标准（掌握门禁）
+
+- [ ] 闭卷讲清量化省的是权重显存和访存，以及精度为什么会掉
+- [ ] 能分开算权重账和 KV Cache 账
+- [ ] L3 追问能报出量化前后的显存、分数和速度；没做过就直说

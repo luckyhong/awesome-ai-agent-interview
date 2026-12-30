@@ -45,5 +45,6 @@ python3 scripts/render_diagrams.py
 | FTN-001 微调还是 RAG | `ftn-001-when-to-finetune.png` |
 | LLM-003 上下文窗口 | `llm-003-context-window.png` |
 | TOL-002 工具 Schema | `tol-002-schema.png` |
+| VDB-003 HNSW 怎么一层层找近邻 | `vdb-003-hnsw.png` |
 
-还值得继续画的：HNSW 怎么一层层找近邻。
+还值得继续画的：系统设计题里还没配图的架构。

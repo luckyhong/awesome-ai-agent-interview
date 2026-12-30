@@ -57,9 +57,21 @@ asked_in_interviews: 0
 **L3（验真层）**：你手写过 loop 吗？多少行？最大步数设的多少，触发过吗？
 → 说得出步数上限和一次真实触发记录的，才是真跑过生产。
 
+## 常见踩坑
+
+- 任务还没跑通，先引入重型框架。
+- 手写 loop 却不设最大步数，循环失控。
+- 业务逻辑和框架代码缠在一起，框架停更时迁不动。
+
 ## 证据与来源
 
 - [Anthropic：Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) — "先用最简单的方案、只在必要时增加复杂度"，以及先直接用模型 API 的建议
 - [microsoft/autogen 仓库](https://github.com/microsoft/autogen) — 2026 年归档、不再提供安全修复，框架生命周期风险的实例
 - [LangChain 官方博客：双 1.0 发布](https://www.langchain.com/blog/langchain-langgraph-1dot0) — 旧功能迁入 langchain-classic 的版本变动实例
 - 证据等级：原则与事件为官方一手；手写还是用框架的判断框架是我自己的。
+
+## 过关标准（掌握门禁）
+
+- [ ] 闭卷说出什么时候该手写、什么时候该用框架
+- [ ] 能讲清手写 loop 必须自己补的三件事：终止、压缩、失败处理
+- [ ] L3 追问能报出步数上限和一次真实触发；没写过就直说

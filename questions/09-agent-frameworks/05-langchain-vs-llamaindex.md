@@ -53,9 +53,21 @@ asked_in_interviews: 0
 **L3（验真层）**：你的 RAG 用的什么索引、什么切块策略？召回率测过吗，多少？
 → 说不出召回数字的，选型理由讲得再顺也是背的。
 
+## 常见踩坑
+
+- 简单的向量检索也引入整套框架，学习和依赖成本白付。
+- 没撞上向量索引解决不了的问题，就上树形或图谱索引。
+- 选型讲得很顺，却报不出自己的召回率。
+
 ## 证据与来源
 
 - [LangChain 官方博客：双 1.0 发布](https://www.langchain.com/blog/langchain-langgraph-1dot0) — `create_agent`、旧功能迁入 `langchain-classic`
 - [LlamaIndex 官方文档：高层概念](https://developers.llamaindex.ai/python/framework/getting_started/concepts/) — Workflows 作为核心编排抽象的官方表述
 - [LlamaIndex 官方文档：LlamaAgents 总览](https://developers.llamaindex.ai/python/llamaagents/overview/) — Parse、Extract 与 Agent Workflows 的产品组合
 - 证据等级：框架定位与版本事实为官方一手；"重心转移"的判断基于公开版本节奏，是我自己的读法。
+
+## 过关标准（掌握门禁）
+
+- [ ] 闭卷讲清两者现在的重心：编排和检索
+- [ ] 能说出什么情况下两个一起用，什么情况下都不用
+- [ ] L3 追问能报出索引、切块和召回数字

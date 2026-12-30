@@ -80,6 +80,12 @@ flowchart TB
 **L3（验真层）**：举一个你砍掉 Agent、改回 Workflow 的例子。当时为什么砍？砍完指标怎么变？
 → 这题考的是判断力，不是技术。能讲出「原来想上 Agent，拆完发现只有三个固定分支，改回 Workflow 后延迟和成本降了多少」，比讲十个 Agent 架构都加分。判断「不确定性够不够高」时，最好拿历史日志说话：这类任务人工走过多少种路径，最常见的几条覆盖了多少比例。
 
+## 常见踩坑
+
+- 系统里用了 LLM，就把它叫成 Agent。路径写在代码里，那是 Workflow。
+- 步骤能提前列全，还硬上 Agent，延迟和成本都更难控。
+- 混合架构里，Agent 子模块没有步数上限和超时，把整个流程拖死。
+
 ## 证据与来源
 
 - [Anthropic — Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) — 官方一手：Workflow 与 Agent 的区分、五种 Workflow 模式（Prompt Chaining / Routing / Parallelization / Orchestrator-Workers / Evaluator-Optimizer）都出自这篇

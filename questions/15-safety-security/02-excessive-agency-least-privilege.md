@@ -45,6 +45,12 @@ asked_in_interviews: 0
 **L3（验真层）**：你系统里 Agent 能执行的最危险操作是什么？谁批准的？出过误操作吗？
 → 说得出最危险操作、它的审批门槛和一次真实的拦截或误操作记录，才算真管过权限。答「我们相信模型不会乱来」的，面试基本到此为止。
 
+## 常见踩坑
+
+- 把「不要做危险操作」写进提示词，执行层却没有权限校验。
+- 一次授权之后长期不收回，任务结束权限还在。
+- 每个子 Agent 自己实现一套权限逻辑，漏的往往是权限最大的那个。
+
 ## 证据与来源
 
 - [OWASP Top 10 for LLM Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/) — Excessive Agency 在 2025 版是 LLM06（2023 版是 LLM08，引用务必带年份，我自己就差点写错）；2025 版把它从第八提到第六，反映 Agent 普及后这类风险在涨

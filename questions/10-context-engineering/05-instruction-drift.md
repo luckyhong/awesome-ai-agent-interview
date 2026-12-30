@@ -53,8 +53,20 @@ asked_in_interviews: 0
 **L3（验真层）**：你的对话平均多少轮开始漂移？你怎么检测到的？重申之后违规率降了多少？
 → 备好：漂移出现的轮次分布、检测方法（规则校验还是人工抽查）、干预前后的违规率。说不清怎么检测的，说明漂移发生了你也不知道。
 
+## 常见踩坑
+
+- 每轮把整个 system prompt 再贴一遍，token 涨了，关键约束还是可能被摘要改写。
+- 格式、权限、长度这些能用代码卡住的事，只写在提示词里反复强调。
+- 说自己处理了漂移，却说不清怎么检测到的。
+
 ## 证据与来源
 
 - [Lost in the Middle: How Language Models Use Long Contexts](https://arxiv.org/abs/2307.03172) — 官方一手：位置效应的原始实证
 - [Anthropic — Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) — 官方一手：context rot 与长任务上下文管理
 - 证据等级说明：机制为官方一手；摘要漂移的说法和状态外化打法是我的归纳，标推断
+
+## 过关标准（掌握门禁）
+
+- [ ] 闭卷讲清指令漂移为什么会在长对话里出现
+- [ ] 能举一个该升级成硬约束的例子
+- [ ] L3 追问能报出漂移出现的轮次和干预前后的违规率

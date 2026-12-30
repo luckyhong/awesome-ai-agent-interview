@@ -16,6 +16,8 @@ These are full translations of flagship questions. The Chinese files remain the 
 | LLM-003 | [Context window](01-llm-fundamentals/03-context-window-and-long-text.md) | [原文](../questions/01-llm-fundamentals/03-context-window-and-long-text.md) |
 | LLM-006 | [Hallucination](01-llm-fundamentals/06-hallucination.md) | [原文](../questions/01-llm-fundamentals/06-hallucination.md) |
 | LLM-002 | [Temperature, top-p, and top-k](01-llm-fundamentals/02-sampling-parameters.md) | [原文](../questions/01-llm-fundamentals/02-sampling-parameters.md) |
+| LLM-001 | [How self-attention works](01-llm-fundamentals/01-self-attention-mechanism.md) | [原文](../questions/01-llm-fundamentals/01-self-attention-mechanism.md) |
+| LLM-004 | [How tokens are split](01-llm-fundamentals/04-tokenization-bpe.md) | [原文](../questions/01-llm-fundamentals/04-tokenization-bpe.md) |
 
 Progress and what is still untranslated: [docs/TRANSLATION.md](../docs/TRANSLATION.md).
 

@@ -45,6 +45,12 @@ asked_in_interviews: 0
 **L3（验真层）**：你们 Agent 之间传错过信息吗？怎么发现、怎么改的？
 → 要有真实案例：哪次摘要丢了关键约束、下游因此做错什么、后来把哪些字段改成结构化透传。还要答得出并发写冲突怎么处理。只讲模式优劣、没有事故的，说明没真跑过。
 
+## 常见踩坑
+
+- 关键数字和约束只靠摘要转述，下游拿到的已经不是原文。
+- 共享状态不做字段级可见性，一个 Agent 能读到不该看的内容。
+- 跨团队协作还自己发明消息格式，不走已经稳定的协议。
+
 ## 证据与来源
 
 - [LangGraph 官方文档 — Memory overview](https://docs.langchain.com/oss/python/concepts/memory) — 官方一手：共享状态（State 加 checkpointer/store）的工程形态

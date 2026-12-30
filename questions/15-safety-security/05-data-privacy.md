@@ -58,6 +58,12 @@ asked_in_interviews: 0
 **L3（验真层）**：你系统出过数据串扰或泄露吗？租户隔离怎么测的？
 → 讲得出隔离的验证方法（比如跨租户检索探针用例）和一次真实的险情或演练记录，才算真守过。答「我们每个查询都带用户 ID」的，面试官下一句就是「向量检索那条链路也带吗」，答不上来就露馅。
 
+## 常见踩坑
+
+- 对话库按用户隔离了，向量检索却忘了带用户过滤。
+- 含个人信息的问答，语义缓存跨用户复用。
+- 用户要求删除时，才开始找数据落在哪些库、索引、缓存和日志里。
+
 ## 证据与来源
 
 - [OWASP Top 10 for LLM Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/) — LLM02:2025 Sensitive Information Disclosure，2025 版从第六升到第二

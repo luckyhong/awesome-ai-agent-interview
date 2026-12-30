@@ -47,6 +47,12 @@ asked_in_interviews: 0
 **L3（验真层）**：你说「ROUGE 提升了 3 个点」——在哪个测试集上、多少条？参考答案谁写的？用的哪个实现、分词怎么切？基线是谁？提升之后人工看过吗？
 → 这是验真三连。答得出样本量、标注来源、实现与分词口径、基线版本，才算真测过；只报一个涨幅，前面讲的指标原理全是背的，概念分清零。困惑度同理：不说语料和 tokenizer 的困惑度对比，没有意义。
 
+## 常见踩坑
+
+- 用 BLEU 或 ROUGE 给开放式 Agent 回答打最终分。没有唯一参考答案时，字面重合说明不了任务做成没有。
+- 跨 tokenizer 比较困惑度。
+- 报了 ROUGE 涨了几个点，说不清测试集、分词口径和基线。
+
 ## 证据与来源
 
 - [BLEU: a Method for Automatic Evaluation of Machine Translation（Papineni et al., 2002）](https://aclanthology.org/P02-1040/) — BLEU 原始论文：修正 n-gram 精确率与简短惩罚的出处

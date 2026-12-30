@@ -45,6 +45,12 @@ asked_in_interviews: 0
 **L3（验真层）**：你上个项目选了哪个框架？为什么不用另外两个？上线后最后悔的选型决定是什么？
 → 能说出具体的放弃理由和一次真实的坑，才算做过选型。只会背对比表的，面试官一听就知道。
 
+## 常见踩坑
+
+- 新项目还把 AutoGen 当成可选项。仓库已经归档，不再修 bug 和安全问题。
+- 只背对比表，说不出自己为什么放弃另外两个。
+- 生产环境直接上 Crew，不先用 Flow 把结构和状态定住。
+
 ## 证据与来源
 
 - [microsoft/autogen 仓库](https://github.com/microsoft/autogen) — 归档状态与官方劝退声明，README 原文
@@ -52,3 +58,9 @@ asked_in_interviews: 0
 - [CrewAI 官方文档：生产架构](https://docs.crewai.com/v1.15.24/en/concepts/production-architecture) — "生产应用先写 Flow"的官方建议
 - [LangChain 官方文档：运行时、框架与 harness](https://docs.langchain.com/oss/python/concepts/products) — LangGraph 的运行时定位
 - 证据等级：各框架状态与定位为官方一手；选型判断是我自己的。
+
+## 过关标准（掌握门禁）
+
+- [ ] 闭卷说出 AutoGen 已归档，以及现在该看的继任者
+- [ ] 能按控制流复杂度，在 LangGraph 和 CrewAI 之间做选择
+- [ ] L3 追问能讲出一次真实的选型理由和后悔点

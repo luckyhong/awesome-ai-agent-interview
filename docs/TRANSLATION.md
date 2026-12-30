@@ -22,11 +22,13 @@
 | LLM-003 上下文窗口 | [questions-en/01-llm-fundamentals/03-context-window-and-long-text.md](../questions-en/01-llm-fundamentals/03-context-window-and-long-text.md) |
 | LLM-006 幻觉 | [questions-en/01-llm-fundamentals/06-hallucination.md](../questions-en/01-llm-fundamentals/06-hallucination.md) |
 | LLM-002 采样参数 | [questions-en/01-llm-fundamentals/02-sampling-parameters.md](../questions-en/01-llm-fundamentals/02-sampling-parameters.md) |
+| LLM-001 自注意力 | [questions-en/01-llm-fundamentals/01-self-attention-mechanism.md](../questions-en/01-llm-fundamentals/01-self-attention-mechanism.md) |
+| LLM-004 Token 怎么切 | [questions-en/01-llm-fundamentals/04-tokenization-bpe.md](../questions-en/01-llm-fundamentals/04-tokenization-bpe.md) |
 
-题目：12 / 123。
+题目：14 / 123。
 
 ## 还没译
 
-其余 111 道题、各分类 README、CONTRIBUTING、CHANGELOG、题目里的白板图文字。学习路线里尚未英译的步骤，英文 README 直接链到中文原题。
+其余 109 道题、各分类 README、CONTRIBUTING、CHANGELOG、题目里的白板图文字。学习路线里尚未英译的步骤，英文 README 直接链到中文原题。
 
-下一轮优先译学习路线第 1 段剩下的题：注意力、Token。
+下一轮优先译学习路线第 1 段还没译完的题，以及 RAG 切块、混合检索。

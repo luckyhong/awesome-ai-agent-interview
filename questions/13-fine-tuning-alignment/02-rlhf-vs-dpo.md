@@ -65,6 +65,12 @@ flowchart LR
 **L3（验真层）**：你说 DPO 后模型变好了——评测集多大？谁标的？基线是谁？成本多少？
 → 要答得出：偏好对条数和来源（人工标的还是模型生成的、谁验收）、评测是人工胜率还是自动指标、基线是 SFT 模型还是上一版对齐模型、胜率的分母和置信区间、训练 GPU 时和标注成本。只报「胜率提升 X%」不报分母和标注人，等于没报。
 
+## 常见踩坑
+
+- 把 DPO 说成已经全面取代 RLHF。偏好对齐常用 DPO 家族，答案能自动判对错的任务走可验证奖励。
+- chosen 和 rejected 长短差很多，模型学到的是「答长一点」。
+- 只报胜率涨了多少，不报分母、标注人和基线。
+
 ## 证据与来源
 
 - [Training language models to follow instructions with human feedback（Ouyang et al., 2022，InstructGPT）](https://arxiv.org/abs/2203.02155) — RLHF 三步配方与 1.3B 胜 175B 的人工评估结果

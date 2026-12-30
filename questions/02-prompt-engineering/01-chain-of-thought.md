@@ -45,8 +45,20 @@ asked_in_interviews: 0
 **L3（验真层）**：你说加了 CoT 后准确率涨了，涨了多少？多少道题测的？延迟和成本涨了多少？
 → 答不出这三个数，面试官默认你没测过。提前备好：样本量、基线版本、准确率从多少到多少、P95 延迟和单题 token 成本各涨多少。我自己的口径是涨幅不到 3 个百分点就不值得为它付延迟。
 
+## 常见踩坑
+
+- 对已经会内部推理的模型，还在提示词里写「请一步步思考」。收益小，有时还会拖慢。
+- 把模型写出来的思维链，当成它真实的决策依据。高风险场景不能拿它当可解释性证据。
+- 简单分类和抽取也开显式 CoT，延迟和 token 先涨，准确率几乎不动。
+
 ## 证据与来源
 
 - [Chain-of-Thought Prompting Elicits Reasoning in Large Language Models（Wei et al., 2022）](https://arxiv.org/abs/2201.11903?context=cs) — 官方一手：CoT 原始论文，GSM8K 上 PaLM 540B 从 17.9% 到 56.9%
-- [Anthropic — Prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) — 官方一手：现行官方 prompt 指南，思考引导的最新口径以它为准
+- [Anthropic — Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) — 官方一手：思考引导的现行口径在这篇。总览页只指路，不写具体做法
 - 证据等级说明：原理与论文数字为官方一手；「推理模型时代显式 CoT 收益衰减、优先调推理强度」是我结合官方指南的判断，标推断，换模型要重测
+
+## 过关标准（掌握门禁）
+
+- [ ] 闭卷讲清 CoT 为什么对多步题有用、对简单题为什么没用
+- [ ] 能区分显式 CoT 和推理模型的内部思考
+- [ ] L3 追问能报出准确率、延迟和成本的对照；没测过就直说

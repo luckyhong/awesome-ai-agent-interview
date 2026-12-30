@@ -44,8 +44,20 @@ asked_in_interviews: 0
 **L3（验真层）**：你预加载了多少 token？按需检索的命中率和延迟是多少？
 → 备好：预加载 token 数、检索命中率、检索带来的 P95 延迟。报不出命中率，说明检索质量没人测过，范式之争就是空谈。
 
+## 常见踩坑
+
+- 能按需取的大段材料，一开始就全部预加载，窗口和成本先被占满。
+- 关键约束放在长上下文的中间，模型对中间内容的利用率更低。
+- 按需检索上线了，却报不出命中率。
+
 ## 证据与来源
 
 - [Anthropic — Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) — 官方一手：just-in-time 检索与混合式打法出自这篇
 - [Lost in the Middle: How Language Models Use Long Contexts](https://arxiv.org/abs/2307.03172) — 官方一手：位置效应的原始实证
 - 证据等级说明：机制与实证为官方一手；量化标准是我的工程归纳，标推断
+
+## 过关标准（掌握门禁）
+
+- [ ] 闭卷讲清预加载和按需检索各自适合什么
+- [ ] 能说出 Lost in the Middle，以及重要内容为什么放两头
+- [ ] L3 追问能报出预加载 token 数、命中率和检索延迟

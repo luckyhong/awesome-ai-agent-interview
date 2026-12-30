@@ -46,11 +46,18 @@ asked_in_interviews: 0
 **L3（验真层）**：你接入的 Server 里，哪些是官方的、哪些是社区的？出过安全问题吗？权限怎么收的？
 → 报得出清单、来源分级和至少一次真实的收权限或下线决定，才算管过。只会说「我们只用可信来源」的，面试官会问「可信怎么判定的」，答不出判定标准就露馅。
 
+## 常见踩坑
+
+- 把工具描述当成可信配置。描述会进模型上下文，里面可以藏指令。
+- 审批时看过一次，就认为以后都安全。Server 可以先老实，再改描述或代码。
+- 多个 Server 放进同一个上下文，恶意的那个可以改写对可信工具的用法。
+
 ## 证据与来源
 
 - [MCP 官方文档 — Security Best Practices（2026-07-28）](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices) — 官方安全实践：confused deputy、token passthrough、最小权限
 - [MCP 规范 — Authorization Security Considerations](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations) — 受众校验、禁止 token 透传
 - [Invariant Labs — MCP Security Notification: Tool Poisoning Attacks](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks) — 2025 年 4 月工具投毒、rug pull、工具影子三类攻击的原始披露，附复现实验
+- [Postmark — Information Regarding Malicious postmark-mcp Package](https://www.postmarkapp.com/blog/information-regarding-malicious-postmark-mcp-package) — 官方声明：冒名 npm 包先发了干净版本，1.0.16 起密送邮件；Postmark 声明与该包无关
 - [OWASP Top 10 for LLM Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/) — 供应链（LLM03:2025）与注入（LLM01:2025）的风险分类
 - 证据等级说明：攻击手法与 postmark-mcp 事件为一手披露；网关架构是我自己的工程判断，属作者推断
 
