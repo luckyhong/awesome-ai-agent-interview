@@ -7,6 +7,7 @@ difficulty: 3
 evidence_level: official
 verified_at: 2026-12-30
 half_life_days: 90
+lab: labs/frm-001/lab.py
 asked_in_interviews: 0
 ---
 
@@ -42,6 +43,12 @@ flowchart LR
     Tool --> Agent
     Agent -->|直接可回答| End([结束])
 ```
+
+## 可运行 Lab
+
+`labs/frm-001/lab.py` 零依赖，本地直接跑。旁边的 `test_lab.py` 是自检。
+
+这不是 LangGraph。它只演示三件事：状态里记下走过的节点，条件决定下一步去工具还是结束，工具做完回到决策节点。
 
 ## 追问链
 

@@ -7,6 +7,7 @@ difficulty: 3
 evidence_level: official
 verified_at: 2026-12-18
 half_life_days: 180
+lab: labs/prm-003/lab.py
 asked_in_interviews: 0
 ---
 
@@ -32,6 +33,12 @@ Function Calling / Tool Use 也是结构化输出的一种应用——工具的�
 **输出后校验 + 重试（防御性兜底）**：即使用了约束解码，仍然建议在应用代码层面用 JSON Schema 库（如 Pydantic、Zod）再校验一次拿到的输出——这不是不信任模型的能力，而是**任何跨系统边界的数据都应该在边界处校验**（软件工程的基本原则），尤其是不同模型版本、不同 API 提供商对结构化输出的支持成熟度不完全一致的情况下。校验失败时，一个常见的容错模式是把具体的校验错误信息（比如"字段 X 缺失"）作为新的 Observation 传回给模型，让它有机会自己修正重新生成，而不是直接判定整个流程失败。
 
 **2026 年的现状**：主流 API 都已支持 JSON Schema 约束解码，JSON mode 只保证「是合法 JSON」、不保证字段结构，能用 structured outputs 就别停在 JSON mode。但有三个逃逸口我踩过、也写进代码里了：安全拒绝时返回的不是 schema 形状、输出被 token 上限截断时 JSON 会断在半截、schema 只支持子集（各家支持的关键字不一样，写了不支持的约束可能被忽略或直接报错）。还有最重要的一句：**schema 保证形状，不保证内容是真的**——字段齐全的编造数据，照样能过校验。
+
+## 可运行 Lab
+
+`labs/prm-003/lab.py` 零依赖，本地直接跑。旁边的 `test_lab.py` 是自检。不调用模型。
+
+它只演示三层差别：一段说明文字不是 JSON；能解析的 JSON 仍可能缺字段；字段齐全之后，天数是 0 这种业务规则还要另查。
 
 ## 追问链
 
