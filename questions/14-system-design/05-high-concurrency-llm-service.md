@@ -59,10 +59,17 @@ flowchart TB
 **L3（验真层）**：你真扛过高并发吗？峰值多少 QPS、多少 TPM？故障时怎么办、真出过事吗？
 → 要答得出：峰值 QPS 与 TPM、P95/P99 的 TTFT、队列等待分布、一次真实故障的降级过程和账单影响。只报 QPS 不报 token 长度分布的，基本没真扛过。没扛过就直说，用上面的假设账讲清算法和降级顺序，比编一个峰值数字可信。
 
+## 常见踩坑
+
+- 只给 QPS，不给输入输出长度。同样的 QPS，短请求和长上下文不是一种负载。
+- 把用户侧并发直接透传给上游。高峰期先撞上的是 RPM 和 TPM 配额。
+- 网关、客户端、SDK 三层都重试。一次故障会被放大成多倍流量。
+- 没有成本熔断。一次死循环或刷量，账单可以超过正常月份。
+
 ## 证据与来源
 
 - [OpenAI — Rate limits](https://developers.openai.com/api/docs/guides/rate-limits) — 官方一手：RPM/TPM 等限流维度、配额按组织与项目计的规则
-- [vLLM — OpenAI-Compatible Server](https://docs.vllm.ai/en/v0.19.0/serving/openai_compatible_server/) — 官方文档：自部署推理服务的形态；连续批处理与显存管理为其核心机制
+- [vLLM — OpenAI-Compatible Server](https://docs.vllm.ai/en/latest/serving/online_serving/openai_compatible_server/) — 官方文档：自部署推理服务的形态。旧路径 `.../v0.19.0/serving/openai_compatible_server/` 今天还能打开，现行文档已经迁到这条路径
 - 证据等级说明：限流规则与自部署服务形态为官方文档；队列、熔断、降级顺序与容量估算为我的设计推断，数字为标注假设的量级估算，单卡吞吐须按实际模型与卡型实测
 
 ## 过关标准（掌握门禁）

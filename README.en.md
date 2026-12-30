@@ -55,7 +55,7 @@ The question text is still mostly Chinese. This page is the English entry: the f
 | Code you can run | [labs/](labs/) |
 | Send a real interview report | [interviews/](interviews/) |
 | Translated flagship questions | [questions-en/](questions-en/) |
-| The problem list from before this rewrite | [docs/ANALYSIS.md](docs/ANALYSIS.md) |
+| The 2026-12-30 quality review | [docs/ANALYSIS.md](docs/ANALYSIS.md) |
 
 The difference from a "10,000 questions" dump is concrete. The bank is capped around 150. Answers should trace to official docs or papers. Some questions ship a Lab you can run. Every question has a verification date, and a script marks the ones that expired.
 
@@ -235,7 +235,8 @@ Already done: 123 questions, 32 Labs, 30 whiteboard figures, an interview-report
 Still open:
 
 - [ ] Translate the remaining questions. Progress: [docs/TRANSLATION.md](docs/TRANSLATION.md)
-- [ ] Pitfalls for system design, backend, coding, transition, verification, and role-track questions that still lack them
+- [ ] Pitfalls for transition, verification, and role-track questions that still lack them
+- [ ] Labs for categories that still have none, such as prompt engineering and frameworks
 
 ## Contributing
 

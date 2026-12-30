@@ -53,7 +53,7 @@
 | 能跑的代码 | [labs/](labs/) |
 | 交一份真实面经 | [interviews/](interviews/) |
 | 英文入口和学习路线 | [README.en.md](README.en.md) |
-| 第一轮通读时记下的问题 | [docs/ANALYSIS.md](docs/ANALYSIS.md) |
+| 2026-12-30 的质量体检 | [docs/ANALYSIS.md](docs/ANALYSIS.md) |
 
 和常见「一万道题」的差别很具体：题量封顶大约 150；答案尽量能追到官方文档或论文；一部分题带着能跑的 Lab；每题有核验日期，过期会被脚本标出来。
 
@@ -231,7 +231,8 @@ awesome-ai-agent-interview/
 还没做完的：
 
 - [ ] 其余题目英译，进度见 [docs/TRANSLATION.md](docs/TRANSLATION.md)
-- [ ] 系统设计、后端地基、手写代码、转型卷、验真卷、分轨卷，还缺踩坑的题继续补
+- [ ] 转型卷、验真卷、分轨卷还缺踩坑的题继续补
+- [ ] Prompt、框架等还没有 Lab 的分类，按需补零依赖实验
 
 ## 参与贡献
 
