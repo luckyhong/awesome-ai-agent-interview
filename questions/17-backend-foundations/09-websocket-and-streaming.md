@@ -78,6 +78,13 @@ flowchart LR
 **L3（验真层）**：你说你做过流式输出，首 token 延迟多少？断线率多少？怎么测的？
 → 拿真实数字答：首 token 延迟的 P50/P95、流中断率、重连成功率。没有就老实说没测过，并说清打算怎么埋点。编数字最容易被追问穿：面试官问一句「分母是请求数还是会话数」，编的就露馅了。
 
+## 常见踩坑
+
+- 反向代理把响应攒成一块再发。流式会变成停很久然后一次吐完。
+- 用浏览器的 `EventSource`，又想加 `Authorization` 头。这个 API 加不了自定义头。
+- 事件没有 id。断线之后只能从头再生成一遍。
+- 模型输出是单向的，却先上 WebSocket。多数对话场景 SSE 就够。
+
 ## 证据与来源
 
 - [WHATWG HTML Standard — Server-sent events](https://html.spec.whatwg.org/multipage/server-sent-events.html) — 官方一手：`EventSource` 接口、`text/event-stream` 格式、`Last-Event-ID` 重连语义

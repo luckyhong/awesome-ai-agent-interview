@@ -235,7 +235,8 @@ Already done: 123 questions, 32 Labs, 30 whiteboard figures, an interview-report
 Still open:
 
 - [ ] Translate the remaining questions. Progress: [docs/TRANSLATION.md](docs/TRANSLATION.md)
-- [ ] Pitfalls for system design, backend, coding, transition, verification, and role-track questions that still lack them
+- [ ] Pitfalls for transition, verification, and role-track questions that still lack them
+- [ ] Labs for categories that still have none, such as prompt engineering and frameworks
 
 ## Contributing
 

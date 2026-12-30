@@ -231,7 +231,8 @@ awesome-ai-agent-interview/
 还没做完的：
 
 - [ ] 其余题目英译，进度见 [docs/TRANSLATION.md](docs/TRANSLATION.md)
-- [ ] 系统设计、后端地基、手写代码、转型卷、验真卷、分轨卷，还缺踩坑的题继续补
+- [ ] 转型卷、验真卷、分轨卷还缺踩坑的题继续补
+- [ ] Prompt、框架等还没有 Lab 的分类，按需补零依赖实验
 
 ## 参与贡献
 

@@ -95,6 +95,13 @@ def trim_history(messages, max_tokens, count_tokens, keep_recent_pairs=1):
 **L3（限时与边界验真）**：面试官当场加边界——空历史怎么办？预算比系统消息还小呢？历史里混着 tool 消息呢？最新一条用户消息本身就超长呢？
 → 空历史返回空列表，不崩。预算比系统消息还小，`budget` 为负，我靠保底逻辑至少留最近一轮，同时这说明配置本身有问题，上层应该告警而不是指望裁剪兜底。tool 消息是真坑：带 `tool_calls` 的 assistant 消息和它后面的 tool 结果必须成组保留，拆开 API 直接报错，我的打包逻辑要扩展成「assistant+其 tool 结果」一组，落单的 tool 结果丢掉。最新一条超长，我不会截断它——截断用户正在问的问题比超预算更糟；真超模型上限就该在入口拒绝并提示用户拆分。限时手写我先写打包和倒序装两个核心，保底和校验随后补，这两处正是面试官盯着看的地方。
 
+## 常见踩坑
+
+- 用字符数乘一个系数估 token。中英混合时，这个估算能直接把请求撑爆。
+- 从一轮对话中间切开，或者把 tool 结果和对应的 assistant 消息拆开。
+- 最新一条用户消息超长时，从中间截断。正在问的问题被截掉，比超预算更糟。
+- 裁完之后顺序反了。模型看到的历史必须还是从旧到新。
+
 ## 证据与来源
 
 - [LangChain — trim_messages](https://reference.langchain.com/python/langchain-core/messages/utils/trim_messages) — 官方参考文档：保留系统消息、从最新往回裁、保证以 human 消息开头等生产级语义

@@ -131,6 +131,13 @@ def execute_tool_call(args, schema, tool_fn):
 **L3（限时与边界验真）**：面试官当场加边界——`args` 传进来是个字符串怎么办？必填字段传了 `None` 呢？枚举字段传 `True`、枚举里正好有 `1` 呢？超长字符串要不要拦？
 → `args` 不是 dict 我入口就返回一条错误，不让它在 `.items()` 上崩。必填传 `None`：字段在，所以必填检查过，但类型检查会报——除非 schema 允许 `null`，那就该过。枚举里有 `1` 而传 `True`：`True == 1` 在 Python 里成立，`in` 判断会误判通过，真要较真得先比类型再比值，我会当场把这点说出来并补上。超长字符串属于业务约束，schema 里写 `maxLength` 我就查，没写我不发明上限，但执行层对结果截断是另一回事。限时手写我先写必填+类型+枚举三件套，`bool` 坑和 `additionalProperties` 是我预备好主动展示的两个细节。
 
+## 常见踩坑
+
+- 用 `isinstance(value, int)` 检查整数，不先排除 `bool`。Python 里 `True` 是 `int` 的实例。
+- 一次只返回第一条错误。模型改完这一处，下一轮才看到下一处。
+- schema 没写 `additionalProperties: false`，校验器却自己拒绝多余字段。
+- 枚举判断只写 `value in enum`。`True == 1`，枚举里有 `1` 时会被误判通过。
+
 ## 证据与来源
 
 - [JSON Schema — Draft 2020-12](https://json-schema.org/draft/2020-12) — 规范一手源：`required`、`enum`、`additionalProperties` 的语义以它为准
