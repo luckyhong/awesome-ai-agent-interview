@@ -5,7 +5,7 @@ chapter: 多智能体协作系统
 tracks: [agent, 应用]
 difficulty: 3
 evidence_level: official
-verified_at: 2026-12-18
+verified_at: 2026-12-31
 half_life_days: 180
 asked_in_interviews: 0
 china_hot:
@@ -18,7 +18,7 @@ china_hot:
 
 # Q4. 多智能体之间怎么通信？消息传递和共享状态有什么区别？
 
-`分轨卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-18 核验
+`分轨卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-31 核验
 
 国内高频 高 · 国内常见问法：多个 Agent 之间怎么分配任务、怎么共享信息？
 

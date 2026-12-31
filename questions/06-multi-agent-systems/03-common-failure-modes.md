@@ -5,14 +5,14 @@ chapter: 多智能体协作系统
 tracks: [agent, 应用]
 difficulty: 4
 evidence_level: official
-verified_at: 2026-12-18
+verified_at: 2026-12-31
 half_life_days: 180
 asked_in_interviews: 0
 ---
 
 # Q3. 多智能体系统常见的失败模式有哪些？
 
-`分轨卷` · `难度` ⭐⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-18 核验
+`分轨卷` · `难度` ⭐⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-31 核验
 
 ## 30 秒速答
 
