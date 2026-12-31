@@ -28,14 +28,14 @@ Chinese original: [questions/07-rag/01-rag-pipeline-overview.md](../../questions
 
 1. **Parse the documents.** Turn PDF, Word, or web pages into plain text. This step is easy to underrate. Parse quality sets the ceiling. If tables or multi-column layout come out wrong, the later steps cannot recover.
 2. **Chunking.** Split long documents into pieces small enough to retrieve. The split strategy changes retrieval precision. See [chunking strategies](../../questions/07-rag/02-chunking-strategies.md).
-3. **Embedding.** An embedding model turns each chunk into a vector.
-4. **Index.** Store the vectors in a vector database and build an ANN (approximate nearest neighbor) index. See the [vector DB category](../../questions/12-vector-db-embedding/).
+3. **Embedding.** An embedding model turns each chunk into a list of numbers. Texts with similar meaning get similar lists.
+4. **Index.** Store the vectors in a vector database and build an ANN (approximate nearest neighbor) index. ANN trades exactness for speed. It does not guarantee the true nearest item every time. See the [vector DB category](../../questions/12-vector-db-embedding/).
 
 **Online (retrieve, then generate):**
 
 1. **Query processing.** Optional rewrite or expansion: turn a colloquial question into a form that retrieves better, or split it into sub-queries.
-2. **Retrieve.** Vector search returns the top-K chunks. In practice this is often combined with keyword search (BM25) as **hybrid search**, because pure vector search is weak on exact keywords and proper nouns. See [hybrid search](../../questions/07-rag/03-hybrid-search.md).
-3. **Rerank (optional, usually worth it).** A more precise, more expensive model reorders the first-pass hits so the truly relevant chunks come first. See [reranking](../../questions/07-rag/04-reranking.md).
+2. **Retrieve.** Vector search returns the top-K chunks. In practice this is often combined with keyword search (BM25, which scores by whether a word appears and how often) as **hybrid search**, because pure vector search is weak on exact keywords and proper nouns. See [hybrid search](../../questions/07-rag/03-hybrid-search.md).
+3. **Rerank, a second and more careful sort (optional, usually worth it).** A more precise, more expensive model reorders the first-pass hits so the truly relevant chunks come first. See [reranking](../../questions/07-rag/04-reranking.md).
 4. **Generate.** Put the chosen chunks into the prompt, usually with source labels. The model answers from those chunks, and ideally can cite where a claim came from.
 
 **The problem RAG is for.** Weights freeze the knowledge that was in training. They do not cover private data or data that changes. Fine-tuning is expensive and hard to repeat often. RAG keeps knowledge in an external store you can search. The model reasons and summarizes from the material it was given. Updating knowledge means updating the index, not retraining the model.

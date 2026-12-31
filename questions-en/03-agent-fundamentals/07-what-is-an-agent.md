@@ -23,6 +23,8 @@ Chinese original: [questions/03-agent-fundamentals/07-what-is-an-agent.md](../..
 
 ## Principle
 
+Two words first. An LLM, a large language model, continues text from what came before. An API is an entry point one program leaves for another program to call.
+
 **Autonomy is the core of the word.** The test is not "does it use a large model". The test is "who decides the next step at runtime". A program that always calls a few APIs in a fixed order is still a Workflow, even if an LLM writes one of the strings. See [04-agent-vs-workflow.md](../../questions/03-agent-fundamentals/04-agent-vs-workflow.md). When not to use an Agent is in that same question. The other way around: a small system that changes strategy from feedback — search missed, so it retries with another keyword; one plan failed, so it tries another — already has the core Agent trait.
 
 **Chatbot vs Agent: can it do the thing?** A chatbot's output stops at **generated text**. It can answer and advise. It cannot book the ticket or change the database row for you. An Agent's output includes **action**, through tool calling (Function Calling; see the [tool-use category](../../questions/05-tool-use-function-calling/)). A chatbot talks. An Agent talks and acts, and it decides what to do.
