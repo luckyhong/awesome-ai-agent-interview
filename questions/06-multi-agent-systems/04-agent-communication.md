@@ -5,7 +5,7 @@ chapter: 多智能体协作系统
 tracks: [agent, 应用]
 difficulty: 3
 evidence_level: official
-verified_at: 2026-12-18
+verified_at: 2026-12-31
 half_life_days: 180
 asked_in_interviews: 0
 china_hot:
@@ -18,13 +18,13 @@ china_hot:
 
 # Q4. 多智能体之间怎么通信？消息传递和共享状态有什么区别？
 
-`分轨卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-18 核验
+`分轨卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-31 核验
 
 国内高频 高 · 国内常见问法：多个 Agent 之间怎么分配任务、怎么共享信息？
 
 ## 30 秒速答
 
-> 两种基本模式：**消息传递（Message Passing）**——Agent 之间通过显式的消息（通常是结构化文本，比如"任务描述 + 期望输出格式"）点对点通信，类似分布式系统里的 RPC 调用，边界清楚、易于追溯；**共享状态（Shared State）**——多个 Agent 读写同一份公共状态（黑板模式的核心机制），不需要显式指定"发给谁"，但状态的读写顺序和一致性需要额外机制保证。工程框架里，LangGraph 用的是共享状态（图节点共享同一个 State 对象），AutoGen 的经典模式更偏消息传递（Agent 之间发送 ChatMessage）。
+> 两种基本模式：**消息传递（Message Passing）**——Agent 之间通过显式的消息（通常是结构化文本，比如"任务描述 + 期望输出格式"）点对点通信，类似分布式系统里的 RPC 调用（Remote Procedure Call，远程过程调用，像调用本地函数一样调用另一台机器上的服务），边界清楚、易于追溯；**共享状态（Shared State）**——多个 Agent 读写同一份公共状态（黑板模式的核心机制），不需要显式指定"发给谁"，但状态的读写顺序和一致性需要额外机制保证。工程框架里，LangGraph 用的是共享状态（图节点共享同一个 State 对象），AutoGen 的经典模式更偏消息传递（Agent 之间发送 ChatMessage）；AutoGen 仓库已在 2026 年 11 月归档，这里只把它当作这种模式的例子。
 
 ## 原理图解
 
@@ -35,7 +35,7 @@ china_hot:
 **工程框架的实际选择**：
 
 - **LangGraph**：核心是一个显式定义的 State（TypedDict/Pydantic 模型），图上每个节点（可以是一个 Agent）读取当前 State、返回要更新的字段，框架负责按图的边顺序合并状态更新。本质是共享状态模式，但执行顺序由图结构显式约束，避免了真正的并发冲突
-- **AutoGen（经典 GroupChat 模式）**：Agent 之间通过发送/接收 ChatMessage 通信，一个 GroupChatManager 负责决定下一个该发言的 Agent，更接近消息传递 + 中心调度的混合模式
+- **AutoGen（经典 GroupChat 模式，仓库已归档）**：Agent 之间通过发送/接收 ChatMessage 通信，一个 GroupChatManager 负责决定下一个该发言的 Agent，更接近消息传递 + 中心调度的混合模式
 - **A2A（Agent2Agent）协议**：Google 提出的跨厂商 Agent 互操作协议，标准化了 Agent 之间通过 HTTP + JSON-RPC 传递任务和结果的消息格式，让不同框架/厂商做的 Agent 能够互相调用（详见 [05-a2a-protocol.md](05-a2a-protocol.md)）
 
 **怎么选**：单一框架内部、协作关系相对固定 → 共享状态更高效、信息保真度更高；跨系统/跨团队/跨厂商的 Agent 需要互相调用、边界需要严格隔离 → 消息传递（配合标准化协议如 A2A）更合适。
@@ -55,14 +55,16 @@ china_hot:
 
 ## 常见踩坑
 
-- 关键数字和约束只靠摘要转述，下游拿到的已经不是原文。
-- 共享状态不做字段级可见性，一个 Agent 能读到不该看的内容。
-- 跨团队协作还自己发明消息格式，不走已经稳定的协议。
+下面是准备建议，不是面试统计。
+
+- 关键数字和约束只靠摘要转述，下游拿到的已经不是原文。拿一条你系统里的交接消息，对照上游原文，看数字和约束有没有在摘要里丢掉。
+- 共享状态不做字段级可见性，一个 Agent 能读到不该看的内容。列出共享状态里的字段，逐个标出哪些 Agent 能读。
+- 跨团队协作还自己发明消息格式，不走已经稳定的协议。如果要对接另一个团队的 Agent，写下你会先确认对方支持哪种协议、哪个版本。
 
 ## 证据与来源
 
 - [LangGraph 官方文档 — Memory overview](https://docs.langchain.com/oss/python/concepts/memory) — 官方一手：共享状态（State 加 checkpointer/store）的工程形态
-- [A2A 协议官方规范](https://a2a-protocol.org/dev/specification/) — 官方一手：跨系统 Agent 通信的消息与任务格式，1.0 稳定版
+- [A2A 协议官方规范](https://a2a-protocol.org/latest/specification/) — 官方一手：跨系统 Agent 通信的消息与任务格式，1.0 稳定版
 - 证据等级说明：两种模式的取舍是工程共识；「内部原生、对外走标准协议」是我的选型口径
 
 ## 过关标准（掌握门禁）

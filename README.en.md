@@ -11,7 +11,7 @@
 ![Categories](https://img.shields.io/badge/分类-20-blue)
 ![Last Update](https://img.shields.io/badge/最近更新-2026-12-31-green)
 <!-- STATS_END -->
-![Labs](https://img.shields.io/badge/可运行_Lab-41-teal)
+![Labs](https://img.shields.io/badge/可运行_Lab-42-teal)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey)
 ![Stars](https://img.shields.io/github/stars/luckyhong/awesome-ai-agent-interview?style=flat&color=yellow)
 
@@ -234,7 +234,7 @@ awesome-ai-agent-interview/
 
 ## Roadmap
 
-Already done: 126 questions, 41 Labs, 33 whiteboard figures, an interview-report intake, a China hot-question index, the English README, and 16 flagship translations. Details are in [CHANGELOG.md](CHANGELOG.md).
+Already done: 126 questions, 42 Labs, 33 whiteboard figures, an interview-report intake, a China hot-question index, the English README, and 16 flagship translations. Details are in [CHANGELOG.md](CHANGELOG.md).
 
 Still open:
 
