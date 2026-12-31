@@ -1,0 +1,309 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "awesome-ai-agent-interview",
+  "elements": [
+    {
+      "id": "el1",
+      "type": "text",
+      "x": 32,
+      "y": 18,
+      "width": 516,
+      "height": 48,
+      "strokeColor": "#2b2a28",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "Agent 循环：重复不等于卡死",
+      "fontSize": 40,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el2",
+      "type": "text",
+      "x": 32,
+      "y": 74,
+      "width": 390,
+      "height": 38,
+      "strokeColor": "#b45309",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "同一查询，观察状态是否变化",
+      "fontSize": 30,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el3",
+      "type": "line",
+      "x": 30,
+      "y": 131,
+      "width": 840,
+      "height": -0.877466051564852,
+      "strokeColor": "#1d4e89",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          840,
+          -0.877466051564852
+        ]
+      ]
+    },
+    {
+      "id": "el4",
+      "type": "rectangle",
+      "x": 28,
+      "y": 130,
+      "width": 844,
+      "height": 112,
+      "strokeColor": "#1d4e89",
+      "backgroundColor": "#eef3fb",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "el5",
+      "type": "text",
+      "x": 44,
+      "y": 141,
+      "width": 272,
+      "height": 42,
+      "strokeColor": "#1d4e89",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "先看总预算和工具",
+      "fontSize": 34,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el6",
+      "type": "text",
+      "x": 44,
+      "y": 191,
+      "width": 690,
+      "height": 38,
+      "strokeColor": "#5c584f",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "超限结束；未知工具、参数或权限错误拦在执行前。",
+      "fontSize": 30,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el7",
+      "type": "line",
+      "x": 30,
+      "y": 267,
+      "width": 840,
+      "height": -1.1052119785072136,
+      "strokeColor": "#0f6e62",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          840,
+          -1.1052119785072136
+        ]
+      ]
+    },
+    {
+      "id": "el8",
+      "type": "rectangle",
+      "x": 28,
+      "y": 266,
+      "width": 844,
+      "height": 112,
+      "strokeColor": "#0f6e62",
+      "backgroundColor": "#e7f4f1",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "el9",
+      "type": "text",
+      "x": 44,
+      "y": 277,
+      "width": 102,
+      "height": 42,
+      "strokeColor": "#0f6e62",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "有进展",
+      "fontSize": 34,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el10",
+      "type": "text",
+      "x": 44,
+      "y": 327,
+      "width": 782,
+      "height": 38,
+      "strokeColor": "#5c584f",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "queued → running → succeeded。相同查询也能有进展。",
+      "fontSize": 30,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el11",
+      "type": "line",
+      "x": 30,
+      "y": 403,
+      "width": 840,
+      "height": -1.3507224875517068,
+      "strokeColor": "#b45309",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          840,
+          -1.3507224875517068
+        ]
+      ]
+    },
+    {
+      "id": "el12",
+      "type": "rectangle",
+      "x": 28,
+      "y": 402,
+      "width": 844,
+      "height": 151,
+      "strokeColor": "#b45309",
+      "backgroundColor": "#fff4e8",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "el13",
+      "type": "text",
+      "x": 44,
+      "y": 413,
+      "width": 102,
+      "height": 42,
+      "strokeColor": "#b45309",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "无进展",
+      "fontSize": 34,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el14",
+      "type": "text",
+      "x": 44,
+      "y": 463,
+      "width": 776,
+      "height": 38,
+      "strokeColor": "#5c584f",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "running → running → running。达到等待策略阈值才暂停",
+      "fontSize": 30,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el15",
+      "type": "text",
+      "x": 44,
+      "y": 502,
+      "width": 120,
+      "height": 38,
+      "strokeColor": "#5c584f",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "或退出。",
+      "fontSize": 30,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el16",
+      "type": "text",
+      "x": 32,
+      "y": 578,
+      "width": 780,
+      "height": 38,
+      "strokeColor": "#b45309",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "未确认的外部写操作先对账；不要把相同参数当成幂等键。",
+      "fontSize": 30,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    }
+  ],
+  "appState": {
+    "viewBackgroundColor": "#f6f0e4",
+    "gridSize": null
+  },
+  "files": {}
+}

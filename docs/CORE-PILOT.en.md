@@ -47,4 +47,6 @@ Sketch the user, model, tools, state and evals; then define tests for the outcom
 
 This is a paper exercise, not a recorded interview or CI result. If you turn it into a working project, independently implement, run and record reproducible evidence.
 
+Next: [agent fundamentals and tool use](CORE-MECHANISMS.en.md).
+
 [中文](CORE-PILOT.md)

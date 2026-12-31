@@ -1,0 +1,437 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "awesome-ai-agent-interview",
+  "elements": [
+    {
+      "id": "el1",
+      "type": "text",
+      "x": 32,
+      "y": 18,
+      "width": 628,
+      "height": 48,
+      "strokeColor": "#2b2a28",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "Intent routing is not authorization",
+      "fontSize": 40,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el2",
+      "type": "text",
+      "x": 32,
+      "y": 74,
+      "width": 714,
+      "height": 38,
+      "strokeColor": "#b45309",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "Classify first, then enforce the handler's boundaries",
+      "fontSize": 30,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el3",
+      "type": "line",
+      "x": 30,
+      "y": 131,
+      "width": 840,
+      "height": -1.2855503440101472,
+      "strokeColor": "#1d4e89",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          840,
+          -1.2855503440101472
+        ]
+      ]
+    },
+    {
+      "id": "el4",
+      "type": "rectangle",
+      "x": 28,
+      "y": 130,
+      "width": 844,
+      "height": 151,
+      "strokeColor": "#1d4e89",
+      "backgroundColor": "#eef3fb",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "el5",
+      "type": "text",
+      "x": 44,
+      "y": 141,
+      "width": 275,
+      "height": 42,
+      "strokeColor": "#1d4e89",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "1 Receive request",
+      "fontSize": 34,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el6",
+      "type": "text",
+      "x": 44,
+      "y": 191,
+      "width": 509,
+      "height": 38,
+      "strokeColor": "#5c584f",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "Refund, shipping, multiple intents or",
+      "fontSize": 30,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el7",
+      "type": "text",
+      "x": 44,
+      "y": 230,
+      "width": 345,
+      "height": 38,
+      "strokeColor": "#5c584f",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "an unsupported request.",
+      "fontSize": 30,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el8",
+      "type": "line",
+      "x": 450.0,
+      "y": 281,
+      "width": 0.0,
+      "height": 40,
+      "strokeColor": "#2b2a28",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0.0,
+          40
+        ]
+      ]
+    },
+    {
+      "id": "el9",
+      "type": "arrow",
+      "x": 450.0,
+      "y": 281,
+      "width": 0.0,
+      "height": 40,
+      "strokeColor": "#2b2a28",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0.0,
+          40
+        ]
+      ]
+    },
+    {
+      "id": "el10",
+      "type": "line",
+      "x": 30,
+      "y": 322,
+      "width": 840,
+      "height": -2.1283747343078403,
+      "strokeColor": "#b45309",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          840,
+          -2.1283747343078403
+        ]
+      ]
+    },
+    {
+      "id": "el11",
+      "type": "rectangle",
+      "x": 28,
+      "y": 321,
+      "width": 844,
+      "height": 151,
+      "strokeColor": "#b45309",
+      "backgroundColor": "#fff4e8",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "el12",
+      "type": "text",
+      "x": 44,
+      "y": 332,
+      "width": 285,
+      "height": 42,
+      "strokeColor": "#b45309",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "2 Rule or classifier",
+      "fontSize": 34,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el13",
+      "type": "text",
+      "x": 44,
+      "y": 382,
+      "width": 753,
+      "height": 38,
+      "strokeColor": "#5c584f",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "Negation and quotes can trigger false matches. Use an",
+      "fontSize": 30,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el14",
+      "type": "text",
+      "x": 44,
+      "y": 421,
+      "width": 243,
+      "height": 38,
+      "strokeColor": "#5c584f",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "allowed label set.",
+      "fontSize": 30,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el15",
+      "type": "line",
+      "x": 450.0,
+      "y": 472,
+      "width": 0.0,
+      "height": 40,
+      "strokeColor": "#2b2a28",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0.0,
+          40
+        ]
+      ]
+    },
+    {
+      "id": "el16",
+      "type": "arrow",
+      "x": 450.0,
+      "y": 472,
+      "width": 0.0,
+      "height": 40,
+      "strokeColor": "#2b2a28",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0.0,
+          40
+        ]
+      ]
+    },
+    {
+      "id": "el17",
+      "type": "line",
+      "x": 30,
+      "y": 513,
+      "width": 840,
+      "height": -0.9277459244939337,
+      "strokeColor": "#0f6e62",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          840,
+          -0.9277459244939337
+        ]
+      ]
+    },
+    {
+      "id": "el18",
+      "type": "rectangle",
+      "x": 28,
+      "y": 512,
+      "width": 844,
+      "height": 151,
+      "strokeColor": "#0f6e62",
+      "backgroundColor": "#e7f4f1",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "el19",
+      "type": "text",
+      "x": 44,
+      "y": 523,
+      "width": 317,
+      "height": 42,
+      "strokeColor": "#0f6e62",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "3 Known / uncertain",
+      "fontSize": 34,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el20",
+      "type": "text",
+      "x": 44,
+      "y": 573,
+      "width": 716,
+      "height": 38,
+      "strokeColor": "#5c584f",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "Route known labels; clarify or split multiple intents;",
+      "fontSize": 30,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el21",
+      "type": "text",
+      "x": 44,
+      "y": 612,
+      "width": 275,
+      "height": 38,
+      "strokeColor": "#5c584f",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "escalate unknowns.",
+      "fontSize": 30,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el22",
+      "type": "text",
+      "x": 32,
+      "y": 688,
+      "width": 838,
+      "height": 38,
+      "strokeColor": "#b45309",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "A refund route still needs order checks, access and approval.",
+      "fontSize": 30,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    }
+  ],
+  "appState": {
+    "viewBackgroundColor": "#f6f0e4",
+    "gridSize": null
+  },
+  "files": {}
+}

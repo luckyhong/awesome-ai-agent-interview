@@ -30,8 +30,15 @@ def classify(text):
     return "human"
 
 
+def guarded_classify(text):
+    # Narrow negation fixture, not a general language parser.
+    if any(phrase in text for phrase in ("不要退款", "不想退款", "不申请退款")):
+        return "clarify"
+    return classify(text)
+
+
 def route(text):
-    intent = classify(text)
+    intent = guarded_classify(text)
     return intent, ROUTES[intent]
 
 
@@ -40,10 +47,11 @@ if __name__ == "__main__":
         "我要退款",
         "快递到哪了",
         "退款之后快递到哪了",
+        "不要退款，我想看看课程目录",
         "你们老板是谁",
         "",
     ]
     for sample in samples:
         intent, target = route(sample)
         shown = sample if sample else "（空）"
-        print(f"{shown} -> {intent} -> {target}")
+        print(f"{shown} -> baseline={classify(sample)} / guarded={intent} -> {target}")

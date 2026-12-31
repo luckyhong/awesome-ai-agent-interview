@@ -1,7 +1,7 @@
 """Lab 自检：CI 里跑的就是这个文件。python3 test_lab.py"""
 import random
 
-from lab import success_rate, backoff_schedule, expected_wait, jittered, CircuitBreaker
+from lab import success_rate, backoff_schedule, expected_wait, jittered, CircuitBreaker, wait_quantile
 
 
 def test_success_rate():
@@ -34,6 +34,14 @@ def test_circuit_breaker():
     assert cb.allow(35)         # 冷却结束（开闸时刻 4+30=34）
     cb.record(ok=True, now=35)
     assert cb.failures == 0
+
+
+def test_wait_quantiles():
+    schedule = backoff_schedule()
+    assert wait_quantile(0.2, schedule, .99) == 1.5
+    assert wait_quantile(0.2, schedule, .999) == 7.5
+    assert wait_quantile(0, schedule, 1) == 0
+    assert wait_quantile(1, schedule, .99) == 7.5
 
 
 if __name__ == "__main__":

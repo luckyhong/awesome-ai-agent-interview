@@ -4,7 +4,7 @@ import shutil
 from tempfile import TemporaryDirectory
 import unittest
 
-from check_pilot import PILOT, ROOT, check
+from check_pilot import PILOT, ROOT, check, check_coverage
 from validate_format import parse_frontmatter, validate_file, validate_frontmatter
 from question_metadata import hide_metadata, has_hidden_metadata, metadata_block
 
@@ -75,12 +75,21 @@ china_hot:
             target.write_text(source.read_text().replace("## 常见踩坑", "## 附注"))
             self.assertTrue(any("常见踩坑" in error for error in validate_file(target)))
 
+    def test_core_chapter_coverage(self):
+        self.assertEqual(check_coverage(ROOT), [])
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            for directory in ("questions", "questions-en"):
+                shutil.copytree(ROOT / directory, root / directory)
+            (root / "questions-en/03-agent-fundamentals/03-reflexion-self-critique.md").unlink()
+            self.assertTrue(any("03-agent-fundamentals" in error for error in check_coverage(root)))
+
     def test_pilot_language_consistency(self):
         # Copy the repository's small read-only fixture. In this scratch copy,
         # introduce a stale translation date and wrong-locale diagram.
         with TemporaryDirectory() as temp:
             root = Path(temp)
-            for directory in ("questions", "questions-en", "labs", "assets", "docs"):
+            for directory in ("questions", "questions-en", "labs", "assets", "docs", "interviews"):
                 shutil.copytree(ROOT / directory, root / directory, ignore=shutil.ignore_patterns("__pycache__"))
             self.assertEqual(check(root), [])
             rel = next(rel for rel, v in PILOT.items() if v == "agt-002-agent-loop")

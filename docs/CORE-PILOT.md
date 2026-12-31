@@ -45,4 +45,6 @@ python3 labs/evl-001/lab.py
 
 对照 [质量门禁](QUALITY-GATE.md)。这份纸面小测不是 CI 测试或真实面试记录。需要实际实战时，再独立实现、运行并记录可复现结果。
 
+下一步：[Agent 核心架构与工具调用](CORE-MECHANISMS.md)。
+
 [English](CORE-PILOT.en.md)
