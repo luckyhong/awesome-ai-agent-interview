@@ -5,14 +5,14 @@ chapter: 主流 Agent 框架
 tracks: [agent, 应用]
 difficulty: 2
 evidence_level: official
-verified_at: 2026-12-29
+verified_at: 2026-12-31
 half_life_days: 90
 asked_in_interviews: 0
 ---
 
 # Q3. OpenAI Agents SDK 有什么特点，和其他框架比核心差异在哪？
 
-`分轨卷` · `难度` ⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-29 核验
+`分轨卷` · `难度` ⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-31 核验
 
 ## 30 秒速答
 
@@ -24,12 +24,12 @@ asked_in_interviews: 0
 
 - **Agent**：一个 Agent 实例封装了模型选择、指令（instructions，相当于 System Prompt）、可用工具列表——是最基本的单元
 - **Handoff（任务转交）**：允许一个 Agent 在运行过程中把控制权完整转交给另一个 Agent（比如"分诊 Agent 判断用户问题属于退款类，直接把整个对话上下文转交给专职的退款处理 Agent"），转交后续对话由新的 Agent 接管。这是一种比 Supervisor 模式更"轻"的多 Agent 协作方式——不是中心节点持续协调子 Agent，而是控制权直接线性传递
-- **Guardrails**：在 Agent 执行前后插入校验逻辑，比如输入护栏检查用户请求是否包含不该处理的内容、输出护栏检查生成内容是否符合规范，校验不通过可以提前终止或触发替代逻辑
-- **Session**：跨多轮对话的状态持久化，不用手动拼历史。2026 年这块已经比较完整：SQLite、Redis、SQLAlchemy 等后端可选，还有自动压缩长历史的 compaction session
+- **Guardrails（护栏）**：在 Agent 执行前后插入校验逻辑，比如输入护栏检查用户请求是否包含不该处理的内容、输出护栏检查生成内容是否符合规范，校验不通过可以提前终止或触发替代逻辑
+- **Session（会话）**：跨多轮对话的状态持久化，不用手动拼历史。2026 年这块已经比较完整：SQLite、Redis、SQLAlchemy 等后端可选，还有自动压缩长历史的 compaction session
 - **Sandbox Agent / Realtime**：前者在隔离工作区（本地、Docker 或托管环境）里跑文件和命令类的长任务，后者是低延迟语音。核心原语没变，周围的生产件在补齐
 - **Tracing**：默认开启，模型调用、工具调用、handoff、guardrail 都记到 OpenAI 的 Traces 面板。注意数据会出到 OpenAI，敏感场景记得关掉敏感数据记录
 
-**一个容易被忽略的现状**：这 SDK 到 2026 年底还是 0.x 版本。2026-12-29 看 PyPI，Python 包 `openai-agents` 最新是 0.30.0（12 月 24 日发布）。小版本就可能有破坏性变更，生产里必须锁版本。TypeScript 版 `@openai/agents` 独立发版。默认走 Responses API，接其他厂商模型要靠 LiteLLM 之类的适配层，官方标注是尽力而为的 beta——说"不锁定厂商"之前先想清楚这一层。
+**一个容易被忽略的现状**：这 SDK 到 2026 年底还是 0.x 版本。2026-12-31 再查 PyPI，Python 包 `openai-agents` 最新仍是 0.30.0（12 月 24 日发布）。官方的发版说明写明：版本号是 0.Y.Z，Y 增加时可能包含对公开接口的破坏性变更。所以生产里必须锁版本。TypeScript 版 `@openai/agents` 独立发版。默认走 Responses API，接其他厂商模型要靠 LiteLLM 之类的适配层，官方标注是尽力而为的 beta——说"不锁定厂商"之前先想清楚这一层。
 
 **设计哲学上的差异**：相比 LangGraph 提供通用的图编排能力（节点可以是任意逻辑，图结构可以表达几乎任何控制流），OpenAI Agents SDK 的抽象更收敛、更贴合"多个专职 Agent 互相协作处理对话式任务"这个具体场景，好处是新手上手更快、心智负担更小（不需要理解图、边、状态合并这些相对底层的概念），代价是遇到标准抽象覆盖不了的定制需求时，扩展空间不如通用图框架大。
 
@@ -44,17 +44,22 @@ asked_in_interviews: 0
 → 会有一部分。官方 SDK 跟自家模型新特性适配最快，但 Handoff、Session、Tracing 这些抽象用深了，迁移成本就上来了；默认 Responses API、非 OpenAI 模型靠 beta 适配层，也是锁定的具体形态。我的防法是分层：Prompt 和工具的业务逻辑不耦合 SDK 语法，编排层保持薄，真要换只换薄的那层。
 
 **L3（验真层）**：你用它上线过什么？版本锁的哪个？升级踩过什么坑？
-→ 0.x 的 SDK 说不出版本号和一次升级经历的，多半只跑过 quickstart。
+→ 说出锁定的版本号，以及锁在哪个文件里。再讲一次升级：从哪个版本升到哪个版本，哪里坏了，是看变更记录发现的还是测试发现的，怎么修的。没升级过，就讲你升级前会检查什么，比如先看破坏性变更记录，再在测试环境跑一遍工具调用和 handoff。0.x 的 SDK 说不出版本号和一次升级经历的，多半只跑过 quickstart。
 
 ## 常见踩坑
 
-- 把 Guardrails 和单次工具参数校验当成同一层。一个管输入输出，一个管这次调用。
-- 业务逻辑写进 SDK 语法里，版本一变就整段重写。这个 SDK 还在 0.x。
-- 说上线过，却报不出锁的版本和一次升级踩的坑。
+下面是准备建议，不是面试统计。
+
+- 把 Guardrails 和单次工具参数校验当成同一层。一个管输入输出，一个管这次调用。自测：能不能说出输入护栏、输出护栏、工具护栏各在什么时候执行。
+- 业务逻辑写进 SDK 语法里，版本一变就整段重写。这个 SDK 还在 0.x。自测：假设 SDK 换了 Agent 的写法，你的代码要改几个文件。
+- 说上线过，却报不出锁的版本和一次升级踩的坑。自测：能不能立刻说出项目锁定的版本号。
 
 ## 证据与来源
 
-- [OpenAI Agents SDK 官方文档](https://openai.github.io/openai-agents-python/beta/v0.html) — 核心原语、Sandbox Agent、Sessions、Tracing 的官方说明
+- [OpenAI Agents SDK 官方文档](https://openai.github.io/openai-agents-python/) — 核心原语、Sandbox Agent、Sessions、Tracing 的官方说明。原先引用的 `/beta/v0.html` 是同一份 v0 文档的旧路径
+- [OpenAI Agents SDK：发版说明](https://openai.github.io/openai-agents-python/release/) — 版本号 0.Y.Z，Y 增加可能包含破坏性变更。2026-12-31 打开核对
+- [OpenAI Agents SDK：Models](https://openai.github.io/openai-agents-python/models/) — 默认使用 Responses API；Any-LLM 和 LiteLLM 适配层是尽力而为的 beta。2026-12-31 打开核对
+- [PyPI：openai-agents](https://pypi.org/project/openai-agents/) — 2026-12-31 查到最新版 0.30.0
 - [官方文档：Guardrails](https://openai.github.io/openai-agents-python/guardrails/) — 输入/输出/工具三层护栏与并行、阻塞两种执行模式
 - [官方文档：Handoffs](https://openai.github.io/openai-agents-python/handoffs/) — handoff 作为工具暴露给模型、input_filter 等细节
 - 证据等级：原语与功能为官方一手；版本号与 beta 适配层的提醒来自 2026 年 11–12 月的公开版本记录，选型判断是我自己的。

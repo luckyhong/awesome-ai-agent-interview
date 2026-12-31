@@ -5,14 +5,14 @@ chapter: 主流 Agent 框架
 tracks: [agent, 应用]
 difficulty: 2
 evidence_level: official
-verified_at: 2026-12-18
+verified_at: 2026-12-31
 half_life_days: 90
 asked_in_interviews: 0
 ---
 
 # Q5. LangChain 和 LlamaIndex 有什么区别？做 RAG 应该选哪个？
 
-`分轨卷` · `难度` ⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-18 核验
+`分轨卷` · `难度` ⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-31 核验
 
 ## 30 秒速答
 
@@ -31,7 +31,7 @@ asked_in_interviews: 0
 
 如果需求就是"把一堆企业文档做成一个高质量的问答系统"，且需要讲究的检索策略，LlamaIndex 开箱即用程度更高，代码写得更少。
 
-**LlamaIndex 这两年的变化**：公司商业重心转到了文档解析（LlamaParse，主打复杂版式、表格、扫描件的解析和结构化抽取），开源框架的编排层是事件驱动的 **Workflows**——步骤之间靠事件触发，能做分支、并行、人工介入，RAG 只是其中一种流程。核心包还停在 0.14 一带，Workflows 是独立包、已经 2.x。我的读法是：它在文档处理这条线上越来越强，但开源框架本身的迭代节奏明显慢于解析产品，选型时把这点算进去，检索层最好包在自己定义的接口后面。
+**LlamaIndex 这两年的变化**：公司商业重心转到了文档解析（LlamaParse，主打复杂版式、表格、扫描件的解析和结构化抽取），开源框架的编排层是事件驱动的 **Workflows**——步骤之间靠事件触发，能做分支、并行、人工介入，RAG 只是其中一种流程。2026-12-31 查 PyPI，核心包 `llama-index-core` 最新是 0.14.26（2026-11-13 发布），Workflows 独立包 `llama-index-workflows` 最新是 2.26.1（2026-10-21 发布）。官方文档把 LlamaIndex 公司介绍为 LlamaParse 文档解析平台背后的公司，框架则是它最早的开源 RAG 与 Agent 工具包。作者的读法是：选型时把开源框架的发版节奏也算进去，检索层最好包在自己定义的接口后面。
 
 **怎么选的实用判断**：
 
@@ -51,20 +51,24 @@ asked_in_interviews: 0
 → 分层。业务逻辑——Prompt、检索策略的业务规则、工具实现——和框架 API 隔离开，框架只当胶水。LangChain 1.0 把旧链挪进 classic 包就是现成的例子：分层做得好的人改的是适配层，没分层的人全仓搜索替换。
 
 **L3（验真层）**：你的 RAG 用的什么索引、什么切块策略？召回率测过吗，多少？
-→ 说不出召回数字的，选型理由讲得再顺也是背的。
+→ 说出用的索引类型、切块大小和重叠长度，以及为什么这样定。再说召回率：评测集多少条、怎么判断一条算召回、结果是多少、换过切块或检索方式后变成多少。说不出召回数字的，选型理由讲得再顺也是背的。
 
 ## 常见踩坑
 
-- 简单的向量检索也引入整套框架，学习和依赖成本白付。
-- 没撞上向量索引解决不了的问题，就上树形或图谱索引。
-- 选型讲得很顺，却报不出自己的召回率。
+下面是准备建议，不是面试统计。
+
+- 简单的向量检索也引入整套框架，学习和依赖成本白付。自测：能不能说出框架替你解决了哪个具体问题。
+- 没撞上向量索引解决不了的问题，就上树形或图谱索引。自测：能不能说出向量索引在你的数据上哪里不够用。
+- 选型讲得很顺，却报不出自己的召回率。自测：能不能说出评测集条数和召回率。
 
 ## 证据与来源
 
 - [LangChain 官方博客：双 1.0 发布](https://www.langchain.com/blog/langchain-langgraph-1dot0) — `create_agent`、旧功能迁入 `langchain-classic`
 - [LlamaIndex 官方文档：高层概念](https://developers.llamaindex.ai/python/framework/getting_started/concepts/) — Workflows 作为核心编排抽象的官方表述
 - [LlamaIndex 官方文档：LlamaAgents 总览](https://developers.llamaindex.ai/python/llamaagents/overview/) — Parse、Extract 与 Agent Workflows 的产品组合
-- 证据等级：框架定位与版本事实为官方一手；"重心转移"的判断基于公开版本节奏，是我自己的读法。
+- [PyPI：llama-index-core](https://pypi.org/project/llama-index-core/) — 2026-12-31 查到最新版 0.14.26
+- [PyPI：llama-index-workflows](https://pypi.org/project/llama-index-workflows/) — 2026-12-31 查到最新版 2.26.1
+- 证据等级：框架定位与版本事实为官方一手；选型建议是作者的读法。
 
 ## 过关标准（掌握门禁）
 
