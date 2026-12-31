@@ -1831,6 +1831,53 @@ def stage7():
             paired_figure(definition, lang)
 
 
+
+STAGE8 = {
+    "cod-004-budget": ("cod-004-budget", 1080,
+        ("历史裁剪：预算不能超", "History trimming: respect the hard budget"),
+        ("假设系统 3、最近完整轮次 4 单位", "Assume system cost 3, recent turn cost 4"),
+        [(("预算 6", "Budget 6"), ("必留内容合计 7；拒绝或走明确压缩流程。", "Mandatory content costs 7; fail or invoke an explicit compression policy."), "#fff4e8", ACCENT),
+         (("预算 7", "Budget 7"), ("系统 3 + 最近轮次 4，刚好容纳。", "System 3 + recent turn 4 fits exactly."), "#e7f4f1", TEAL),
+         (("更旧轮次", "Older turns"), ("按完整轮次倒序加入，不能拆散工具调用和结果。", "Add whole turns newest-first; keep tool calls with their results."), "#eef3fb", BLUE)],
+        False, ("字符数仅用于本 Lab；真实需目标模型计数。", "Characters are a lab proxy; use model-aware counts in production.")),
+    "ver-003-metrics": ("ver-003-metrics", 1081,
+        ("指标验真：同题、同口径", "Metric verification: matched tasks and definitions"),
+        ("20 道合成题的实验夹具", "Fixed example using 20 synthetic tasks"),
+        [(("基线 16/20", "Baseline 16/20"), ("通过率 80%；记录每题结果。", "80% success; retain per-task outcomes."), "#eef3fb", BLUE),
+         (("新版本 18/20", "Candidate 18/20"), ("3 题变好、1 题退化，增加 10 个百分点。", "Three improve, one regresses; +10 percentage points."), "#e7f4f1", TEAL),
+         (("关键失败", "Critical failure"), ("退化题发生关键错误；整体提升仍不能放行。", "The regression is critical; aggregate improvement does not clear the gate."), "#fff4e8", ACCENT)],
+        True, ("保留分母、标签、版本和原始结果。", "Record denominator, labels, versions and raw outcomes.")),
+    "dev-001-memory": ("dev-001-memory", 1082,
+        ("端侧内存：权重只是第一笔", "On-device memory: weights are only the start"),
+        ("3B 参数、4 bit；示例非设备实测", "3B parameters, 4-bit; arithmetic, not device measurement"),
+        [(("裸权重", "Raw weights"), ("3B × 4 ÷ 8 = 1.5 GB；未计量化元数据。", "3B × 4 ÷ 8 = 1.5 GB; quantization metadata excluded."), "#eef3fb", BLUE),
+         (("KV Cache", "KV cache"), ("24 层、8 KV heads、128 维、2048 token、FP16：192 MiB。", "24 layers, 8 KV heads, dim 128, 2048 tokens, FP16: 192 MiB."), "#e7f4f1", TEAL),
+         (("峰值与热状态", "Peak and thermal state"), ("还需计运行时、激活、框架分配，并在目标设备测量。", "Include runtime, activations and allocator overhead; measure target hardware."), "#fff4e8", ACCENT)],
+        False, ("上下文翻倍时，该假设下 KV 翻倍。", "Double context doubles KV under these assumptions.")),
+    "plt-001-quota": ("plt-001-quota", 1083,
+        ("网关配额：先预留，再结算", "Gateway quotas: reserve then reconcile"),
+        ("租户预算 1000；两个请求各需估计 700", "Tenant budget 1000; two requests estimate 700 each"),
+        [(("并发预留", "Concurrent reservation"), ("原子检查：仅首个请求获得 700，另一请求拒绝或等待。", "Atomic check: only one reserves 700; the other waits or is rejected."), "#eef3fb", BLUE),
+         (("响应或失败", "Response or failure"), ("实际 500 则按 500 结算；未知时保留预留。", "Settle to actual 500; retain reservation if usage is unknown."), "#e7f4f1", TEAL),
+         (("后续请求", "Subsequent work"), ("余额 500；超估用量如实入账，阻止新请求。", "Remaining 500; record overruns and block new work."), "#fff4e8", ACCENT)],
+        True, ("本地锁仅覆盖单进程；跨实例需持久原子操作。", "A local lock covers one process; distributed gates need durable atomic operations.")),
+    "ver-008-ai-coding-daily": ("ver-008-ai-coding-daily", 1084,
+        ("AI 编程：从验收开始", "AI coding starts with acceptance"),
+        ("例：修复历史裁剪器的预算溢出", "Example: repair history trimming overflow"),
+        [(("1 写边界", "1 Define boundaries"), ("预算 6 失败；7 恰好通过；系统消息必留。", "Budget 6 fails; 7 fits exactly; retain system message."), "#eef3fb", BLUE),
+         (("2 限定变更", "2 Scope the edit"), ("检查原因，要求局部 diff，不引入无关依赖。", "Diagnose cause; request a scoped diff without unrelated dependencies."), "#e7f4f1", TEAL),
+         (("3 独立检查", "3 Verify independently"), ("阅读调用点与差异，跑原测试和新增反例。", "Review callers and diff; run existing tests and new counterexamples."), "#fff4e8", ACCENT),
+         (("4 记录边界", "4 Record limitations"), ("计数桩通过不代表真实 tokenizer 已验证。", "A passing counting stub is not tokenizer verification."), "#eef3fb", BLUE)],
+        True, ("无法说明的代码不能凭生成速度放行。", "Generation speed cannot justify unexplained code.")),
+}
+
+
+def stage8():
+    for definition in STAGE8.values():
+        for lang in ("zh", "en"):
+            paired_figure(definition, lang)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--pilot", action="store_true", help="regenerate only the four bilingual core figures")
@@ -1840,7 +1887,11 @@ def main():
     parser.add_argument("--stage5", action="store_true", help="regenerate bilingual integration figures")
     parser.add_argument("--stage6", action="store_true", help="regenerate bilingual system-design figures")
     parser.add_argument("--stage7", action="store_true", help="regenerate bilingual model-foundation figures")
+    parser.add_argument("--stage8", action="store_true", help="regenerate bilingual practice and role figures")
     args = parser.parse_args()
+    if args.stage8:
+        stage8()
+        return
     if args.stage7:
         stage7()
         return
@@ -1866,13 +1917,13 @@ def main():
     function_calling()
     rag_pipeline()
     eval_layers()
-    ai_coding_daily()
     stage2()
     stage3()
     stage4()
     stage5()
     stage6()
     stage7()
+    stage8()
     for fn in (agent_loop, function_calling, rag_pipeline, eval_layers):
         fn("en")
 

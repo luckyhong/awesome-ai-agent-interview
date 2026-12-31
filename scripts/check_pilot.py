@@ -127,17 +127,53 @@ MODEL_CHAPTERS = {
     '13-fine-tuning-alignment/04-full-finetune-vs-lora-vs-qlora.md': None,
     '13-fine-tuning-alignment/05-catastrophic-forgetting.md': None,
 }
-BILINGUAL = {**PILOT, **CORE_CHAPTERS, **KNOWLEDGE_CHAPTERS, **RELIABILITY_CHAPTERS, **INTEGRATION_CHAPTERS, **SYSTEM_CHAPTERS, **MODEL_CHAPTERS}
+INTERVIEW_CHAPTERS = {
+    '16-coding-challenges/01-minimal-react-loop.md': None,
+    '16-coding-challenges/02-tool-call-validator.md': None,
+    '16-coding-challenges/03-minimal-rag-pipeline.md': None,
+    '16-coding-challenges/04-conversation-history-trimming.md': 'cod-004-budget',
+    '16-coding-challenges/05-llm-api-retry-wrapper.md': None,
+    '18-transition/01-ios-to-ai.md': None,
+    '18-transition/02-frontend-to-ai.md': None,
+    '18-transition/03-backend-to-agent.md': None,
+    '18-transition/04-qa-to-eval.md': None,
+    '18-transition/05-sre-to-ai-platform.md': None,
+    '18-transition/06-data-to-agent.md': None,
+    '18-transition/07-transition-narrative.md': None,
+    '18-transition/08-resume-evidence-chain.md': None,
+    '19-verification/01-project-deep-dive.md': None,
+    '19-verification/02-failure-narrative.md': None,
+    '19-verification/03-metrics-verification.md': 'ver-003-metrics',
+    '19-verification/04-mock-interview-protocol.md': None,
+    '19-verification/05-live-coding-with-ai.md': None,
+    '19-verification/06-system-design-defense.md': None,
+    '19-verification/07-offer-and-negotiation-basics.md': None,
+    '19-verification/08-ai-coding-tools-daily.md': 'ver-008-ai-coding-daily',
+    '20-role-tracks/01-fde-discovery.md': None,
+    '20-role-tracks/02-fde-delivery.md': None,
+    '20-role-tracks/03-on-device-llm.md': 'dev-001-memory',
+    '20-role-tracks/04-on-device-privacy.md': None,
+    '20-role-tracks/05-model-gateway.md': 'plt-001-quota',
+    '20-role-tracks/06-inference-optimization.md': None,
+}
+BILINGUAL = {**PILOT, **CORE_CHAPTERS, **KNOWLEDGE_CHAPTERS, **RELIABILITY_CHAPTERS, **INTEGRATION_CHAPTERS, **SYSTEM_CHAPTERS, **MODEL_CHAPTERS, **INTERVIEW_CHAPTERS}
 CHAPTER_DIRS = ("03-agent-fundamentals", "05-tool-use-function-calling",
                 "04-agent-memory", "07-rag", "12-vector-db-embedding",
                 "10-context-engineering", "11-evaluation-observability", "15-safety-security",
                 "06-multi-agent-systems", "08-mcp-protocol", "09-agent-frameworks",
                 "14-system-design", "17-backend-foundations",
-                "01-llm-fundamentals", "02-prompt-engineering", "13-fine-tuning-alignment")
+                "01-llm-fundamentals", "02-prompt-engineering", "13-fine-tuning-alignment",
+                "16-coding-challenges", "18-transition", "19-verification", "20-role-tracks")
 
 
 def check_coverage(root):
     errors = []
+    # The complete question bank is now gated, including a newly added chapter.
+    for tree in ("questions", "questions-en"):
+        actual = {p.name for p in (root / tree).iterdir()
+                  if p.is_dir() and any(p.glob("[0-9]*.md"))}
+        if actual - set(CHAPTER_DIRS):
+            errors.append(f"{tree}: uncovered chapters {sorted(actual - set(CHAPTER_DIRS))}")
     for folder in CHAPTER_DIRS:
         zh = {str(p.relative_to(root / "questions")) for p in (root / "questions" / folder).glob("*.md") if p.name != "README.md"}
         en = {str(p.relative_to(root / "questions-en")) for p in (root / "questions-en" / folder).glob("*.md") if p.name != "README.md"}
@@ -208,4 +244,4 @@ if __name__ == "__main__":
     if problems:
         print("\n".join(problems))
         raise SystemExit(1)
-    print(f"Bilingual integrity checks passed ({len(BILINGUAL)} Chinese/English pairs; all sixteen chapters fully covered).")
+    print(f"Bilingual integrity checks passed ({len(BILINGUAL)} Chinese/English pairs; all twenty chapters fully covered).")

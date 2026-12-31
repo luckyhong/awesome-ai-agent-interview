@@ -39,6 +39,18 @@ def test_empty_input():
     raise AssertionError("空输入应该被拦住")
 
 
+def test_request_precedes_observation_and_exception_is_redacted():
+    def llm(messages, tools):
+        if len(messages) == 1:
+            return ModelResponse("tool_call", tool_name="read")
+        assert messages[-2]["role"] == "assistant"
+        assert messages[-1]["role"] == "tool"
+        return ModelResponse("final_answer", content=messages[-1]["content"])
+    def broken(_):
+        raise RuntimeError("private value")
+    assert "private value" not in run_agent_loop("x", {"read": broken}, llm)
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

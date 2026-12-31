@@ -15,17 +15,25 @@ class ModelResponse:
 
 
 def run_agent_loop(user_input, tools, call_llm, max_steps=6):
-    if not user_input or not str(user_input).strip():
+    if type(max_steps) is not int or max_steps < 1:
+        raise ValueError("max_steps must be positive")
+    if not isinstance(user_input, str) or not user_input.strip():
         raise ValueError("user_input 不能为空")
     messages = [{"role": "user", "content": user_input}]
     for _ in range(max_steps):
         response = call_llm(messages, list(tools))
+        if not isinstance(response, ModelResponse):
+            raise ValueError("invalid adapter response")
         if response.type == "final_answer":
             return response.content
         if response.type != "tool_call":
             messages.append({"role": "user", "content": "格式不对，请给最终答案或工具调用。"})
             continue
-        if response.tool_name not in tools:
+        # This teaching protocol records the request before its observation.
+        # Only read-only tools belong in this example registry.
+        messages.append({"role": "assistant", "tool_name": response.tool_name,
+                         "tool_args": response.tool_args})
+        if not isinstance(response.tool_name, str) or response.tool_name not in tools:
             observation = f"错误：工具 '{response.tool_name}' 不存在"
         elif not isinstance(response.tool_args, dict):
             observation = "错误：工具参数必须是对象"
@@ -33,7 +41,7 @@ def run_agent_loop(user_input, tools, call_llm, max_steps=6):
             try:
                 observation = str(tools[response.tool_name](response.tool_args))
             except Exception as exc:
-                observation = f"错误：工具执行失败 - {exc}"
+                observation = "错误：工具执行失败"
         messages.append({"role": "tool", "name": response.tool_name, "content": observation})
     return "任务未能在最大步数内完成"
 

@@ -23,6 +23,21 @@ def test_does_not_split_pair():
     assert chat[0]["role"] == "user"
 
 
+def test_impossible_budget_fails_instead_of_overflow():
+    for budget in (2, 6):
+        try:
+            trim_history(_history(), budget)
+        except ValueError:
+            continue
+        raise AssertionError("hard budget exceeded")
+
+
+def test_pending_turn_is_atomic():
+    msgs = _history() + [{"role":"user","content":"new"}]
+    assert trim_history(msgs, 6)[-1]["content"] == "new"
+    assert sum(len(m["content"]) for m in trim_history(msgs, 6)) <= 6
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
