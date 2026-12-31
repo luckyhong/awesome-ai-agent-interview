@@ -64,7 +64,7 @@ china_hot:
 ## 证据与来源
 
 - [LangGraph 官方文档 — Memory overview](https://docs.langchain.com/oss/python/concepts/memory) — 官方一手：共享状态（State 加 checkpointer/store）的工程形态
-- [A2A 协议官方规范](https://a2a-protocol.org/dev/specification/) — 官方一手：跨系统 Agent 通信的消息与任务格式，1.0 稳定版
+- [A2A 协议官方规范](https://a2a-protocol.org/latest/specification/) — 官方一手：跨系统 Agent 通信的消息与任务格式，1.0 稳定版
 - 证据等级说明：两种模式的取舍是工程共识；「内部原生、对外走标准协议」是我的选型口径
 
 ## 过关标准（掌握门禁）
