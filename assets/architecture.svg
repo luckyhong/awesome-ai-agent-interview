@@ -47,7 +47,7 @@
 <text x="72" y="64" font-family="'Noto Sans CJK SC',sans-serif" font-size="15" font-weight="700" fill="#C2410C" text-anchor="start" letter-spacing="3">AWESOME AI AGENT INTERVIEW</text>
 <text x="72" y="116" font-family="'Noto Serif CJK SC',serif" font-size="44" font-weight="800" fill="#1C2434" text-anchor="start">题不多，但每道都能讲清楚</text>
 <text x="72" y="152" font-family="'Noto Sans CJK SC',sans-serif" font-size="20" font-weight="400" fill="#6B7280" text-anchor="start">给要去面 AI Agent 岗的软件工程师</text>
-<text x="1608" y="64" font-family="'Noto Sans CJK SC',sans-serif" font-size="15" font-weight="600" fill="#6B7280" text-anchor="end" letter-spacing="2">126 题 · 20 分类 · 41 Lab</text>
+<text x="1608" y="64" font-family="'Noto Sans CJK SC',sans-serif" font-size="15" font-weight="600" fill="#6B7280" text-anchor="end" letter-spacing="2">126 题 · 20 分类 · 44 Lab</text>
 <text x="1608" y="116" font-family="'Noto Sans CJK SC',sans-serif" font-size="30" font-weight="800" fill="#1C2434" text-anchor="end">126 题核心路径</text>
 <text x="1608" y="148" font-family="'Noto Sans CJK SC',sans-serif" font-size="16" font-weight="400" fill="#6B7280" text-anchor="end">封顶 150：不在多，在吃透</text>
 <line x1="72" y1="178" x2="1608" y2="178" stroke="#1C2434" stroke-width="2"/>
@@ -101,7 +101,7 @@
 <text x="1372.8" y="418" font-family="'Noto Sans CJK SC',sans-serif" font-size="15.5" font-weight="400" fill="#6B7280" text-anchor="start">失败叙事 · 成本账</text>
 <text x="72" y="460" font-family="'Noto Sans CJK SC',sans-serif" font-size="15" font-weight="800" fill="#C2410C" text-anchor="start" letter-spacing="1">L3</text>
 <text x="72" y="488" font-family="'Noto Sans CJK SC',sans-serif" font-size="21" font-weight="800" fill="#1C2434" text-anchor="start">题目单元</text>
-<text x="72" y="514" font-family="'Noto Sans CJK SC',sans-serif" font-size="14" font-weight="400" fill="#6B7280" text-anchor="start">每题五件套</text>
+<text x="72" y="514" font-family="'Noto Sans CJK SC',sans-serif" font-size="14" font-weight="400" fill="#6B7280" text-anchor="start">单题训练单元</text>
 <rect x="268.0" y="454" width="255.2" height="112" rx="10" fill="#FFFDF8" stroke="#D8D2C4" stroke-width="1.2"/>
 <text x="395.6" y="494" font-family="'Noto Sans CJK SC',sans-serif" font-size="20" font-weight="800" fill="#1C2434" text-anchor="middle">30 秒速答</text>
 <text x="395.6" y="522" font-family="'Noto Sans CJK SC',sans-serif" font-size="15" font-weight="400" fill="#6B7280" text-anchor="middle">面试现场</text>
@@ -113,7 +113,7 @@
 <text x="666.8000000000001" y="545" font-family="'Noto Sans CJK SC',sans-serif" font-size="15" font-weight="400" fill="#6B7280" text-anchor="middle">设计，不背定义</text>
 <text x="802.4000000000001" y="516" font-family="'Noto Sans CJK SC',sans-serif" font-size="22" font-weight="700" fill="#C2410C" text-anchor="middle">›</text>
 <rect x="810.4" y="454" width="255.2" height="112" rx="10" fill="#FFFDF8" stroke="#D8D2C4" stroke-width="1.2"/>
-<text x="938.0" y="494" font-family="'Noto Sans CJK SC',sans-serif" font-size="20" font-weight="800" fill="#1C2434" text-anchor="middle">可运行 Lab</text>
+<text x="938.0" y="494" font-family="'Noto Sans CJK SC',sans-serif" font-size="20" font-weight="800" fill="#1C2434" text-anchor="middle">按需 Lab</text>
 <text x="938.0" y="522" font-family="'Noto Sans CJK SC',sans-serif" font-size="15" font-weight="400" fill="#6B7280" text-anchor="middle">代码能跑</text>
 <text x="938.0" y="545" font-family="'Noto Sans CJK SC',sans-serif" font-size="15" font-weight="400" fill="#6B7280" text-anchor="middle">自检脚本验证</text>
 <text x="1073.6" y="516" font-family="'Noto Sans CJK SC',sans-serif" font-size="22" font-weight="700" fill="#C2410C" text-anchor="middle">›</text>

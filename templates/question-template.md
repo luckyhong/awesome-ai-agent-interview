@@ -1,7 +1,7 @@
 <!--
 新增题目请复制本模板到对应 questions/<分类>/ 目录下，
 文件名格式：NN-kebab-case-slug.md（NN 为该分类下的两位数序号）
-五件套缺一不进精选区（见 docs/DESIGN.md）。写完运行：
+按 docs/DESIGN.md 和 docs/QUALITY-GATE.md 检查内容。写完运行：
   python3 scripts/build_index.py && python3 scripts/validate_format.py
 -->
 ---
@@ -13,7 +13,7 @@ difficulty: 3           # 1-5
 evidence_level: inference  # official=官方一手 / interview=真实面经 / inference=作者推断
 verified_at: YYYY-MM-DD
 half_life_days: 180     # 原理 365 / 协议 180 / 框架 90
-lab: labs/xxx-000/lab.py  # 无 Lab 时删掉本行，但精选题必须有
+lab: labs/xxx-000/lab.py  # 无 Lab 时删掉本行，按知识点选择独立实践任务
 asked_in_interviews: 0
 # 可选。外部考频，不写入 asked_in_interviews
 # china_hot:
@@ -51,6 +51,10 @@ asked_in_interviews: 0
 
 **L3（验真层）**：面试官验真三连（分母是什么？基线是谁？谁标注的？）
 → 读者该用什么真实项目数字回答。
+
+## 常见踩坑
+
+- 写出具体误解、触发条件或失败路径，并说明如何检查。
 
 ## 证据与来源
 

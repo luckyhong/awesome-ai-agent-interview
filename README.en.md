@@ -7,15 +7,15 @@
 [中文](README.md) · [Learning path](#learning-path) · [Question index](#question-index) · [How to use](#how-to-use) · [Interview reports](interviews/README.md) · [China hot questions](interviews/china-hot/README.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
 <!-- STATS_START -->
-![Questions](https://img.shields.io/badge/题目总数-126-blueviolet)
-![Categories](https://img.shields.io/badge/分类-20-blue)
-![Last Update](https://img.shields.io/badge/最近更新-2026-12-31-green)
+![Questions](https://img.shields.io/badge/questions-126-blueviolet)
+![Categories](https://img.shields.io/badge/categories-20-blue)
+![Last Update](https://img.shields.io/badge/last_verified-2026--12--31-green)
 <!-- STATS_END -->
-![Labs](https://img.shields.io/badge/可运行_Lab-42-teal)
+![Labs](https://img.shields.io/badge/runnable_labs-44-teal)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey)
 ![Stars](https://img.shields.io/github/stars/luckyhong/awesome-ai-agent-interview?style=flat&color=yellow)
 
-![Architecture](assets/architecture.svg)
+[Architecture map (Chinese)](assets/architecture.svg) · [Core pilot (English)](docs/CORE-PILOT.en.md)
 
 </div>
 
@@ -61,6 +61,8 @@ The question text is still mostly Chinese. This page is the English entry: the f
 The difference from a "10,000 questions" dump is concrete. The bank is capped around 150. Answers should trace to official docs or papers. Some questions ship a Lab you can run. Every question has a verification date, and a script marks the ones that expired.
 
 ## Learning path
+
+New to agents? Start with the [five-lesson bilingual pilot](docs/CORE-PILOT.en.md), with independent practice and free local exercises. The full learning path follows; the pilot is not a complete course.
 
 Walk this order. If the previous stage is still fuzzy, do not jump to system design.
 
@@ -194,14 +196,14 @@ Hard topics have whiteboard figures. The PNG is enough to read. The `.excalidraw
 
 Start with the stage-2 figures:
 
-- [Agent Loop](assets/diagrams/agt-002-agent-loop.png)
+- [Agent Loop](assets/diagrams/en/agt-002-agent-loop.png)
 - [ReAct vs Plan-and-Execute](assets/diagrams/agt-001-react-vs-plan.png)
-- [Function Calling](assets/diagrams/tol-001-function-calling.png)
-- [RAG pipeline](assets/diagrams/rag-001-pipeline.png)
+- [Function Calling](assets/diagrams/en/tol-001-function-calling.png)
+- [RAG pipeline](assets/diagrams/en/rag-001-pipeline.png)
 - [Memory layers](assets/diagrams/mem-001-hierarchy.png)
 - [MCP architecture](assets/diagrams/mcp-002-architecture.png)
 
-The figures themselves are drawn in Chinese, matching the question text.
+The five-lesson pilot includes four English figures. Other figures are currently in Chinese.
 
 ## Interview reports
 
@@ -234,7 +236,7 @@ awesome-ai-agent-interview/
 
 ## Roadmap
 
-Already done: 126 questions, 42 Labs, 33 whiteboard figures, an interview-report intake, a China hot-question index, the English README, and 28 flagship translations. Details are in [CHANGELOG.md](CHANGELOG.md).
+Already done: 126 questions, 44 Labs, 33 Chinese whiteboard figures (four with English editions), an interview-report intake, a China hot-question index, the English README, and 28 flagship translations. Details are in [CHANGELOG.md](CHANGELOG.md).
 
 Still open:
 

@@ -11,5 +11,5 @@
 | 3 | [Reflexion（自我反思）机制是怎么工作的？为什么有用？](03-reflexion-self-critique.md) | ⭐⭐⭐ | agent, 应用 | — | 2026-12-18 |
 | 4 | [Agent 和 Workflow 的边界怎么划？什么时候不该用 Agent？](04-agent-vs-workflow.md) | ⭐⭐⭐ | agent, 应用 | 低 | 2026-12-29 |
 | 5 | [怎么避免 Agent 死循环、幻觉调用不存在的工具？](06-avoiding-loops-and-hallucinated-tools.md) | ⭐⭐⭐ | agent, 应用 | 低 | 2026-12-18 |
-| 6 | [到底什么是 AI Agent？和普通 Chatbot、RPA 有什么本质区别？](07-what-is-an-agent.md) | ⭐⭐ | agent, 应用 | 中 | 2026-12-18 |
+| 6 | [到底什么是 AI Agent？和普通 Chatbot、RPA 有什么本质区别？](07-what-is-an-agent.md) | ⭐⭐ | agent, 应用 | 中 | 2026-12-31 |
 | 7 | [意图识别和路由怎么做？分到预设之外怎么办？](08-intent-recognition-and-routing.md) | ⭐⭐⭐ | agent, 应用 | 中 | 2026-12-31 |

@@ -9,9 +9,9 @@
 <!-- STATS_START -->
 ![Questions](https://img.shields.io/badge/题目总数-126-blueviolet)
 ![Categories](https://img.shields.io/badge/分类-20-blue)
-![Last Update](https://img.shields.io/badge/最近更新-2026-12-31-green)
+![Last Update](https://img.shields.io/badge/最近更新-2026--12--31-green)
 <!-- STATS_END -->
-![Labs](https://img.shields.io/badge/可运行_Lab-42-teal)
+![Labs](https://img.shields.io/badge/可运行_Lab-44-teal)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey)
 ![Stars](https://img.shields.io/github/stars/luckyhong/awesome-ai-agent-interview?style=flat&color=yellow)
 
@@ -54,11 +54,13 @@
 | 交一份真实面经 | [interviews/](interviews/) |
 | 看国内面试最近在问什么 | [interviews/china-hot/](interviews/china-hot/) |
 | 英文入口和学习路线 | [README.en.md](README.en.md) |
-| 2026-12-30 的质量体检 | [docs/ANALYSIS.md](docs/ANALYSIS.md) |
+| 2026-12-30 的质量体检 | [docs/ANALYSIS.md](docs/ANALYSIS.md)（历史体检） · [核心样板验收](docs/CORE-PILOT.md) |
 
 和常见「一万道题」的差别很具体：题量封顶大约 150；答案尽量能追到官方文档或论文；一部分题带着能跑的 Lab；每题有核验日期，过期会被脚本标出来。
 
 ## 学习路线
+
+首次接触 Agent？建议先完成 [五道核心样板：从决策、工具到检索与评测](docs/CORE-PILOT.md)。每道有独立理解与验收任务，实验不需要付费 API。完整路线在下面；样板尚不等于完整课程。
 
 按这个顺序走。前一段没讲清楚，先别跳到系统设计。
 
@@ -164,7 +166,7 @@ Lab 在 [labs/](labs/)。看懂和跑通之间，隔着一场面试。
 
 先看旗舰样板：[怎么评估一个 Agent 系统](questions/11-evaluation-observability/01-how-to-evaluate-agents.md)。
 
-每道题尽量齐这几块：
+每道题必须有这些内容，实验根据知识点选用，不机械复制模板。验收细则见 [QUALITY-GATE.md](docs/QUALITY-GATE.md)：
 
 | 块 | 干什么 |
 |---|---|
@@ -230,7 +232,7 @@ awesome-ai-agent-interview/
 
 ## 路线图
 
-已经做完的：126 题、42 个 Lab、33 张手绘图、面经回流入口、国内高频汇总、英文 README 和 28 道旗舰题英译。明细在 [CHANGELOG.md](CHANGELOG.md)。
+已经做完的：126 题、44 个 Lab、33 张中文手绘图（其中 4 张已提供英文版）、面经回流入口、国内高频汇总、英文 README 和 28 道旗舰题英译。明细在 [CHANGELOG.md](CHANGELOG.md)。
 
 还没做完的：
 

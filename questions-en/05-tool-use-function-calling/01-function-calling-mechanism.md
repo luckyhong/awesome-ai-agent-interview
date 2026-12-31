@@ -5,8 +5,9 @@ chapter: Tool use / Function Calling
 tracks: [agent, application]
 difficulty: 3
 evidence_level: official
-verified_at: 2026-12-18
+verified_at: 2026-12-31
 half_life_days: 180
+lab: labs/tol-001/lab.py
 asked_in_interviews: 0
 china_hot:
   tier: 低
@@ -18,7 +19,7 @@ source: questions/05-tool-use-function-calling/01-function-calling-mechanism.md
 
 # Q1. How does Function Calling actually work?
 
-`Foundations` · `Difficulty` ⭐⭐⭐ · `Track` Agent / application · `Evidence` official · `Verified` 2026-12-18
+`Foundations` · `Difficulty` ⭐⭐⭐ · `Track` Agent / application · `Evidence` official · `Verified` 2026-12-31
 
 Chinese original: [questions/05-tool-use-function-calling/01-function-calling-mechanism.md](../../questions/05-tool-use-function-calling/01-function-calling-mechanism.md)
 
@@ -26,50 +27,99 @@ Frequently asked in China: low · Common wording in China: How does the model de
 
 ## 30-second answer
 
-> You describe each tool as structured data: name, what it does, and a JSON Schema for the arguments. That description goes to the model with the request. If the model decides the task needs a tool, it does not write a normal sentence. It writes a structured call that matches the schema: which tool, which arguments. **Your application code** parses that call and runs it. The model itself does not go on the network or execute code. The result comes back as the next input, and the model decides again. From start to finish the model only chooses the tool and the arguments. Execution and side effects happen outside the model.
+> Function calling is a structured interface between a model and application tools. Developers describe a tool and its argument schema. The model proposes a call; the application validates the arguments and authorization, executes the tool, and returns the real result associated with its call ID. A valid schema does not prove the arguments are correct, the user is authorized, or the action succeeded.
 
 ## Principle
 
-Look at the figure first. Four steps. If the task is not done, the result goes back to step 2. Step 3 is the one that matters: your code runs the tool, not the model.
+![Function calling: boundary between proposal and execution](../../assets/diagrams/en/tol-001-function-calling.png)
 
-![Function Calling, four-step round trip](../../assets/diagrams/tol-001-function-calling.png)
+Editable source: [tol-001-function-calling.excalidraw](../../assets/diagrams/en/tol-001-function-calling.excalidraw).
 
-Source: [tol-001-function-calling.excalidraw](../../assets/diagrams/tol-001-function-calling.excalidraw). The figure text is in Chinese.
+Suppose a user asks for order 7's status. Instead of asking the model to write a database query, expose a narrow interface:
 
-**The four steps:**
+```json
+{
+  "name": "lookup_order",
+  "description": "Look up one order the user is authorized to access",
+  "parameters": {
+    "type": "object",
+    "properties": {"order_id": {"type": "integer"}},
+    "required": ["order_id"],
+    "additionalProperties": false
+  }
+}
+```
 
-1. **Register the tools.** Describe each tool in a standard format, usually JSON Schema: name, a short description of what it does and when to use it, and the arguments (name, type, required or not, range or enum).
-2. **The model decides.** Those definitions are placed in the model's input. APIs use different fields, but the model sees the structured description. From the task and the descriptions, it decides whether to call a tool, which one, and with which argument values. It uses structured output / constrained decoding (see [structured output](../../questions/02-prompt-engineering/03-structured-output.md)) to emit a valid call.
-3. **The application runs it.** The model's output **does not run by itself**. Application code reads the tool name and arguments, finds the real function or API, and calls it. The model does not see that implementation. The same tool description might hit a database, send HTTP, or only print a log line.
-4. **The result comes back.** The observation is formatted and added to the next input. The model may answer, or it may call another tool.
+This is an illustrative schema, a definition of the data shape, not a complete request body for a specific API. Consult your provider for wrappers, strict-mode limits and response fields.
 
-**Why the model decides and does not execute.** This is a safety and architecture boundary. **Every operation with a side effect stays in application code you control.** You can add validation, permission checks, or a human confirmation before anything runs. You do not have to trust the model to "not do the wrong thing". That is also why schema checks before a call, in [avoiding loops and hallucinated tools](../../questions/03-agent-fundamentals/06-avoiding-loops-and-hallucinated-tools.md), are possible: the check sits after the model output and before execution, in code you own.
+The model may propose `call_a: lookup_order({"order_id":7})`. The application then:
+
+1. Recognizes the call. Validate the ID, tool name and argument shape. The model may ask for no tools or several.
+2. Validates business rules. Does the order exist? Can this user read it? A well-typed ID can still be wrong.
+3. Executes a bounded interface with a timeout, returning success, error or approval-required status.
+4. Sends the real result back with its original call ID. The model can adjust the next action or report failure.
+
+Independent reads may run concurrently. Dependent operations need ordering. Writes require particular care around transactions and idempotency. Return each result using the provider's correlation contract; a function name alone cannot distinguish multiple calls to the same tool.
+
+### What does strict mode solve?
+
+A supported schema in strict structured output can constrain output form. Business validity needs separate checks.
+
+| Issue | Where to handle it |
+|---|---|
+| order_id is an object | Schema and application validation |
+| Valid ID belongs to someone else | Identity and resource authorization |
+| Model requests a sensitive write | Application approval bound to the action |
+| Success followed by a timeout | Reconcile external state; use an idempotency key |
+| Unnecessary or questionable tool data | Validate and limit disclosure |
+
+Keep the execution boundary in application code. A model cannot grant itself approval.
+
+## Runnable Lab
+
+[Engineering exercise labs/tol-001](../../labs/tol-001/lab.py) simulates a write using an in-memory list. No real tool or API is invoked.
+
+```bash
+python3 labs/tol-001/lab.py
+cd labs/tol-001 && python3 test_lab.py
+```
+
+The model proposes a lookup and a save. The application returns results with both IDs, but the save requires approval and performs no write until it is approved. Changing order 1 to order 2 invalidates approval of the first payload. Replaying the same completed call ID simulates one write, not two.
+
+Predict whether these are format or permission failures: using true for an order ID, lacking write permission, reusing an ID with changed arguments. Then run the tests.
+
+**Limit:** this is hand-written validation for a fixed interface, not a general JSON Schema validator or real authorization system. In-memory receipts are not cross-process or distributed idempotency. Real systems need trusted identity, persistent receipts, and the tool's own idempotency contract.
 
 ## Follow-ups
 
-**L1 (concept):** Is the model really "calling" a function?
-→ No. The model only emits structured text that names a tool and arguments. Your code executes it. Once that sentence is clear, a lot of safety questions get easier.
+**L1 (concept):** Does the model actually execute a function?
+→ It proposes a call. For application-defined tools, the application or its executor runs the function and returns the result. Hosted tools run in the provider's service. In either case, generating a request does not prove an operation happened.
 
-**L2 (engineering):** One response asks for three tools. How do you run them, and how do the results go back?
-→ Check dependencies first. Independent calls can run in parallel. Dependent calls run in order. Every result must come back, matched to its call. Miss one, and the next request errors. I do not parallelize writes with side effects. If the order is wrong, debugging gets ugly.
+**L2 (engineering):** Three requests come back, two called lookup_order. How do you send the results?
+→ Associate each result with the unique call ID, not the tool name. Evaluate dependencies and risk before using parallel execution. Return errors according to the provider contract; don't silently lose a result.
 
-**L3 (verification):** In your project, what was the argument-error rate for tool calls? How did you bring it down? Did you turn on strict mode?
-→ If you cannot give an error rate, you did not measure it. If strict mode is on, say what it fixes and what it does not: it fixes format. It does not fix choosing the wrong tool or filling the wrong value.
+**L2 (engineering):** Why validate again if strict mode is enabled?
+→ A schema constrains structure. It does not verify account ownership, current price, user intent or approval. The application decides whether the action may execute.
+
+**L3 (verification):** How would you measure tool-calling accuracy?
+→ Separately record appropriate tool selection, business-valid arguments, authorization and execution success. Define whether denominators are proposed calls or tasks. Track false calls, misses, blocked unauthorized operations and retries. Report baselines and failures. A passing synthetic Lab is not a production accuracy number.
 
 ## Common pitfalls
 
-- Saying the model "called the function". The model only writes the call request. Execution happens in application code.
-- Leaving out one result after parallel calls, so the next request does not match up.
-- Assuming strict mode means the model will not pick the wrong tool. Strict mode controls format, not whether the right tool was chosen.
+- Reporting success based on the request rather than actual tool output.
+- Correlating calls by name when the response contains two calls to the same function.
+- Validating JSON but ignoring resource authorization.
+- Blindly retrying writes after a timeout or trusting an approval flag supplied by the model.
 
 ## Evidence and sources
 
-- [Claude docs — How tool use works](https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works) — official: the tool_use / tool_result round trip, and the rule for returning parallel calls
-- [OpenAI docs — Function calling](https://developers.openai.com/api/docs/guides/function-calling) — official: tool definitions, strict mode, parallel calls, and tool_choice
-- Evidence note: the mechanism and the return rules are from official docs. Not parallelizing writes is my conservative choice.
+- [OpenAI — Function calling](https://developers.openai.com/api/docs/guides/function-calling): custom tool round trip, correlation IDs, strict mode and multiple calls.
+- [Claude — How tool use works](https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works): exchange of tool requests and results.
+- The order examples, approval policy and exercise interface are instructional; actual fields, concurrency semantics and permissions depend on your application and provider contract.
 
 ## Pass criteria
 
-- [ ] Say the 30-second answer with the book closed, without stalling
-- [ ] Draw one full round trip on a whiteboard: define, decide, execute, return
-- [ ] Answer the L3 follow-up with numbers from your own project
+- [ ] Draw the definition, request, pre-execution gate, execution and correlated result exchange.
+- [ ] Run the Lab; explain zero writes before approval, changed arguments, and call replay.
+- [ ] Give three business risks that strict output cannot solve.
+- [ ] Design tests for success, bad parameters, unauthorized access and repeated requests on a tool of your choice.

@@ -4,6 +4,7 @@
 用法：python3 scripts/validate_format.py
 """
 import re
+from datetime import date
 import sys
 from pathlib import Path
 
@@ -14,10 +15,13 @@ QUESTIONS_DIR = ROOT / "questions"
 REQUIRED_HEADING_GROUPS = [
     ["## 30 秒速答"],
     ["## 详细解析", "## 原理图解"],
+    ["## 追问链"],
+    ["## 常见踩坑"],
     ["## 参考资料", "## 证据与来源"],
+    ["## 过关标准"],
 ]
 # v2 frontmatter 必填字段（见 scripts/migrate_frontmatter.py 的数据模型）
-REQUIRED_FRONTMATTER = ["id", "volume", "evidence_level", "verified_at", "half_life_days"]
+REQUIRED_FRONTMATTER = ["id", "volume", "evidence_level", "verified_at", "half_life_days", "asked_in_interviews", "difficulty"]
 VALID_EVIDENCE_LEVELS = {"official", "interview", "inference"}
 VALID_VOLUMES = {"地基卷", "区分卷", "分轨卷", "转型卷", "验真卷"}
 VALID_CHINA_HOT_TIERS = {"高", "中", "低", "观察"}
@@ -84,6 +88,22 @@ def validate_frontmatter(text):
         errors.append(f"verified_at 应为 YYYY-MM-DD，实际：{fm['verified_at']}")
     if fm.get("half_life_days") and not fm["half_life_days"].isdigit():
         errors.append(f"half_life_days 应为整数天数，实际：{fm['half_life_days']}")
+    try:
+        date.fromisoformat(fm.get("verified_at", ""))
+    except ValueError:
+        errors.append("verified_at 必须是实际存在的日期")
+    if fm.get("half_life_days", "").isdigit() and int(fm["half_life_days"]) <= 0:
+        errors.append("half_life_days 必须大于 0")
+    if not re.fullmatch(r"[0-9]+", fm.get("asked_in_interviews", "")):
+        errors.append("asked_in_interviews 必须是非负整数")
+    if not re.fullmatch(r"[1-5]", fm.get("difficulty", "")):
+        errors.append("difficulty 必须在 1 至 5 之间")
+    lab = fm.get("lab")
+    if lab:
+        if not re.fullmatch(r"labs/[a-z0-9-]+/lab\.py", lab):
+            errors.append(f"lab 路径不符合约定：{lab}")
+        elif not (ROOT / lab).is_file() or not (ROOT / lab).with_name("test_lab.py").is_file():
+            errors.append(f"lab 或自检文件不存在：{lab}")
     china_hot = fm.get("china_hot")
     if china_hot is not None:
         if not isinstance(china_hot, dict) or not china_hot:
@@ -115,7 +135,7 @@ def validate_file(path: Path):
     if not META_RE.search(text) and not (fm and fm.get("difficulty")):
         errors.append("元信息行缺失或格式不对，应为 `难度` ... · `标签` ... · `更新` YYYY-MM-DD（或在 frontmatter 提供 difficulty）")
     for group in REQUIRED_HEADING_GROUPS:
-        if not any(h in text for h in group):
+        if not any(re.search(r"^" + re.escape(h) + r"(?:$|[ （(])", text, re.MULTILINE) for h in group):
             errors.append(f"缺少必需章节：{' / '.join(group)}")
     if fm and fm.get("china_hot"):
         if not CHINA_HOT_LINE_RE.search(text):
@@ -127,6 +147,7 @@ def validate_file(path: Path):
 
 def main():
     all_errors = {}
+    ids = {}
     for cat_dir in sorted(QUESTIONS_DIR.iterdir()):
         if not cat_dir.is_dir():
             continue
@@ -134,6 +155,12 @@ def main():
             if f.name == "README.md":
                 continue
             errors = validate_file(f)
+            fm = parse_frontmatter(f.read_text(encoding="utf-8")) or {}
+            qid = fm.get("id")
+            if qid:
+                if qid in ids:
+                    errors.append(f"题目 ID 重复：{qid}（另见 {ids[qid]}）")
+                ids[qid] = f.relative_to(ROOT)
             if errors:
                 all_errors[str(f.relative_to(ROOT))] = errors
 

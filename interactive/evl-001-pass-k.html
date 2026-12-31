@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EVL-001 · pass@k vs pass^k — 怎么评估一个 Agent</title>
-<meta name="description" content="单次成功率 80% 的 Agent，连续 5 次全对的概率只有 33%。拖动滑杆，亲手感受 pass@k 与 pass^k 的落差。">
+<meta name="description" content="假设独立且每次成功率 80%，连续 5 次全对的概率约为 32.77%。拖动滑杆，亲手感受 pass@k 与 pass^k 的落差。">
 <style>
   :root{
     --paper:#FAF6EF; --paper-2:#F3EDDF; --card:#FFFDF8;
@@ -179,7 +179,7 @@
   <header>
     <div class="kicker">Awesome AI Agent Interview <span class="id">EVL-001</span></div>
     <h1>怎么评估一个 Agent？<br>先分清 <span class="at">pass@k</span> 与 <span class="pow">pass^k</span></h1>
-    <p class="lede">单次成功率 80% 的 Agent，听起来不错。但用户要的是<strong>每次都对</strong>，不是<strong>试五次总有一次对</strong>。这两个数之间，隔着整个可靠性工程。</p>
+    <p class="lede">这里假设每次尝试相互独立，单次成功率相同。一次成功概率是 80%，五次至少一次成功与五次全部成功的概率却很不同。真实任务的难度与失败相关性应另行测量。</p>
     <div class="meta">
       <span>卷别 <b>区分卷</b></span><span>难度 <b>★★★★</b></span>
       <span>轨道 Agent / 应用 / FDE / 平台</span><span>证据等级 官方一手</span>
@@ -331,7 +331,7 @@
       + " 答案是 <span class=\"num\">0.80^5 = 32.77%</span>。每多跑一次，就再乘一个 0.8："
       + "0.80 → 0.64 → 0.51 → 0.41 → <span class=\"num\">0.33</span>。"
       + "而「五次里至少成功一次」是 <span class=\"num\">99.97%</span>——同一个 Agent，两个数都对，"
-      + "区别只在于<strong>你的产品允不允许重试</strong>。面试里主动区分 pass@k 与 pass^k，就是区分项信号。"
+      + "这两个数分别对应可安全重试并选出正确结果，和要求连续可靠的场景。公式基于独立同概率试验。"
       + "下面拖滑杆，把这个落差拖到你自己的场景里看看。";
     r.classList.add("show");
   });
