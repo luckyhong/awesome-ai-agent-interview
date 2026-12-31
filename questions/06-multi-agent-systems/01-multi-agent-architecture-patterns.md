@@ -68,6 +68,8 @@ flowchart TB
         BB2[Agent 2] <--> Board
         BB3[Agent 3] <--> Board
     end
+    SUP ~~~ PIPE
+    PIPE ~~~ BB
 ```
 
 ## 追问链
