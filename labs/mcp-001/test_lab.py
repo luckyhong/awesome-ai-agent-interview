@@ -16,6 +16,11 @@ def test_model_request_does_not_run_itself():
     assert call_tool({"tool": "不存在", "args": {}}, tools) == "没有这个工具"
 
 
+def test_single_pair_not_cheaper():
+    assert custom_integrations(["app"], ["tool"]) == 1
+    assert shared_integrations(["app"], ["tool"]) == 2
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

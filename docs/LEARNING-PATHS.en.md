@@ -64,3 +64,7 @@ The Chinese original is [LEARNING-PATHS.md](LEARNING-PATHS.md). The study order 
 2. **Evaluation runs through the whole path.** From the first project, keep a golden set. "How do you know it works" should always have an answer.
 3. **Leave a trail.** Notes, Labs, and evaluation reports go on GitHub, so every resume line can be opened and checked.
 4. **Frameworks are vehicles.** You have learned it when you can switch frameworks. Memorized APIs have a half-life of about 90 days.
+
+## Starting with basics or existing engineering experience?
+
+The [tiered integration path](INTEGRATION.en.md) provides distinct starting points for beginners, students, career changers, backend, mobile, QA and senior engineers. Offline work needs no paid model; actual SDK/host interoperability is tested separately.

@@ -1,28 +1,20 @@
-"""Lab: 循环的步数上限必须写在自己能看见的地方。
+"""Bounded fake model loop; no external service."""
+def run(events, max_steps, allowed=True):
+    calls=0
+    for step in range(max_steps):
+        action=events[step] if step<len(events) else "read"
+        if action=="final":
+            return {"status":"done","steps":step+1,"calls":calls}
+        if action not in {"read","error"} or not allowed:
+            return {"status":"denied","steps":step+1,"calls":calls}
+        if action=="error":
+            calls+=1
+            return {"status":"tool_failed","steps":step+1,"calls":calls}
+        calls+=1
+    return {"status":"budget","steps":max_steps,"calls":calls}
 
-没有上限时，一个总是要求再调一次工具的假模型会一直转。
-加上上限后，循环停下来并明确失败。
-python3 lab.py
-"""
-
-
-def always_call_tool(_step):
-    return "tool"
-
-
-def run(max_steps):
-    steps = 0
-    while True:
-        if max_steps is not None and steps >= max_steps:
-            return {"status": "stopped", "steps": steps}
-        action = always_call_tool(steps)
-        steps += 1
-        if action == "final":
-            return {"status": "done", "steps": steps}
-        if steps > 20:
-            return {"status": "ran_away", "steps": steps}
-
-
-if __name__ == "__main__":
-    print("没有上限", run(None))
-    print("上限 3", run(3))
+if __name__=="__main__":
+    print(run([],3))
+    print(run(["read","final"],3))
+    print(run(["unknown"],3))
+    print(run(["error"],3))

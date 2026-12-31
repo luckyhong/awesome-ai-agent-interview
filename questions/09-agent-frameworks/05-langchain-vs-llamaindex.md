@@ -16,72 +16,50 @@ asked_in_interviews: 0
 
 `分轨卷` · `难度` ⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-31 核验
 
+[English](../../questions-en/09-agent-frameworks/05-langchain-vs-llamaindex.md)
+
 ## 30 秒速答
 
-> 先更新两个 2026 年的事实。**LangChain** 在 2025 年 10 月发了 1.0，定位收窄成 agent 框架：核心是 `create_agent`（跑在 LangGraph 上），旧的链和 retriever 挪去了 `langchain-classic`，它已经不是当年那个什么都装的大杂烩了。**LlamaIndex** 的公司重心也移了：商业上主推 LlamaParse 文档解析，开源框架还在，但编排层变成了事件驱动的 Workflows，RAG 只是其中一种用法。所以这道题的答法要改：做文档密集型应用（解析、抽取、检索一条龙），LlamaIndex 还是顺手；做综合型 Agent 应用，LangChain/LangGraph 这套更完整。混用依然常见——LlamaIndex 管检索，LangGraph 管编排。
+> 两者功能有重叠。LangChain 提供模型、工具、检索等应用抽象并结合 LangGraph 编排；LlamaIndex 提供数据处理、索引、检索及工作流等组件。选型先根据文档类型、检索质量和编排需求，而不按框架标签。
 
 ## 原理图解
 
-**一句话**：LlamaIndex 擅长把文档接进来、建索引、检索，适合文档密集、检索策略是难点的应用；LangChain 1.0 之后是跑在 LangGraph 上的 agent 框架，适合 RAG 只是其中一环的综合型 Agent 应用。两者混用也很常见。
+同一份课程 PDF 可能包含表格、资格条件和版本。RAG 的真正瓶颈可能是解析、切块、检索召回或证据不足，而不是编排框架。
 
-**LangChain 的定位（1.0 后）**：2025 年 10 月发布 1.0 后，它收窄成 agent 框架。核心 API `create_agent` 跑在 LangGraph 上，middleware 负责护栏、摘要、人工审批；旧的链、retrievers 等挪到 `langchain-classic` 继续维护。
+| 需求 | 可验证的选型切入点 |
+|---|---|
+| 文档解析和索引 | 用真实格式样本验证表格、标题和元数据，比较两个候选 |
+| 检索 | 固定相关性标注，比较 Recall@k、排序、租户过滤 |
+| 生成 | 同一模型、提示、证据，验证引用和拒答 |
+| 复杂多步 | 比较可控路由、恢复、权限和成本 |
 
-它的长处仍是生态和集成数量，要接某个数据源或工具，大概率有现成组件。老教程里"LangChain 做 RAG"的写法，很多已属于 classic 包，面试提到 RAG 时最好说清用的是哪一层。
-
-**LlamaIndex 的定位**：名字里的 Index 就是它的侧重：怎么把各种形态的数据高效接入 LLM 并检索出来。它在 RAG 各环节提供了更多现成能力：
-
-- 丰富的数据连接器（各类文档格式、数据库、SaaS 服务）
-- 多种索引结构（除向量索引外，还有摘要索引、树形索引、知识图谱索引等）
-- 更细致的检索策略封装（父子块检索、递归检索、多路检索融合等）
-- 针对 RAG 的评估工具链
-
-要把一堆企业文档做成高质量问答系统，又需要讲究的检索策略，LlamaIndex 开箱即用程度更高，代码更少。
-
-**LlamaIndex 这两年的变化**：公司商业重心转到文档解析（LlamaParse，主打复杂版式、表格、扫描件的解析和结构化抽取）。开源框架的编排层是事件驱动的 **Workflows**：步骤之间靠事件触发，能做分支、并行、人工介入，RAG 只是其中一种流程。
-
-2026-12-31 查 PyPI，`llama-index-core` 最新 0.14.26（2026-11-13 发布），Workflows 独立包 `llama-index-workflows` 最新 2.26.1（2026-10-21 发布）。官方文档把 LlamaIndex 公司介绍为 LlamaParse 背后的公司，框架则是它最早的开源 RAG 与 Agent 工具包。
-
-我的看法：选型时把开源框架的发版节奏也算进去，检索层最好包在自己定义的接口后面。
-
-**怎么选**：
-
-1. **纯 RAG、检索策略是核心难点**：LlamaIndex 通常更省事。
-2. **综合型应用**：RAG 只是其中一环，还要工具调用、多步决策、复杂控制流，用 LangChain `create_agent` 起步，复杂了再下沉到 LangGraph。
-3. **团队已有的技术栈和熟悉度**：实际项目里，这一点往往比框架理论上的优劣更影响落地效率。
-4. **混用**：用 LlamaIndex 管检索层，把检索封装成工具，交给 LangGraph 做上层编排。
-
-**也可以不用框架**：RAG 很简单时（一个向量库、基础相似度检索、拼进 Prompt），用向量数据库的官方 SDK 加几十行代码就能实现，引入整套框架反而增加学习成本和依赖（判断逻辑见 [04-build-vs-use-framework.md](04-build-vs-use-framework.md)）。
+LangChain 与 LlamaIndex 均可用于 RAG 和 Agent，不应说某一方只能检索或只能编排。LlamaIndex 的 Workflows 支持事件驱动编排；LangChain 的高层 Agent 与 LangGraph 的低层图可配合。保留统一的 `retrieve(query, filters)` 契约，可以混合使用或迁移。复杂度有代价，先用最小可行链路。
 
 ## 追问链
 
-**L1（概念层）**：LlamaIndex 那么多索引结构，实际项目里最常用哪种？
-→ 最基础的向量索引，绝大多数场景够用。树形、图谱那些是给层次化摘要、多跳关系推理这类特定需求的。没撞上向量索引解决不了的问题，就别上复杂结构，建索引和维护的成本都是白付的。
+**L1 (概念层)**：RAG 一定要 LangChain 吗？
+→ 不。数据处理、检索、生成都可以用普通代码和模型 API。
 
-**L2（工程层）**：两个框架迭代都快，怎么降低大版本升级导致代码大改的风险？
-→ 分层。业务逻辑——Prompt、检索策略的业务规则、工具实现——和框架 API 隔离开，框架只当胶水。LangChain 1.0 把旧链挪进 classic 包就是现成的例子：分层做得好的人改的是适配层，没分层的人全仓搜索替换。
+**L2 (工程层)**：一个框架解析更好但编排弱怎么办？
+→ 单独适配解析/检索组件，而不是全盘换栈；共享数据 Schema、版本和评估。
 
-**L3（验真层）**：你的 RAG 用的什么索引、什么切块策略？召回率测过吗，多少？
-→ 说出用的索引类型、切块大小和重叠长度，以及为什么这样定。再说召回率：评测集多少条、怎么判断一条算召回、结果是多少、换过切块或检索方式后变成多少。说不出召回数字的，选型理由讲得再顺也是背的。
+**L3 (验真层)**：如何做公平比较？
+→ 固定语料、查询、模型、权限和计算预算，分别报告解析、检索及回答指标，不只挑最好的一题。
 
 ## 常见踩坑
 
-下面是准备建议，不是面试统计。
-
-- 简单的向量检索也引入整套框架，学习和依赖成本白付。合上文档，看看自己能不能说出框架替你解决了哪个具体问题。
-- 没撞上向量索引解决不了的问题，就上树形或图谱索引。先指出向量索引在你的数据上哪里不够用。
-- 选型讲得很顺，却报不出自己的召回率。现在报一下你的评测集有多少条、召回率是多少。
+- 把 RAG 好坏归于品牌。
+- 混合框架却传递不兼容文档字段。
+- 不固定数据版本和评测集。
 
 ## 证据与来源
 
-- [LangChain 官方博客：双 1.0 发布](https://www.langchain.com/blog/langchain-langgraph-1dot0) — `create_agent`、旧功能迁入 `langchain-classic`
-- [LlamaIndex 官方文档：高层概念](https://developers.llamaindex.ai/python/framework/getting_started/concepts/) — Workflows 作为核心编排抽象的官方表述
-- [LlamaIndex 官方文档：LlamaAgents 总览](https://developers.llamaindex.ai/python/llamaagents/overview/) — Parse、Extract 与 Agent Workflows 的产品组合
-- [PyPI：llama-index-core](https://pypi.org/project/llama-index-core/) — 2026-12-31 查到最新版 0.14.26
-- [PyPI：llama-index-workflows](https://pypi.org/project/llama-index-workflows/) — 2026-12-31 查到最新版 2.26.1
-- 证据等级：框架定位与版本事实为官方一手；选型建议是作者的读法。
+- [LangGraph — Overview](https://docs.langchain.com/oss/python/langgraph/overview) — 图运行时与显式控制流。
+- [LlamaIndex — Concepts](https://developers.llamaindex.ai/python/framework/getting_started/concepts/) — 数据与工作流抽象。
+- [LlamaIndex — Product overview](https://developers.llamaindex.ai/python/llamaagents/overview/) — 解析、抽取与工作流的组合。
 
 ## 过关标准（掌握门禁）
 
-- [ ] 闭卷讲清两者现在的重心：编排和检索
-- [ ] 能说出什么情况下两个一起用，什么情况下都不用
-- [ ] L3 追问能报出索引、切块和召回数字
+- [ ] 画解析、索引、检索、生成分层。
+- [ ] 给定表格 PDF 与普通文本各设计两条检索验证。
+- [ ] 解释为何换框架前要先定位瓶颈。

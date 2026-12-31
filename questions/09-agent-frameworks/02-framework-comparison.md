@@ -16,62 +16,52 @@ asked_in_interviews: 0
 
 `分轨卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-31 核验
 
+[English](../../questions-en/09-agent-frameworks/02-framework-comparison.md)
+
 ## 30 秒速答
 
-> 先说一个 2026 年的现状：**AutoGen 已经出局**。微软 2025 年 10 月把它放进维护模式，2026 年 11 月直接归档了仓库，不再修 bug、也不修安全漏洞；官方继任者是 Microsoft Agent Framework（2026 年 4 月 1.0 GA，合并了 AutoGen 和 Semantic Kernel）。所以新项目别再选 AutoGen，面试里提它，要带上这句。剩下两个：**LangGraph** 是底层图编排运行时，控制最细，适合复杂分支、状态管理、人工审批；**CrewAI** 是"角色-任务"高层抽象，上手快，但它官方现在也建议生产应用先用 Flow 把结构定死、Crew 只做其中一步。选型核心问题没变：你的控制流有多复杂、多不确定。
+> 看控制流、持久化、团队语言和真实部署约束，不背框架排名。需要显式有状态图可评估 LangGraph，角色任务抽象可评估 CrewAI，已有 AutoGen 项目看 Microsoft Agent Framework 的迁移路径。先用相同任务做小型验证。
 
 ## 原理图解
 
-**一句话**：2026 年选 Agent 框架，先排除已归档的 AutoGen；其余主要看控制流有多复杂：要精细控制分支和状态选 LangGraph，角色分工清楚、想快速搭起来选 CrewAI，但生产上先用 Flow 定好流程。
+| 候选 | 首先验证什么 |
+|---|---|
+| LangGraph | 显式状态、条件边、中断恢复和 reducer |
+| CrewAI | Flow 管可预测流程，Crew 负责委派；测试共享状态与退出 |
+| Microsoft Agent Framework | typed workflow、.NET/Python 团队适配、迁移差异 |
+| AutoGen 存量系统 | 锁版本、依赖维护、迁移风险和实际安全支持 |
+| 自己的 Loop | 最少抽象，自己负责终止、工具、授权与恢复 |
 
-**LangGraph**：核心是显式的图（节点、边、状态），控制粒度最细，能精确定义每一步的逻辑、条件分支的判断规则、状态如何流转。适合需要高度定制控制流的生产系统。代价是要自己搭更多结构，更像"一套底层积木"，不是开箱即用的模板。生态上和 LangChain 的工具、模型集成组件配合紧密。
+已有项目不能仅凭“过时”重写。Microsoft 的迁移文档明确介绍 AutoGen 到 Agent Framework 的差别；选新项目时应核对仓库维护与安全更新状态，不以文章发布日期代替锁定依赖的验收。CrewAI Flow 与 Crew 也不是非此即彼。
 
-**CrewAI**：高层抽象，定义几个 Agent（role 角色、goal 目标、backstory 背景设定）和一组 Task，按顺序或层级编排。"组建一个团队"的说法好懂，上手快。
-
-但它这两年转向了：官方文档现在建议**生产应用先写 Flow**。Flow 是事件驱动的确定性流程，管状态、分支、持久化；Crew 只作为 Flow 里的一步，做需要自主性的活。作者的理解是，整条链路都交给角色扮演式的自主协作，流程不容易控制，所以官方补上了确定性的那一层；各家是否都在往「确定性骨架 + 局部自主」收敛，也是作者的观察。
-
-**AutoGen（已归档，别选）**：微软研究院的项目，早期以 **GroupChat**（多 Agent 群聊）著称：几个 Agent 轮流发言协商，Manager 决定下一个谁说。0.4 版重写成事件驱动架构。
-
-后来这条线停了：最后版本是 2025 年 9 月的 0.7.5，2025 年 10 月进入维护模式，2026 年 11 月仓库归档。README 明说不再提供 bug 修复、安全修复和支持，官方甚至劝退生产使用。
-
-微软给新项目的替代是 **Microsoft Agent Framework**，由 AutoGen 和 Semantic Kernel 合并而成，2026 年 4 月 1.0 GA，支持 .NET 和 Python。原作者另起的社区 fork 叫 AG2，还在更新，但已不是微软的产品。面试被问到 AutoGen，先讲清这段经过，再谈 GroupChat 的思想值不值得借鉴。
-
-**选型还要看两点**：已在用 LangChain 生态，LangGraph 整合成本更低；看重快速搭原型，CrewAI 开发效率更高。生产级、要长期迭代的复杂系统，可控性和可调试性往往比短期开发效率更重要，LangGraph 的图结构更直观。微软生态、.NET 技术栈，可以选 Microsoft Agent Framework。
-
-**也可以完全自己写**：Agent 足够简单时，比如一个 ReAct 循环（模型决定、调工具、看结果、再决定）加几个工具，手写 while 循环加模型调用，可能比引入整套框架更划算。框架的价值在于处理复杂场景的通用问题（状态管理、并发、可观测性），简单场景不一定需要为此买单。
+设一个付费 API 调用失败、审批等待、重启后恢复的固定任务；让每个候选实现一份最小样例。评估代码可读性、调试时间、模型适配、失败状态、实际部署与许可证。无满足项则继续使用自有 Loop。
 
 ## 追问链
 
-**L1（概念层）**：这些框架能不能混用，比如 CrewAI 的某个 Agent 内部用 LangGraph 实现？
-→ 技术上能，大家最终都是调模型 API 加组织执行逻辑。但混用的代价是团队要同时装两套心智模型，排查问题时先要搞清这一步归谁管。我的做法是定一个主框架，缺口用直接调 API 补，不深度混用两个高层框架。
+**L1 (概念层)**：框架选型从哪个指标开始？
+→ 不可妥协的业务约束，如恢复、授权、数据驻留和维护支持；之后比较开发成本。
 
-**L2（工程层）**：选型选错了，中途换框架成本高不高？
-→ 看业务逻辑和编排逻辑耦合多深。工具实现、Prompt 内容跟框架代码分得干净，换框架就是重写编排层；业务规则全埋在框架特有的高层封装里，那就等于重写。AutoGen 归档就是现成的例子：仓库已归档，微软建议迁到 Microsoft Agent Framework，并提供了迁移指南。回答时最好带上自己的情况：编排代码大约多少行，工具和业务逻辑有没有单独成模块，估一下迁移要几天。
+**L2 (工程层)**：怎样迁移而非重写？
+→ 保留业务工具契约和评估集，适配编排层；先双跑只读路径，迁移状态有版本和回滚。
 
-**L3（验真层）**：你上个项目选了哪个框架？为什么不用另外两个？上线后最后悔的选型决定是什么？
-→ 按四件事答：项目要解决什么控制流问题；选它的具体理由；放弃另外两个的具体理由，最好是试过或评估过的；上线后遇到的一次框架带来的问题，比如调试困难、升级改接口、状态不好恢复，以及怎么处理的。没做过选型就直说，讲你评估时比较了哪些点。只会背对比表的，面试官一听就知道。
+**L3 (验真层)**：如何排除供应商宣传的偏差？
+→ 用相同案例、模型、工具和成功判据，记录部署依赖、许可证、锁定版本及缺项。
 
 ## 常见踩坑
 
-下面是准备建议，不是面试统计。
-
-- 新项目还把 AutoGen 当成可选项。仓库已经归档，不再修 bug 和安全问题。面试前先想一想：它的继任者叫什么，什么时候发布的 1.0？
-- 只背对比表，说不出自己为什么放弃另外两个。对每个没选的框架，各写一条和你项目有关的理由。
-- 生产环境直接上 Crew，不先用 Flow 把结构和状态定住。如果用的是 CrewAI，分别列出放在 Flow 里的步骤和交给 Crew 的步骤。
+- 把 GitHub star 当生产能力。
+- 按框架名直接猜性能。
+- 忽略已有业务迁移成本。
 
 ## 证据与来源
 
-- [microsoft/autogen 仓库](https://github.com/microsoft/autogen) — 归档状态与官方劝退声明，README 原文
-- [Microsoft 官方博客：Agent Framework 1.0 GA](https://devblogs.microsoft.com/foundry/whats-new-in-microsoft-foundry-apr-2026/) — 继任者合并 AutoGen 与 Semantic Kernel、.NET/Python 双语言
-- [CrewAI 官方文档：生产架构](https://docs.crewai.com/en/concepts/production-architecture) — "生产应用先写 Flow"的官方建议。2026-12-31 打开时跳转到 v1.15.56 文档
-- [PyPI：crewai](https://pypi.org/project/crewai/) — 2026-12-31 查到最新版 1.15.56（2026-12-27 发布）
-- [PyPI：autogen-agentchat](https://pypi.org/project/autogen-agentchat/) — 2026-12-31 查到最新版仍是 0.7.5（2025-09-30 发布）
-- [PyPI：agent-framework](https://pypi.org/project/agent-framework/) — Microsoft Agent Framework 的 Python 包，2026-12-31 查到最新版 1.29.0
-- [LangChain 官方文档：运行时、框架与 harness](https://docs.langchain.com/oss/python/concepts/products) — LangGraph 的运行时定位
-- 证据等级：各框架状态与定位为官方一手；选型判断是我自己的。
+- [LangGraph — Overview](https://docs.langchain.com/oss/python/langgraph/overview) — 图运行时与显式控制流。
+- [CrewAI — Introduction](https://docs.crewai.com/en/introduction) — Flow 与 Crew 的不同职责。
+- [Microsoft — AutoGen migration](https://learn.microsoft.com/en-us/agent-framework/migration-guide/from-autogen/) — 迁移的控制流和接口差异。
+- [AutoGen repository](https://github.com/microsoft/autogen) — 维护状态以官方仓库为准。
 
 ## 过关标准（掌握门禁）
 
-- [ ] 闭卷说出 AutoGen 已归档，以及现在该看的继任者
-- [ ] 能按控制流复杂度，在 LangGraph 和 CrewAI 之间做选择
-- [ ] L3 追问能讲出一次真实的选型理由和后悔点
+- [ ] 为三个候选写明确的一票否决条件。
+- [ ] 给出恢复、审批和取消三个 PoC 用例。
+- [ ] 用验证结果而非品牌解释取舍。

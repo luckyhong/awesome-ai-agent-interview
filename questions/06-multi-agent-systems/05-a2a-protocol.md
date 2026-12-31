@@ -16,67 +16,53 @@ asked_in_interviews: 0
 
 `分轨卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-31 核验
 
+[English](../../questions-en/06-multi-agent-systems/05-a2a-protocol.md)
+
 ## 30 秒速答
 
-> A2A（Agent2Agent）是 Google 主导发起（后捐赠给 Linux Foundation）的开放协议，标准化了**不同厂商、不同框架做的 Agent 之间**怎么互相发现能力、传递任务、返回结果，解决的是"Agent 之间的互操作性"问题，也就是不同团队、不同框架做的 Agent 能不能按同一套约定互相调用。可以类比 MCP 解决的是"Agent 怎么标准化地调用工具/数据源"，A2A 解决的是"Agent 怎么标准化地调用另一个 Agent"——两者是互补关系，不是竞争关系。
+> A2A 用统一协议连接独立 Agent 服务，让客户端发现远端能力、发送请求、追踪任务和获取产物，而不必知道远端内部框架。MCP 偏工具和数据能力，A2A 偏代理间交互与任务生命周期；两者不会自动建立信任。
 
 ## 原理图解
 
-先分清两条边：MCP 是应用去接工具，A2A 是一个 Agent 把任务交给另一个 Agent。
+以下以 A2A v1.0.1 文档为例，不把候选版本或不同 SDK 当成同一接口。课程助手委托远端报告 Agent：
 
-![A2A 和 MCP 的分工](../../assets/diagrams/mas-005-a2a-vs-mcp.png)
+1. 从已配置的可信服务取得 Agent Card，了解能力、端点和认证要求。
+2. 应用认证并明确委托范围，发送 Message（由 Part 组成）。
+3. 简单请求可能直接返回 Message；长期工作可返回 Task，通过任务 ID 跟踪状态。
+4. Task 需要补充输入时，按协议继续；产物 Artifact 是结果文件或结构化内容，不等于聊天消息。完成后验证产物身份、版本和内容。
+5. 取消请求或超时不保证外部副作用被撤销；遵循远端状态和业务核验。
 
-源文件：[mas-005-a2a-vs-mcp.excalidraw](../../assets/diagrams/mas-005-a2a-vs-mcp.excalidraw)。
+Agent Card 是能力声明，不是身份凭证。不同协议绑定、版本、扩展、认证能力不能靠名称推断。跨公司共享数据前仍需单独审批。
 
-**一句话**：A2A 是一套通用协议，让不同团队、不同厂商、不同框架做的 Agent 按同一套约定互相发现和调用，不用每接一个外部 Agent 就重写一套对接逻辑。
+![Q5. A2A（Agent2Agent）协议是什么，解决了什么问题？](../../assets/diagrams/mas-005-a2a-vs-mcp.png)
 
-**为什么需要**：企业里的 Agent 往往来自不同团队、不同厂商，用不同框架做成，比如一个用 LangGraph，一个用别的框架，还有厂商提供的黑盒 Agent 服务。没有标准协议时，只能各自定制对接，成本高、难扩展，而且调用方得关心对方内部怎么实现。
-
-**核心组成**：
-
-- **Agent Card**：每个 A2A Agent 对外发布的"名片"，是一份 JSON 元数据，写明自己的能力、支持的技能和接口地址。类似服务发现。
-- **Task**：协作的基本单位。一个 Agent 通过 HTTP + JSON-RPC 向另一个 Agent 发起 Task，任务可以同步完成，也可以长时间运行，并通过流式更新汇报进度（Server-Sent Events，服务器向客户端持续推送事件）。
-- **消息与产物（Artifacts）**：Agent 之间交换的内容有统一格式：消息可以是文本、文件、结构化数据等多种模态，产物是任务完成后的具体输出。
-
-**和 MCP 的关系**：两者互补。**MCP 标准化"Agent ↔ 工具/数据源"这条边**，即 Agent 怎么发现和调用数据库、API；**A2A 标准化"Agent ↔ Agent"这条边**，即一个 Agent 怎么把任务委派给另一个独立的 Agent 并拿到结果。复杂系统里，Agent 内部用 MCP 接工具，Agent 之间用 A2A 协作，两套协议可以共存。
-
-**行业趋势**：Agent 生态正在从"各家自己封闭一套"走向"标准化互操作"，类似早期 Web 服务从各种私有 RPC 走向 REST/HTTP 标准化。
-
-**截至 2026 年 12 月的现状**：
-
-- **版本**：1.0 稳定版发布于 2026 年 3 月，1.0.1 修订发布于 2026 年 5 月。规范页标注的最新发布版本仍是 1.0.0；仓库里的 v1.1.0-rc 是候选版本，不能当成已发布版本来答。
-- **规范**：以 a2a.proto 为单一权威定义，支持 JSON-RPC、gRPC、HTTP+JSON 三种绑定。客户端可用 A2A-Version 头声明协议版本，服务端不支持时返回 VersionNotSupportedError。
-- **治理**：先捐给 Linux Foundation，2026 年 8 月 27 日又作为 Growth Stage 项目加入其旗下的 Agentic AI Foundation，和 MCP 成了同门。
-- **采用**：同一篇官方公告称，A2A 有 150 多家组织支持，已在供应链、金融服务和移动平台的生产环境中运行。这是项目方自己的说法，引用时要说明出处，不要说成独立统计，也不要据此断言你所在行业已经普遍落地。
+[可编辑源文件](../../assets/diagrams/mas-005-a2a-vs-mcp.excalidraw)
 
 ## 追问链
 
-**L1（概念层）**：A2A 和 MCP 到底什么关系？会不会合并？
-→ 分工不同：MCP 管 Agent 到工具/数据源这条边，A2A 管 Agent 到 Agent 这条边。现在两者同属 Agentic AI Foundation，定位互补、保持独立是官方口径。会不会合并没人能打包票，答「目前互补、看生态演进」是诚实的答法。
+**L1 (概念层)**：A2A 和 MCP 能同时使用？
+→ 可以。远端 Agent 可内部通过 MCP 使用课程数据工具。
 
-**L2（工程层）**：A2A 出现之前跨框架怎么协作？上了 A2A 要改什么？
-→ 之前靠定制适配层：把外部 Agent 包成自己框架的「伪工具」，接一个写一套。上了 A2A，主要是三件事：发布 Agent Card 说明能力、按 Task 语义收发任务、处理长任务的流式进度和鉴权。对方内部用什么框架，你不用再管。
+**L2 (工程层)**：远端任务超时怎么处理？
+→ 保留任务 ID 查询或按协议取消；区分结果未知与失败，不重复创建任务。
 
-**L3（验真层）**：你们真接过外部 Agent 吗？对接时踩了什么坑？
-→ 要答得出细节：Agent Card 怎么发现和校验、鉴权怎么做、长任务超时和重试怎么处理、对方版本和你们不一致时怎么办。没真接过就直说没接过，再讲清如果接会先验证哪三件事——装作接过，一追问就穿。
+**L3 (验真层)**：怎么验收？
+→ 测试协商版本、鉴权拒绝、直接 Message、长 Task、需要输入、任务完成无产物、取消后的状态；记录真实互操作版本。
 
 ## 常见踩坑
 
-下面是准备建议，不是面试统计。
-
-- 把 A2A 和 MCP 说成互相替代。一个连 Agent 和工具，一个连 Agent 和 Agent。用一句话分别说出两者各自连接的是哪两端。
-- 把 150 多家组织支持说成独立统计。这是 A2A 官方公告的说法。回答时补一句出处，并说出公告日期。
-- 没接过外部 Agent，却把对接细节说得很满。没接过就直说，然后讲清如果要接，你会先验证哪三件事。
+- 把每个请求都假定为 Task。
+- 把 Card 当授权。
+- 将任务结束等同于结果有效。
 
 ## 证据与来源
 
-- [A2A 协议官方规范](https://a2a-protocol.org/latest/specification/) — 官方一手：页面标注最新发布版本 1.0.0，Agent Card、Task、三种协议绑定、A2A-Version 头。2026-12-31 打开核对
-- [A2A GitHub 仓库](https://github.com/a2aproject/A2A) — 官方一手：版本与发布记录，1.0.0 发布于 2026-03-12，1.0.1 发布于 2026-05-28
-- [A2A 官方博客：A New Chapter for A2A: Joining the Agentic AI Foundation](https://a2a-protocol.org/latest/blog/2026/08/27/a-new-chapter-for-a2a-joining-the-agentic-ai-foundation/) — 2026-08-27，加入 Agentic AI Foundation；公告称 150 多家组织支持，并在供应链、金融服务和移动平台的生产环境运行
-- 证据等级说明：版本、治理和采用数字来自上述官方页面，核对到 2026-12-31；如何在面试里引用采用数字，是我的建议
+- [A2A v1.0.1 — Core concepts](https://a2a-protocol.org/v1.0.1/topics/key-concepts/) — 固定版本的 Agent Card、消息、任务和产物。
+- [A2A — Life of a Task](https://a2a-protocol.org/latest/topics/life-of-a-task/) — 任务状态与产物生命周期。
+- [MCP Architecture](https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture) — Host、Client、Server 分工。
 
 ## 过关标准（掌握门禁）
 
-- [ ] 闭卷说清 A2A 解决什么、和 MCP 怎么分工
-- [ ] 能画出一次 A2A 任务从发现到完成的完整流程
-- [ ] L3 追问能诚实交代接没接过、坑在哪
+- [ ] 画从发现、发送到结果核验的任务流程。
+- [ ] 区分 Message、Task、Artifact。
+- [ ] 说明远端超时后为什么不能盲目重发。

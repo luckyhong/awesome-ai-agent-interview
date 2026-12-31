@@ -8,14 +8,14 @@
       "type": "text",
       "x": 32,
       "y": 18,
-      "width": 393,
+      "width": 396,
       "height": 48,
       "strokeColor": "#2b2a28",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
       "roughness": 0,
-      "text": "多 Agent：先问写操作",
+      "text": "多 Agent：先定控制权",
       "fontSize": 40,
       "fontFamily": 1,
       "textAlign": "left",
@@ -25,16 +25,16 @@
       "id": "el2",
       "type": "text",
       "x": 32,
-      "y": 68,
-      "width": 520,
-      "height": 48,
-      "strokeColor": "#2b2a28",
+      "y": 74,
+      "width": 330,
+      "height": 38,
+      "strokeColor": "#b45309",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
       "roughness": 0,
-      "text": "能不能拆开，再谈要几个角色",
-      "fontSize": 40,
+      "text": "同一任务可采用不同模式",
+      "fontSize": 30,
       "fontFamily": 1,
       "textAlign": "left",
       "verticalAlign": "top"
@@ -42,10 +42,10 @@
     {
       "id": "el3",
       "type": "line",
-      "x": 30.0,
-      "y": 137,
-      "width": 840.0,
-      "height": -0.28212311411985525,
+      "x": 30,
+      "y": 131,
+      "width": 840,
+      "height": -0.2477909722766185,
       "strokeColor": "#1d4e89",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
@@ -57,16 +57,16 @@
           0
         ],
         [
-          840.0,
-          -0.28212311411985525
+          840,
+          -0.2477909722766185
         ]
       ]
     },
     {
       "id": "el4",
       "type": "rectangle",
-      "x": 28.0,
-      "y": 136,
+      "x": 28,
+      "y": 130,
       "width": 844,
       "height": 112,
       "strokeColor": "#1d4e89",
@@ -81,16 +81,16 @@
     {
       "id": "el5",
       "type": "text",
-      "x": 44.0,
-      "y": 147,
-      "width": 239,
+      "x": 44,
+      "y": 141,
+      "width": 170,
       "height": 42,
       "strokeColor": "#1d4e89",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
       "roughness": 0,
-      "text": "Supervisor 主管",
+      "text": "固定流水线",
       "fontSize": 34,
       "fontFamily": 1,
       "textAlign": "left",
@@ -99,16 +99,16 @@
     {
       "id": "el6",
       "type": "text",
-      "x": 44.0,
-      "y": 197,
-      "width": 663,
+      "x": 44,
+      "y": 191,
+      "width": 300,
       "height": 38,
       "strokeColor": "#5c584f",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
       "roughness": 0,
-      "text": "拆任务、派活、收结果。子 Agent 之间不直接聊。",
+      "text": "应用决定顺序和退出。",
       "fontSize": 30,
       "fontFamily": 1,
       "textAlign": "left",
@@ -118,9 +118,9 @@
       "id": "el7",
       "type": "line",
       "x": 30,
-      "y": 349,
-      "width": 253,
-      "height": -1.8058030161412262,
+      "y": 267,
+      "width": 840,
+      "height": 0.11078369122151344,
       "strokeColor": "#0f6e62",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
@@ -132,8 +132,8 @@
           0
         ],
         [
-          253,
-          -1.8058030161412262
+          840,
+          0.11078369122151344
         ]
       ]
     },
@@ -141,9 +141,9 @@
       "id": "el8",
       "type": "rectangle",
       "x": 28,
-      "y": 348,
-      "width": 257,
-      "height": 190,
+      "y": 266,
+      "width": 844,
+      "height": 112,
       "strokeColor": "#0f6e62",
       "backgroundColor": "#e7f4f1",
       "fillStyle": "solid",
@@ -157,15 +157,15 @@
       "id": "el9",
       "type": "text",
       "x": 44,
-      "y": 359,
-      "width": 102,
+      "y": 277,
+      "width": 170,
       "height": 42,
       "strokeColor": "#0f6e62",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
       "roughness": 0,
-      "text": "研究员",
+      "text": "主管与专员",
       "fontSize": 34,
       "fontFamily": 1,
       "textAlign": "left",
@@ -175,670 +175,7 @@
       "id": "el10",
       "type": "text",
       "x": 44,
-      "y": 409,
-      "width": 210,
-      "height": 38,
-      "strokeColor": "#5c584f",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 1,
-      "roughness": 0,
-      "text": "只负责查资料，",
-      "fontSize": 30,
-      "fontFamily": 1,
-      "textAlign": "left",
-      "verticalAlign": "top"
-    },
-    {
-      "id": "el11",
-      "type": "text",
-      "x": 44,
-      "y": 448,
-      "width": 210,
-      "height": 38,
-      "strokeColor": "#5c584f",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 1,
-      "roughness": 0,
-      "text": "把发现交回主管",
-      "fontSize": 30,
-      "fontFamily": 1,
-      "textAlign": "left",
-      "verticalAlign": "top"
-    },
-    {
-      "id": "el12",
-      "type": "line",
-      "x": 323,
-      "y": 349,
-      "width": 253,
-      "height": -1.028032668843366,
-      "strokeColor": "#b45309",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "roughness": 1,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          253,
-          -1.028032668843366
-        ]
-      ]
-    },
-    {
-      "id": "el13",
-      "type": "rectangle",
-      "x": 321,
-      "y": 348,
-      "width": 257,
-      "height": 190,
-      "strokeColor": "#b45309",
-      "backgroundColor": "#fff4e8",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "roughness": 1,
-      "roundness": {
-        "type": 3
-      }
-    },
-    {
-      "id": "el14",
-      "type": "text",
-      "x": 337,
-      "y": 359,
-      "width": 102,
-      "height": 42,
-      "strokeColor": "#b45309",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 1,
-      "roughness": 0,
-      "text": "写作者",
-      "fontSize": 34,
-      "fontFamily": 1,
-      "textAlign": "left",
-      "verticalAlign": "top"
-    },
-    {
-      "id": "el15",
-      "type": "text",
-      "x": 337,
-      "y": 409,
-      "width": 180,
-      "height": 38,
-      "strokeColor": "#5c584f",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 1,
-      "roughness": 0,
-      "text": "只负责成文。",
-      "fontSize": 30,
-      "fontFamily": 1,
-      "textAlign": "left",
-      "verticalAlign": "top"
-    },
-    {
-      "id": "el16",
-      "type": "text",
-      "x": 337,
-      "y": 448,
-      "width": 210,
-      "height": 38,
-      "strokeColor": "#5c584f",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 1,
-      "roughness": 0,
-      "text": "写操作尽量留在",
-      "fontSize": 30,
-      "fontFamily": 1,
-      "textAlign": "left",
-      "verticalAlign": "top"
-    },
-    {
-      "id": "el17",
-      "type": "text",
-      "x": 337,
-      "y": 487,
-      "width": 120,
-      "height": 38,
-      "strokeColor": "#5c584f",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 1,
-      "roughness": 0,
-      "text": "一条线上",
-      "fontSize": 30,
-      "fontFamily": 1,
-      "textAlign": "left",
-      "verticalAlign": "top"
-    },
-    {
-      "id": "el18",
-      "type": "line",
-      "x": 616,
-      "y": 349,
-      "width": 253,
-      "height": -1.337054504224625,
-      "strokeColor": "#2b2a28",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "roughness": 1,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          253,
-          -1.337054504224625
-        ]
-      ]
-    },
-    {
-      "id": "el19",
-      "type": "rectangle",
-      "x": 614,
-      "y": 348,
-      "width": 257,
-      "height": 190,
-      "strokeColor": "#2b2a28",
-      "backgroundColor": "#fffaf1",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "roughness": 1,
-      "roundness": {
-        "type": 3
-      }
-    },
-    {
-      "id": "el20",
-      "type": "text",
-      "x": 630,
-      "y": 359,
-      "width": 102,
-      "height": 42,
-      "strokeColor": "#2b2a28",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 1,
-      "roughness": 0,
-      "text": "校验者",
-      "fontSize": 34,
-      "fontFamily": 1,
-      "textAlign": "left",
-      "verticalAlign": "top"
-    },
-    {
-      "id": "el21",
-      "type": "text",
-      "x": 630,
-      "y": 409,
-      "width": 150,
-      "height": 38,
-      "strokeColor": "#5c584f",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 1,
-      "roughness": 0,
-      "text": "换一个干净",
-      "fontSize": 30,
-      "fontFamily": 1,
-      "textAlign": "left",
-      "verticalAlign": "top"
-    },
-    {
-      "id": "el22",
-      "type": "text",
-      "x": 630,
-      "y": 448,
-      "width": 180,
-      "height": 38,
-      "strokeColor": "#5c584f",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 1,
-      "roughness": 0,
-      "text": "上下文来挑错",
-      "fontSize": 30,
-      "fontFamily": 1,
-      "textAlign": "left",
-      "verticalAlign": "top"
-    },
-    {
-      "id": "el23",
-      "type": "line",
-      "x": 144.5,
-      "y": 248,
-      "width": 0.0,
-      "height": 100,
-      "strokeColor": "#0f6e62",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "roughness": 1,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          0.0,
-          100
-        ]
-      ]
-    },
-    {
-      "id": "el24",
-      "type": "arrow",
-      "x": 144.5,
-      "y": 248,
-      "width": 0.0,
-      "height": 100,
-      "strokeColor": "#0f6e62",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "roughness": 1,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          0.0,
-          100
-        ]
-      ]
-    },
-    {
-      "id": "el25",
-      "type": "line",
-      "x": 168.5,
-      "y": 348,
-      "width": 0.0,
-      "height": -100,
-      "strokeColor": "#0f6e62",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "roughness": 1,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          0.0,
-          -100
-        ]
-      ]
-    },
-    {
-      "id": "el26",
-      "type": "arrow",
-      "x": 168.5,
-      "y": 348,
-      "width": 0.0,
-      "height": -100,
-      "strokeColor": "#0f6e62",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "roughness": 1,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          0.0,
-          -100
-        ]
-      ]
-    },
-    {
-      "id": "el27",
-      "type": "line",
-      "x": 437.5,
-      "y": 248,
-      "width": 0.0,
-      "height": 100,
-      "strokeColor": "#b45309",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "roughness": 1,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          0.0,
-          100
-        ]
-      ]
-    },
-    {
-      "id": "el28",
-      "type": "arrow",
-      "x": 437.5,
-      "y": 248,
-      "width": 0.0,
-      "height": 100,
-      "strokeColor": "#b45309",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "roughness": 1,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          0.0,
-          100
-        ]
-      ]
-    },
-    {
-      "id": "el29",
-      "type": "line",
-      "x": 461.5,
-      "y": 348,
-      "width": 0.0,
-      "height": -100,
-      "strokeColor": "#b45309",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "roughness": 1,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          0.0,
-          -100
-        ]
-      ]
-    },
-    {
-      "id": "el30",
-      "type": "arrow",
-      "x": 461.5,
-      "y": 348,
-      "width": 0.0,
-      "height": -100,
-      "strokeColor": "#b45309",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "roughness": 1,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          0.0,
-          -100
-        ]
-      ]
-    },
-    {
-      "id": "el31",
-      "type": "line",
-      "x": 730.5,
-      "y": 248,
-      "width": 0.0,
-      "height": 100,
-      "strokeColor": "#2b2a28",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "roughness": 1,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          0.0,
-          100
-        ]
-      ]
-    },
-    {
-      "id": "el32",
-      "type": "arrow",
-      "x": 730.5,
-      "y": 248,
-      "width": 0.0,
-      "height": 100,
-      "strokeColor": "#2b2a28",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "roughness": 1,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          0.0,
-          100
-        ]
-      ]
-    },
-    {
-      "id": "el33",
-      "type": "line",
-      "x": 754.5,
-      "y": 348,
-      "width": 0.0,
-      "height": -100,
-      "strokeColor": "#2b2a28",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "roughness": 1,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          0.0,
-          -100
-        ]
-      ]
-    },
-    {
-      "id": "el34",
-      "type": "arrow",
-      "x": 754.5,
-      "y": 348,
-      "width": 0.0,
-      "height": -100,
-      "strokeColor": "#2b2a28",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "roughness": 1,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          0.0,
-          -100
-        ]
-      ]
-    },
-    {
-      "id": "el35",
-      "type": "text",
-      "x": 64.5,
-      "y": 280,
-      "width": 60,
-      "height": 38,
-      "strokeColor": "#b45309",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 1,
-      "roughness": 0,
-      "text": "派活",
-      "fontSize": 30,
-      "fontFamily": 1,
-      "textAlign": "left",
-      "verticalAlign": "top"
-    },
-    {
-      "id": "el36",
-      "type": "text",
-      "x": 481.5,
-      "y": 280,
-      "width": 60,
-      "height": 38,
-      "strokeColor": "#b45309",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 1,
-      "roughness": 0,
-      "text": "派活",
-      "fontSize": 30,
-      "fontFamily": 1,
-      "textAlign": "left",
-      "verticalAlign": "top"
-    },
-    {
-      "id": "el37",
-      "type": "text",
-      "x": 774.5,
-      "y": 280,
-      "width": 60,
-      "height": 38,
-      "strokeColor": "#b45309",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 1,
-      "roughness": 0,
-      "text": "派活",
-      "fontSize": 30,
-      "fontFamily": 1,
-      "textAlign": "left",
-      "verticalAlign": "top"
-    },
-    {
-      "id": "el38",
-      "type": "line",
-      "x": 30,
-      "y": 571,
-      "width": 840,
-      "height": -0.668210627086637,
-      "strokeColor": "#2b2a28",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "roughness": 1,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          840,
-          -0.668210627086637
-        ]
-      ]
-    },
-    {
-      "id": "el39",
-      "type": "rectangle",
-      "x": 28,
-      "y": 570,
-      "width": 844,
-      "height": 190,
-      "strokeColor": "#2b2a28",
-      "backgroundColor": "#fffaf1",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "roughness": 1,
-      "roundness": {
-        "type": 3
-      }
-    },
-    {
-      "id": "el40",
-      "type": "text",
-      "x": 44,
-      "y": 581,
-      "width": 408,
-      "height": 42,
-      "strokeColor": "#2b2a28",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 1,
-      "roughness": 0,
-      "text": "另外三种，面试提一句就行",
-      "fontSize": 34,
-      "fontFamily": 1,
-      "textAlign": "left",
-      "verticalAlign": "top"
-    },
-    {
-      "id": "el41",
-      "type": "text",
-      "x": 44,
-      "y": 631,
-      "width": 737,
-      "height": 38,
-      "strokeColor": "#5c584f",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 1,
-      "roughness": 0,
-      "text": "Pipeline：顺序写死，上一个的输出就是下一个的输入。",
-      "fontSize": 30,
-      "fontFamily": 1,
-      "textAlign": "left",
-      "verticalAlign": "top"
-    },
-    {
-      "id": "el42",
-      "type": "text",
-      "x": 44,
-      "y": 670,
-      "width": 781,
-      "height": 38,
-      "strokeColor": "#5c584f",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 1,
-      "roughness": 0,
-      "text": "Blackboard：大家盯一块共享状态，谁能做谁上，难调试。",
-      "fontSize": 30,
-      "fontFamily": 1,
-      "textAlign": "left",
-      "verticalAlign": "top"
-    },
-    {
-      "id": "el43",
-      "type": "text",
-      "x": 44,
-      "y": 709,
+      "y": 327,
       "width": 540,
       "height": 38,
       "strokeColor": "#5c584f",
@@ -846,19 +183,19 @@
       "fillStyle": "solid",
       "strokeWidth": 1,
       "roughness": 0,
-      "text": "辩论：多个角色互相挑刺，成本成倍涨。",
+      "text": "主管分派、核对和汇总；专员交付产物。",
       "fontSize": 30,
       "fontFamily": 1,
       "textAlign": "left",
       "verticalAlign": "top"
     },
     {
-      "id": "el44",
+      "id": "el11",
       "type": "line",
       "x": 30,
-      "y": 785,
+      "y": 403,
       "width": 840,
-      "height": 0.046706167926458875,
+      "height": -1.7442422438568315,
       "strokeColor": "#b45309",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
@@ -871,17 +208,17 @@
         ],
         [
           840,
-          0.046706167926458875
+          -1.7442422438568315
         ]
       ]
     },
     {
-      "id": "el45",
+      "id": "el12",
       "type": "rectangle",
       "x": 28,
-      "y": 784,
+      "y": 402,
       "width": 844,
-      "height": 190,
+      "height": 112,
       "strokeColor": "#b45309",
       "backgroundColor": "#fff4e8",
       "fillStyle": "solid",
@@ -892,72 +229,129 @@
       }
     },
     {
-      "id": "el46",
+      "id": "el13",
       "type": "text",
       "x": 44,
-      "y": 795,
-      "width": 321,
+      "y": 413,
+      "width": 128,
       "height": 42,
       "strokeColor": "#b45309",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
       "roughness": 0,
-      "text": "2026 年更要紧的一句",
+      "text": "Handoff",
       "fontSize": 34,
       "fontFamily": 1,
       "textAlign": "left",
       "verticalAlign": "top"
     },
     {
-      "id": "el47",
+      "id": "el14",
       "type": "text",
       "x": 44,
-      "y": 845,
-      "width": 783,
+      "y": 463,
+      "width": 450,
       "height": 38,
       "strokeColor": "#5c584f",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
       "roughness": 0,
-      "text": "无结构的一群 Agent 一起改同一份东西，很容易各改各的。",
+      "text": "专员接管对话；明确返回和终止。",
       "fontSize": 30,
       "fontFamily": 1,
       "textAlign": "left",
       "verticalAlign": "top"
     },
     {
-      "id": "el48",
+      "id": "el15",
+      "type": "line",
+      "x": 30,
+      "y": 539,
+      "width": 840,
+      "height": -1.6049109886056385,
+      "strokeColor": "#1d4e89",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          840,
+          -1.6049109886056385
+        ]
+      ]
+    },
+    {
+      "id": "el16",
+      "type": "rectangle",
+      "x": 28,
+      "y": 538,
+      "width": 844,
+      "height": 112,
+      "strokeColor": "#1d4e89",
+      "backgroundColor": "#eef3fb",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "el17",
       "type": "text",
       "x": 44,
-      "y": 884,
-      "width": 693,
+      "y": 549,
+      "width": 136,
+      "height": 42,
+      "strokeColor": "#1d4e89",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "并行查询",
+      "fontSize": 34,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el18",
+      "type": "text",
+      "x": 44,
+      "y": 599,
+      "width": 480,
       "height": 38,
       "strokeColor": "#5c584f",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
       "roughness": 0,
-      "text": "跑通的形态通常是：多个 Agent 贡献判断，真正落笔",
+      "text": "独立查询可并行，合并必须有规则。",
       "fontSize": 30,
       "fontFamily": 1,
       "textAlign": "left",
       "verticalAlign": "top"
     },
     {
-      "id": "el49",
+      "id": "el19",
       "type": "text",
-      "x": 44,
-      "y": 923,
-      "width": 300,
+      "x": 32,
+      "y": 675,
+      "width": 477,
       "height": 38,
-      "strokeColor": "#5c584f",
+      "strokeColor": "#b45309",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
       "roughness": 0,
-      "text": "的写操作保持单线程。",
+      "text": "只需并发工具时，不必增加 Agent。",
       "fontSize": 30,
       "fontFamily": 1,
       "textAlign": "left",
