@@ -17,6 +17,8 @@ asked_in_interviews: 0
 
 `区分卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用/FDE/平台 · `证据` 官方一手 · `保质期` 2026-12-31 核验
 
+[English](../../questions-en/11-evaluation-observability/02-llm-as-judge-pitfalls.md)
+
 ## 30 秒速答
 
 > 模型裁判是测量工具，不是真值。比较时可能偏爱位置、啰嗦答案或某类表达，知识不足时也会判错。用明确 rubric、可核验结果和盲化交换顺序；拿独立人工标注集校准，并把分歧交给人工。权限和真实状态等硬指标优先用确定性检查。

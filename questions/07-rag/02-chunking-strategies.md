@@ -23,6 +23,8 @@ china_hot:
 
 `地基卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-31 核验
 
+[English](../../questions-en/07-rag/02-chunking-strategies.md)
+
 国内高频 高 · 国内常见问法：文档怎么切分？为什么按这个大小切？
 
 ## 30 秒速答

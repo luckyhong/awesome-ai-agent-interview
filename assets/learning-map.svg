@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 414" role="img" aria-labelledby="title desc">
+<title id="title">从理解到独立交付</title><desc id="desc">理解: 模型、上下文、工具; 构建: 智能体循环、检索、状态; 验证: 评测、安全、可靠性; 面试: 设计、代码、项目证据</desc>
+<rect x="1" y="1" width="898" height="412" rx="22" fill="#FAF6EF" stroke="#D8D2C4" stroke-width="2"/>
+<g font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC',sans-serif">
+<text x="36" y="57" font-size="36" font-weight="700" fill="#223044">从理解到独立交付</text>
+<text x="36" y="89" font-size="23" fill="#526378"><!-- counts -->126 题 · 20 章 · 69 个实验<!-- /counts --></text>
+<rect x="36" y="112" width="828" height="54" rx="12" fill="#E7F4F1" stroke="#B7C8C5"/>
+<text x="58" y="148" font-size="25" font-weight="600" fill="#0F766E">01</text>
+<text x="121" y="148" font-size="29" font-weight="700" fill="#223044">理解</text>
+<text x="355" y="147" font-size="24" fill="#526378">模型、上下文、工具</text>
+<rect x="36" y="176" width="828" height="54" rx="12" fill="#FFFFFF" stroke="#B7C8C5"/>
+<text x="58" y="212" font-size="25" font-weight="600" fill="#0F766E">02</text>
+<text x="121" y="212" font-size="29" font-weight="700" fill="#223044">构建</text>
+<text x="355" y="211" font-size="24" fill="#526378">智能体循环、检索、状态</text>
+<rect x="36" y="240" width="828" height="54" rx="12" fill="#E7F4F1" stroke="#B7C8C5"/>
+<text x="58" y="276" font-size="25" font-weight="600" fill="#0F766E">03</text>
+<text x="121" y="276" font-size="29" font-weight="700" fill="#223044">验证</text>
+<text x="355" y="275" font-size="24" fill="#526378">评测、安全、可靠性</text>
+<rect x="36" y="304" width="828" height="54" rx="12" fill="#FFFFFF" stroke="#B7C8C5"/>
+<text x="58" y="340" font-size="25" font-weight="600" fill="#0F766E">04</text>
+<text x="121" y="340" font-size="29" font-weight="700" fill="#223044">面试</text>
+<text x="355" y="339" font-size="24" fill="#526378">设计、代码、项目证据</text>
+</g>
+</svg>

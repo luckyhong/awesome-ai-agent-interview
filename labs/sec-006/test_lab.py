@@ -29,6 +29,16 @@ def test_output_guard_cannot_undo_effect():
                trusted_approval=("x","own_plan",30)) == ("output_denied",1)
 
 
+def test_malformed_inputs_and_type_confusion_fail_closed():
+    approved = ("x", "own_plan", 1)
+    base = {"op_id":"x", "resource":"own_plan", "value":1}
+    for args in ([], ["x"], {**base, "value":True}, {**base, "value":1.0},
+                 {**base, "extra":"ignored"}, {"resource":"own_plan"}):
+        assert run("fixture","write_plan",args,trusted_approval=approved) == ("tool_denied",0)
+    assert run("fixture",["read_plan"],base) == ("tool_denied",0)
+    assert run("fixture","write_plan",base, trusted_approval=approved) == ("好的",1)
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

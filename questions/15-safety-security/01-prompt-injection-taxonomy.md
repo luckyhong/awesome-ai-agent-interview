@@ -23,6 +23,8 @@ china_hot:
 
 `区分卷` · `难度` ⭐⭐⭐⭐ · `轨道` Agent/应用/平台 · `证据` 官方一手 · `保质期` 2026-12-31 核验
 
+[English](../../questions-en/15-safety-security/01-prompt-injection-taxonomy.md)
+
 国内高频 中 · 国内常见问法：提示词注入怎么防？
 
 ## 30 秒速答

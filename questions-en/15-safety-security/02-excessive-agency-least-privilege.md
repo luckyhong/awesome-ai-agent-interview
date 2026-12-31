@@ -61,6 +61,8 @@ python3 labs/sec-002/lab.py
 
 Local fictional plan writes with application-side synthetic approval bound to user, operation ID, resource, value and expiry. Repeats return a receipt. Not a real identity system or distributed exactly-once guarantee.
 
+Validate parameter types before binding approval: Python compares true, 1 and 1.0 as equal, but they are not the same input under this tool contract. The lab strictly checks integer values before effects.
+
 ## Follow-ups
 
 **L1 (concept)**: Is a prompt prohibition enough?

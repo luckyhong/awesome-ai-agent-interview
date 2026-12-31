@@ -1,85 +1,69 @@
-# 手绘图解
+# 图解 · Diagrams
 
-这里放难题的白板图。每张图有两份文件：
+[中文](#中文) · [English](#english)
 
-- `.png`：GitHub 上直接看。中文已经画进图片，不依赖读者电脑上的字体。
-- `.excalidraw`：源文件。用 [Excalidraw](https://excalidraw.com) 打开就能改。
+## 中文
 
-重新导出：
+每张 PNG 有同名的 Excalidraw 源文件，中文与英文分目录。直接看图无需字体安装。重新出图需 Pillow 及脚本指定字体，使用 `python3 scripts/render_diagrams.py --stage8` 等阶段选项，详见 [脚本](../../scripts/render_diagrams.py)。以下 55 组按稳定题号排序。
 
-```bash
-pip install pillow
-python3 scripts/render_diagrams.py
-```
+## English
 
-已有 27 张英文配图及 Excalidraw 源文件，见 [en/](en/)。可用 `python3 scripts/render_diagrams.py --pilot` 生成入门四组中英文图，或 `python3 scripts/render_diagrams.py --stage2` 生成核心架构与工具调用七组中英文图，或 `python3 scripts/render_diagrams.py --stage3` 生成知识获取与记忆九组中英文图，或 `python3 scripts/render_diagrams.py --stage4` 生成可靠性七组中英文图。
+Each PNG has a matching editable Excalidraw file, with Chinese and English editions. View the PNG directly; to regenerate, use Pillow and the fonts required by [the rendering script](../../scripts/render_diagrams.py), for example `python3 scripts/render_diagrams.py --stage8`.
 
-已配图：
-
-| 题 | 图 |
-|---|---|
-| AGT-001 ReAct vs Plan-and-Execute | `agt-001-react-vs-plan.png` |
-| AGT-002 Agent Loop | `agt-002-agent-loop.png` |
-| AGT-003 Reflexion | `agt-003-reflexion.png` |
-| AGT-006 循环护栏 | `agt-006-loop-guards.png` |
-| AGT-004 Workflow 和 Agent 的边界 | `agt-004-workflow-boundary.png` |
-| TOL-001 Function Calling | `tol-001-function-calling.png` |
-| TOL-005 长任务恢复 | `tol-005-durable-job.png` |
-| RAG-001 RAG 链路 | `rag-001-pipeline.png` |
-| RAG-006 RAG 排查二分 | `rag-006-bisect.png` |
-| MCP-002 MCP 架构 | `mcp-002-architecture.png` |
-| MEM-001 记忆分层 | `mem-001-hierarchy.png` |
-| MAS-001 多 Agent Supervisor | `mas-001-supervisor.png` |
-| CTX-002 上下文压缩顺序 | `ctx-002-compression.png` |
-| CTX-006 Prompt Caching 命中条件 | `ctx-006-cache-hit.png` |
-| EVL-001 评测三层指标 | `evl-001-three-layers.png` |
-| SEC-001 Prompt Injection 路径 | `sec-001-injection-path.png` |
-| SEC-002 独立授权 | `sec-002-authority.png` |
-| EVL-003 Trace 计时 | `evl-003-trace.png` |
-| SEC-006 Guardrails 分层 | `sec-006-guardrails.png` |
-| SYS-002 Coding Agent 沙箱 | `sys-002-coding-sandbox.png` |
-| MEM-003 记忆生命周期 | `mem-003-lifecycle.png` |
-| VDB-005 版本发布 | `vdb-005-version-switch.png` |
-| MEM-005 记忆写入与冲突 | `mem-005-write-conflict.png` |
-| RAG-003 混合检索 | `rag-003-hybrid.png` |
-| SYS-006 Computer Use 循环 | `sys-006-computer-use.png` |
-| EVL-005 RAG 评估拆分 | `evl-005-rag-metrics.png` |
-| FRM-006 Skills 三层加载 | `frm-006-skills.png` |
-| MAS-003 多 Agent 失败传递 | `mas-003-failure-spread.png` |
-| VDB-001 向量库选型 | `vdb-001-selection.png` |
-| MCP-003 MCP 和 Function Calling | `mcp-003-vs-function-calling.png` |
-| RAG-005 Agentic RAG | `rag-005-agentic.png` |
-| LLM-008 KV Cache | `llm-008-kv-cache.png` |
-| MAS-005 A2A 和 MCP 的分工 | `mas-005-a2a-vs-mcp.png` |
-| FTN-001 微调还是 RAG | `ftn-001-when-to-finetune.png` |
-| LLM-003 上下文窗口 | `llm-003-context-window.png` |
-| TOL-002 工具 Schema | `tol-002-schema.png` |
-| VDB-003 HNSW 怎么一层层找近邻 | `vdb-003-hnsw.png` |
-| AGT-008 意图识别和路由 | `agt-008-intent-routing.png` |
-| VER-008 平时怎么用 AI 写代码 | `ver-008-ai-coding-daily.png` |
-| FRM-007 Java 和 Go 的框架怎么选 | `frm-007-java-go-frameworks.png` |
-| SYS-001 客服分诊与授权 | `sys-001-service-routing.png` |
-| SYS-003 企业知识库 | `sys-003-enterprise-rag.png` |
-| SYS-005 高并发准入 | `sys-005-capacity.png` |
-| BKE-005 事务 Outbox | `bke-005-outbox.png` |
-| BKE-012 持久任务平台 | `bke-012-task-platform.png` |
-| LLM-001 自注意力数值 | `llm-001-attention.png` |
-| LLM-005 三种训练信号 | `llm-005-training.png` |
-| PRM-003 结构化输出门禁 | `prm-003-validation.png` |
-| PRM-006 Prompt 迭代 | `prm-006-evaluation.png` |
-| FTN-002 RLHF 与 DPO | `ftn-002-preference.png` |
-| FTN-003 LoRA 低秩增量 | `ftn-003-lora.png` |
-
-中文 55 张，英文 55 张；可编辑 Excalidraw 源文件与图片同目录。
-
-第八阶段双语图：
-
-| 题目 | 图片与同名可编辑源文件 |
-|---|---|
-| COD-004 | `cod-004-budget.png` |
-| VER-003 | `ver-003-metrics.png` |
-| DEV-001 | `dev-001-memory.png` |
-| PLT-001 | `plt-001-quota.png` |
-| VER-008 | `ver-008-ai-coding-daily.png`（重绘） |
-
-使用 `python3 scripts/render_diagrams.py --stage8` 重新生成。
+| Figure | 中文 PNG / 源文件 | English PNG / source |
+|---|---|---|
+| `agt-001-react-vs-plan` | [PNG](agt-001-react-vs-plan.png) · [Source](agt-001-react-vs-plan.excalidraw) | [PNG](en/agt-001-react-vs-plan.png) · [Source](en/agt-001-react-vs-plan.excalidraw) |
+| `agt-002-agent-loop` | [PNG](agt-002-agent-loop.png) · [Source](agt-002-agent-loop.excalidraw) | [PNG](en/agt-002-agent-loop.png) · [Source](en/agt-002-agent-loop.excalidraw) |
+| `agt-003-reflexion` | [PNG](agt-003-reflexion.png) · [Source](agt-003-reflexion.excalidraw) | [PNG](en/agt-003-reflexion.png) · [Source](en/agt-003-reflexion.excalidraw) |
+| `agt-004-workflow-boundary` | [PNG](agt-004-workflow-boundary.png) · [Source](agt-004-workflow-boundary.excalidraw) | [PNG](en/agt-004-workflow-boundary.png) · [Source](en/agt-004-workflow-boundary.excalidraw) |
+| `agt-006-loop-guards` | [PNG](agt-006-loop-guards.png) · [Source](agt-006-loop-guards.excalidraw) | [PNG](en/agt-006-loop-guards.png) · [Source](en/agt-006-loop-guards.excalidraw) |
+| `agt-008-intent-routing` | [PNG](agt-008-intent-routing.png) · [Source](agt-008-intent-routing.excalidraw) | [PNG](en/agt-008-intent-routing.png) · [Source](en/agt-008-intent-routing.excalidraw) |
+| `bke-005-outbox` | [PNG](bke-005-outbox.png) · [Source](bke-005-outbox.excalidraw) | [PNG](en/bke-005-outbox.png) · [Source](en/bke-005-outbox.excalidraw) |
+| `bke-012-task-platform` | [PNG](bke-012-task-platform.png) · [Source](bke-012-task-platform.excalidraw) | [PNG](en/bke-012-task-platform.png) · [Source](en/bke-012-task-platform.excalidraw) |
+| `cod-004-budget` | [PNG](cod-004-budget.png) · [Source](cod-004-budget.excalidraw) | [PNG](en/cod-004-budget.png) · [Source](en/cod-004-budget.excalidraw) |
+| `ctx-002-compression` | [PNG](ctx-002-compression.png) · [Source](ctx-002-compression.excalidraw) | [PNG](en/ctx-002-compression.png) · [Source](en/ctx-002-compression.excalidraw) |
+| `ctx-006-cache-hit` | [PNG](ctx-006-cache-hit.png) · [Source](ctx-006-cache-hit.excalidraw) | [PNG](en/ctx-006-cache-hit.png) · [Source](en/ctx-006-cache-hit.excalidraw) |
+| `dev-001-memory` | [PNG](dev-001-memory.png) · [Source](dev-001-memory.excalidraw) | [PNG](en/dev-001-memory.png) · [Source](en/dev-001-memory.excalidraw) |
+| `evl-001-three-layers` | [PNG](evl-001-three-layers.png) · [Source](evl-001-three-layers.excalidraw) | [PNG](en/evl-001-three-layers.png) · [Source](en/evl-001-three-layers.excalidraw) |
+| `evl-003-trace` | [PNG](evl-003-trace.png) · [Source](evl-003-trace.excalidraw) | [PNG](en/evl-003-trace.png) · [Source](en/evl-003-trace.excalidraw) |
+| `evl-005-rag-metrics` | [PNG](evl-005-rag-metrics.png) · [Source](evl-005-rag-metrics.excalidraw) | [PNG](en/evl-005-rag-metrics.png) · [Source](en/evl-005-rag-metrics.excalidraw) |
+| `frm-006-skills` | [PNG](frm-006-skills.png) · [Source](frm-006-skills.excalidraw) | [PNG](en/frm-006-skills.png) · [Source](en/frm-006-skills.excalidraw) |
+| `frm-007-java-go-frameworks` | [PNG](frm-007-java-go-frameworks.png) · [Source](frm-007-java-go-frameworks.excalidraw) | [PNG](en/frm-007-java-go-frameworks.png) · [Source](en/frm-007-java-go-frameworks.excalidraw) |
+| `ftn-001-when-to-finetune` | [PNG](ftn-001-when-to-finetune.png) · [Source](ftn-001-when-to-finetune.excalidraw) | [PNG](en/ftn-001-when-to-finetune.png) · [Source](en/ftn-001-when-to-finetune.excalidraw) |
+| `ftn-002-preference` | [PNG](ftn-002-preference.png) · [Source](ftn-002-preference.excalidraw) | [PNG](en/ftn-002-preference.png) · [Source](en/ftn-002-preference.excalidraw) |
+| `ftn-003-lora` | [PNG](ftn-003-lora.png) · [Source](ftn-003-lora.excalidraw) | [PNG](en/ftn-003-lora.png) · [Source](en/ftn-003-lora.excalidraw) |
+| `llm-001-attention` | [PNG](llm-001-attention.png) · [Source](llm-001-attention.excalidraw) | [PNG](en/llm-001-attention.png) · [Source](en/llm-001-attention.excalidraw) |
+| `llm-003-context-window` | [PNG](llm-003-context-window.png) · [Source](llm-003-context-window.excalidraw) | [PNG](en/llm-003-context-window.png) · [Source](en/llm-003-context-window.excalidraw) |
+| `llm-005-training` | [PNG](llm-005-training.png) · [Source](llm-005-training.excalidraw) | [PNG](en/llm-005-training.png) · [Source](en/llm-005-training.excalidraw) |
+| `llm-008-kv-cache` | [PNG](llm-008-kv-cache.png) · [Source](llm-008-kv-cache.excalidraw) | [PNG](en/llm-008-kv-cache.png) · [Source](en/llm-008-kv-cache.excalidraw) |
+| `mas-001-supervisor` | [PNG](mas-001-supervisor.png) · [Source](mas-001-supervisor.excalidraw) | [PNG](en/mas-001-supervisor.png) · [Source](en/mas-001-supervisor.excalidraw) |
+| `mas-003-failure-spread` | [PNG](mas-003-failure-spread.png) · [Source](mas-003-failure-spread.excalidraw) | [PNG](en/mas-003-failure-spread.png) · [Source](en/mas-003-failure-spread.excalidraw) |
+| `mas-005-a2a-vs-mcp` | [PNG](mas-005-a2a-vs-mcp.png) · [Source](mas-005-a2a-vs-mcp.excalidraw) | [PNG](en/mas-005-a2a-vs-mcp.png) · [Source](en/mas-005-a2a-vs-mcp.excalidraw) |
+| `mcp-002-architecture` | [PNG](mcp-002-architecture.png) · [Source](mcp-002-architecture.excalidraw) | [PNG](en/mcp-002-architecture.png) · [Source](en/mcp-002-architecture.excalidraw) |
+| `mcp-003-vs-function-calling` | [PNG](mcp-003-vs-function-calling.png) · [Source](mcp-003-vs-function-calling.excalidraw) | [PNG](en/mcp-003-vs-function-calling.png) · [Source](en/mcp-003-vs-function-calling.excalidraw) |
+| `mem-001-hierarchy` | [PNG](mem-001-hierarchy.png) · [Source](mem-001-hierarchy.excalidraw) | [PNG](en/mem-001-hierarchy.png) · [Source](en/mem-001-hierarchy.excalidraw) |
+| `mem-003-lifecycle` | [PNG](mem-003-lifecycle.png) · [Source](mem-003-lifecycle.excalidraw) | [PNG](en/mem-003-lifecycle.png) · [Source](en/mem-003-lifecycle.excalidraw) |
+| `mem-005-write-conflict` | [PNG](mem-005-write-conflict.png) · [Source](mem-005-write-conflict.excalidraw) | [PNG](en/mem-005-write-conflict.png) · [Source](en/mem-005-write-conflict.excalidraw) |
+| `plt-001-quota` | [PNG](plt-001-quota.png) · [Source](plt-001-quota.excalidraw) | [PNG](en/plt-001-quota.png) · [Source](en/plt-001-quota.excalidraw) |
+| `prm-003-validation` | [PNG](prm-003-validation.png) · [Source](prm-003-validation.excalidraw) | [PNG](en/prm-003-validation.png) · [Source](en/prm-003-validation.excalidraw) |
+| `prm-006-evaluation` | [PNG](prm-006-evaluation.png) · [Source](prm-006-evaluation.excalidraw) | [PNG](en/prm-006-evaluation.png) · [Source](en/prm-006-evaluation.excalidraw) |
+| `rag-001-pipeline` | [PNG](rag-001-pipeline.png) · [Source](rag-001-pipeline.excalidraw) | [PNG](en/rag-001-pipeline.png) · [Source](en/rag-001-pipeline.excalidraw) |
+| `rag-003-hybrid` | [PNG](rag-003-hybrid.png) · [Source](rag-003-hybrid.excalidraw) | [PNG](en/rag-003-hybrid.png) · [Source](en/rag-003-hybrid.excalidraw) |
+| `rag-005-agentic` | [PNG](rag-005-agentic.png) · [Source](rag-005-agentic.excalidraw) | [PNG](en/rag-005-agentic.png) · [Source](en/rag-005-agentic.excalidraw) |
+| `rag-006-bisect` | [PNG](rag-006-bisect.png) · [Source](rag-006-bisect.excalidraw) | [PNG](en/rag-006-bisect.png) · [Source](en/rag-006-bisect.excalidraw) |
+| `sec-001-injection-path` | [PNG](sec-001-injection-path.png) · [Source](sec-001-injection-path.excalidraw) | [PNG](en/sec-001-injection-path.png) · [Source](en/sec-001-injection-path.excalidraw) |
+| `sec-002-authority` | [PNG](sec-002-authority.png) · [Source](sec-002-authority.excalidraw) | [PNG](en/sec-002-authority.png) · [Source](en/sec-002-authority.excalidraw) |
+| `sec-006-guardrails` | [PNG](sec-006-guardrails.png) · [Source](sec-006-guardrails.excalidraw) | [PNG](en/sec-006-guardrails.png) · [Source](en/sec-006-guardrails.excalidraw) |
+| `sys-001-service-routing` | [PNG](sys-001-service-routing.png) · [Source](sys-001-service-routing.excalidraw) | [PNG](en/sys-001-service-routing.png) · [Source](en/sys-001-service-routing.excalidraw) |
+| `sys-002-coding-sandbox` | [PNG](sys-002-coding-sandbox.png) · [Source](sys-002-coding-sandbox.excalidraw) | [PNG](en/sys-002-coding-sandbox.png) · [Source](en/sys-002-coding-sandbox.excalidraw) |
+| `sys-003-enterprise-rag` | [PNG](sys-003-enterprise-rag.png) · [Source](sys-003-enterprise-rag.excalidraw) | [PNG](en/sys-003-enterprise-rag.png) · [Source](en/sys-003-enterprise-rag.excalidraw) |
+| `sys-005-capacity` | [PNG](sys-005-capacity.png) · [Source](sys-005-capacity.excalidraw) | [PNG](en/sys-005-capacity.png) · [Source](en/sys-005-capacity.excalidraw) |
+| `sys-006-computer-use` | [PNG](sys-006-computer-use.png) · [Source](sys-006-computer-use.excalidraw) | [PNG](en/sys-006-computer-use.png) · [Source](en/sys-006-computer-use.excalidraw) |
+| `tol-001-function-calling` | [PNG](tol-001-function-calling.png) · [Source](tol-001-function-calling.excalidraw) | [PNG](en/tol-001-function-calling.png) · [Source](en/tol-001-function-calling.excalidraw) |
+| `tol-002-schema` | [PNG](tol-002-schema.png) · [Source](tol-002-schema.excalidraw) | [PNG](en/tol-002-schema.png) · [Source](en/tol-002-schema.excalidraw) |
+| `tol-005-durable-job` | [PNG](tol-005-durable-job.png) · [Source](tol-005-durable-job.excalidraw) | [PNG](en/tol-005-durable-job.png) · [Source](en/tol-005-durable-job.excalidraw) |
+| `vdb-001-selection` | [PNG](vdb-001-selection.png) · [Source](vdb-001-selection.excalidraw) | [PNG](en/vdb-001-selection.png) · [Source](en/vdb-001-selection.excalidraw) |
+| `vdb-003-hnsw` | [PNG](vdb-003-hnsw.png) · [Source](vdb-003-hnsw.excalidraw) | [PNG](en/vdb-003-hnsw.png) · [Source](en/vdb-003-hnsw.excalidraw) |
+| `vdb-005-version-switch` | [PNG](vdb-005-version-switch.png) · [Source](vdb-005-version-switch.excalidraw) | [PNG](en/vdb-005-version-switch.png) · [Source](en/vdb-005-version-switch.excalidraw) |
+| `ver-003-metrics` | [PNG](ver-003-metrics.png) · [Source](ver-003-metrics.excalidraw) | [PNG](en/ver-003-metrics.png) · [Source](en/ver-003-metrics.excalidraw) |
+| `ver-008-ai-coding-daily` | [PNG](ver-008-ai-coding-daily.png) · [Source](ver-008-ai-coding-daily.excalidraw) | [PNG](en/ver-008-ai-coding-daily.png) · [Source](en/ver-008-ai-coding-daily.excalidraw) |

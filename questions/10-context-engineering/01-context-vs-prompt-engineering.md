@@ -16,6 +16,8 @@ asked_in_interviews: 0
 
 `区分卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-31 核验
 
+[English](../../questions-en/10-context-engineering/01-context-vs-prompt-engineering.md)
+
 ## 30 秒速答
 
 > Prompt Engineering 主要改指令、示例与输出约定；Context Engineering 关注每次模型调用实际获得的全部信息，包括指令、历史、证据、工具与状态，以及它们在任务生命周期中的选择和更新。两者重叠，不是替代关系。关键不是拼更长的 Prompt，而是让下一步所需信息完整、可信、在预算内。

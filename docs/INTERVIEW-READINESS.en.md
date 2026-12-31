@@ -71,6 +71,6 @@ Use synthetic course, authorization and progress materials for policy search, pr
 - Advanced: matched evaluation, model routing, capacity and cost, failure drills and deletion.
 - Deliverable: reproduction commands, architecture diagram, two traces, before/after metrics with denominator/environment/version, critical failures and limitations.
 
-A project need not be in production. Distinguish lab, simulation, real integration and production in a resume. Do not disclose unauthorized information. Interview occurrence counts remain zero without reports; submit real experiences through the [interview-report entry](../interviews/README.md) (Chinese contribution guidance).
+A project need not be in production. Distinguish lab, simulation, real integration and production in a resume. Do not disclose unauthorized information. Interview occurrence counts remain zero without reports; submit real experiences through the [English interview-report entry](../interviews/README.en.md).
 
 [Coding challenges](../questions-en/16-coding-challenges/) · [Career transition](../questions-en/18-transition/) · [Interview verification](../questions-en/19-verification/) · [Specialist tracks](../questions-en/20-role-tracks/)

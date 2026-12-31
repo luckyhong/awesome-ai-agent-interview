@@ -56,6 +56,8 @@ python3 labs/bke-012/lab.py
 
 SQLite standard-library local task platform: durable task, lease, monotonic version, cancellation, replay; real subprocess exit, no model/network.
 
+When old work exhausts attempts, mark it failed and continue looking for queued work; local exhaustion does not mean the queue is empty.
+
 ## Follow-ups
 
 **L1 (concept)**：Why not synchronously wait?

@@ -22,6 +22,8 @@ china_hot:
 
 `地基卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-31 核验
 
+[English](../../questions-en/03-agent-fundamentals/04-agent-vs-workflow.md)
+
 国内高频 低 · 国内常见问法：Agent 和 Workflow 有什么区别？这个场景为什么适合 Workflow？
 
 ## 30 秒速答

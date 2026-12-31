@@ -23,6 +23,8 @@ china_hot:
 
 `地基卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-31 核验
 
+[English](../../questions-en/03-agent-fundamentals/06-avoiding-loops-and-hallucinated-tools.md)
+
 国内高频 低 · 国内常见问法：死循环怎么防？没到步数上限却一直在重复，怎么办？
 
 ## 30 秒速答

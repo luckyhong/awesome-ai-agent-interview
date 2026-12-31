@@ -23,6 +23,8 @@ china_hot:
 
 `地基卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-31 核验
 
+[English](../../questions-en/04-agent-memory/03-memory-forgetting-compression.md)
+
 国内高频 高 · 国内常见问法：记忆怎么遗忘、怎么过期？
 
 ## 30 秒速答

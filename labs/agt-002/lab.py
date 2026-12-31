@@ -49,6 +49,8 @@ def run(state, model, tools, requires_approval=frozenset(), budget=4, *, approve
     if state.pending is not None:
         if approved is None:
             return "paused"
+        if type(approved) is not bool:
+            raise ValueError("approval must be a trusted boolean")
         req = state.pending
         state.pending = None
         state.history.append(("result", req.call_id, execute(req) if approved else "denied"))

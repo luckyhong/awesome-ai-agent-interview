@@ -17,6 +17,8 @@ asked_in_interviews: 0
 
 `地基卷` · `难度` ⭐⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-31 核验
 
+[English](../../questions-en/12-vector-db-embedding/03-ann-hnsw.md)
+
 ## 30 秒速答
 
 > 精确最近邻需要比较全部候选，近似最近邻（ANN）尝试少看一些数据，在召回与资源之间取舍。HNSW 构建多层邻接图：从较稀疏的上层进入附近区域，再下降到更密的底层扩大候选探索。M、ef_construction、ef_search 影响构建、内存和查询代价，真正效果要与相同过滤条件的精确结果比较。

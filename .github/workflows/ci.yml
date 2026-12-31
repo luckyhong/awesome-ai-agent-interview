@@ -5,30 +5,42 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   validate-index:
     runs-on: ubuntu-latest
+    env:
+      PYTHONUTF8: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: 校验题目格式
-        run: python3 scripts/validate_format.py
-      - name: 重新生成索引并检查是否有未提交的变更
+      - name: Validate bilingual format and release integrity
         run: |
-          python3 scripts/build_index.py
-          git diff --exit-code -- README.md README.en.md assets/architecture.svg questions/**/README.md || \
-            (echo "::error::索引未刷新，请本地运行 python3 scripts/build_index.py 后提交" && exit 1)
-      - name: 校验核心题目的双语覆盖、映射与图解
+          python scripts/validate_format.py
+          python scripts/check_pilot.py
+          python scripts/check_release.py
+          python scripts/test_quality_checks.py
+      - name: Verify generated indexes
         run: |
-          python3 scripts/check_pilot.py
-          python3 scripts/test_quality_checks.py
-      - name: 跑全部 Lab 自检
-        run: |
-          failed=0
-          for t in labs/*/test_lab.py; do
-            echo "== $t =="
-            (cd "$(dirname "$t")" && python3 test_lab.py) || failed=1
-          done
-          exit $failed
+          python scripts/build_index.py
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
+  labs:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run every lab and test entry point
+        run: python scripts/run_labs.py --smoke

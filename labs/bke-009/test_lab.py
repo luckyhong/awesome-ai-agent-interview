@@ -24,6 +24,19 @@ def test_finished_call_never_reopens():
     assert a.feed("2","a",'{"course_id":"B"}',True)=="closed"
     assert len(a.ready)==1
 
+def test_duplicate_json_keys_and_extra_fields_denied():
+    for text in ('{"course_id":"A","course_id":"B"}',
+                 '{"course_id":"A","confirmed":true}'):
+        a=Assembler()
+        assert a.feed("1","a",text,True)=="invalid"
+        assert not a.ready
+
+def test_malformed_event_does_not_mutate_buffer():
+    a=Assembler()
+    assert a.feed("1","a",[],False)=="invalid"
+    assert a.feed("1","a",'{"course_id":"A"}',True)=="ready_for_authorization"
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

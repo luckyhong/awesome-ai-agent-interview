@@ -59,6 +59,20 @@ def test_invalid_model_response_is_bounded():
     assert state.history == [("error", "invalid model response")] * 2
 
 
+def test_truthy_string_is_not_approval():
+    state, model, tools, writes = setup()
+    assert run(state, model, tools, {"save"}) == "paused"
+    try:
+        run(state, model, tools, {"save"}, approved="false")
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("non-boolean approval accepted")
+    assert not writes
+    assert state.pending is not None
+    assert run(state, model, tools, {"save"}, approved=False) == "done"
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

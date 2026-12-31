@@ -17,6 +17,8 @@ asked_in_interviews: 0
 
 `地基卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-31 核验
 
+[English](../../questions-en/12-vector-db-embedding/05-index-incremental-update.md)
+
 国内常见问法：知识库更新时怎么不停服？（有面经提到，没有单独的作者数，所以不标档）
 
 ## 30 秒速答

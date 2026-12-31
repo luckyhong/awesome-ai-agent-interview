@@ -23,6 +23,8 @@ china_hot:
 
 `区分卷` · `难度` ⭐⭐⭐⭐ · `轨道` Agent/应用/FDE/平台 · `证据` 官方一手 · `保质期` 2026-12-31 核验
 
+[English](../../questions-en/11-evaluation-observability/01-how-to-evaluate-agents.md)
+
 国内高频 高 · 国内常见问法：Agent 效果怎么评？评测集怎么建？评估用的模型自己也会错，怎么办？
 
 ## 30 秒速答

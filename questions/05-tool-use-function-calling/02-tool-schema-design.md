@@ -16,6 +16,8 @@ asked_in_interviews: 0
 
 `地基卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-31 核验
 
+[English](../../questions-en/05-tool-use-function-calling/02-tool-schema-design.md)
+
 ## 30 秒速答
 
 > 把工具当成给模型用的 API：名称和描述说明操作及边界，参数用清晰类型、必填项和枚举约束，结果只返回下一步需要的字段。读写权限分开设计。Schema 合法只是第一关，业务范围、对象是否存在、用户权限和确认仍由应用检查。
