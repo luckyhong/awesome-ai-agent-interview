@@ -7,6 +7,7 @@ difficulty: 3
 evidence_level: official
 verified_at: 2026-12-18
 half_life_days: 90
+lab: labs/frm-004/lab.py
 asked_in_interviews: 0
 ---
 
@@ -45,6 +46,12 @@ asked_in_interviews: 0
 **一个务实的路径**：不确定的时候，先手写最简实现把核心逻辑跑通，验证任务本身可行。等真撞上复杂度瓶颈——确实需要中断恢复、确实需要多 Agent 协调——再引入框架。别一上来就假设"复杂任务就该用重型框架"。这也是 [Agent 和 Workflow 边界](../03-agent-fundamentals/04-agent-vs-workflow.md)那道题里"简单性优先"的原则。Anthropic 那篇 Building Effective Agents 说得更直白：他们见过最成功的实现，用的都是简单可组合的模式，不是复杂框架；建议先直接用模型 API，很多模式几行代码就能写出来。
 
 **2026 年补一条**：选框架还要看它活不活得下去。AutoGen 归档、LangChain 1.0 把旧链挪进 langchain-classic、OpenAI Agents SDK 还在 0.x 小版本就改 API——框架的生命周期风险是真实成本。手写 loop 的代码全在自己手里，没有这个变量；代价是状态持久化、可观测这些基础设施要自己补。账要两边一起算。
+
+## 可运行 Lab
+
+`labs/frm-004/lab.py` 零依赖，本地直接跑。旁边的 `test_lab.py` 是自检。
+
+假模型每次都要求再调一次工具。没有步数上限时，循环会一直转到保护阈值。上限写成 3，第三次之后停下来。手写循环时，这道闸要自己补上。
 
 ## 追问链
 

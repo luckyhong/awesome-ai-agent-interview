@@ -11,7 +11,7 @@
 ![Categories](https://img.shields.io/badge/分类-20-blue)
 ![Last Update](https://img.shields.io/badge/最近更新-2026-12-30-green)
 <!-- STATS_END -->
-![Labs](https://img.shields.io/badge/可运行_Lab-32-teal)
+![Labs](https://img.shields.io/badge/可运行_Lab-36-teal)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey)
 ![Stars](https://img.shields.io/github/stars/luckyhong/awesome-ai-agent-interview?style=flat&color=yellow)
 
@@ -230,13 +230,13 @@ awesome-ai-agent-interview/
 
 ## Roadmap
 
-Already done: 123 questions, 32 Labs, 30 whiteboard figures, an interview-report intake, the English README, and 14 flagship translations. Details are in [CHANGELOG.md](CHANGELOG.md).
+Already done: 123 questions, 36 Labs, 30 whiteboard figures, an interview-report intake, the English README, and 14 flagship translations. Details are in [CHANGELOG.md](CHANGELOG.md).
 
 Still open:
 
 - [ ] Translate the remaining questions. Progress: [docs/TRANSLATION.md](docs/TRANSLATION.md)
-- [ ] Pitfalls for transition, verification, and role-track questions that still lack them
-- [ ] Labs for categories that still have none, such as prompt engineering and frameworks
+- [ ] Labs for categories that still have none, such as multi-agent, MCP, and fine-tuning
+- [ ] Interview reports are still empty. Which questions are frequent cannot be filled in by writing more answers
 
 ## Contributing
 

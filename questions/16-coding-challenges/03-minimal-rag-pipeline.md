@@ -38,6 +38,9 @@ flowchart LR
 
 切块我按段落拼，拼不下就开新块，新块带上一块的尾巴做重叠。段落本身比块还长时才硬切——这一步偷懒的话，一段 5000 字的文档会整段塞进一个块，embedding 模型直接截断，后半段等于没入库。
 
+<details>
+<summary>参考实现，先自己写再展开</summary>
+
 ```python
 import numpy as np
 
@@ -130,6 +133,8 @@ class SimpleRAG:
                   f"参考材料：\n{context}\n\n问题：{query}")
         return llm_fn(prompt)
 ```
+
+</details>
 
 我盯住五件事：
 
