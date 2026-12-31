@@ -9,11 +9,19 @@ verified_at: 2026-12-18
 half_life_days: 90
 lab: labs/frm-004/lab.py
 asked_in_interviews: 0
+china_hot:
+  tier: 高
+  basis: "牛客 2026-08-18 至 10-18 统计：LangGraph、LangChain 用不用，40 位作者 / 55 场"
+  source: interviews/china-hot/SOURCES.md#s1
+  checked_at: 2026-12-31
+
 ---
 
 # Q4. 什么情况下应该自己写 Agent Loop，而不是直接用现成框架？
 
 `分轨卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-18 核验
+
+国内高频 高 · 国内常见问法：为什么不用现成框架，要自己写？
 
 ## 30 秒速答
 

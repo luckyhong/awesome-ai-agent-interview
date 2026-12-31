@@ -48,15 +48,41 @@ V2_META_RE = re.compile(
 FRONTMATTER_RE = re.compile(r"^---\n(.*?)\n---", re.DOTALL)
 
 
+def _strip_comment(value: str) -> str:
+    value = value.strip()
+    if value.startswith('"') or value.startswith("'"):
+        return value
+    return value.split(" #")[0].strip()
+
+
 def parse_frontmatter(text: str) -> dict:
     match = FRONTMATTER_RE.match(text)
     if not match:
         return {}
     fm = {}
+    nested_key = None
+    nested = {}
     for line in match.group(1).splitlines():
+        if nested_key and (line.startswith("  ") or line.startswith("\t")):
+            item = re.match(r"^\s+([\w-]+):\s*(.*)$", line)
+            if item:
+                nested[item.group(1)] = _strip_comment(item.group(2)).strip("\"'")
+            continue
+        if nested_key:
+            fm[nested_key] = nested
+            nested_key = None
+            nested = {}
         item = re.match(r"^([\w-]+):\s*(.*)$", line)
-        if item:
-            fm[item.group(1)] = item.group(2).split(" #")[0].strip()
+        if not item:
+            continue
+        key, raw = item.group(1), item.group(2)
+        if key == "china_hot" and raw.strip() in ("", "|", ">"):
+            nested_key = "china_hot"
+            nested = {}
+            continue
+        fm[key] = _strip_comment(raw)
+    if nested_key:
+        fm[nested_key] = nested
     return fm
 
 
@@ -102,7 +128,19 @@ def parse_question_file(path: Path):
     elif meta_match:
         date = meta_match.group("date")
 
-    return {"file": path.name, "title": title, "difficulty": difficulty, "tags": tags, "date": date}
+    china_hot = ""
+    hot = fm.get("china_hot")
+    if isinstance(hot, dict) and hot.get("tier"):
+        china_hot = hot["tier"]
+
+    return {
+        "file": path.name,
+        "title": title,
+        "difficulty": difficulty,
+        "tags": tags,
+        "date": date,
+        "china_hot": china_hot,
+    }
 
 
 def build_category_readme(cat_dir: Path, title: str, items):
@@ -113,13 +151,14 @@ def build_category_readme(cat_dir: Path, title: str, items):
         "",
         f"共 **{len(items)}** 题。持续更新中——按 [CONTRIBUTING.md](../../CONTRIBUTING.md) 的模板即可新增。",
         "",
-        "| # | 题目 | 难度 | 轨道 | 核验日期 |",
-        "| --- | --- | --- | --- | --- |",
+        "| # | 题目 | 难度 | 轨道 | 国内高频 | 核验日期 |",
+        "| --- | --- | --- | --- | --- | --- |",
     ]
     for i, item in enumerate(items, 1):
         q_title = item["title"].split(".", 1)[-1].strip() if "." in item["title"] else item["title"]
+        hot = item.get("china_hot") or "—"
         lines.append(
-            f"| {i} | [{q_title}]({item['file']}) | {item['difficulty']} | {item['tags']} | {item['date']} |"
+            f"| {i} | [{q_title}]({item['file']}) | {item['difficulty']} | {item['tags']} | {hot} | {item['date']} |"
         )
     lines.append("")
     (cat_dir / "README.md").write_text("\n".join(lines), encoding="utf-8")

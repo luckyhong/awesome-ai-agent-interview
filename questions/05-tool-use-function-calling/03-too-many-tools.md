@@ -9,11 +9,19 @@ verified_at: 2026-12-18
 half_life_days: 180
 lab: labs/tol-003/lab.py
 asked_in_interviews: 0
+china_hot:
+  tier: 低
+  basis: "牛客 2026-08-18 至 10-18 统计：16 位作者 / 18 场"
+  source: interviews/china-hot/SOURCES.md#s1
+  checked_at: 2026-12-31
+
 ---
 
 # Q3. Agent 挂载的工具数量太多，模型选择准确率下降，怎么办？
 
 `地基卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-18 核验
+
+国内高频 低 · 国内常见问法：工具很多时怎么选对？上百个 Skill 怎么管？
 
 ## 30 秒速答
 

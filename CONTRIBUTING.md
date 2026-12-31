@@ -51,6 +51,17 @@ python3 scripts/validate_format.py
 3. 不要编造任何公司问过什么，也不要整段粘贴无法核对的「真题合集」。
 4. 维护者对上已有题之后，才把该题的 `asked_in_interviews` 加 1。对不上就先讨论要不要新开题。
 
+## 更新国内高频
+
+国内高频页在 [interviews/china-hot/](interviews/china-hot/README.md)。外部统计和读者回流分开，不要把外部作者数写进 `asked_in_interviews`。
+
+1. 平时每 4 周更新一次。春招、秋招可以改成每 2 周。
+2. 每次从 main 开分支，开一个 PR。变化记进 [interviews/china-hot/CHANGELOG.md](interviews/china-hot/CHANGELOG.md)，分成新增、升温、降温、来源失效。
+3. 新问法先标「观察」。至少两个独立来源，或者连续两次更新都看到，再升到「低」以上。
+4. 引用统计数字时写清来源、样本区间和作者数。没有依据的只写「有面经提到」。
+5. 别人的题解和配图不复制。面经问法改写后再写。
+6. 仓库里不新建定时 workflow。已有的工作日提醒可以顺带看是否到了更新时间。
+
 ## 只发现问题、暂时不想改
 
 开 Issue，用「内容纠错」「新题目建议」或「面经回流」。写清文件路径、哪一句有问题、你依据的链接。

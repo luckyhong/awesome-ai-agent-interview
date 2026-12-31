@@ -8,11 +8,19 @@ evidence_level: inference
 verified_at: 2026-12-29
 half_life_days: 365
 asked_in_interviews: 0
+china_hot:
+  tier: 高
+  basis: "牛客 2026-08-18 至 10-18 统计：54 位作者记下了项目深挖。这是面试结构，不是 29 道题排名里的一题"
+  source: interviews/china-hot/SOURCES.md#s1
+  checked_at: 2026-12-31
+
 ---
 
 # Q1. 项目深挖追问链：面试官连环问的完整地图
 
 `验真卷` · `难度` ⭐⭐⭐⭐ · `轨道` 全轨 · `证据` 作者推断 · `保质期` 2026-12-29 核验
+
+国内高频 高 · 国内常见问法：把项目从输入到结果走一遍。上线了吗？现场能跑吗？
 
 ## 30 秒速答
 

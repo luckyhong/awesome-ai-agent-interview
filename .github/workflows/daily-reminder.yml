@@ -27,6 +27,7 @@ jobs:
                 "今日更新清单：",
                 "- [ ] 查看 `sources/SOURCES.md` 里的国内外信息源有无新内容",
                 "- [ ] 判断是否有值得收录的高频新题",
+                "- [ ] 看 interviews/china-hot/ 是否到了更新时间（平时 4 周，春招秋招可 2 周）",
                 "- [ ] 检查是否有已收录题目因框架/API 变化而过时",
                 "- [ ] 更新后记得运行 `python3 scripts/build_index.py` 并在 CHANGELOG.md 记一笔",
               ].join("\n"),

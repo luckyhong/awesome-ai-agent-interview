@@ -8,11 +8,19 @@ evidence_level: official
 verified_at: 2026-12-29
 half_life_days: 180
 asked_in_interviews: 0
+china_hot:
+  tier: 高
+  basis: "牛客 2026-08-18 至 10-18 统计：多 Agent 50 位作者 / 63 场，常接着问怎么拆"
+  source: interviews/china-hot/SOURCES.md#s1
+  checked_at: 2026-12-31
+
 ---
 
 # Q1. 多智能体协作有哪些常见架构模式？
 
 `分轨卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-29 核验
+
+国内高频 高 · 国内常见问法：多个 Agent 怎么拆？结果谁汇总？
 
 ## 30 秒速答
 

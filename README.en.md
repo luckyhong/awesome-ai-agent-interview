@@ -4,14 +4,14 @@
 
 ### For software engineers interviewing for AI Agent roles. Few questions. Each one you can actually explain.
 
-[中文](README.md) · [Learning path](#learning-path) · [Question index](#question-index) · [How to use](#how-to-use) · [Interview reports](interviews/README.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+[中文](README.md) · [Learning path](#learning-path) · [Question index](#question-index) · [How to use](#how-to-use) · [Interview reports](interviews/README.md) · [China hot questions](interviews/china-hot/README.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
 <!-- STATS_START -->
-![Questions](https://img.shields.io/badge/题目总数-123-blueviolet)
+![Questions](https://img.shields.io/badge/题目总数-126-blueviolet)
 ![Categories](https://img.shields.io/badge/分类-20-blue)
-![Last Update](https://img.shields.io/badge/最近更新-2026-12-30-green)
+![Last Update](https://img.shields.io/badge/最近更新-2026-12-31-green)
 <!-- STATS_END -->
-![Labs](https://img.shields.io/badge/可运行_Lab-39-teal)
+![Labs](https://img.shields.io/badge/可运行_Lab-41-teal)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey)
 ![Stars](https://img.shields.io/github/stars/luckyhong/awesome-ai-agent-interview?style=flat&color=yellow)
 
@@ -54,6 +54,7 @@ The question text is still mostly Chinese. This page is the English entry: the f
 | Whiteboard diagrams for hard topics | [assets/diagrams/](assets/diagrams/) |
 | Code you can run | [labs/](labs/) |
 | Send a real interview report | [interviews/](interviews/) |
+| See what China interviews have been asking | [interviews/china-hot/](interviews/china-hot/README.md) (Chinese) |
 | Translated flagship questions | [questions-en/](questions-en/) |
 | The 2026-12-30 quality review | [docs/ANALYSIS.md](docs/ANALYSIS.md) |
 
@@ -139,13 +140,13 @@ The live index is generated into the Chinese [README](README.md#题库导航). C
 |---|---|
 | [LLM fundamentals](questions/01-llm-fundamentals/) | 8 |
 | [Prompt engineering](questions/02-prompt-engineering/) | 6 |
-| [Agent fundamentals](questions/03-agent-fundamentals/) | 6 |
+| [Agent fundamentals](questions/03-agent-fundamentals/) | 7 |
 | [Agent memory](questions/04-agent-memory/) | 5 |
 | [Tool use / Function Calling](questions/05-tool-use-function-calling/) | 5 |
 | [Multi-agent systems](questions/06-multi-agent-systems/) | 5 |
 | [RAG](questions/07-rag/) | 6 |
 | [MCP](questions/08-mcp-protocol/) | 5 |
-| [Agent frameworks](questions/09-agent-frameworks/) | 6 |
+| [Agent frameworks](questions/09-agent-frameworks/) | 7 |
 | [Context engineering](questions/10-context-engineering/) | 6 |
 | [Evaluation and observability](questions/11-evaluation-observability/) | 5 |
 | [Vector DB and embeddings](questions/12-vector-db-embedding/) | 5 |
@@ -155,7 +156,7 @@ The live index is generated into the Chinese [README](README.md#题库导航). C
 | [Coding challenges](questions/16-coding-challenges/) | 5 |
 | [Backend foundations](questions/17-backend-foundations/) | 12 |
 | [Transition](questions/18-transition/) | 8 |
-| [Verification](questions/19-verification/) | 7 |
+| [Verification](questions/19-verification/) | 8 |
 | [Role tracks](questions/20-role-tracks/) | 6 |
 
 Open a category folder to see difficulty and the last verification date. Those tables are still in Chinese.
@@ -207,6 +208,8 @@ A question you were actually asked is more useful than ten more written question
 
 A maintainer maps the original question onto an existing item. Only after that mapping does `asked_in_interviews` go up by 1. If nothing matches, the next step is a discussion about a new question. This repo does not publish invented company reports. `reports/` is empty on purpose.
 
+What public China interview notes have been asking lately is indexed in [interviews/china-hot/](interviews/china-hot/README.md). That page is in Chinese. Its author counts come from an external tally and stay separate from `asked_in_interviews`.
+
 ## How quality is kept
 
 - Check official docs, papers, and interview reports you can actually verify, then write the question.
@@ -230,7 +233,7 @@ awesome-ai-agent-interview/
 
 ## Roadmap
 
-Already done: 123 questions, 39 Labs, 30 whiteboard figures, an interview-report intake, the English README, and 16 flagship translations. Details are in [CHANGELOG.md](CHANGELOG.md).
+Already done: 126 questions, 41 Labs, 30 whiteboard figures, an interview-report intake, a China hot-question index, the English README, and 16 flagship translations. Details are in [CHANGELOG.md](CHANGELOG.md).
 
 Still open:
 

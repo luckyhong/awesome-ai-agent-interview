@@ -9,11 +9,19 @@ verified_at: 2026-12-29
 half_life_days: 180
 lab: labs/rag-001/lab.py
 asked_in_interviews: 0
+china_hot:
+  tier: 高
+  basis: "牛客 2026-08-18 至 10-18 统计：67 位作者 / 82 场"
+  source: interviews/china-hot/SOURCES.md#s1
+  checked_at: 2026-12-31
+
 ---
 
 # Q1. RAG 的完整链路是怎样的？
 
 `地基卷` · `难度` ⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-29 核验
+
+国内高频 高 · 国内常见问法：检索这条链路怎么走？文档怎么切？为什么还要重排？
 
 ## 30 秒速答
 

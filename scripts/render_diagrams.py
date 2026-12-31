@@ -682,6 +682,58 @@ def hnsw_layers():
     b.save("vdb-003-hnsw")
 
 
+def intent_routing():
+    b = Board(1400, 700, 41, "意图识别：先判断要办哪一类事，再决定交给谁")
+    b.note(36, 64, "路由解决的是交给谁。不是把整件事都交给一个大 Agent。")
+    b.box_text(40, 110, 300, 120, "1 用户一句话", "退款、查物流，或两件事一起说", fill="#fffaf1", stroke=INK)
+    b.arrow(340, 170, 378, 170)
+    b.box_text(378, 110, 310, 120, "2 先用规则", "看关键词、订单号、按钮入口", fill="#e7f4f1", stroke=TEAL)
+    b.arrow(688, 170, 726, 170)
+    b.box_text(726, 110, 320, 120, "3 规则没把握", "再用小模型分类，结果落在意图表里", fill="#e8eef6", stroke=BLUE)
+    b.arrow(1046, 170, 1084, 170)
+    b.box_text(1084, 110, 276, 120, "4 看意图表", "命中、多个意图、表外", fill="#fff4e8", stroke=ACCENT)
+
+    b.box_text(40, 280, 420, 150, "命中一类", "送到对应的处理链。退款走退款，查物流走物流。", fill="#e7f4f1", stroke=TEAL, title_size=22)
+    b.box_text(490, 280, 420, 150, "一句里有两件事", "先拆开，或先追问。不要只办一件，却让用户以为两件都办了。", fill="#fff4e8", stroke=ACCENT, title_size=22)
+    b.box_text(940, 280, 420, 150, "不在预设范围", "追问一句，或转人工。不要临时发明一个新意图。", fill="#f8e8e6", stroke="#9a3412", title_size=22)
+    b.box_text(40, 470, 1320, 180, "怎么知道分得对",
+               "拿一批标好意图的句子，看分对的比例。再单独看两类错：该转人工的被送进了自动流程，两个意图被合成一个。",
+               fill="#fffaf1", stroke=INK, title_size=22)
+    b.save("agt-008-intent-routing")
+
+
+def ai_coding_daily():
+    b = Board(1400, 560, 42, "平时用 AI 写代码：先写清验收，再让工具改，最后自己看")
+    b.note(36, 64, "面试官通常不是在收集产品名单。他看你有没有真用过，以及你怎么验收。")
+    steps = [
+        (40, "1 先写清", "需求、接口、怎样算完成"),
+        (380, "2 让工具改", "补测试，或改一处局部逻辑"),
+        (720, "3 自己验收", "看改动、跑测试、自己再读"),
+        (1060, "4 讲不清就停", "涉及钱和权限时先停下来"),
+    ]
+    for x, title, body in steps:
+        b.box_text(x, 120, 300, 130, title, body, fill="#fffaf1", stroke=INK, title_size=22)
+    b.arrow(340, 185, 380, 185)
+    b.arrow(680, 185, 720, 185)
+    b.arrow(1020, 185, 1060, 185)
+    b.box_text(40, 300, 1320, 200, "答这题时的顺序",
+               "先说你真用过的工具，再说你把它放在哪一步。然后讲一次它写错、你拦住的经历。测试是它和代码一起写的，全绿只说明两者自己对得上。",
+               fill="#e7f4f1", stroke=TEAL, title_size=22)
+    b.save("ver-008-ai-coding-daily")
+
+
+def java_go_frameworks():
+    b = Board(1400, 640, 43, "Java 和 Go 做 Agent：先看现有服务是什么语言")
+    b.note(36, 64, "换语言的成本，通常高于换框架。先看团队现在用什么。")
+    b.box_text(40, 120, 420, 180, "Java，已经在 Spring 里", "先看 Spring AI。模型、工具、向量库收成一套可替换的抽象，并接了 MCP。", fill="#e8eef6", stroke=BLUE, title_size=22)
+    b.box_text(490, 120, 420, 180, "Java，但不绑 Spring", "先看 LangChain4j。它是 Java 库，不是移植版。", fill="#e7f4f1", stroke=TEAL, title_size=22)
+    b.box_text(940, 120, 420, 180, "Go", "看 Eino。组件能连成图，确认之后可以继续。", fill="#fff4e8", stroke=ACCENT, title_size=22)
+    b.box_text(40, 350, 1320, 230, "再问四句",
+               "现有代码能不能直接用。要不要工具调用、检索、人工确认。出了问题能不能看到每一步。团队能不能跟上它的版本。",
+               fill="#fffaf1", stroke=INK, title_size=22)
+    b.save("frm-007-java-go-frameworks")
+
+
 def main():
     react_vs_plan()
     agent_loop()
@@ -713,6 +765,9 @@ def main():
     context_window()
     tool_schema()
     hnsw_layers()
+    intent_routing()
+    ai_coding_daily()
+    java_go_frameworks()
 
 
 if __name__ == "__main__":

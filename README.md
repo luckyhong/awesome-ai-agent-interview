@@ -4,14 +4,14 @@
 
 ### 给要去面 AI Agent 岗的软件工程师。题不多，但每道都能讲清楚。
 
-[English](README.en.md) · [学习路线](#学习路线) · [题库导航](#题库导航) · [怎么用](#怎么用) · [面经回流](interviews/README.md) · [贡献](CONTRIBUTING.md) · [更新日志](CHANGELOG.md)
+[English](README.en.md) · [学习路线](#学习路线) · [题库导航](#题库导航) · [怎么用](#怎么用) · [面经回流](interviews/README.md) · [国内高频](interviews/china-hot/README.md) · [贡献](CONTRIBUTING.md) · [更新日志](CHANGELOG.md)
 
 <!-- STATS_START -->
-![Questions](https://img.shields.io/badge/题目总数-123-blueviolet)
+![Questions](https://img.shields.io/badge/题目总数-126-blueviolet)
 ![Categories](https://img.shields.io/badge/分类-20-blue)
 ![Last Update](https://img.shields.io/badge/最近更新-2026-12-31-green)
 <!-- STATS_END -->
-![Labs](https://img.shields.io/badge/可运行_Lab-39-teal)
+![Labs](https://img.shields.io/badge/可运行_Lab-41-teal)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey)
 ![Stars](https://img.shields.io/github/stars/luckyhong/awesome-ai-agent-interview?style=flat&color=yellow)
 
@@ -52,6 +52,7 @@
 | 难题的白板图 | [assets/diagrams/](assets/diagrams/) |
 | 能跑的代码 | [labs/](labs/) |
 | 交一份真实面经 | [interviews/](interviews/) |
+| 看国内面试最近在问什么 | [interviews/china-hot/](interviews/china-hot/) |
 | 英文入口和学习路线 | [README.en.md](README.en.md) |
 | 2026-12-30 的质量体检 | [docs/ANALYSIS.md](docs/ANALYSIS.md) |
 
@@ -136,13 +137,13 @@ Lab 在 [labs/](labs/)。看懂和跑通之间，隔着一场面试。
 | --- | --- |
 | [LLM 基础必备](questions/01-llm-fundamentals/) | 8 |
 | [Prompt 工程](questions/02-prompt-engineering/) | 6 |
-| [Agent 核心架构](questions/03-agent-fundamentals/) | 6 |
+| [Agent 核心架构](questions/03-agent-fundamentals/) | 7 |
 | [Agent 记忆机制](questions/04-agent-memory/) | 5 |
 | [工具调用 / Function Calling](questions/05-tool-use-function-calling/) | 5 |
 | [多智能体协作系统](questions/06-multi-agent-systems/) | 5 |
 | [检索增强生成 RAG](questions/07-rag/) | 6 |
 | [MCP 协议与生态](questions/08-mcp-protocol/) | 5 |
-| [主流 Agent 框架](questions/09-agent-frameworks/) | 6 |
+| [主流 Agent 框架](questions/09-agent-frameworks/) | 7 |
 | [上下文工程 Context Engineering](questions/10-context-engineering/) | 6 |
 | [评估与可观测性](questions/11-evaluation-observability/) | 5 |
 | [向量数据库与 Embedding](questions/12-vector-db-embedding/) | 5 |
@@ -152,7 +153,7 @@ Lab 在 [labs/](labs/)。看懂和跑通之间，隔着一场面试。
 | [手写代码题](questions/16-coding-challenges/) | 5 |
 | [后端地基](questions/17-backend-foundations/) | 12 |
 | [转型卷](questions/18-transition/) | 8 |
-| [验真卷](questions/19-verification/) | 7 |
+| [验真卷](questions/19-verification/) | 8 |
 | [分轨卷](questions/20-role-tracks/) | 6 |
 <!-- INDEX_END -->
 
@@ -179,7 +180,7 @@ Lab 不是每题都有。有 Lab 的题，先猜一个结果再跑。
 | 你现在的情况 | 建议 |
 |---|---|
 | 刚开始转 | 按学习路线从第 1 段走到第 5 段 |
-| 下周就面试 | 先过第 2 段的图，再把目标岗位相关分类的 30 秒速答过一遍。项目数字提前写下来 |
+| 下周就面试 | 先过第 2 段的图，再把目标岗位相关分类的 30 秒速答过一遍。项目数字提前写下来。国内场次可以先看 [国内高频](interviews/china-hot/README.md) |
 | 只补一块短板 | 从题库导航进对应分类。有图的先看图 |
 
 完整路径大约一百二十多题。先把第 2 段讲顺，比把所有分类收藏起来有用。
@@ -201,6 +202,8 @@ Lab 不是每题都有。有 Lab 的题，先猜一个结果再跑。
 
 面试里真被问到的题，比再多写十道题更有用。交法见 [interviews/README.md](interviews/README.md)：开 Issue，或按模板放进 `interviews/reports/`。
 
+国内公开面经里最近在问什么，见 [国内高频](interviews/china-hot/README.md)。那页的作者数来自外部统计，和读者回流的 `asked_in_interviews` 分开。
+
 维护者按原题映射到已有题目，对上了才给 `asked_in_interviews` 加 1。对不上再讨论要不要新开题。仓库不收录编造的公司面经，`reports/` 现在是空的。
 
 ## 质量怎么保证
@@ -216,7 +219,7 @@ Lab 不是每题都有。有 Lab 的题，先猜一个结果再跑。
 awesome-ai-agent-interview/
 ├── questions/          题目，按 20 个分类放
 ├── questions-en/       已译成英文的旗舰题
-├── interviews/         面经回流：模板和收录目录
+├── interviews/         面经回流，以及国内高频汇总
 ├── labs/               能跑的小实验
 ├── assets/diagrams/    手绘图：PNG + Excalidraw 源文件
 ├── docs/               设计说明、学习路径、本轮分析
@@ -226,12 +229,13 @@ awesome-ai-agent-interview/
 
 ## 路线图
 
-已经做完的：123 题、39 个 Lab、30 张手绘图、面经回流入口、英文 README 和 16 道旗舰题英译。明细在 [CHANGELOG.md](CHANGELOG.md)。
+已经做完的：126 题、41 个 Lab、30 张手绘图、面经回流入口、国内高频汇总、英文 README 和 16 道旗舰题英译。明细在 [CHANGELOG.md](CHANGELOG.md)。
 
 还没做完的：
 
 - [ ] 其余题目英译，进度见 [docs/TRANSLATION.md](docs/TRANSLATION.md)
-- [ ] 面经回流仍然空着，高频只能等真实反馈，不能靠编写补上
+- [ ] 面经回流仍然空着。国内高频页上的作者数来自外部统计，不能代替读者回流
+- [ ] 国内高频按 4 周节奏更新。春招、秋招可以改成 2 周
 
 ## 参与贡献
 

@@ -9,11 +9,19 @@ verified_at: 2026-12-18
 half_life_days: 180
 lab: labs/rag-006/lab.py
 asked_in_interviews: 0
+china_hot:
+  tier: 中
+  basis: "牛客 2026-08-18 至 10-18 统计：29 位作者 / 30 场"
+  source: interviews/china-hot/SOURCES.md#s1
+  checked_at: 2026-12-31
+
 ---
 
 # Q6. RAG 系统效果不好，你会怎么排查定位问题？
 
 `地基卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-18 核验
+
+国内高频 中 · 国内常见问法：检索出来的内容相关性很差，你怎么排查？
 
 ## 30 秒速答
 

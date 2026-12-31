@@ -9,11 +9,19 @@ verified_at: 2026-12-18
 half_life_days: 180
 lab: labs/rag-004/lab.py
 asked_in_interviews: 0
+china_hot:
+  tier: 高
+  basis: "牛客 2026-08-18 至 10-18 统计：RAG 链路 67 位作者 / 82 场，重排是其中常问的一步"
+  source: interviews/china-hot/SOURCES.md#s1
+  checked_at: 2026-12-31
+
 ---
 
 # Q4. Rerank（重排序）在 RAG 里起什么作用？为什么初筛之后还要再排一次？
 
 `地基卷` · `难度` ⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-18 核验
+
+国内高频 高 · 国内常见问法：为什么召回之后还要再排一次？
 
 ## 30 秒速答
 

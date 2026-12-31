@@ -9,11 +9,19 @@ verified_at: 2026-12-18
 half_life_days: 180
 lab: labs/tol-004/lab.py
 asked_in_interviews: 0
+china_hot:
+  tier: 中
+  basis: "牛客 2026-08-18 至 10-18 统计：32 位作者 / 33 场"
+  source: interviews/china-hot/SOURCES.md#s1
+  checked_at: 2026-12-31
+
 ---
 
 # Q4. 工具调用失败了，怎么设计重试和降级（fallback）策略？
 
 `地基卷` · `难度` ⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-18 核验
+
+国内高频 中 · 国内常见问法：工具调用失败、超时、参数不合法，怎么处理？
 
 ## 30 秒速答
 

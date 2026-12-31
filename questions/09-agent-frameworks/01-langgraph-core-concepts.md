@@ -9,11 +9,19 @@ verified_at: 2026-12-30
 half_life_days: 90
 lab: labs/frm-001/lab.py
 asked_in_interviews: 0
+china_hot:
+  tier: 高
+  basis: "牛客 2026-08-18 至 10-18 统计：40 位作者 / 55 场"
+  source: interviews/china-hot/SOURCES.md#s1
+  checked_at: 2026-12-31
+
 ---
 
 # Q1. LangGraph 的核心概念是什么？和 LangChain 是什么关系？
 
 `分轨卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-30 核验
+
+国内高频 高 · 国内常见问法：LangGraph 和 LangChain 有什么区别？项目为什么用或不用？
 
 ## 30 秒速答
 

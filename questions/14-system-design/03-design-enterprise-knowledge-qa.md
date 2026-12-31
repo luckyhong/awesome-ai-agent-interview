@@ -8,11 +8,19 @@ evidence_level: official
 verified_at: 2026-12-18
 half_life_days: 180
 asked_in_interviews: 0
+china_hot:
+  tier: 低
+  basis: "牛客 2026-08-18 至 10-18 统计：从零设计 Agent 11 位作者 / 11 场，场景里包括企业知识库"
+  source: interviews/china-hot/SOURCES.md#s1
+  checked_at: 2026-12-31
+
 ---
 
 # Q3. 设计一个企业内部知识库问答系统，你会怎么做？
 
 `区分卷` · `难度` ⭐⭐⭐⭐ · `轨道` Agent/应用/FDE/平台/端侧 · `证据` 官方一手+作者推断 · `保质期` 2026-12-18 核验
+
+国内高频 低 · 国内常见问法：企业知识库问答，链路怎么设计？
 
 ## 30 秒速答
 

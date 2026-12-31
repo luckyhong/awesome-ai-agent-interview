@@ -2,6 +2,13 @@
 
 本项目按天更新，记录每次新增/修订的内容。格式：`YYYY-MM-DD`。
 
+## 2026-12-31 · 国内高频板块
+
+- 新增 [interviews/china-hot/](interviews/china-hot/README.md)：按考频和面试流程整理国内常见问法，并链回已有题
+- 题目可加可选字段 `china_hot`。`asked_in_interviews` 仍只统计读者回流
+- 补深 Harness、Skill 边界、bad case 回流、断点续跑、非 AI 校验、半截 JSON
+- 新开意图识别、日常 AI Coding、Java/Go 框架选型三题，并补两个 Lab
+
 ## 2026-12-31 · 第十轮：三类 Lab、两道英译，并复核前两段的读法
 
 - 多智能体、MCP、微调各补一个零依赖 Lab

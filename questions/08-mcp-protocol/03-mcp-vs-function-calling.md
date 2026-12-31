@@ -5,14 +5,22 @@ chapter: MCP 协议与生态
 tracks: [agent, 应用]
 difficulty: 3
 evidence_level: official
-verified_at: 2026-12-18
+verified_at: 2026-12-31
 half_life_days: 180
 asked_in_interviews: 0
+china_hot:
+  tier: 高
+  basis: "牛客 2026-08-18 至 10-18 统计：Skill、MCP、Function Calling 边界 47 位作者 / 59 场"
+  source: interviews/china-hot/SOURCES.md#s1
+  checked_at: 2026-12-31
+
 ---
 
 # Q3. MCP 和传统的 Function Calling 有什么区别？是替代关系吗？
 
-`分轨卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-18 核验
+`分轨卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-31 核验
+
+国内高频 高 · 国内常见问法：MCP 和 Function Calling 有什么区别？有了 MCP 为什么还要 Skill？
 
 ## 30 秒速答
 
@@ -37,6 +45,9 @@ asked_in_interviews: 0
 **有了 MCP 之后**：工具的实现被剥离到独立的 MCP Server 里（GitHub 团队可以官方维护一个 GitHub MCP Server，任何支持 MCP 的应用直接连接使用），应用代码不需要自己实现工具逻辑，只需要实现"如何作为 MCP Client 连接 Server、把 Server 提供的 Tools 描述转交给模型做 Function Calling"这一层通用逻辑。**说白了，MCP 是给 Function Calling 配了一套"即插即用"的工具供应链**，而不是取代了 Function Calling 本身。
 
 ## 追问链
+
+**L1（概念层）**：有了 MCP，为什么还要 Skill？Workflow、SubAgent 又放在哪？
+→ MCP 解决接入。Skill 解决这类活怎么做。Workflow 解决步骤能不能事先写死。SubAgent 解决要不要另开一个执行者。四件事可以叠在一个项目里，不要答成互相替代。Skill 的加载方式见 [FRM-006](../09-agent-frameworks/06-agent-skills.md)。
 
 **L1（概念层）**：不用 MCP，直接手写工具 Schema 和 Function Calling，有什么问题？
 → 小规模没问题，我自己做单应用时也手写。问题出在复用：手写的集成绑死在这一个应用里，换个框架重写一遍，也吃不到现成的 Server 生态。接入的数据源越通用、越多，MCP 的账越划算；只有一个内部工具时，手写反而简单。

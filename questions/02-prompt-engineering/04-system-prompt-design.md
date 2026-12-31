@@ -8,11 +8,19 @@ evidence_level: official
 verified_at: 2026-12-18
 half_life_days: 180
 asked_in_interviews: 0
+china_hot:
+  tier: 低
+  basis: "牛客 2026-08-18 至 10-18 统计：14 位作者 / 15 场"
+  source: interviews/china-hot/SOURCES.md#s1
+  checked_at: 2026-12-31
+
 ---
 
 # Q4. 设计一个 System Prompt 有哪些核心原则？
 
 `地基卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-18 核验
+
+国内高频 低 · 国内常见问法：系统提示怎么设计？里面通常有哪几块？
 
 ## 30 秒速答
 

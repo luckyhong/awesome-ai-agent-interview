@@ -8,11 +8,19 @@ evidence_level: official
 verified_at: 2026-12-18
 half_life_days: 365
 asked_in_interviews: 0
+china_hot:
+  tier: 低
+  basis: "牛客 2026-08-18 至 10-18 统计：保证 AI 生成代码质量 16 位作者 / 18 场"
+  source: interviews/china-hot/SOURCES.md#s1
+  checked_at: 2026-12-31
+
 ---
 
 # Q5. 现场允许用 AI 辅助编程时，怎么指挥、怎么查错？
 
 `验真卷` · `难度` ⭐⭐⭐⭐ · `轨道` Agent/应用/FDE/平台 · `证据` 官方一手 · `保质期` 2026-12-18 核验
+
+国内高频 低 · 国内常见问法：怎么保证 AI 写出来的代码能用？现场用 AI 写代码时你怎么查？
 
 ## 30 秒速答
 

@@ -27,7 +27,7 @@
 | RAG-002 切块 | [questions-en/07-rag/02-chunking-strategies.md](../questions-en/07-rag/02-chunking-strategies.md) |
 | RAG-003 混合检索 | [questions-en/07-rag/03-hybrid-search.md](../questions-en/07-rag/03-hybrid-search.md) |
 
-题目：16 / 123。
+题目：16 / 126。
 
 ## 还没译
 
