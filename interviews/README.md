@@ -20,7 +20,8 @@
 interviews/
 ├── README.md       这份说明
 ├── TEMPLATE.md     一份面经怎么写
-└── reports/        收录后的面经。现在是空的
+├── reports/        收录后的面经。现在是空的
+└── china-hot/      国内公开面经里的高频问法。作者数来自外部统计
 ```
 
 文件名用 `YYYY-MM-方向-短标题.md`，例如 `2026-11-agent-app-tool-retry.md`。方向用小写英文，避免文件名里出现公司名。
@@ -39,3 +40,5 @@ interviews/
 ## 和题库的关系
 
 题库正文仍以官方文档和能核对的来源为主。面经回答的是另一件事：**这道题最近有没有真的被问到**。`asked_in_interviews` 是频率信号，不是答案本身。
+
+公开面经里的考频另放在 [china-hot/](china-hot/README.md)。那边的作者数不写入 `asked_in_interviews`。读者交回来的面经如果对上那一页的条目，仍按上面的规则只给回流计数加 1。
