@@ -83,7 +83,7 @@ Agent 的 span 至少记这些：
 ## 证据与来源
 
 - [OpenTelemetry — Signals](https://opentelemetry.io/docs/concepts/signals/) — 官方一手：traces/metrics/logs 三种信号的定义与分工
-- [OpenTelemetry — Generative AI semantic conventions](https://opentelemetry.io/docs/specs/semconv/gen-ai/) — 生成式 AI 相关 span 和指标的命名约定入口。2026-12-31 打开核对
+- [OpenTelemetry GenAI semantic conventions](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/README.md) — 生成式 AI 的 span、指标和事件命名约定。原来的 opentelemetry.io 页面已标明迁移到这个仓库，不再维护。新页面列出了模型推理的 span，以及输入 token、输出 token、首个输出块耗时等指标，可以对照本题「span 至少记这些」里的 token 和耗时字段。2026-12-31 打开核对
 - 证据等级说明：三信号定义为官方文档；Agent span 字段清单、采样与告警取舍是我的工程判断
 
 ## 过关标准（掌握门禁）

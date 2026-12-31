@@ -25,14 +25,14 @@ china_hot:
 
 ## 30 秒速答
 
-> 默认选 SSE。流式输出是单向的：服务端往客户端推 token，客户端中途不说话。SSE 就是一条不关的 HTTP 响应，`text/event-stream` 格式，断线自动重连，还能带 `Last-Event-ID` 续传；走普通 HTTP，鉴权、日志、网关全不用改。WebSocket 是全双工长连接，适合双向高频消息，比如实时协作、语音通话、游戏。为单向推流上 WebSocket，等于白养一堆长连接状态。
+> 默认选 SSE。流式输出是单向的：服务端往客户端推 token，客户端中途不说话。SSE（Server-Sent Events，服务器推送事件）就是一条不关的 HTTP 响应，`text/event-stream` 格式。浏览器用 `EventSource` 接收时，断线会自动重连，还能带 `Last-Event-ID` 续传；走普通 HTTP，鉴权、日志、网关全不用改。WebSocket 是全双工（两边可以同时发消息）的长连接，适合双向高频消息，比如实时协作、语音通话、游戏。为单向推流上 WebSocket，等于白养一堆长连接状态。
 
 ## 原理图解
 
 很多客户端背景的人第一反应是「实时推送当然 WebSocket」。后来对着协议看了一遍，选型其实只问一句话：**客户端要不要在同一条连接上随时说话？**
 
 ```mermaid
-flowchart LR
+flowchart TD
     subgraph SSE["SSE：一条不关的 HTTP 响应"]
         A1[客户端] -->|POST 提问| B1[服务端]
         B1 -->|event: delta<br/>data: {...}| A1
@@ -91,25 +91,29 @@ flowchart LR
 → 不要。等这条调用结束，JSON 能解析，并且通过参数校验，再执行。半截参数执行出去，错了很难撤回。
 
 **L2（工程层）**：一万个用户同时看流式输出，服务端要注意什么？
-→ 先算连接：每个流占一条连接、一个协程或线程槽，生成 60 秒就占 60 秒。线程池模型扛不住，要异步 IO。然后是背压：客户端读得慢，服务端不能无限攒缓冲，攒到上限就断开或降速。最后是取消传播：用户关页面，服务端要感知断开，立刻停掉上游模型调用——不停，token 钱照烧。这三件答全，说明你上过线。
+→ 先算连接：每个流占一条连接、一个协程或线程槽，生成 60 秒就占 60 秒。线程池模型扛不住，要异步 IO。然后是背压（backpressure，下游读得慢时，上游不能一直往缓冲里塞数据）：客户端读得慢，服务端不能无限攒缓冲，攒到上限就断开或降速。最后是取消传播：用户关页面，服务端要感知断开，立刻停掉上游模型调用——不停，token 钱照烧。这三件答全，说明你上过线。
 
 **L3（验真层）**：你说你做过流式输出，首 token 延迟多少？断线率多少？怎么测的？
-→ 拿真实数字答：首 token 延迟的 P50/P95、流中断率、重连成功率。没有就老实说没测过，并说清打算怎么埋点。编数字最容易被追问穿：面试官问一句「分母是请求数还是会话数」，编的就露馅了。
+→ 拿真实数字答：首 token 延迟的 P50/P95、流中断率、重连成功率，并说清每个比例的分母是请求数还是会话数、统计了多长时间。再说一次出过的问题，比如代理缓冲导致输出一次性到达，怎么发现、怎么改。没有就老实说没测过，并说清打算怎么埋点：在哪里记录首个 token 的时间，怎么判断一次流是中途断开。
 
 ## 常见踩坑
 
-- 反向代理把响应攒成一块再发。流式会变成停很久然后一次吐完。
-- 用浏览器的 `EventSource`，又想加 `Authorization` 头。这个 API 加不了自定义头。
-- 事件没有 id。断线之后只能从头再生成一遍。
-- 模型输出是单向的，却先上 WebSocket。多数对话场景 SSE 就够。
-- 半截 JSON 就执行工具。先缓冲，解析成功并通过校验再执行。
-- 重连后续传，却没有按事件 id 去重，同一操作做了两次。
+下面是准备建议，不是面试统计。
+
+- 反向代理把响应攒成一块再发。流式会变成停很久然后一次吐完。自测：用 `curl -N` 经过代理请求一次，看内容是逐段到达还是最后一起到达。
+- 用浏览器的 `EventSource`，又想加 `Authorization` 头。这个 API 加不了自定义头。自测：能不能说出需要带 token 时的两种替代做法。
+- 事件没有 id。断线之后只能从头再生成一遍。自测：看一眼自己的事件流，每条事件有没有 `id` 字段。
+- 模型输出是单向的，却先上 WebSocket。多数对话场景 SSE 就够。自测：能不能说出你的场景里客户端是否需要在同一条连接上随时发消息。
+- 半截 JSON 就执行工具。先缓冲，解析成功并通过校验再执行。自测：跑一遍 Lab，看没收齐的参数有没有被执行。
+- 重连后续传，却没有按事件 id 去重，同一操作做了两次。自测：模拟一次断线重连，看同一个事件 id 是否只处理一次。
 
 ## 证据与来源
 
 - [WHATWG HTML Standard — Server-sent events](https://html.spec.whatwg.org/multipage/server-sent-events.html) — 官方一手：`EventSource` 接口、`text/event-stream` 格式、`Last-Event-ID` 重连语义
 - [OpenAI — Streaming API responses](https://developers.openai.com/api/docs/guides/streaming-responses?api-mode=responses) — 官方一手：流式走 SSE、语义化事件类型、完成事件才算数
-- [RFC 6455 — The WebSocket Protocol](https://www.rfc-editor.org/info/rfc6455/?tknfv=943ebc01e-07ef-433e-a1f0-3f1651c10891038) — 官方一手：握手升级与帧协议
+- [RFC 6455 — The WebSocket Protocol](https://www.rfc-editor.org/rfc/rfc6455.html) — 官方一手：握手升级与帧协议
+- [Nginx 文档：ngx_http_proxy_module](https://nginx.org/en/docs/http/ngx_http_proxy_module.html) — `proxy_buffering` 默认开启，代理会先缓冲上游响应。2026-12-31 打开核对
+- [MDN：EventSource](https://developer.mozilla.org/en-US/docs/Web/API/EventSource) — 构造参数只有 URL 和是否携带凭证，没有设置自定义请求头的参数。2026-12-31 打开核对
 - 证据等级说明：协议事实为官方一手；「默认选 SSE」的选型判断是我的推断，依据是单向推流不需要双向通道
 
 ## 过关标准（掌握门禁）
