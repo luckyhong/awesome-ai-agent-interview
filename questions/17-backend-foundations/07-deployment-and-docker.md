@@ -5,25 +5,25 @@ chapter: 后端地基
 tracks: [agent, 应用]
 difficulty: 3
 evidence_level: official
-verified_at: 2026-12-18
+verified_at: 2026-12-31
 half_life_days: 365
 asked_in_interviews: 0
 ---
 
 # Q7. Agent 服务怎么上线？Docker 镜像、环境变量、健康检查各管什么？
 
-`地基卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-18 核验
+`地基卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-31 核验
 
 ## 30 秒速答
 
-> 三件事分清：**镜像**管「跑的是什么」——代码、依赖、运行时打成一个不可变的包，本地和服务器跑的是同一个东西，告别「我机器上是好的」；**环境变量**管「在哪跑」——API key、数据库地址、模型名这类随环境变的东西，运行时注入，不写进镜像、不进代码仓库；**健康检查**管「还活着吗、能接活吗」——进程在不等于能干活，要有端点明确回答。发布时新旧版本并行、健康了再切流量，出问题回滚到上一个镜像。
+> 三件事分清：**镜像**管「跑的是什么」——代码、依赖、运行时打成一个不可变的包（构建好之后内容不再改变），本地和服务器跑的是同一个东西，告别「我机器上是好的」；**环境变量**管「在哪跑」——API key、数据库地址、模型名这类随环境变的东西，运行时注入，不写进镜像、不进代码仓库；**健康检查**管「还活着吗、能接活吗」——进程在不等于能干活，要有端点明确回答。发布时新旧版本并行、健康了再切流量，出问题回滚到上一个镜像。
 
 ## 原理图解
 
 客户端交付物是打好的包，装到哪台设备都一样。服务端没有这个待遇，机器上的 Python 版本、系统库、时区全是变量。Docker 镜像就是把「包」这个概念搬到服务端。
 
 ```mermaid
-flowchart LR
+flowchart TD
     SRC[代码+依赖清单] -->|构建一次| IMG[(镜像<br/>带版本号)]
     IMG --> DEV[开发环境<br/>注入测试 key]
     IMG --> PROD[生产环境<br/>注入正式 key]
@@ -70,14 +70,19 @@ flowchart LR
 
 ## 常见踩坑
 
-- 把密钥打进镜像。换机器能跑，不等于镜像是干净的。
-- 存活检查和就绪检查用同一个接口。进程还在，不代表已经能接流量。
-- 发版时直接杀掉旧进程。还在跑的长任务会一起断。
-- 在运行中的容器里改文件。重启之后改动就没了。
+下面是准备建议，不是面试统计。
+
+- 把密钥打进镜像。换机器能跑，不等于镜像是干净的。自测：在仓库和镜像里搜一遍 key、secret 字样。
+- 存活检查和就绪检查用同一个接口。进程还在，不代表已经能接流量。自测：停掉数据库，看就绪检查是否失败、存活检查是否仍然通过。
+- 发版时直接杀掉旧进程。还在跑的长任务会一起断。自测：在有任务运行时发一次版，看任务是否被中断。
+- 在运行中的容器里改文件。重启之后改动就没了。自测：能不能说出改动应该写进哪里，才能在下次部署后保留。
 
 ## 证据与来源
 
 - [Docker Docs — Dockerfile reference](https://docs.docker.com/reference/dockerfile/) — 官方一手：HEALTHCHECK 指令、ENV 环境变量、镜像构建的准确语义
+- [Docker Docs — Build secrets](https://docs.docker.com/build/building/secrets/) — 构建时使用密钥、不把密钥留在镜像里的做法。2026-12-31 打开核对
+- [Kubernetes Docs — Liveness, Readiness, and Startup Probes](https://kubernetes.io/docs/concepts/workloads/pods/probes/) — 存活、就绪、启动三种探针的区别。2026-12-31 打开核对
+- [Kubernetes Docs — Pod Lifecycle：Pod termination](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#pod-termination) — 停止 Pod 时先发 SIGTERM，超过宽限期再强制结束。2026-12-31 打开核对
 - 证据等级说明：Docker 指令语义为官方文档；存活/就绪分工、优雅停机顺序是我的工程判断
 
 ## 过关标准（掌握门禁）

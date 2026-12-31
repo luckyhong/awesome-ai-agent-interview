@@ -65,18 +65,21 @@ CLI 是另一种接法：把已有命令行工具直接给 Agent 用。适合本
 → 拆文件。主文件只留主路径，填表、对账这种分支放到旁边的 markdown，用到再读。描述写含糊，模型要么不用，要么乱用。
 
 **L3（验真层）**：你写过的 Skill，描述改过几版？改完之后误触发是变多还是变少？
-→ 报得出一个具体 Skill 的名字、它替代了哪段旧提示、以及一次误触发怎么修的，才算写过。只说「我们上了 Skills」不够。
+→ 报出一个具体 Skill 的名字、它替代了哪段旧提示。再说描述怎么改的：原来怎么写、模型在什么情况下误触发或没触发、改了哪句话、改完用多少条测试问题验证、误触发从几次变成几次。只说「我们上了 Skills」不够。
 
 ## 常见踩坑
 
-- 把 Skill 和 MCP 说成同一件事。Skill 管这类活怎么干，MCP 管怎么连上外部工具。
-- 一上来就把 Skill 全文塞进系统提示，失去按需加载。
-- 脚本跑出来的长输出全部进上下文。
-- 把 Skill、MCP、Function Calling、Workflow、SubAgent 说成五种并列的「插件」。它们不在同一层。
+下面是准备建议，不是面试统计。
+
+- 把 Skill 和 MCP 说成同一件事。Skill 管这类活怎么干，MCP 管怎么连上外部工具。自测：能不能用一个例子说明两者怎么叠在一起。
+- 一上来就把 Skill 全文塞进系统提示，失去按需加载。自测：能不能说出启动时进入上下文的是哪两部分。
+- 脚本跑出来的长输出全部进上下文。自测：能不能说出脚本输出太长时怎么截断或只保留摘要。
+- 把 Skill、MCP、Function Calling、Workflow、SubAgent 说成五种并列的「插件」。它们不在同一层。自测：五个词各用一句话说清它解决什么问题。
 
 ## 证据与来源
 
 - [Anthropic — Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) — 三层加载、目录结构、安全提醒
+- [Agent Skills 格式规范](https://agentskills.io/specification) — 目录结构、SKILL.md 前置字段、按需披露。2026-12-31 打开核对
 - [Anthropic — Equipping agents for the real world with Agent Skills](https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills) — 2025-10 的设计说明：按需披露，而不是一次塞满上下文
 - 证据等级说明：机制为官方一手；「Skill 管做法、MCP 管连接」是我对两份文档的对照，面试时可以这么讲，但别说成官方原句
 

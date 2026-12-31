@@ -5,7 +5,7 @@ chapter: 后端地基
 tracks: [agent, 应用]
 difficulty: 3
 evidence_level: official
-verified_at: 2026-12-18
+verified_at: 2026-12-31
 half_life_days: 365
 lab: labs/bke-001/lab.py
 asked_in_interviews: 0
@@ -13,11 +13,11 @@ asked_in_interviews: 0
 
 # Q1. HTTP 与 API 设计：状态码、幂等、版本、错误格式怎么定？
 
-`地基卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-18 核验
+`地基卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-31 核验
 
 ## 30 秒速答
 
-> 调接口这些年，坑基本就四类。状态码先分清谁的错：4xx 是调用方的问题，别重试；5xx 是服务的问题，可以退避重试。幂等是底线——GET、PUT、DELETE 天生幂等，POST 靠幂等键去重，Agent 调工具重试时不至于下两单。版本放路径或请求头都行，关键是旧版本别说停就停。错误格式统一成机器可读的 code 加人能看懂的 message，Agent 才能自己判断下一步。
+> 调接口这些年，坑基本就四类。状态码先分清谁的错：4xx 是调用方的问题，通常别原样重试；5xx 是服务的问题，可以退避重试（每次多等一会儿再试）。幂等是底线——幂等指同一个请求执行一次和执行多次，对服务端的预期效果相同。GET、PUT、DELETE 天生幂等，POST 靠幂等键去重，Agent 调工具重试时不至于下两单。版本放路径或请求头都行，关键是旧版本别说停就停。错误格式统一成机器可读的 code 加人能看懂的 message，Agent 才能自己判断下一步。
 
 ## 原理图解
 
@@ -25,14 +25,12 @@ asked_in_interviews: 0
 
 **状态码：先回答「该不该重试」**
 
-| 码 | 含义 | 调用方该怎么做 |
-|---|---|---|
-| 200 / 201 / 204 | 成功 / 已创建 / 成功无返回体 | 正常往下走 |
-| 400 / 422 | 参数错 / 参数格式对但业务不通 | 改参数，别原样重试 |
-| 401 / 403 | 没登录 / 登录了但没权限 | 401 刷新凭证，403 直接放弃并上报 |
-| 404 / 409 | 资源不存在 / 状态冲突（如重复创建） | 404 查 ID，409 查是不是已经做过了 |
-| 429 | 被限流 | 按 Retry-After 退避 |
-| 500 / 502 / 503 / 504 | 服务内部错 / 网关错 / 暂时不可用 / 超时 | 退避重试，但写操作必须先想清楚幂等 |
+- **200 / 201 / 204**：成功 / 已创建 / 成功无返回体。调用方该怎么做：正常往下走
+- **400 / 422**：参数错 / 参数格式对但业务不通。调用方该怎么做：改参数，别原样重试
+- **401 / 403**：没登录 / 登录了但没权限。调用方该怎么做：401 刷新凭证，403 直接放弃并上报
+- **404 / 409**：资源不存在 / 状态冲突（如重复创建）。调用方该怎么做：404 查 ID，409 查是不是已经做过了
+- **429**：被限流。调用方该怎么做：按 Retry-After 退避
+- **500 / 502 / 503 / 504**：服务内部错 / 网关错 / 暂时不可用 / 超时。调用方该怎么做：退避重试，但写操作必须先想清楚幂等
 
 最常见的坏味道是所有响应都回 200，错误塞在 body 里。人在客户端还能解析，模型拿到 200 就以为成功了，接着往下编。
 
@@ -46,11 +44,11 @@ asked_in_interviews: 0
 sequenceDiagram
     participant A as Agent
     participant S as 服务端
-    A->>S: POST /orders（Idempotency-Key: k1）
-    S->>S: 执行下单，存 k1 → 订单结果
-    S--xA: 响应在半路丢了（超时）
-    A->>S: POST /orders（Idempotency-Key: k1）重试
-    S-->>A: 命中 k1，返回存好的结果，不重复下单
+    A->>S: POST /orders（幂等键 k1）
+    S->>S: 下单，存 k1 和结果
+    S--xA: 响应丢失（超时）
+    A->>S: 用同一个 k1 重试
+    S-->>A: 返回已存结果<br/>不重复下单
 ```
 
 注意键要对应「一次业务意图」，不是「一次 HTTP 请求」。重试时必须用同一个键；新的一单换新键。模型自己生成键容易出岔子，我的建议是让编排层按任务步骤生成，模型只管填业务参数。
@@ -59,10 +57,14 @@ sequenceDiagram
 
 版本我习惯放路径（`/v1/orders`），简单粗暴，日志里一眼能看到谁还在用旧版。放请求头更「优雅」，但排查问题时多一层麻烦。哪种都行，定下来别混用。真正要紧的是下线策略：旧版本至少留一个过渡期，响应头里带上弃用提醒。
 
-错误格式统一成三件套：
+错误格式最好用统一的结构。RFC 9457 定义了 HTTP API 的错误详情格式（Problem Details），媒体类型是 `application/problem+json`，里面有 `type`、`title`、`detail` 等字段，也可以加自定义字段。下面是一种自定义写法，`retryable` 不是 RFC 规定的字段：
 
 ```json
-{ "code": "ORDER_ALREADY_PAID", "message": "订单已支付，不能重复支付", "retryable": false }
+{
+  "code": "ORDER_ALREADY_PAID",
+  "message": "订单已支付，不能重复支付",
+  "retryable": false
+}
 ```
 
 `code` 给程序和模型判断分支，`message` 给人看，`retryable` 直接告诉调用方要不要重试。只回一句「系统繁忙」等于什么都没说，模型只能瞎猜。
@@ -86,15 +88,20 @@ sequenceDiagram
 
 ## 常见踩坑
 
-- 所有响应都回 200，错误写在 body 里。模型看到 200，会当成成功继续往下走。
-- POST 没有幂等键。超时后重试，可能下出两单。
-- 4xx 也退避重试。参数错了，原样再发一次还是错。
-- 409 当成普通可重试错误。应先读当前状态，再决定要不要重放。
+下面是准备建议，不是面试统计。
+
+- 所有响应都回 200，错误写在 body 里。模型看到 200，会当成成功继续往下走。自测：故意传一个错参数，看返回的状态码是不是 4xx。
+- POST 没有幂等键。超时后重试，可能下出两单。自测：同一个幂等键连发三次，看实际创建了几条记录。
+- 4xx 也退避重试。参数错了，原样再发一次还是错。自测：能不能说出哪些状态码值得重试、哪些要先改请求。
+- 409 当成普通可重试错误。应先读当前状态，再决定要不要重放。自测：能不能说出收到 409 后第一步做什么。
 
 ## 证据与来源
 
-- [RFC 9110 HTTP Semantics](https://www.rfc-editor.org/rfc/inline-errata/rfc9110.html) — 方法语义、幂等定义、状态码的官方出处
-- [Stripe API — Idempotent requests](https://docs.stripe.com/docs/api/idempotent_requests) — 幂等键的工业级做法：存结果、参数不一致报错、键保留 24 小时
+- [RFC 9110 HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html) — 方法语义、幂等定义、状态码的官方出处。第 9.2.2 节：PUT、DELETE 和安全方法是幂等的。2026-12-31 打开核对
+- [Stripe API — Idempotent requests](https://docs.stripe.com/api/idempotent_requests) — 幂等键的工业级做法：参数不一致时报错，v1 接口的键至少保留 24 小时后删除。2026-12-31 打开核对
+- [RFC 6585](https://www.rfc-editor.org/rfc/rfc6585.html) — 定义 429 Too Many Requests，响应可以带 Retry-After 告诉调用方等多久。2026-12-31 打开核对
+- [RFC 9457 Problem Details for HTTP APIs](https://www.rfc-editor.org/rfc/rfc9457.html) — 统一错误格式的标准，媒体类型 application/problem+json。2026-12-31 打开核对
+- [IETF 草案：The Idempotency-Key HTTP Header Field](https://datatracker.ietf.org/doc/html/draft-ietf-httpapi-idempotency-key-header) — 仍是草案，不是正式 RFC：描述 Idempotency-Key 头、键的过期策略，以及用请求指纹发现同一个键配了不同请求。2026-12-31 打开核对
 - 证据等级说明：状态码与幂等定义为官方一手；「键由编排层生成」是我自己的工程判断，标推断
 
 ## 过关标准（掌握门禁）

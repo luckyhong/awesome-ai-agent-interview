@@ -57,19 +57,22 @@ Python 生态里的 LangGraph、LangChain 怎么选，见 [FRM-001](01-langgraph
 → 只做一次问答，直接调接口更清楚。开始出现工具调用、检索、多步状态、要换模型供应商时，框架的抽象才省事。引进框架之前，先确认这些事你真的有。
 
 **L3（验真层）**：你为什么选现在这个？放弃另一个的具体原因是什么？上线后哪一块还是自己写的？
-→ 能讲出语言、现有栈、一次放弃的理由，以及框架没覆盖、自己补上的那一块，才算做过选型。
+→ 讲清语言和现有栈，再说放弃另一个的具体原因，比如它和现有发布方式不合、某个能力缺失、或者调试时看不到中间步骤。最后说框架没覆盖、自己补上的那一块，比如评测、权限或失败重试，以及补了多少代码。没在这两种语言里做过，就直说，讲你会按哪几条比较。
 
 ## 常见踩坑
 
-- 团队是 Java，回答却只谈 Python 框架。
-- 把 LangChain4j 说成 LangChain 的 Java 移植。官方文档写明不是。
-- 为了用上框架，把简单的一次调用也包进去，排查时看不到原始请求。
+下面是准备建议，不是面试统计。
+
+- 团队是 Java，回答却只谈 Python 框架。自测：能不能按团队现有语言说出先看哪个框架。
+- 把 LangChain4j 说成 LangChain 的 Java 移植。官方文档写明不是。自测：能不能说出它和 Python LangChain 的关系。
+- 为了用上框架，把简单的一次调用也包进去，排查时看不到原始请求。自测：能不能说出框架出问题时，在哪里看到发给模型的原始请求和返回。
 
 ## 证据与来源
 
 - [Spring AI 参考文档](https://docs.spring.io/spring-ai/reference/) — 官方一手：Spring 应用里的模型、工具、MCP、RAG 抽象；Java 17 与 Spring Boot 4 的要求。2026-12-31 打开核对
 - [LangChain4j 介绍](https://docs.langchain4j.dev/intro/) — 官方一手：Java 库、不是 Python 移植、可接 Spring Boot 等。2026-12-31 打开核对
 - [Eino 仓库 README](https://github.com/cloudwego/eino) — 官方一手：Go 框架、组件、图编排、ADK 的中断与恢复。用户手册页当天几乎只有一句介绍，所以能力以 README 为准
+- 版本记录（2026-12-31 查 GitHub Releases）：Spring AI 最新 v2.1.1，LangChain4j 最新 1.26.0，Eino 最新 v0.9.24。回答时以你项目锁定的版本为准
 - 频率依据见 [interviews/china-hot/SOURCES.md](../../interviews/china-hot/SOURCES.md)。后一段样本里 16 位作者、18 场提到，所以放在低这一档
 - 证据等级说明：各框架定位为官方一手；「先看现有语言和栈」是选型顺序上的作者判断
 
