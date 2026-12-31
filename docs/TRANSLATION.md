@@ -38,21 +38,30 @@
 | MCP-003 MCP 和 Function Calling | [questions-en/08-mcp-protocol/03-mcp-vs-function-calling.md](../questions-en/08-mcp-protocol/03-mcp-vs-function-calling.md) |
 | CTX-001 上下文工程和提示词工程 | [questions-en/10-context-engineering/01-context-vs-prompt-engineering.md](../questions-en/10-context-engineering/01-context-vs-prompt-engineering.md) |
 | EVL-002 LLM-as-Judge 的坑 | [questions-en/11-evaluation-observability/02-llm-as-judge-pitfalls.md](../questions-en/11-evaluation-observability/02-llm-as-judge-pitfalls.md) |
-
 | AGT-003 Reflexion | [questions-en/03-agent-fundamentals/03-reflexion-self-critique.md](../questions-en/03-agent-fundamentals/03-reflexion-self-critique.md) |
 | AGT-006 防死循环 | [questions-en/03-agent-fundamentals/06-avoiding-loops-and-hallucinated-tools.md](../questions-en/03-agent-fundamentals/06-avoiding-loops-and-hallucinated-tools.md) |
 | TOL-003 工具筛选 | [questions-en/05-tool-use-function-calling/03-too-many-tools.md](../questions-en/05-tool-use-function-calling/03-too-many-tools.md) |
 | TOL-004 重试与降级 | [questions-en/05-tool-use-function-calling/04-error-retry-fallback.md](../questions-en/05-tool-use-function-calling/04-error-retry-fallback.md) |
 | TOL-005 长任务 | [questions-en/05-tool-use-function-calling/05-async-long-running-tools.md](../questions-en/05-tool-use-function-calling/05-async-long-running-tools.md) |
+| VDB-002 Embedding 选型 | [questions-en/12-vector-db-embedding/02-embedding-model-selection.md](../questions-en/12-vector-db-embedding/02-embedding-model-selection.md) |
+| VDB-004 相似度 | [questions-en/12-vector-db-embedding/04-similarity-metrics.md](../questions-en/12-vector-db-embedding/04-similarity-metrics.md) |
+| VDB-001 向量库选型 | [questions-en/12-vector-db-embedding/01-vector-db-selection.md](../questions-en/12-vector-db-embedding/01-vector-db-selection.md) |
+| VDB-003 ANN 与 HNSW | [questions-en/12-vector-db-embedding/03-ann-hnsw.md](../questions-en/12-vector-db-embedding/03-ann-hnsw.md) |
+| VDB-005 索引更新 | [questions-en/12-vector-db-embedding/05-index-incremental-update.md](../questions-en/12-vector-db-embedding/05-index-incremental-update.md) |
+| RAG-005 Agentic RAG | [questions-en/07-rag/05-agentic-rag.md](../questions-en/07-rag/05-agentic-rag.md) |
+| MEM-002 结构化与向量记忆 | [questions-en/04-agent-memory/02-vector-vs-structured-memory.md](../questions-en/04-agent-memory/02-vector-vs-structured-memory.md) |
+| MEM-004 多轮历史 | [questions-en/04-agent-memory/04-multi-turn-history-management.md](../questions-en/04-agent-memory/04-multi-turn-history-management.md) |
+| MEM-003 记忆生命周期 | [questions-en/04-agent-memory/03-memory-forgetting-compression.md](../questions-en/04-agent-memory/03-memory-forgetting-compression.md) |
+| MEM-005 个性化记忆 | [questions-en/04-agent-memory/05-user-personalization-memory.md](../questions-en/04-agent-memory/05-user-personalization-memory.md) |
 
-题目：33 / 126。
+题目：43 / 126。
 
-[核心学习路线](CORE-MECHANISMS.en.md) 已覆盖 Agent 架构和工具调用两章的全部 12 题，并提供两个英文分类入口。原五道样板与本轮重叠三道，合计 14 对题目纳入结构校验；11 张 PNG 与 Excalidraw 已有英文版本。
+[核心学习路线](CORE-MECHANISMS.en.md) 已覆盖 Agent 架构和工具调用两章的全部 12 题，并提供两个英文分类入口。第三阶段新增 [知识获取与记忆](KNOWLEDGE-MEMORY.en.md)，完整覆盖 RAG、向量数据库与 Embedding、Memory 三章 16 道题。合计五章 28 道题及 EVL-001 共 29 对纳入双语校验；20 张图已提供英文版本及可编辑源文件。
 
-已有译文按 2026-12-31 的中文原题核对过：13 篇补上了国内高频标注、后来新增的常见踩坑，以及重写后的原理段；LLM-002、LLM-004、RAG-003 与中文一致，未改。
+历史英译修订见 [CHANGELOG.md](../CHANGELOG.md)。本轮以中英章节映射与文件完整性校验；不把机器检查当人工语言评分。
 
 ## 还没译
 
-其余 93 道题、另外 18 个分类的英文 README、CONTRIBUTING、CHANGELOG、题目里的白板图文字。学习路线第 1 段和第 2 段已经译完，第 3 段的前四题也已译完。尚未英译的步骤，英文 README 直接链到中文原题。
+其余 83 道题、另外 15 个分类的英文 README、CONTRIBUTING、CHANGELOG、题目里的白板图文字。学习路线第 1 段和第 2 段已经译完，第 3 段的前四题也已译完。尚未英译的步骤，英文 README 直接链到中文原题。
 
-下一轮建议优先补 RAG、Embedding 与记忆：先做检索质量、证据充分性、上下文构建和评测，再扩展其它框架题。量化（LLM-007）可随后安排。
+下一轮建议优先打磨 Context Engineering、评估与可观测性、安全，补齐如何判断 Agent 真正办成事及如何安全上线的知识链。

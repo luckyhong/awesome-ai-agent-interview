@@ -11,7 +11,7 @@
 ![Categories](https://img.shields.io/badge/categories-20-blue)
 ![Last Update](https://img.shields.io/badge/last_verified-2026--12--31-green)
 <!-- STATS_END -->
-![Labs](https://img.shields.io/badge/runnable_labs-47-teal)
+![Labs](https://img.shields.io/badge/runnable_labs-50-teal)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey)
 ![Stars](https://img.shields.io/github/stars/luckyhong/awesome-ai-agent-interview?style=flat&color=yellow)
 
@@ -27,7 +27,7 @@ This is a Chinese-first interview bank, and also a sequence you can study in ord
 
 This repo does not promise you will pass. What it does promise: frequent questions have an answer, follow-ups, and a source. When an answer goes stale, a script can flag it.
 
-The question text is still mostly Chinese. This page is the English entry: the full learning path, how to read a question, and 33 questions translated in [questions-en/](questions-en/). Translation progress is in [docs/TRANSLATION.md](docs/TRANSLATION.md).
+The question text is still mostly Chinese. This page is the English entry: the full learning path, how to read a question, and 43 questions translated in [questions-en/](questions-en/). Translation progress is in [docs/TRANSLATION.md](docs/TRANSLATION.md).
 
 ## Contents
 
@@ -62,7 +62,7 @@ The difference from a "10,000 questions" dump is concrete. The bank is capped ar
 
 ## Learning path
 
-New to agents? Start with the [five-lesson bilingual pilot](docs/CORE-PILOT.en.md), with independent practice and free local exercises. Then study [agent fundamentals and tool use (12 questions, 8 labs)](docs/CORE-MECHANISMS.en.md), including decisions, execution and recovery. Both [Agent fundamentals](questions-en/03-agent-fundamentals/README.md) and [Tool use](questions-en/05-tool-use-function-calling/README.md) have complete English chapter indexes. The full study route follows.
+New to agents? Start with the [five-lesson bilingual pilot](docs/CORE-PILOT.en.md), with independent practice and free local exercises. Then study [agent fundamentals and tool use (12 questions, 8 labs)](docs/CORE-MECHANISMS.en.md), including decisions, execution and recovery. Both [Agent fundamentals](questions-en/03-agent-fundamentals/README.md) and [Tool use](questions-en/05-tool-use-function-calling/README.md) have complete English chapter indexes. Next, study [knowledge and memory (16 questions, 11 labs)](docs/KNOWLEDGE-MEMORY.en.md), with complete English chapters in [RAG](questions-en/07-rag/README.md), [embeddings](questions-en/12-vector-db-embedding/README.md) and [memory](questions-en/04-agent-memory/README.md). The full study route follows.
 
 Walk this order. If the previous stage is still fuzzy, do not jump to system design.
 
@@ -203,7 +203,7 @@ Start with the stage-2 figures:
 - [Memory layers](assets/diagrams/mem-001-hierarchy.png)
 - [MCP architecture](assets/diagrams/mcp-002-architecture.png)
 
-Eleven figures have English editions, including all seven newly revised core-mechanism diagrams. Remaining figures are in Chinese.
+Twenty figures have English editions, including the core-mechanism and knowledge/memory diagrams. Remaining figures are in Chinese.
 
 ## Interview reports
 
@@ -236,7 +236,7 @@ awesome-ai-agent-interview/
 
 ## Roadmap
 
-Already done: 126 questions, 47 Labs, 36 Chinese whiteboard figures (11 with English editions), an interview-report intake, a China hot-question index, the English README, and 33 translations. Details are in [CHANGELOG.md](CHANGELOG.md).
+Already done: 126 questions, 50 Labs, 38 Chinese whiteboard figures (20 with English editions), an interview-report intake, a China hot-question index, the English README, and 43 translations. Details are in [CHANGELOG.md](CHANGELOG.md).
 
 Still open:
 

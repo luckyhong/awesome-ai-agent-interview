@@ -3,7 +3,7 @@
 零依赖，python3 lab.py 直接跑。配套题目：questions/07-rag/02-chunking-strategies.md
 玩具语料：6 篇文档，答案藏在《售后政策》里、跨 3 句话；
 促销页满篇「退款」但没有答案。检索打分用最朴素的查询词密度，
-模拟向量检索「话题越杂、表示越被稀释」的方向，数字只看趋势。
+这里只是词密度排序。覆盖率不是模型答案正确率或真实向量结果。
 """
 
 QUERY = ["退款", "期限", "三十天"]
@@ -33,6 +33,8 @@ def build_corpus() -> list:
 
 
 def chunk_words(words: list, size: int, overlap: int = 0) -> list:
+    if size <= 0 or not 0 <= overlap < size:
+        raise ValueError("require size > 0 and 0 <= overlap < size")
     out, step = [], size - overlap
     for i in range(0, len(words), step):
         out.append(words[i:i + size])
@@ -41,11 +43,15 @@ def chunk_words(words: list, size: int, overlap: int = 0) -> list:
     return out
 
 
-def top1(size: int, overlap: int = 0) -> dict:
+def top1(size: int, overlap: int = 0, offset: int = 0) -> dict:
     """按查询词密度取第一名，报它来自哪篇、答案词凑齐了几成。"""
+    if offset < 0:
+        raise ValueError("offset must be nonnegative")
     best = None
     for name, doc in build_corpus():
         words = [w for s in doc for w in s]
+        if name == "售后政策":
+            words = ["中性"] * offset + words
         for c in chunk_words(words, size, overlap):
             density = sum(c.count(q) for q in QUERY) / len(c)
             if best is None or density > best["density"]:
@@ -58,7 +64,10 @@ if __name__ == "__main__":
     print("查询「退款期限三十天」，不同分块大小下 top-1 的下场：")
     for size in (10, 30, 60, 120):
         r = top1(size)
-        print(f"  块大小 {size:>3} 词  命中《{r['doc']}》  答案完整度 {r['completeness']:.0%}")
+        print(f"  块大小 {size:>3} 词  命中《{r['doc']}》  答案关键词覆盖 {r['completeness']:.0%}")
     print()
     print("10 词切太碎，命中了但条件句被切走；60 词起答案被稀释，促销页抢走第一名。")
-    print("30 词刚好装下完整答案——块大小要和答案的自然长度匹配，没有万能数字。")
+    print("基线 30 词碰巧完整；改变偏移与 overlap：")
+    for offset in (0, 25):
+        for overlap in (0, 10):
+            print(offset, overlap, f"{top1(30, overlap, offset)['completeness']:.0%}")

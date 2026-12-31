@@ -1,4 +1,4 @@
-from lab import KEYWORD_RANK, VECTOR_RANK, hybrid
+from lab import KEYWORD_RANK, VECTOR_RANK, hybrid, rrf, COUNTEREXAMPLE
 
 
 def test_vector_misses_error_code():
@@ -12,6 +12,12 @@ def test_hybrid_recovers_error_code():
 
 def test_semantic_query_still_finds_policy():
     assert hybrid("退货退款")[0] == "semantic"
+
+
+def test_fusion_can_drop_lexical_first():
+    assert COUNTEREXAMPLE[0][0] == "A"
+    assert rrf(COUNTEREXAMPLE) == ["B", "D", "A", "C", "E"]
+    assert "A" not in rrf(COUNTEREXAMPLE)[:2]
 
 
 if __name__ == "__main__":

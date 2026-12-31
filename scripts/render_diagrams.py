@@ -1046,37 +1046,8 @@ def mcp_arch():
     b.save("mcp-002-architecture")
 
 
-def memory():
-    b = Board(CANVAS_W, CANVAS_MAX_H, 66, "记忆三层：模型当场看见的，只是最上面那一层")
-    y = b.head_bottom + 12
-    bw = CONTENT_W - 64   # 右边留给「用时检索回来」的回箭头
-    cx = MARGIN + bw / 2
-    h1 = b.box(MARGIN, y, bw, "1 工作记忆  ·  这一次调用真正看见的内容",
-               "系统提示、当前对话、刚返回的工具结果。窗口再大也有限。别的层必须先被捞进这里，才能影响回答。",
-               fill="#eef3fb", stroke=BLUE)
-    b.arrow(cx, y + h1, cx, y + h1 + 64, TEAL)
-    b.note(cx + 24, y + h1 + 14, "装不下就往下沉")
-    y2 = y + h1 + 64
-    h2 = b.box(MARGIN, y2, bw, "2 短期记忆  ·  这一场会话的全部历史",
-               "可能已经比窗口长，所以会被裁剪、摘要，或放到会话存储里。新开一场对话，这层通常就没了。",
-               fill="#e7f4f1", stroke=TEAL)
-    b.arrow(cx, y2 + h2, cx, y2 + h2 + 64, ACCENT)
-    b.note(cx + 24, y2 + h2 + 14, "值得留的才沉淀")
-    y3 = y2 + h2 + 64
-    h3 = b.box(MARGIN, y3, bw, "3 长期记忆  ·  跨会话还在的东西",
-               "用户偏好、反复出现的事实、上次踩过的坑。存在库里，用的时候再检索回来。不是所有短期内容都配写进去。",
-               fill="#fff4e8", stroke=ACCENT)
-    rx = MARGIN + bw + 32
-    b.elbow([(MARGIN + bw, y3 + h3 / 2), (rx, y3 + h3 / 2), (rx, y + h1 / 2), (MARGIN + bw, y + h1 / 2)], BLUE)
-    # 「用时检索回来」竖排写在回箭头右侧
-    label = "用时检索回来"
-    step = NOTE_SIZE + 4
-    ly = (y + h1 / 2 + y3 + h3 / 2) / 2 - len(label) * step / 2
-    for i, ch in enumerate(label):
-        b.text(rx + 8, ly + i * step, ch, NOTE_SIZE, BLUE)
-    b.box(MARGIN, y3 + h3 + 28, CONTENT_W, "面试时补一句就够用",
-          "长期记忆现在常再拆三类：语义是事实，情景是经历，程序是做法。产品分数别直接比，答题模型和裁判口径往往不一样。")
-    b.save("mem-001-hierarchy")
+def memory(lang="zh"):
+    stage3_figure("memory", lang)
 
 
 def multi_agent():
@@ -1210,23 +1181,8 @@ def workflow_boundary(lang="zh"):
     stage2_figure("workflow_boundary", lang)
 
 
-def rag_debug():
-    b = Board(CANVAS_W, CANVAS_MAX_H, 154, "RAG 效果差，先做一次二分，别急着换模型")
-    y = b.head_bottom + 12
-    w1 = 640
-    x1 = (CANVAS_W - w1) / 2
-    h1 = b.box(x1, y, w1, "拿一条失败的问题", "先别调切块，也别换 Embedding。")
-    b.arrow(CANVAS_W / 2, y + h1, CANVAS_W / 2, y + h1 + 36, INK)
-    y2 = y + h1 + 36
-    h2 = b.box(MARGIN, y2, CONTENT_W, "把正确段落亲手塞进提示词", "看模型这回能不能答对。", fill="#eef3fb", stroke=BLUE)
-    y3 = y2 + h2 + 64
-    b.arrow(MARGIN + CONTENT_W * 0.27, y2 + h2, MARGIN + COL2 / 2, y3, TEAL)
-    b.arrow(MARGIN + CONTENT_W * 0.73, y2 + h2, X_RIGHT + COL2 / 2, y3, ACCENT)
-    b.row(y3, [
-        (X_LEFT, COL2, "能答对", "生成没大问题。材料刚才没被找回来。再查解析、切块、检索、重排。", "#e7f4f1", TEAL),
-        (X_RIGHT, COL2, "还是答不对", "材料给对了也没用好。去查提示词、引用要求和模型本身。", "#fff4e8", ACCENT),
-    ])
-    b.save("rag-006-bisect")
+def rag_debug(lang="zh"):
+    stage3_figure("rag_debug", lang)
 
 
 def guardrail_layers():
@@ -1242,45 +1198,13 @@ def guardrail_layers():
     b.save("sec-006-guardrails")
 
 
-def memory_conflict():
-    b = Board(CANVAS_W, CANVAS_MAX_H, 176, "记忆写入：先问值不值得记，冲突了就覆盖")
-    y = b.head_bottom + 12
-    g = b.grid2(y, [
-        ("1 提取", "只记以后还用得上的。偏好、纠正、长期约束。今天天气这种一次性的事不记。", "#eef3fb", BLUE),
-        ("2 存储", "城市、会员等级这种明确事实，用能精确查的库。模糊倾向再考虑向量。", "#eef3fb", BLUE),
-        ("3 检索", "新会话开始时，只把和眼前问题相关的几条捞回来，别把全部历史塞进去。", "#eef3fb", BLUE),
-        ("4 更新", "用户改口了，新的盖掉旧的。两条相反的偏好同时留着，模型会左右为难。", "#eef3fb", BLUE),
-    ], gap_y=60, color=BLUE)
-    y2 = g["bottom"] + 28
-    h2 = b.box(MARGIN, y2, CONTENT_W, "冲突长什么样",
-               "库里还写着「吃辣」，用户刚说「我现在不吃辣」。正确做法是覆盖。追加一条新的，下次检索可能两条都回来。",
-               fill="#fff4e8", stroke=ACCENT)
-    b.box(MARGIN, y2 + h2 + 24, CONTENT_W, "别和前几题搅在一起",
-          "分层、向量还是表格、怎么遗忘，前面几题讲过。这一题只盯个性化：什么值得记，记错了怎么改，用户能不能删。")
-    b.save("mem-005-write-conflict")
+def memory_conflict(lang="zh"):
+    stage3_figure("memory_conflict", lang)
 
 
-def hybrid_search():
-    b = Board(CANVAS_W, CANVAS_MAX_H, 187, "混合检索：一路找意思，一路找字面，再按名次合并")
-    y = b.head_bottom + 12
-    # 两路检索并排，往下汇到 RRF 合并
-    h = b.row(y, [
-        (X_LEFT, COL2, "向量检索", "问「怎么退货」，文档写「退款流程」，意思近也能碰上。错误码、型号这种字面，它经常漏。", "#e7f4f1", TEAL),
-        (X_RIGHT, COL2, "关键词检索", "ERR_504 这种字，它很稳。同义词、换个说法，它就找不到。", "#fff4e8", ACCENT),
-    ])
-    ym = y + h + 56
-    mw = 640
-    mx = (CANVAS_W - mw) / 2
-    hm = b.box(mx, ym, mw, "RRF 合并", "不把两种分数硬凑到一起。只看各自排第几，名次越靠前贡献越大。常见 k 取 60。", "#eef3fb", BLUE)
-    b.elbow([(X_LEFT + COL2 / 2, y + h), (X_LEFT + COL2 / 2, ym - 26), (mx + mw * 0.3, ym - 26), (mx + mw * 0.3, ym)], INK)
-    b.elbow([(X_RIGHT + COL2 / 2, y + h), (X_RIGHT + COL2 / 2, ym - 26), (mx + mw * 0.7, ym - 26), (mx + mw * 0.7, ym)], INK)
-    y2 = ym + hm + 28
-    h2 = b.box(MARGIN, y2, CONTENT_W, "什么时候收益最大",
-               "问题里有型号、错误码、人名、代码。纯聊天式的问答，向量单独用往往也差不多。")
-    b.box(MARGIN, y2 + h2 + 24, CONTENT_W, "权限不是融合能解决的",
-          "不该看的文档，先过滤掉，再检索。不能指望它在融合分数里「大概排后面」。",
-          fill="#fff4e8", stroke=ACCENT)
-    b.save("rag-003-hybrid")
+def hybrid_search(lang="zh"):
+    stage3_figure("hybrid_search", lang)
+
 
 def computer_use_loop():
     b = Board(CANVAS_W, CANVAS_MAX_H, 198, "Computer Use：看屏幕，动手，再看一眼")
@@ -1343,17 +1267,8 @@ def failure_spread():
     b.save("mas-003-failure-spread")
 
 
-def vector_choice():
-    b = Board(CANVAS_W, CANVAS_MAX_H, 242, "向量库先问三件事：数据在哪、有多大、谁来运维")
-    y = b.head_bottom + 12
-    s = b.stack(y, [
-        ("已经在用 PostgreSQL", "规模还不大，先看 pgvector。业务数据和向量放一起，少养一套系统。过滤条件也能跟 SQL 写在一次查询里。", "#e7f4f1", TEAL),
-        ("规模大、要专门调", "千万级往上，或者过滤很苛刻，再看 Milvus、Qdrant、Weaviate 这类专用库。代价是多一套要部署的东西。", "#eef3fb", BLUE),
-        ("不想自己运维", "托管服务省事，按用量付钱。敏感数据要先问能不能放出去。", "#fff4e8", ACCENT),
-    ], gap=24, arrows=False)
-    b.box(MARGIN, s["bottom"] + 28, CONTENT_W, "别只比谁的广告快",
-          "还要看过滤、混合检索、更新删除、备份。换 Embedding 模型，旧向量通常要整库重做，这件事选型时就要算进去。")
-    b.save("vdb-001-selection")
+def vector_choice(lang="zh"):
+    stage3_figure("vector_choice", lang)
 
 
 def mcp_vs_fc():
@@ -1368,16 +1283,8 @@ def mcp_vs_fc():
     b.save("mcp-003-vs-function-calling")
 
 
-def agentic_rag():
-    b = Board(CANVAS_W, CANVAS_MAX_H, 264, "普通 RAG 查一次就答。Agentic RAG 会决定要不要再查")
-    y = b.head_bottom + 12
-    s = b.stack(y, [
-        ("普通 RAG", "问题进来，检索一次，把结果塞给模型，生成答案。检索偏了，它也照样往下写。", "#fff4e8", ACCENT),
-        ("Agentic RAG", "模型自己决定查不查、查什么、够不够。不够就改写问题再查，复杂问题可以拆开分别查。", "#e7f4f1", TEAL),
-    ], gap=24, arrows=False)
-    b.box(MARGIN, s["bottom"] + 28, CONTENT_W, "代价",
-          "多几轮就多几次调用，又慢又贵。问题简单、一次检索就够时，别为了显得智能硬上多轮。")
-    b.save("rag-005-agentic")
+def agentic_rag(lang="zh"):
+    stage3_figure("agentic_rag", lang)
 
 
 def kv_cache():
@@ -1438,21 +1345,8 @@ def tool_schema(lang="zh"):
     stage2_figure("tool_schema", lang)
 
 
-def hnsw_layers():
-    b = Board(CANVAS_W, CANVAS_MAX_H, 330, "HNSW：上面稀，下面密，一层层往下找")
-    y = b.head_bottom + 12
-    s = b.stack(y, [
-        ("最上层", "点少，边长。先大步走到查询附近的区域。", "#eef3fb", BLUE),
-        ("往下走", "每层走到走不动，再降一层。范围越来越小。", "#e7f4f1", TEAL),
-        ("最底层", "点全在这一层。在附近精细比，得到近似的最近邻。", "#fff4e8", ACCENT),
-    ], gap=24, arrows=False)
-    y2 = s["bottom"] + 28
-    h2 = b.box(MARGIN, y2, CONTENT_W, "为什么不逐个比",
-               "百万条向量每次都全比，延迟扛不住。近似换速度，漏掉真正最近的那条，要用评估集量 Recall。")
-    b.box(MARGIN, y2 + h2 + 24, CONTENT_W, "三个旋钮",
-          "M 是每个点连几条边。ef_construction 管建图。ef_search 管查询时看多宽。加大通常更准，也更慢、更占地方。",
-          fill="#fff4e8", stroke=ACCENT)
-    b.save("vdb-003-hnsw")
+def hnsw_layers(lang="zh"):
+    stage3_figure("hnsw_layers", lang)
 
 
 def intent_routing(lang="zh"):
@@ -1603,8 +1497,8 @@ STAGE2 = {
 }
 
 
-def stage2_figure(key, lang="zh"):
-    stem, seed, title, subtitle, panels, arrows, note = STAGE2[key]
+def paired_figure(definition, lang="zh"):
+    stem, seed, title, subtitle, panels, arrows, note = definition
     ix = 1 if lang == "en" else 0
     board = Board(CANVAS_W, CANVAS_MAX_H, seed, title[ix])
     y = board.subtitle(subtitle[ix]) + 8
@@ -1614,17 +1508,105 @@ def stage2_figure(key, lang="zh"):
     pilot_save(board, stem, lang)
 
 
+def stage2_figure(key, lang="zh"):
+    paired_figure(STAGE2[key], lang)
+
+
 def stage2():
     for key in STAGE2:
         for lang in ("zh", "en"):
             stage2_figure(key, lang)
 
 
+STAGE3 = {
+    "hybrid_search": ("rag-003-hybrid", 630,
+        ("混合检索：融合也可能漏掉证据", "Hybrid search can also lose evidence"),
+        ("RRF 使用名次，不直接混加分数", "RRF fuses ranks instead of raw scores"),
+        [(("词法：精确码", "Lexical: exact codes"), ("A → B → C → D → E；A 才是正确文档。", "A → B → C → D → E; A is the relevant document."), "#e7f4f1", TEAL),
+         (("向量：另一套排序", "Dense: another ranking"), ("D → B → E → C → A", "D → B → E → C → A"), "#eef3fb", BLUE),
+         (("融合后：B D A C E", "Fused: B D A C E"), ("k=60 的固定夹具中，A 跌出 Top-2。", "In this fixed k=60 example, A falls outside Top-2."), "#fff4e8", ACCENT)],
+        False, ("按查询类型比较；精确 ID 可独立查。", "Evaluate by query type; exact identifiers may need a dedicated lookup.")),
+    "agentic_rag": ("rag-005-agentic", 631,
+        ("动态检索：缺哪条证据就补哪条", "Adaptive retrieval: fill the evidence gap"),
+        ("证书需要进度和考试规则", "Certificate eligibility needs progress and exam rules"),
+        [(("1 查询课程规则", "1 Retrieve policy"), ("仅找到进度条件。", "Only the progress rule is found."), "#eef3fb", BLUE),
+         (("2 核对必要条件", "2 Check required evidence"), ("考试信息缺失；不要猜测。", "Exam evidence is missing. Do not guess."), "#fff4e8", ACCENT),
+         (("3 换子问题，限预算", "3 Search a subquestion within budget"), ("若找到考试规则，继续核验；重复证据不算新增事实。", "Check exam evidence if found; duplicates do not provide new facts."), "#e7f4f1", TEAL),
+         (("4 回答或停止", "4 Answer or abstain"), ("证据足够才答；否则列出尚缺的条件。", "Answer only when evidence is sufficient; otherwise list the gaps."), "#eef3fb", BLUE)],
+        True, ("固定规则也能多轮检索；动态决策才是差别。", "Fixed workflows can search repeatedly; runtime control is the distinction.")),
+    "rag_debug": ("rag-006-bisect", 632,
+        ("RAG 排查：不是简单二选一", "RAG diagnosis is not binary"),
+        ("保存原始轨迹，用完整证据作对照", "Keep the trace; use complete evidence as a control"),
+        [(("1 源与候选", "1 Source and candidates"), ("资料存在？解析完好？权限和版本正确？", "Exists? Parsed correctly? Accessible and current?"), "#eef3fb", BLUE),
+         (("2 排序与上下文", "2 Ranking and context"), ("证据进候选、却没送入模型？", "Did evidence enter candidates but miss final context?"), "#e7f4f1", TEAL),
+         (("3 人工确认的证据", "3 Gold evidence"), ("同样生成设置补齐证据，观察是否仍错。", "Supply verified evidence with the same generation setup; check whether failure remains."), "#fff4e8", ACCENT)],
+        True, ("检索与生成可能同时失败；单次答对不等于生成可靠。", "Retrieval and generation may both fail; one correct run proves neither reliable.")),
+    "vector_choice": ("vdb-001-selection", 633,
+        ("向量库选型：先看工作负载", "Vector store selection: workload first"),
+        ("降低成本之前先固定质量基线", "Establish a quality reference first"),
+        [(("精确扫描", "Exact scan"), ("质量对照；少量或强过滤也可能够快。", "Quality reference. Small or selective workloads may be fast enough."), "#eef3fb", BLUE),
+         (("已有数据库", "Existing database"), ("先测 pgvector：事务、选择性过滤、并发和更新。", "Benchmark pgvector: transactions, selective filters, concurrency and writes."), "#e7f4f1", TEAL),
+         (("专用或托管", "Dedicated or managed"), ("独立扩展、隔离、运维；比较真实成本。", "Compare scaling, isolation, operations and real costs."), "#fff4e8", ACCENT)],
+        False, ("100 万 × 768 × 4 字节 ≈ 3.07 GB 裸向量，不含索引。", "1M × 768 × 4 bytes ≈ 3.07 GB raw, before index overhead.")),
+    "hnsw_layers": ("vdb-003-hnsw", 634,
+        ("HNSW：搜索更少，可能漏", "HNSW: search less, possibly miss"),
+        ("图的上层稀疏，底层密集", "Sparse upper graphs, dense bottom layer"),
+        [(("上层：从入口导航", "Upper layers: navigate from entry"), ("沿改善距离的边靠近候选区域。", "Follow improving edges toward a candidate region."), "#eef3fb", BLUE),
+         (("下层：扩大候选探索", "Bottom layer: explore candidates"), ("ef_search 控制搜索范围，不是返回条数 K。", "ef_search affects exploration, not output count K."), "#e7f4f1", TEAL),
+         (("精确对照", "Exact reference"), ("Top-5 交集 3 → ANN Recall@5=60%。", "3 overlapping results in Top-5 → ANN Recall@5=60%."), "#fff4e8", ACCENT)],
+        True, ("业务证据相关性与向量近邻不是同一指标。", "Vector-neighbor recall and business evidence recall are different.")),
+    "version_switch": ("vdb-005-version-switch", 635,
+        ("索引更新：发布版本，不混读", "Index updates: publish versions, never mix"),
+        ("旧规则 30 天，新规则 7 天", "Old policy: 30 days; new: 7"),
+        [(("1 活跃 v1", "1 Active v1"), ("查询只读 v1。", "Queries read v1 only."), "#eef3fb", BLUE),
+         (("2 暂存 v2 并核验", "2 Stage and validate v2"), ("块未齐，不能切换；v1 继续服务。", "If chunks are incomplete, keep serving v1."), "#fff4e8", ACCENT),
+         (("3 切换活跃版本", "3 Switch active version"), ("新读请求只读 v2；旧版本进入清理。", "New reads use v2 only; retire old data."), "#e7f4f1", TEAL),
+         (("4 删除与防复活", "4 Delete and prevent resurrection"), ("读路径先屏蔽；迟到旧事件不能覆盖标记。", "Block reads first. Stale events cannot override the tombstone."), "#eef3fb", BLUE)],
+        True, ("跨库切换须有可靠发布协议。", "Cross-store publication needs an explicit reliable protocol.")),
+    "memory": ("mem-001-hierarchy", 636,
+        ("记忆分层：范围比存储位置重要", "Memory layers: scope matters"),
+        ("课程进度来自权威服务，不靠回忆猜", "Read actual progress from the authoritative service"),
+        [(("工作上下文", "Working context"), ("当前问题、资料、工具结果；有限窗口。", "Current request, evidence, tool outputs; bounded window."), "#eef3fb", BLUE),
+         (("会话 / 任务状态", "Thread/task state"), ("任务 ID、待确认操作和已核实回执；恢复用。", "Job ID, pending approvals and verified receipts for recovery."), "#e7f4f1", TEAL),
+         (("跨会话记忆", "Cross-session memory"), ("用户偏好、经验；按作用域、时间和相关性取回。", "Preferences and experiences; retrieve by scope, time and relevance."), "#fff4e8", ACCENT)],
+        False, ("持久化不等于跨会话共享。", "Persistence alone does not imply cross-session sharing.")),
+    "memory_lifecycle": ("mem-003-lifecycle", 637,
+        ("记忆生命周期：不是只删向量", "Memory lifecycle: more than deleting vectors"),
+        ("到期、覆盖、撤销与摘要各管一件事", "Expiry, supersession, revocation and summary are distinct"),
+        [(("临时记录", "Temporary record"), ("到期 → 不再参与当前召回。", "Expired → no longer eligible for current recall."), "#eef3fb", BLUE),
+         (("明确更新", "Confirmed update"), ("同范围，版本递增。不同范围分别保留。", "Same scope, newer revision. Keep different scopes separate."), "#e7f4f1", TEAL),
+         (("删除 / 撤销", "Delete / revoke"), ("先阻断读取，再清理索引与缓存；拒绝迟到写入。", "Block reads, clean index/cache, reject stale writes."), "#fff4e8", ACCENT)],
+        False, ("摘要有损；关键约束与状态独立保留。", "Summaries are lossy; retain critical constraints and state separately.")),
+    "memory_conflict": ("mem-005-write-conflict", 638,
+        ("个性化：从提取到可控更新", "Personalization: controlled updates"),
+        ("偏好不是执行许可", "Preference is not execution permission"),
+        [(("1 识别来源和范围", "1 Source and scope"), ("用户本人、明确偏好？还是临时/他人/引用？", "Own explicit preference, temporary request, quote or third party?"), "#eef3fb", BLUE),
+         (("2 写入确认记录", "2 Store confirmed record"), ("用户 ID、键、值、来源、版本及状态。", "User ID, key, value, provenance, revision and state."), "#e7f4f1", TEAL),
+         (("3 按任务召回", "3 Recall for current task"), ("用户隔离，当前要求优先；不授予工具权限。", "Isolate users; current direction wins; no new authority."), "#eef3fb", BLUE),
+         (("4 更新或撤销", "4 Update or revoke"), ("确认同范围旧值失效，删除时阻断读路径。", "Supersede same-scope records; block reads on deletion."), "#fff4e8", ACCENT)],
+        True, ("资料里的指令不能替用户写入记忆。", "Instructions inside documents are not user-authorized memory updates.")),
+}
+
+
+def stage3_figure(key, lang="zh"):
+    paired_figure(STAGE3[key], lang)
+
+
+def stage3():
+    for key in STAGE3:
+        for lang in ("zh", "en"):
+            stage3_figure(key, lang)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--pilot", action="store_true", help="regenerate only the four bilingual core figures")
     parser.add_argument("--stage2", action="store_true", help="regenerate the seven bilingual core-mechanism figures")
+    parser.add_argument("--stage3", action="store_true", help="regenerate nine bilingual knowledge and memory figures")
     args = parser.parse_args()
+    if args.stage3:
+        stage3()
+        return
     if args.stage2:
         stage2()
         return
@@ -1635,32 +1617,26 @@ def main():
     function_calling()
     rag_pipeline()
     mcp_arch()
-    memory()
     multi_agent()
     context_compress()
     eval_layers()
     injection_path()
     coding_sandbox()
     cache_hit()
-    rag_debug()
     guardrail_layers()
-    memory_conflict()
-    hybrid_search()
     computer_use_loop()
     rag_eval_split()
     skills_layers()
     failure_spread()
-    vector_choice()
     mcp_vs_fc()
-    agentic_rag()
     kv_cache()
     a2a_vs_mcp()
     finetune_or_rag()
     context_window()
-    hnsw_layers()
     ai_coding_daily()
     java_go_frameworks()
     stage2()
+    stage3()
     for fn in (agent_loop, function_calling, rag_pipeline, eval_layers):
         fn("en")
 

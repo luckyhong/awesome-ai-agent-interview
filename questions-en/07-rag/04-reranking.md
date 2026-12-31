@@ -6,7 +6,7 @@ chapter: Retrieval-augmented generation
 tracks: [agent, application]
 difficulty: 2
 evidence_level: official
-verified_at: 2026-12-18
+verified_at: 2026-12-31
 half_life_days: 180
 lab: labs/rag-004/lab.py
 asked_in_interviews: 0
@@ -19,57 +19,69 @@ source: questions/07-rag/04-reranking.md
 ---
 -->
 
-# Q4. What does reranking do in RAG? Why rank again after the first retrieval?
+# Q4. What does reranking do after initial retrieval?
 
-`Foundations` · `Difficulty` ⭐⭐ · `Track` Agent / application · `Evidence` official · `Verified` 2026-12-18
+`Foundations` · `Difficulty` ⭐⭐ · `Track` Agent / application · `Evidence` official · `Verified` 2026-12-31
 
 Chinese original: [questions/07-rag/04-reranking.md](../../questions/07-rag/04-reranking.md)
 
-Frequently asked in China: high · Common wording in China: Why rank again after retrieval?
+Frequently asked in China: high · Why rank candidates again?
 
 ## 30-second answer
 
-> For speed, the first retrieval (vector search or hybrid search) uses a bi-encoder structure: "encode the query and the document into vectors separately, then compute a similarity". It trades precision for the ability to retrieve a candidate set quickly from a huge collection of documents. Reranking uses a more expensive but more precise model, usually a cross-encoder, which joins the query and the document and encodes them together. It rescores and reorders only the small set of candidates from the first retrieval (for example the top 50), and puts the truly most relevant ones first before they are given to the LLM. It is a two-stage design: "cast a wide net with a cheap method first, then pick carefully with an expensive one".
+> Initial retrieval finds candidates efficiently; reranking scores a limited set more carefully. A cross-encoder often reads the query and document jointly. Reranking may improve early ranks but cannot recover missing candidates. Tune candidate depth, reranker and context budget together using recall, ranking, evidence sufficiency and latency.
 
 ## Principle
 
-**Why bi-encoder retrieval is not precise enough.** Vector search encodes the query and the document **separately and independently** into vectors, and retrieval only compares the similarity of the two vectors (for example cosine similarity). In this process the query and the document never "meet". When the model encodes the document vector, it has no idea what the query is, so the fine-grained interaction between query and document is lost. The benefit is that document vectors can be computed offline and stored. At retrieval time only the query vector needs to be computed, followed by a vector similarity search. This is extremely fast, and can search millions of documents in milliseconds.
+For “Can I return an item within 30 days of receipt if the tag is removed?”, a promotional page might mention refunds without the start date or tag condition. Prefer evidence covering the necessary conditions.
 
-**Why a cross-encoder is more accurate.** The cross-encoder used in the reranking stage takes the query and a candidate document **joined together** as one input. The model can see the token-by-token interaction between the two directly. When judging relevance, it has far more information than a similarity computed between two independent vectors, so it is clearly more precise. The cost is that nothing can be precomputed. Every (query, document) pair has to be computed on the spot, so it cannot be run over the whole document collection. It can only rerank the small candidate set from the first retrieval, tens to a hundred or so documents.
+Initial retrieval can be lexical, structured, dense or hybrid; it is not necessarily a bi-encoder. Cross-encoders are common rerankers but score query-document pairs, expensive to run over an entire large corpus. Relevance is not correctness: obsolete rules may be written more clearly.
 
-**Why the two-stage design is needed.** If a cross-encoder were run directly over the whole collection, the computation on millions of documents would be unacceptable. If only bi-encoder retrieval were used, with no reranking, the top-K is clearly more likely to contain noise documents that are not relevant enough, which lowers the quality of the final generation. The two-stage structure of "bi-encoder first pass + cross-encoder reranking" is a direct reuse, in RAG, of the layered "retrieval, then ranking" approach from search engines.
+| Measure | What it answers |
+|---|---|
+| Candidate Recall@N | Did necessary evidence enter? |
+| MRR / nDCG@K | Did early ranks improve? |
+| Final evidence coverage | Are all required conditions supported? |
+| P95 / tokens | Is the budget acceptable? |
 
-**Do you always need reranking?** It is not required. It is an optional improvement with a very good cost-benefit ratio. It can be skipped when latency is extremely sensitive, or when the top-K from the first retrieval is already clean enough, for example when the knowledge base itself is small and covers a single topic. When the knowledge base is large, topics are mixed, and the first retrieval has a lot of noise, adding reranking usually improves the final answer quality clearly. In Anthropic's tests, adding reranking on top of contextual embeddings + BM25 (reranking 150 candidates down to 20) lowered the top-20 retrieval failure rate further, from 2.9% to 1.9%. My own order is the same: when RAG performs poorly, add reranking first. It usually works faster than switching the embedding model.
+First hold candidate lists fixed to isolate reranking, then sweep N and final K. Filter permissions and active versions before ranking and check answerability afterwards.
 
 ## Runnable Lab
 
-`labs/rag-004/lab.py` has no dependencies. Run it locally. `test_lab.py` next to it is the self-check. It does not call a paid API.
+[Mechanism exercise: labs/rag-004](../../labs/rag-004/lab.py) (Python standard library; no model API or real service).
+
+```bash
+python3 labs/rag-004/lab.py
+(cd labs/rag-004 && python3 test_lab.py)
+```
+
+Fixed candidates and keyword scoring demonstrate the candidate boundary, not a cross-encoder benchmark. Predict the 2-candidate versus 4-candidate result and verify.
 
 ## Follow-ups
 
-**L1 (concept):** Which rerank models can you choose from now?
-→ For hosted APIs, look at Cohere Rerank (the current v5 comes in pro and fast tiers, with a 32k context) and Voyage rerank. For self-hosting, the default is bge-reranker-v2-m3: Apache 2.0, multilingual, and it runs on a single GPU. Jina's reranker takes a listwise approach: it reads the whole candidate list at once and then ranks it. You can also have an LLM do the ranking. It may be more precise, and it is also slower and more expensive. Treat vendor self-reported leaderboards as a rough guide, and test on your own eval set.
+**L1 (concept):** Can a reranker place an absent document first?
+→ No. It operates only on candidates.
 
-**L2 (engineering):** Does ranking look only at relevance? Should freshness and authority be included?
-→ Yes, but compute them separately. The cross-encoder handles only semantic relevance. Freshness, source authority, and permissions are business signals: score them separately, then combine. A hard constraint such as permissions must not go into the combination at all. Filter first, then rank.
+**L2 (engineering):** Answers remain wrong after reranking. How to debug?
+→ Compare candidates, ordered results and the actual context; verify every condition and version.
 
-**L3 (verification):** After you added reranking, how much did the metrics rise? How much latency did it add?
-→ You should be able to say: how many candidates were reranked down to how many, the Recall@K or nDCG numbers before and after, how many milliseconds were added to p95 latency, and the cost per thousand queries. Just saying "it got better" does not count as having done it.
+**L3 (verification):** Is larger N always better?
+→ Compare recall, final coverage, P95 and cost on the same data; report latency alongside gains.
 
 ## Common pitfalls
 
-- Taking only a few results from the first retrieval and reranking those. If the truly relevant document did not make it into the candidates, reranking cannot recover it.
-- Putting permissions or freshness straight into the relevance model. Filter hard constraints first, and score business signals separately before combining.
-- Saying results got better, but being unable to give the candidate count, the metric change, and the added latency.
+- Measuring top rank while ignoring missed candidates.
+- Equating relevance with truth or authorization.
+- Presenting vendor experiment numbers as local results.
 
 ## Evidence and sources
 
-- [Anthropic — Contextual Retrieval](https://www.anthropic.com/research/contextual-retrieval) — official: the measured drop in retrieval failure rate from 2.9% to 1.9% after adding reranking (150 candidates → 20)
-- [Cohere Rerank docs](https://docs.cohere.com/docs/rerank) — official: the current model tiers and context length
-- Evidence note: the two-stage principle and the measured numbers are from primary sources. The order of adding reranking before switching the embedding model is my experience.
+- [Anthropic — Contextual Retrieval](https://www.anthropic.com/research/contextual-retrieval) — Public experiments with contextualized chunks, BM25 and reranking; numbers are specific to that setup.
+- [Cohere — Rerank](https://docs.cohere.com/docs/rerank) — Query-candidate reranking interface.
+- See the [China interview source notes](../../interviews/china-hot/SOURCES.md) for sample scope; question wording is paraphrased.
 
 ## Pass criteria
 
-- [ ] Explain, with the book closed, why ranking happens again after the first retrieval
-- [ ] Say that reranking cannot recover a document that was not retrieved
-- [ ] Answer the L3 follow-up with the candidate count, and the metrics and latency before and after
+- [ ] Explain the two stages and candidate boundary.
+- [ ] Run a promotion and a dropped-candidate case.
+- [ ] Design a fixed-candidate and depth-sweep evaluation.

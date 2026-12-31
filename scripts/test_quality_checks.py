@@ -83,6 +83,8 @@ china_hot:
                 shutil.copytree(ROOT / directory, root / directory)
             (root / "questions-en/03-agent-fundamentals/03-reflexion-self-critique.md").unlink()
             self.assertTrue(any("03-agent-fundamentals" in error for error in check_coverage(root)))
+            (root / "questions-en/12-vector-db-embedding/05-index-incremental-update.md").unlink()
+            self.assertTrue(any("12-vector-db-embedding" in error for error in check_coverage(root)))
 
     def test_pilot_language_consistency(self):
         # Copy the repository's small read-only fixture. In this scratch copy,

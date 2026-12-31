@@ -14,6 +14,24 @@ def test_normalized_dot_matches_cosine_order():
     assert cosine([1.0, 1.0], [1.0, 1.0]) > cosine([1.0, 1.0], [2.0, 0.0])
 
 
+def test_invalid_inputs():
+    for fn, args in ((dot, ([1], [1, 2])), (euclidean, ([1], [1, 2])),
+                     (cosine, ([0, 0], [1, 2])), (normalize, ([0, 0],)),
+                     (dot, ([float("nan")], [1]))):
+        try:
+            fn(*args)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("invalid vector accepted")
+
+
+def test_normalized_euclidean_matches_dot():
+    q = normalize([1, 1]); a = normalize([1, 0]); b = normalize([1, 1])
+    assert euclidean(q, b) < euclidean(q, a)
+    assert dot(q, b) > dot(q, a)
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

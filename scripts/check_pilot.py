@@ -32,8 +32,26 @@ CORE_CHAPTERS = {
     "05-tool-use-function-calling/04-error-retry-fallback.md": None,
     "05-tool-use-function-calling/05-async-long-running-tools.md": "tol-005-durable-job",
 }
-BILINGUAL = {**PILOT, **CORE_CHAPTERS}
-CHAPTER_DIRS = ("03-agent-fundamentals", "05-tool-use-function-calling")
+KNOWLEDGE_CHAPTERS = {
+    "04-agent-memory/01-memory-hierarchy.md": "mem-001-hierarchy",
+    "04-agent-memory/02-vector-vs-structured-memory.md": None,
+    "04-agent-memory/03-memory-forgetting-compression.md": "mem-003-lifecycle",
+    "04-agent-memory/04-multi-turn-history-management.md": None,
+    "04-agent-memory/05-user-personalization-memory.md": "mem-005-write-conflict",
+    "07-rag/02-chunking-strategies.md": None,
+    "07-rag/03-hybrid-search.md": "rag-003-hybrid",
+    "07-rag/04-reranking.md": None,
+    "07-rag/05-agentic-rag.md": "rag-005-agentic",
+    "07-rag/06-rag-troubleshooting.md": "rag-006-bisect",
+    "12-vector-db-embedding/01-vector-db-selection.md": "vdb-001-selection",
+    "12-vector-db-embedding/02-embedding-model-selection.md": None,
+    "12-vector-db-embedding/03-ann-hnsw.md": "vdb-003-hnsw",
+    "12-vector-db-embedding/04-similarity-metrics.md": None,
+    "12-vector-db-embedding/05-index-incremental-update.md": "vdb-005-version-switch",
+}
+BILINGUAL = {**PILOT, **CORE_CHAPTERS, **KNOWLEDGE_CHAPTERS}
+CHAPTER_DIRS = ("03-agent-fundamentals", "05-tool-use-function-calling",
+                "04-agent-memory", "07-rag", "12-vector-db-embedding")
 
 
 def check_coverage(root):
@@ -108,4 +126,4 @@ if __name__ == "__main__":
     if problems:
         print("\n".join(problems))
         raise SystemExit(1)
-    print(f"Bilingual integrity checks passed ({len(BILINGUAL)} Chinese/English pairs; both core chapters fully covered).")
+    print(f"Bilingual integrity checks passed ({len(BILINGUAL)} Chinese/English pairs; all five core chapters fully covered).")
