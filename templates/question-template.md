@@ -15,6 +15,12 @@ verified_at: YYYY-MM-DD
 half_life_days: 180     # 原理 365 / 协议 180 / 框架 90
 lab: labs/xxx-000/lab.py  # 无 Lab 时删掉本行，但精选题必须有
 asked_in_interviews: 0
+# 可选。外部考频，不写入 asked_in_interviews
+# china_hot:
+#   tier: 高            # 高 / 中 / 低 / 观察
+#   basis: "来源、样本区间、作者数 / 场次"
+#   source: interviews/china-hot/SOURCES.md#s1
+#   checked_at: YYYY-MM-DD
 ---
 
 # Q{{NN}}. {{题目标题}}

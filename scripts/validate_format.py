@@ -20,22 +20,51 @@ REQUIRED_HEADING_GROUPS = [
 REQUIRED_FRONTMATTER = ["id", "volume", "evidence_level", "verified_at", "half_life_days"]
 VALID_EVIDENCE_LEVELS = {"official", "interview", "inference"}
 VALID_VOLUMES = {"地基卷", "区分卷", "分轨卷", "转型卷", "验真卷"}
+VALID_CHINA_HOT_TIERS = {"高", "中", "低", "观察"}
+CHINA_HOT_FIELDS = ("tier", "basis", "source", "checked_at")
 TITLE_RE = re.compile(r"^#\s*Q\d+\.\s*.+$", re.MULTILINE)
 META_RE = re.compile(r"`难度`\s*.+?\s*·\s*`标签`\s*.+?\s*·\s*`更新`\s*\d{4}-\d{2}-\d{2}")
+CHINA_HOT_LINE_RE = re.compile(r"^`国内高频`", re.MULTILINE)
+
+
+def _strip_comment(value):
+    value = value.strip()
+    if value.startswith('"') or value.startswith("'"):
+        return value
+    return value.split(" #")[0].strip()
 
 
 def parse_frontmatter(text):
-    """解析文件头 YAML frontmatter（简单 key: value），无则返回 None。"""
+    """解析文件头 YAML frontmatter。支持一层嵌套的 china_hot。无则返回 None。"""
     if not text.startswith("---\n"):
         return None
     end = text.find("\n---", 4)
     if end == -1:
         return None
     fm = {}
+    nested_key = None
+    nested = {}
     for line in text[4:end].splitlines():
+        if nested_key and (line.startswith("  ") or line.startswith("\t")):
+            item = re.match(r"^\s+([\w-]+):\s*(.*)$", line)
+            if item:
+                nested[item.group(1)] = _strip_comment(item.group(2)).strip("\"'")
+            continue
+        if nested_key:
+            fm[nested_key] = nested
+            nested_key = None
+            nested = {}
         m = re.match(r"^([\w-]+):\s*(.*)$", line)
-        if m:
-            fm[m.group(1)] = m.group(2).split(" #")[0].strip()  # 去掉行内注释
+        if not m:
+            continue
+        key, raw = m.group(1), m.group(2)
+        if key == "china_hot" and raw.strip() in ("", "|", ">"):
+            nested_key = "china_hot"
+            nested = {}
+            continue
+        fm[key] = _strip_comment(raw)
+    if nested_key:
+        fm[nested_key] = nested
     return fm
 
 
@@ -55,6 +84,23 @@ def validate_frontmatter(text):
         errors.append(f"verified_at 应为 YYYY-MM-DD，实际：{fm['verified_at']}")
     if fm.get("half_life_days") and not fm["half_life_days"].isdigit():
         errors.append(f"half_life_days 应为整数天数，实际：{fm['half_life_days']}")
+    china_hot = fm.get("china_hot")
+    if china_hot is not None:
+        if not isinstance(china_hot, dict) or not china_hot:
+            errors.append("china_hot 应为包含 tier / basis / source / checked_at 的嵌套字段")
+        else:
+            for field in CHINA_HOT_FIELDS:
+                if not china_hot.get(field):
+                    errors.append(f"china_hot 缺少字段：{field}")
+            tier = china_hot.get("tier")
+            if tier and tier not in VALID_CHINA_HOT_TIERS:
+                errors.append(f"china_hot.tier 应为 {sorted(VALID_CHINA_HOT_TIERS)} 之一，实际：{tier}")
+            checked_at = china_hot.get("checked_at")
+            if checked_at and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", checked_at):
+                errors.append(f"china_hot.checked_at 应为 YYYY-MM-DD，实际：{checked_at}")
+            source = china_hot.get("source", "")
+            if source and "interviews/china-hot/SOURCES.md" not in source:
+                errors.append("china_hot.source 应指向 interviews/china-hot/SOURCES.md")
     return errors
 
 
@@ -71,6 +117,11 @@ def validate_file(path: Path):
     for group in REQUIRED_HEADING_GROUPS:
         if not any(h in text for h in group):
             errors.append(f"缺少必需章节：{' / '.join(group)}")
+    if fm and fm.get("china_hot"):
+        if not CHINA_HOT_LINE_RE.search(text):
+            errors.append("有 china_hot 字段时，正文标题下应有一行以 `国内高频` 开头的国内常见问法")
+        if "国内常见问法" not in text:
+            errors.append("有 china_hot 字段时，正文应写出「国内常见问法」")
     return errors
 
 
