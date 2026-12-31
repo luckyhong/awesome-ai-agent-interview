@@ -6,17 +6,17 @@
     {
       "id": "el1",
       "type": "text",
-      "x": 36,
-      "y": 20,
-      "width": 612,
-      "height": 40,
+      "x": 32,
+      "y": 18,
+      "width": 765,
+      "height": 48,
       "strokeColor": "#2b2a28",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
       "roughness": 0,
       "text": "RAG 效果差，先做一次二分，别急着换模型",
-      "fontSize": 32,
+      "fontSize": 40,
       "fontFamily": 1,
       "textAlign": "left",
       "verticalAlign": "top"
@@ -24,9 +24,9 @@
     {
       "id": "el2",
       "type": "line",
-      "x": 402,
-      "y": 113,
-      "width": 596,
+      "x": 132.0,
+      "y": 87,
+      "width": 636.0,
       "height": -1.7124584646987273,
       "strokeColor": "#2b2a28",
       "backgroundColor": "transparent",
@@ -39,7 +39,7 @@
           0
         ],
         [
-          596,
+          636.0,
           -1.7124584646987273
         ]
       ]
@@ -47,10 +47,10 @@
     {
       "id": "el3",
       "type": "rectangle",
-      "x": 400,
-      "y": 112,
-      "width": 600,
-      "height": 96,
+      "x": 130.0,
+      "y": 86,
+      "width": 640,
+      "height": 112,
       "strokeColor": "#2b2a28",
       "backgroundColor": "#fffaf1",
       "fillStyle": "solid",
@@ -63,17 +63,17 @@
     {
       "id": "el4",
       "type": "text",
-      "x": 416,
-      "y": 126,
-      "width": 192,
-      "height": 32,
+      "x": 146.0,
+      "y": 97,
+      "width": 272,
+      "height": 42,
       "strokeColor": "#2b2a28",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
       "roughness": 0,
       "text": "拿一条失败的问题",
-      "fontSize": 24,
+      "fontSize": 34,
       "fontFamily": 1,
       "textAlign": "left",
       "verticalAlign": "top"
@@ -81,17 +81,17 @@
     {
       "id": "el5",
       "type": "text",
-      "x": 416,
-      "y": 164,
-      "width": 306,
-      "height": 28,
+      "x": 146.0,
+      "y": 147,
+      "width": 460,
+      "height": 38,
       "strokeColor": "#5c584f",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
       "roughness": 0,
       "text": "先别调切块，也别换 Embedding。",
-      "fontSize": 20,
+      "fontSize": 30,
       "fontFamily": 1,
       "textAlign": "left",
       "verticalAlign": "top"
@@ -99,10 +99,10 @@
     {
       "id": "el6",
       "type": "line",
-      "x": 700,
-      "y": 208,
-      "width": 0,
-      "height": 28,
+      "x": 450.0,
+      "y": 198,
+      "width": 0.0,
+      "height": 36,
       "strokeColor": "#2b2a28",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
@@ -114,18 +114,18 @@
           0
         ],
         [
-          0,
-          28
+          0.0,
+          36
         ]
       ]
     },
     {
       "id": "el7",
       "type": "arrow",
-      "x": 700,
-      "y": 208,
-      "width": 0,
-      "height": 28,
+      "x": 450.0,
+      "y": 198,
+      "width": 0.0,
+      "height": 36,
       "strokeColor": "#2b2a28",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
@@ -137,18 +137,18 @@
           0
         ],
         [
-          0,
-          28
+          0.0,
+          36
         ]
       ]
     },
     {
       "id": "el8",
       "type": "line",
-      "x": 252,
-      "y": 237,
-      "width": 896,
-      "height": -1.511101431299835,
+      "x": 30,
+      "y": 235,
+      "width": 840,
+      "height": 0.008132917077233515,
       "strokeColor": "#1d4e89",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
@@ -160,18 +160,18 @@
           0
         ],
         [
-          896,
-          -1.511101431299835
+          840,
+          0.008132917077233515
         ]
       ]
     },
     {
       "id": "el9",
       "type": "rectangle",
-      "x": 250,
-      "y": 236,
-      "width": 900,
-      "height": 96,
+      "x": 28,
+      "y": 234,
+      "width": 844,
+      "height": 112,
       "strokeColor": "#1d4e89",
       "backgroundColor": "#eef3fb",
       "fillStyle": "solid",
@@ -184,17 +184,17 @@
     {
       "id": "el10",
       "type": "text",
-      "x": 266,
-      "y": 250,
-      "width": 288,
-      "height": 32,
+      "x": 44,
+      "y": 245,
+      "width": 408,
+      "height": 42,
       "strokeColor": "#1d4e89",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
       "roughness": 0,
       "text": "把正确段落亲手塞进提示词",
-      "fontSize": 24,
+      "fontSize": 34,
       "fontFamily": 1,
       "textAlign": "left",
       "verticalAlign": "top"
@@ -202,17 +202,17 @@
     {
       "id": "el11",
       "type": "text",
-      "x": 266,
-      "y": 288,
-      "width": 220,
-      "height": 28,
+      "x": 44,
+      "y": 295,
+      "width": 330,
+      "height": 38,
       "strokeColor": "#5c584f",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
       "roughness": 0,
       "text": "看模型这回能不能答对。",
-      "fontSize": 20,
+      "fontSize": 30,
       "fontFamily": 1,
       "textAlign": "left",
       "verticalAlign": "top"
@@ -220,10 +220,10 @@
     {
       "id": "el12",
       "type": "line",
-      "x": 500,
-      "y": 332,
-      "width": -180,
-      "height": 48,
+      "x": 255.88000000000002,
+      "y": 346,
+      "width": -27.880000000000024,
+      "height": 64,
       "strokeColor": "#0f6e62",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
@@ -235,18 +235,18 @@
           0
         ],
         [
-          -180,
-          48
+          -27.880000000000024,
+          64
         ]
       ]
     },
     {
       "id": "el13",
       "type": "arrow",
-      "x": 500,
-      "y": 332,
-      "width": -180,
-      "height": 48,
+      "x": 255.88000000000002,
+      "y": 346,
+      "width": -27.880000000000024,
+      "height": 64,
       "strokeColor": "#0f6e62",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
@@ -258,18 +258,18 @@
           0
         ],
         [
-          -180,
-          48
+          -27.880000000000024,
+          64
         ]
       ]
     },
     {
       "id": "el14",
       "type": "line",
-      "x": 900,
-      "y": 332,
-      "width": 180,
-      "height": 48,
+      "x": 644.12,
+      "y": 346,
+      "width": 27.879999999999995,
+      "height": 64,
       "strokeColor": "#b45309",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
@@ -281,18 +281,18 @@
           0
         ],
         [
-          180,
-          48
+          27.879999999999995,
+          64
         ]
       ]
     },
     {
       "id": "el15",
       "type": "arrow",
-      "x": 900,
-      "y": 332,
-      "width": 180,
-      "height": 48,
+      "x": 644.12,
+      "y": 346,
+      "width": 27.879999999999995,
+      "height": 64,
       "strokeColor": "#b45309",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
@@ -304,18 +304,18 @@
           0
         ],
         [
-          180,
-          48
+          27.879999999999995,
+          64
         ]
       ]
     },
     {
       "id": "el16",
       "type": "line",
-      "x": 52,
-      "y": 381,
-      "width": 556,
-      "height": -0.596477833247377,
+      "x": 30,
+      "y": 411,
+      "width": 396,
+      "height": -0.8566094076211925,
       "strokeColor": "#0f6e62",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
@@ -327,18 +327,18 @@
           0
         ],
         [
-          556,
-          -0.596477833247377
+          396,
+          -0.8566094076211925
         ]
       ]
     },
     {
       "id": "el17",
       "type": "rectangle",
-      "x": 50,
-      "y": 380,
-      "width": 560,
-      "height": 124,
+      "x": 28,
+      "y": 410,
+      "width": 400,
+      "height": 190,
       "strokeColor": "#0f6e62",
       "backgroundColor": "#e7f4f1",
       "fillStyle": "solid",
@@ -351,17 +351,17 @@
     {
       "id": "el18",
       "type": "text",
-      "x": 66,
-      "y": 394,
-      "width": 72,
-      "height": 32,
+      "x": 44,
+      "y": 421,
+      "width": 102,
+      "height": 42,
       "strokeColor": "#0f6e62",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
       "roughness": 0,
       "text": "能答对",
-      "fontSize": 24,
+      "fontSize": 34,
       "fontFamily": 1,
       "textAlign": "left",
       "verticalAlign": "top"
@@ -369,17 +369,17 @@
     {
       "id": "el19",
       "type": "text",
-      "x": 66,
-      "y": 432,
-      "width": 500,
-      "height": 28,
+      "x": 44,
+      "y": 471,
+      "width": 330,
+      "height": 38,
       "strokeColor": "#5c584f",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
       "roughness": 0,
-      "text": "生成没大问题。材料刚才没被找回来。再查解析、切块、",
-      "fontSize": 20,
+      "text": "生成没大问题。材料刚才",
+      "fontSize": 30,
       "fontFamily": 1,
       "textAlign": "left",
       "verticalAlign": "top"
@@ -387,28 +387,46 @@
     {
       "id": "el20",
       "type": "text",
-      "x": 66,
-      "y": 460,
-      "width": 120,
-      "height": 28,
+      "x": 44,
+      "y": 510,
+      "width": 330,
+      "height": 38,
       "strokeColor": "#5c584f",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
       "roughness": 0,
-      "text": "检索、重排。",
-      "fontSize": 20,
+      "text": "没被找回来。再查解析、",
+      "fontSize": 30,
       "fontFamily": 1,
       "textAlign": "left",
       "verticalAlign": "top"
     },
     {
       "id": "el21",
+      "type": "text",
+      "x": 44,
+      "y": 549,
+      "width": 270,
+      "height": 38,
+      "strokeColor": "#5c584f",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "切块、检索、重排。",
+      "fontSize": 30,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el22",
       "type": "line",
-      "x": 792,
-      "y": 381,
-      "width": 556,
-      "height": -1.8607723046282558,
+      "x": 474,
+      "y": 411,
+      "width": 396,
+      "height": -1.359727931786665,
       "strokeColor": "#b45309",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
@@ -420,18 +438,18 @@
           0
         ],
         [
-          556,
-          -1.8607723046282558
+          396,
+          -1.359727931786665
         ]
       ]
     },
     {
-      "id": "el22",
+      "id": "el23",
       "type": "rectangle",
-      "x": 790,
-      "y": 380,
-      "width": 560,
-      "height": 124,
+      "x": 472,
+      "y": 410,
+      "width": 400,
+      "height": 190,
       "strokeColor": "#b45309",
       "backgroundColor": "#fff4e8",
       "fillStyle": "solid",
@@ -442,37 +460,73 @@
       }
     },
     {
-      "id": "el23",
+      "id": "el24",
       "type": "text",
-      "x": 806,
-      "y": 394,
-      "width": 120,
-      "height": 32,
+      "x": 488,
+      "y": 421,
+      "width": 170,
+      "height": 42,
       "strokeColor": "#b45309",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
       "roughness": 0,
       "text": "还是答不对",
-      "fontSize": 24,
+      "fontSize": 34,
       "fontFamily": 1,
       "textAlign": "left",
       "verticalAlign": "top"
     },
     {
-      "id": "el24",
+      "id": "el25",
       "type": "text",
-      "x": 806,
-      "y": 432,
-      "width": 520,
-      "height": 28,
+      "x": 488,
+      "y": 471,
+      "width": 360,
+      "height": 38,
       "strokeColor": "#5c584f",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
       "roughness": 0,
-      "text": "材料给对了也没用好。去查提示词、引用要求和模型本身。",
-      "fontSize": 20,
+      "text": "材料给对了也没用好。去查",
+      "fontSize": 30,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el26",
+      "type": "text",
+      "x": 488,
+      "y": 510,
+      "width": 270,
+      "height": 38,
+      "strokeColor": "#5c584f",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "提示词、引用要求和",
+      "fontSize": 30,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el27",
+      "type": "text",
+      "x": 488,
+      "y": 549,
+      "width": 150,
+      "height": 38,
+      "strokeColor": "#5c584f",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "模型本身。",
+      "fontSize": 30,
       "fontFamily": 1,
       "textAlign": "left",
       "verticalAlign": "top"
