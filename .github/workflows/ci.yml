@@ -20,7 +20,7 @@ jobs:
           python3 scripts/build_index.py
           git diff --exit-code -- README.md README.en.md assets/architecture.svg questions/**/README.md || \
             (echo "::error::索引未刷新，请本地运行 python3 scripts/build_index.py 后提交" && exit 1)
-      - name: 校验旗舰样板的双语映射与图解
+      - name: 校验核心题目的双语覆盖、映射与图解
         run: |
           python3 scripts/check_pilot.py
           python3 scripts/test_quality_checks.py

@@ -1,36 +1,49 @@
-"""Lab: 工具太多时，先按领域筛一小撮，再让选择器挑。
+"""Toy retrieval: filter authorization, select a domain, compare keywords.
 
-python3 lab.py
-选择器用关键词重合，模拟「工具一多就容易挑错」的方向，不是真实模型准确率。
+No LLM, no invented accuracy penalty, and no tool execution. Ties abstain.
 """
+from dataclasses import dataclass
 
-TOOLS = [
-    ("查天气", "天气"),
-    ("订机票", "出行"),
-    ("查快递", "物流"),
-    ("开发票", "财务"),
-    ("改密码", "账户"),
-    ("查库存", "仓储"),
-]
+
+@dataclass(frozen=True)
+class Tool:
+    name: str
+    domain: str
+    keywords: tuple[str, ...]
+
+
+TOOLS = (
+    Tool("查天气", "天气", ("天气", "气温")),
+    Tool("查快递", "物流", ("快递", "物流")),
+    Tool("查库存", "仓储", ("库存", "商品")),
+    Tool("查订单", "订单", ("订单", "商品")),
+    Tool("改密码", "账户", ("密码",)),
+    Tool("查看工资", "人事", ("工资",)),
+)
+DEFAULT_ALLOWED = frozenset(t.name for t in TOOLS if t.domain != "人事")
+
+
+def candidates(domain=None, allowed=DEFAULT_ALLOWED):
+    return tuple(t for t in TOOLS
+                 if t.name in allowed and (domain is None or t.domain == domain))
 
 
 def pick(query, tools):
-    scored = []
-    for name, domain in tools:
-        score = sum(1 for ch in query if ch in name or ch in domain)
-        scored.append((score, name))
-    scored.sort(reverse=True)
-    # 候选越多，越容易被名字相近的工具抢走：这里用候选数做惩罚演示
-    if len(tools) > 3 and scored[0][0] == scored[1][0]:
-        return scored[1][1]
-    return scored[0][1]
+    scores = [(sum(word in query for word in tool.keywords), tool.name) for tool in tools]
+    best = max((score for score, _ in scores), default=0)
+    if best == 0:
+        return "no_match"
+    matches = [name for score, name in scores if score == best]
+    return matches[0] if len(matches) == 1 else "clarify"
 
 
-def route_then_pick(query, domain):
-    subset = [t for t in TOOLS if t[1] == domain]
-    return pick(query, subset)
+def route_then_pick(query, domain, allowed=DEFAULT_ALLOWED):
+    return pick(query, candidates(domain, allowed))
 
 
 if __name__ == "__main__":
-    print("全量工具：", pick("查天气", TOOLS))
-    print("先分到天气：", route_then_pick("查天气", "天气"))
+    for query, domain in [("查天气", None), ("查天气", "天气"),
+                          ("查天气", "物流"), ("商品", None),
+                          ("明天见", None), ("工资", "人事")]:
+        subset = candidates(domain)
+        print(query, domain or "all authorized", len(subset), pick(query, subset))

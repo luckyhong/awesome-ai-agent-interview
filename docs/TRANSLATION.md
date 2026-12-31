@@ -39,14 +39,20 @@
 | CTX-001 上下文工程和提示词工程 | [questions-en/10-context-engineering/01-context-vs-prompt-engineering.md](../questions-en/10-context-engineering/01-context-vs-prompt-engineering.md) |
 | EVL-002 LLM-as-Judge 的坑 | [questions-en/11-evaluation-observability/02-llm-as-judge-pitfalls.md](../questions-en/11-evaluation-observability/02-llm-as-judge-pitfalls.md) |
 
-题目：28 / 126。
+| AGT-003 Reflexion | [questions-en/03-agent-fundamentals/03-reflexion-self-critique.md](../questions-en/03-agent-fundamentals/03-reflexion-self-critique.md) |
+| AGT-006 防死循环 | [questions-en/03-agent-fundamentals/06-avoiding-loops-and-hallucinated-tools.md](../questions-en/03-agent-fundamentals/06-avoiding-loops-and-hallucinated-tools.md) |
+| TOL-003 工具筛选 | [questions-en/05-tool-use-function-calling/03-too-many-tools.md](../questions-en/05-tool-use-function-calling/03-too-many-tools.md) |
+| TOL-004 重试与降级 | [questions-en/05-tool-use-function-calling/04-error-retry-fallback.md](../questions-en/05-tool-use-function-calling/04-error-retry-fallback.md) |
+| TOL-005 长任务 | [questions-en/05-tool-use-function-calling/05-async-long-running-tools.md](../questions-en/05-tool-use-function-calling/05-async-long-running-tools.md) |
 
-核心五题 AGT-007、AGT-002、TOL-001、RAG-001、EVL-001 已按新版同步；其中四张 PNG 和可编辑源图已有英文版本（assets/diagrams/en）。未增加英译题数。
+题目：33 / 126。
+
+[核心学习路线](CORE-MECHANISMS.en.md) 已覆盖 Agent 架构和工具调用两章的全部 12 题，并提供两个英文分类入口。原五道样板与本轮重叠三道，合计 14 对题目纳入结构校验；11 张 PNG 与 Excalidraw 已有英文版本。
 
 已有译文按 2026-12-31 的中文原题核对过：13 篇补上了国内高频标注、后来新增的常见踩坑，以及重写后的原理段；LLM-002、LLM-004、RAG-003 与中文一致，未改。
 
 ## 还没译
 
-其余 98 道题、各分类 README、CONTRIBUTING、CHANGELOG、题目里的白板图文字。学习路线第 1 段和第 2 段已经译完，第 3 段的前四题也已译完。尚未英译的步骤，英文 README 直接链到中文原题。
+其余 93 道题、另外 18 个分类的英文 README、CONTRIBUTING、CHANGELOG、题目里的白板图文字。学习路线第 1 段和第 2 段已经译完，第 3 段的前四题也已译完。尚未英译的步骤，英文 README 直接链到中文原题。
 
-下一轮优先补 LLM 基础剩下的量化（LLM-007）、Agent 基础剩下的 Reflexion 和防死循环（AGT-003、AGT-006），再看工具调用、RAG、MCP、记忆和上下文工程的其余题。
+下一轮建议优先补 RAG、Embedding 与记忆：先做检索质量、证据充分性、上下文构建和评测，再扩展其它框架题。量化（LLM-007）可随后安排。

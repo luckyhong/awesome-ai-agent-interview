@@ -103,10 +103,13 @@ def parse_question_file(path: Path):
 
 
 def build_category_readme(cat_dir: Path, title: str, items):
+    navigation = "[← 返回总目录](../../README.md)"
+    if (ROOT / "questions-en" / cat_dir.name / "README.md").is_file():
+        navigation += f" · [English](../../questions-en/{cat_dir.name}/README.md)"
     lines = [
         f"# {title}",
         "",
-        f"[← 返回总目录](../../README.md)",
+        navigation,
         "",
         f"共 **{len(items)}** 题。持续更新中——按 [CONTRIBUTING.md](../../CONTRIBUTING.md) 的模板即可新增。",
         "",

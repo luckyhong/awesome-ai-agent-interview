@@ -12,7 +12,7 @@ pip install pillow
 python3 scripts/render_diagrams.py
 ```
 
-核心样板已有四张英文配图及 Excalidraw 源文件，见 [en/](en/)。原中文图照常保留。可用 `python3 scripts/render_diagrams.py --pilot` 单独生成这八张图。
+已有 11 张英文配图及 Excalidraw 源文件，见 [en/](en/)。可用 `python3 scripts/render_diagrams.py --pilot` 生成入门四组中英文图，或 `python3 scripts/render_diagrams.py --stage2` 生成核心架构与工具调用七组中英文图。
 
 已配图：
 
@@ -20,8 +20,11 @@ python3 scripts/render_diagrams.py
 |---|---|
 | AGT-001 ReAct vs Plan-and-Execute | `agt-001-react-vs-plan.png` |
 | AGT-002 Agent Loop | `agt-002-agent-loop.png` |
+| AGT-003 Reflexion | `agt-003-reflexion.png` |
+| AGT-006 循环护栏 | `agt-006-loop-guards.png` |
 | AGT-004 Workflow 和 Agent 的边界 | `agt-004-workflow-boundary.png` |
 | TOL-001 Function Calling | `tol-001-function-calling.png` |
+| TOL-005 长任务恢复 | `tol-005-durable-job.png` |
 | RAG-001 RAG 链路 | `rag-001-pipeline.png` |
 | RAG-006 RAG 排查二分 | `rag-006-bisect.png` |
 | MCP-002 MCP 架构 | `mcp-002-architecture.png` |

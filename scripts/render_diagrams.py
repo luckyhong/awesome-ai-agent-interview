@@ -876,100 +876,8 @@ def _cols3(gap=40):
     return [MARGIN + i * (w + gap) for i in range(3)], w
 
 
-def react_vs_plan():
-    b = Board(CANVAS_W, CANVAS_MAX_H, 11, "ReAct 和 Plan-and-Execute，差在「计划什么时候改」")
-    y = b.subtitle("左边：走一步看一步。右边：先把步骤写完，再动手。") + 4
-
-    # 左右两列，和上面「左边」「右边」的说法一致
-    lx, rx0 = MARGIN, 476
-    lw = 414
-    rw = CANVAS_W - MARGIN - rx0
-
-    b.text(lx, y, "ReAct：边想边做", SECTION_SIZE, TEAL)
-    right_head = heading_lines(b.draw, "Plan-and-Execute：先规划再执行", SECTION_SIZE, rw)
-    for i, line in enumerate(right_head):
-        b.text(rx0, y + i * TITLE_LH, line, SECTION_SIZE, ACCENT)
-    top = y + len(right_head) * TITLE_LH + 10
-
-    # ReAct：从上往下做，第 4 步沿左边回到第 1 步。
-    # 左边每步的标题很短，说明从同一行接着写，能省下高度。
-    bx = lx + 24
-    bw = lw - 24
-    left_top = y + TITLE_LH + 10
-    compact = [
-        ("1 想", "先判断下一步", "要不要查、查什么"),
-        ("2 做", "真的去调工具搜索 /", "查库 / 跑代码"),
-        ("3 看", "把工具返回的结果", "写回上下文"),
-        ("4 再想", "根据刚才看到的", "决定继续还是收工"),
-    ]
-    boxes = []
-    yy = left_top
-    box_h = PAD_TOP + TITLE_LH + BODY_LH + PAD_BOTTOM
-    for i, (title, first_line, second_line) in enumerate(compact):
-        if i:
-            b.arrow(bx + bw / 2, yy - 26, bx + bw / 2, yy, TEAL)
-        b.rect(bx, yy, bw, box_h, fill="#e7f4f1", stroke=TEAL)
-        title_w = b.draw.textlength(title, font=font(BOX_TITLE))
-        offset = title_w + 12
-        if offset + b.draw.textlength(first_line, font=font(BODY_SIZE)) > bw - 2 * PAD_X:
-            raise RuntimeError(f"文字溢出框: {title!r}")
-        b.text(bx + PAD_X, yy + PAD_TOP, title, BOX_TITLE, TEAL)
-        b.text(bx + PAD_X + offset, yy + PAD_TOP + 3, first_line, BODY_SIZE, MUTED)
-        # 第二行对齐说明的开头；放不下时从框的左边距开始
-        second_x = bx + PAD_X + offset
-        if b.draw.textlength(second_line, font=font(BODY_SIZE)) > bw - 2 * PAD_X - offset:
-            second_x = bx + PAD_X
-        b.text(second_x, yy + PAD_TOP + TITLE_LH, second_line, BODY_SIZE, MUTED)
-        boxes.append((bx, yy, bw, box_h))
-        yy += box_h + 26
-    s = {"boxes": boxes, "bottom": yy - 26}
-    first, last = s["boxes"][0], s["boxes"][-1]
-    b.elbow([
-        (bx, last[1] + last[3] / 2),
-        (lx + 6, last[1] + last[3] / 2),
-        (lx + 6, first[1] + first[3] / 2),
-        (bx, first[1] + first[3] / 2),
-    ], TEAL)
-    ny = s["bottom"] + 14
-    n1 = b.note(lx + 4, ny, "适合：答案事先不知道，下一步取决于刚才搜到了什么。", max_w=lw - 8)
-    n2 = b.note(lx + 4, ny + n1 + 2, "代价：每一步都可能再调一次模型，又慢又贵。", max_w=lw - 8)
-    left_end = ny + n1 + n2 + 2
-
-    # Plan-and-Execute
-    cx = rx0 + rw / 2
-    hp = b.box(rx0, top, rw, "1 先写出完整计划", "步骤 1 / 步骤 2 / 步骤 3，最好能给人看一眼", fill="#fff4e8", stroke=ACCENT)
-    ys = top + hp + 32
-    b.arrow(cx, top + hp, cx, ys, ACCENT)
-
-    # 第 2 步在上，第 3、4 步并排；这几步和原来一样汇到第 5 步
-    h_step2 = b.box(rx0, ys, rw, "2 做步骤1", "可并行的就并行", fill="#fff4e8", stroke=ACCENT)
-    yy = ys + h_step2 + 12
-    half = (rw - 12) // 2
-    h_steps = b.row(yy, [
-        (rx0, half, "3 做步骤2", "", "#fff4e8", ACCENT),
-        (rx0 + half + 12, half, "4 做步骤3", "", "#fff4e8", ACCENT),
-    ])
-    yy += h_steps
-    # 第 3、4 步汇合后进入第 5 步
-    left_step = rx0 + half / 2
-    right_step = rx0 + half + 12 + half
-    lower_top = ys + h_step2 + 12
-    lower_merge = lower_top + h_steps + 18
-    b.line(left_step, lower_top + h_steps, left_step, lower_merge, ACCENT, 3)
-    b.line(right_step, lower_top + h_steps, right_step, lower_merge, ACCENT, 3)
-    b.line(left_step, lower_merge, right_step, lower_merge, ACCENT, 3)
-    yr = lower_merge + 22
-    b.arrow(cx, lower_merge, cx, yr, ACCENT)
-    hr = b.box(rx0, yr, rw, "5 对不上就重新规划", "工具报错、结果空了，再回到第 1 步", fill="#fff4e8", stroke=ACCENT)
-    my = yr + hr + 14
-    m1 = b.note(rx0 + 4, my, "适合：步骤事先大体清楚，要控成本和风险。", max_w=rw - 8)
-    m2 = b.note(rx0 + 4, my + m1 + 2, "坑：开头信息不够，计划会过期，必须留 re-plan。", max_w=rw - 8)
-    right_end = my + m1 + m2 + 2
-
-    foot_y = max(left_end, right_end) + 24
-    b.box(MARGIN, foot_y, CONTENT_W, "面试时怎么收",
-          "别说 Plan-and-Execute 就是 Plan-and-Solve。后者是提示技巧：让模型先列解题计划再作答，没有工具循环。工程上的 Plan-and-Execute 是规划器和执行器拆开。真做过的人会补一句：顶层先规划，子任务里再用 ReAct 处理意外。")
-    b.save("agt-001-react-vs-plan")
+def react_vs_plan(lang="zh"):
+    stage2_figure("react_vs_plan", lang)
 
 
 def localized(lang, zh, en):
@@ -1298,16 +1206,8 @@ def cache_hit():
     b.save("ctx-006-cache-hit")
 
 
-def workflow_boundary():
-    b = Board(CANVAS_W, CANVAS_MAX_H, 143, "下一步谁说了算：代码，还是模型")
-    y = b.head_bottom + 12
-    s = b.stack(y, [
-        ("Workflow", "路径事先画好。模型可以负责分类、抽取、写一段话，但走哪条分支是代码定的。好测，成本和延迟也更好估。", "#e7f4f1", TEAL),
-        ("Agent", "下一步调哪个工具、要不要再来一次、什么时候停，是模型当场决定的。适合步骤事先列不全的任务。代价是更慢、更贵、更难测。", "#fff4e8", ACCENT),
-    ], gap=24, arrows=False)
-    b.box(MARGIN, s["bottom"] + 28, CONTENT_W, "什么时候别上 Agent",
-          "步骤能画成完整流程图，就用 Workflow。延迟要稳、预算要死，就别让模型自己决定跑几轮。转账、删数据、对外发信，让模型给建议，执行前问人。正则能解决的事，不要套一层 Agent。")
-    b.save("agt-004-workflow-boundary")
+def workflow_boundary(lang="zh"):
+    stage2_figure("workflow_boundary", lang)
 
 
 def rag_debug():
@@ -1534,17 +1434,8 @@ def context_window():
     b.save("llm-003-context-window")
 
 
-def tool_schema():
-    b = Board(CANVAS_W, CANVAS_MAX_H, 319, "工具 Schema 要让模型知道什么时候用、什么时候别用")
-    y = b.head_bottom + 12
-    s = b.stack(y, [
-        ("写清边界", "不只写能做什么。写清什么时候用，以及和旁边那个相似工具差在哪。", "#eef3fb", BLUE),
-        ("参数别让它猜", "名字写完整。日期写格式。能枚举的就枚举，别留自由字符串。", "#e7f4f1", TEAL),
-        ("粒度要刚好", "一个工具对应一句能说清的操作。太粗模型填不对，太细要连调好几次。", "#fff4e8", ACCENT),
-    ], gap=24, arrows=False)
-    b.box(MARGIN, s["bottom"] + 28, CONTENT_W, "返回也要设计",
-          "别把整段原始响应丢回去。只留模型下一步要用的字段。两个工具老选错，先看能不能合并，再在描述里互相点名。")
-    b.save("tol-002-schema")
+def tool_schema(lang="zh"):
+    stage2_figure("tool_schema", lang)
 
 
 def hnsw_layers():
@@ -1564,26 +1455,8 @@ def hnsw_layers():
     b.save("vdb-003-hnsw")
 
 
-def intent_routing():
-    b = Board(CANVAS_W, CANVAS_MAX_H, 41, "意图识别：先判断要办哪一类事，再决定交给谁")
-    y = b.subtitle("路由解决的是交给谁。不是把整件事都交给一个大 Agent。") + 6
-    g = b.grid2(y, [
-        ("1 用户一句话", "退款、查物流，或两件事一起说", "#fffaf1", INK),
-        ("2 先用规则", "看关键词、订单号、按钮入口", "#e7f4f1", TEAL),
-        ("3 规则没把握", "再用小模型分类，结果落在意图表里", "#e8eef6", BLUE),
-        ("4 看意图表", "命中、多个意图、表外", "#fff4e8", ACCENT),
-    ], gap_y=60, color=INK)
-    y2 = g["bottom"] + 48
-    (x4, y4, w4, h4) = g["boxes"][3]
-    b.arrow(x4 + w4 / 2, y4 + h4, x4 + w4 / 2, y2, INK)
-    s = b.stack(y2, [
-        ("命中一类", "送到对应的处理链。退款走退款，查物流走物流。", "#e7f4f1", TEAL),
-        ("一句里有两件事", "先拆开，或先追问。不要只办一件，却让用户以为两件都办了。", "#fff4e8", ACCENT),
-        ("不在预设范围", "追问一句，或转人工。不要临时发明一个新意图。", "#f8e8e6", "#9a3412"),
-    ], gap=24, arrows=False)
-    b.box(MARGIN, s["bottom"] + 28, CONTENT_W, "怎么知道分得对",
-          "拿一批标好意图的句子，看分对的比例。再单独看两类错：该转人工的被送进了自动流程，两个意图被合成一个。")
-    b.save("agt-008-intent-routing")
+def intent_routing(lang="zh"):
+    stage2_figure("intent_routing", lang)
 
 
 def ai_coding_daily():
@@ -1620,14 +1493,144 @@ def pilot():
             fn(lang)
 
 
+# Paired diagrams for the two complete core-mechanism chapters.
+# Each panel has a distinct purpose; it is not a second full article.
+STAGE2 = {
+    "react_vs_plan": (
+        "agt-001-react-vs-plan", 21,
+        ("ReAct / 先规划再执行", "ReAct / Plan-and-Execute"),
+        ("一个证书问题，两种执行方式", "One certificate question, two execution styles"),
+        [
+            (("ReAct：根据结果走", "ReAct: observe and adapt"),
+             ("查规则 → 发现需考核 → 查成绩 → 核验。下一步由观察决定。", "Read policy → discover exam requirement → read score → verify. Observations guide the next action."), "#eef3fb", BLUE),
+            (("Plan-and-Execute：先写依赖", "Plan-and-Execute: plan dependencies"),
+             ("规划规则、进度、考试查询；独立的查询可并行。", "Plan policy, progress and exam reads; parallelize only independent work."), "#e7f4f1", TEAL),
+            (("计划过期？修订", "Plan invalidated? Revise"),
+             ("无考试就取消成绩查询。保留已经完成的结果，不重置预算。", "Skip the score lookup if no exam is required. Keep confirmed results and the original budget."), "#fff4e8", ACCENT),
+        ], False,
+        ("都要核验：真实完成、权限和停止条件。", "Both require verified outcomes, access checks and stopping conditions."),
+    ),
+    "workflow_boundary": (
+        "agt-004-workflow-boundary", 143,
+        ("Workflow 与 Agent 的边界", "Workflow and agent boundaries"),
+        ("关注控制流，不是有没有模型", "Look at control flow, not model presence"),
+        [
+            (("Workflow：代码定路径", "Workflow: code defines paths"),
+             ("校验学员 → 查进度 → 展示。可以有分类、分支和循环。", "Authenticate → get progress → display. Classification, branching and loops are allowed."), "#e7f4f1", TEAL),
+            (("Agent：运行时选行动", "Agent: runtime action selection"),
+             ("解释播放失败时，依据证据选择下一次只读查询。", "For playback failures, choose the next read from observed evidence."), "#eef3fb", BLUE),
+            (("混合：把自由度放在局部", "Hybrid: constrain autonomy"),
+             ("固定权限与审批，探索子模块有预算，失败时交回固定流程。", "Keep access and approval in code. Bound exploration and hand control back on failure."), "#fff4e8", ACCENT),
+        ], False,
+        ("固定路径够用就先用固定路径。", "Prefer predefined paths when they are sufficient."),
+    ),
+    "tool_schema": (
+        "tol-002-schema", 319,
+        ("工具 Schema：合法不等于可执行", "Tool schema: valid is not authorized"),
+        ("读进度和改计划是两种操作", "Reading progress and editing a plan are different operations"),
+        [
+            (("1 描述与参数", "1 Description and arguments"),
+             ("名称表明操作；detail 只允许 summary 或 lessons。", "Name the action; detail supports only summary or lessons."), "#eef3fb", BLUE),
+            (("2 业务校验", "2 Business validation"),
+             ("C999 是合法字符串，但目录可能没有这门课。", "C999 is a valid string but may not identify an existing course."), "#fff4e8", ACCENT),
+            (("3 权限与确认", "3 Access and approval"),
+             ("身份从会话取。写计划另走授权与确认，不用模型给的身份。", "Use session identity. Editing a plan has its own access and approval checks."), "#e7f4f1", TEAL),
+            (("4 执行与返回", "4 Execute and return"),
+             ("只返下一步需要的数据或明确错误。", "Return only needed data or a clear error."), "#eef3fb", BLUE),
+        ], True,
+        ("strict 管结构，不管真实业务权限。", "Strict schema controls structure, not business authority."),
+    ),
+    "intent_routing": (
+        "agt-008-intent-routing", 41,
+        ("意图识别：路由不是授权", "Intent routing is not authorization"),
+        ("先判请求，确认边界再处理", "Classify first, then enforce the handler's boundaries"),
+        [
+            (("1 请求进入", "1 Receive request"),
+             ("退款、物流、两件事，或不在预设范围。", "Refund, shipping, multiple intents or an unsupported request."), "#eef3fb", BLUE),
+            (("2 规则 / 分类模型", "2 Rule or classifier"),
+             ("否定与引用可能误触发关键词。标签必须落在允许集合。", "Negation and quotes can trigger false matches. Use an allowed label set."), "#fff4e8", ACCENT),
+            (("3 明确 / 不确定", "3 Known / uncertain"),
+             ("单一标签走对应链；多意图澄清或拆分；表外转人工。", "Route known labels; clarify or split multiple intents; escalate unknowns."), "#e7f4f1", TEAL),
+        ], True,
+        ("退款路径仍需核验订单、权限与确认。", "A refund route still needs order checks, access and approval."),
+    ),
+    "reflexion": (
+        "agt-003-reflexion", 309,
+        ("Reflexion：带着反馈再尝试", "Reflexion: retry with feedback"),
+        ("固定边界测试，不靠模型自己宣布成功", "A boundary test, not model self-report"),
+        [
+            (("1 执行", "1 Act"),
+             ("进度 > 80，80 被错误拒绝。", "progress > 80 incorrectly rejects 80."), "#eef3fb", BLUE),
+            (("2 验收反馈", "2 Evaluate"),
+             ("测试返回：80 应通过；79 不应通过。", "Tests: 80 must pass; 79 must fail."), "#fff4e8", ACCENT),
+            (("3 写具体经验", "3 Extract a lesson"),
+             ("边界包含 80，改为 >= 。不把所有输入改成通过。", "Include 80 using >=. Do not accept all inputs."), "#e7f4f1", TEAL),
+            (("4 再跑且检查预算", "4 Recheck within budget"),
+             ("成功就结束；仍失败就重评或停止。", "Stop on verified success; reconsider or stop on failure."), "#eef3fb", BLUE),
+        ], True,
+        ("文字经验进入上下文，不更新权重。反馈有误时反思也可能错。", "Textual experience enters context; weights stay fixed. Bad feedback can mislead."),
+    ),
+    "loop_guards": (
+        "agt-006-loop-guards", 310,
+        ("Agent 循环：重复不等于卡死", "Agent loops: repetition is not a stall"),
+        ("同一查询，观察状态是否变化", "Same request, different observed state"),
+        [
+            (("先看总预算和工具", "Check budget and registry"),
+             ("超限结束；未知工具、参数或权限错误拦在执行前。", "Stop at limits. Reject unknown tools, invalid arguments and denied access before execution."), "#eef3fb", BLUE),
+            (("有进展", "Progress"),
+             ("queued → running → succeeded。相同查询也能有进展。", "queued → running → succeeded. Identical queries can make progress."), "#e7f4f1", TEAL),
+            (("无进展", "No progress"),
+             ("running → running → running。达到等待策略阈值才暂停或退出。", "Repeated running states cross the stall threshold; pause or stop."), "#fff4e8", ACCENT),
+        ], False,
+        ("未确认的外部写操作先对账；不要把相同参数当成幂等键。", "Reconcile uncertain writes. Identical arguments are not an idempotency key."),
+    ),
+    "durable_job": (
+        "tol-005-durable-job", 320,
+        ("长任务：恢复状态，不重复副作用", "Durable jobs: resume without repeating effects"),
+        ("用同一个任务 ID 对账", "Reconcile using the same job identity"),
+        [
+            (("1 提交 / queued", "1 Submit / queued"),
+             ("保存 ID 与参数，返回任务引用。", "Persist ID and payload; return a reference."), "#eef3fb", BLUE),
+            (("2 worker / running", "2 Worker / running"),
+             ("按操作 ID 保存模拟报告，独立提交效果。", "Commit the simulated report under its operation ID."), "#e7f4f1", TEAL),
+            (("3 崩溃：结果状态未更新", "3 Crash before status update"),
+             ("任务仍 running；效果已存在，不能重新创建。", "Job is running; the effect already exists. Do not recreate it."), "#fff4e8", ACCENT),
+            (("4 恢复 / succeeded", "4 Recover / succeeded"),
+             ("查询原操作回执，写回任务成功；不能核对则 unknown。", "Find the receipt and mark success. If absent, stay unknown."), "#e7f4f1", TEAL),
+        ], True,
+        ("快照不保证外部系统恰好一次。", "A checkpoint does not guarantee external exactly-once effects."),
+    ),
+}
+
+
+def stage2_figure(key, lang="zh"):
+    stem, seed, title, subtitle, panels, arrows, note = STAGE2[key]
+    ix = 1 if lang == "en" else 0
+    board = Board(CANVAS_W, CANVAS_MAX_H, seed, title[ix])
+    y = board.subtitle(subtitle[ix]) + 8
+    items = [(heading[ix], body[ix], fill, stroke) for heading, body, fill, stroke in panels]
+    stack = board.stack(y, items, gap=40 if arrows else 24, arrows=arrows, color=INK)
+    board.note(MARGIN + 4, stack["bottom"] + 25, note[ix])
+    pilot_save(board, stem, lang)
+
+
+def stage2():
+    for key in STAGE2:
+        for lang in ("zh", "en"):
+            stage2_figure(key, lang)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--pilot", action="store_true", help="regenerate only the four bilingual core figures")
+    parser.add_argument("--stage2", action="store_true", help="regenerate the seven bilingual core-mechanism figures")
     args = parser.parse_args()
+    if args.stage2:
+        stage2()
+        return
     if args.pilot:
         pilot()
         return
-    react_vs_plan()
     agent_loop()
     function_calling()
     rag_pipeline()
@@ -1639,7 +1642,6 @@ def main():
     injection_path()
     coding_sandbox()
     cache_hit()
-    workflow_boundary()
     rag_debug()
     guardrail_layers()
     memory_conflict()
@@ -1655,11 +1657,10 @@ def main():
     a2a_vs_mcp()
     finetune_or_rag()
     context_window()
-    tool_schema()
     hnsw_layers()
-    intent_routing()
     ai_coding_daily()
     java_go_frameworks()
+    stage2()
     for fn in (agent_loop, function_calling, rag_pipeline, eval_layers):
         fn("en")
 

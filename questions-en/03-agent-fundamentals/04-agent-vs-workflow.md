@@ -6,7 +6,7 @@ chapter: Agent fundamentals
 tracks: [agent, application]
 difficulty: 3
 evidence_level: official
-verified_at: 2026-12-29
+verified_at: 2026-12-31
 half_life_days: 365
 asked_in_interviews: 0
 china_hot:
@@ -18,94 +18,64 @@ source: questions/03-agent-fundamentals/04-agent-vs-workflow.md
 ---
 -->
 
-# Q4. Where is the line between an Agent and a Workflow? When should you not use an Agent?
 
-`Foundations` · `Difficulty` ⭐⭐⭐ · `Track` Agent / application · `Evidence` official · `Verified` 2026-12-29
+# Q4. Where is the boundary between a Workflow and an Agent? When is an Agent unnecessary?
+
+`Foundations` · `Difficulty` ⭐⭐⭐ · `Track` Agent / application · `Evidence` official · `Verified` 2026-12-31
 
 Chinese original: [questions/03-agent-fundamentals/04-agent-vs-workflow.md](../../questions/03-agent-fundamentals/04-agent-vs-workflow.md)
 
-Frequently asked in China: low · Common wording in China: What is the difference between an Agent and a Workflow? Why does this scenario suit a Workflow?
+Frequently asked in China: low · Why is a fixed Workflow better for this case?
 
 ## 30-second answer
 
-> First look at who decides the next step. If the path is written in code and the model only fills in content, it is a Workflow. If the model decides on the spot which tool to call next and whether to go again, it is an Agent. If the steps can all be listed, if latency and cost must be stable, or if a mistake cannot be undone, do not use an Agent. The question that used to cover "when not to use an Agent" on its own has been merged into this one.
+> Look at who controls the execution path. In a workflow, code prescribes the paths; a model may classify or generate content. An agent chooses some actions and when to finish at runtime. Prefer a workflow when known paths suffice; add an agent for genuine exploration. The application still owns access, approvals, budgets and verification.
 
 ## Principle
 
-Ask one question first: who decides the next step? If code decides, it is a Workflow. If the model decides on the spot, it is an Agent.
+![AGT-004 — principle diagram](../../assets/diagrams/en/agt-004-workflow-boundary.png)
 
-![The boundary between a Workflow and an Agent](../../assets/diagrams/agt-004-workflow-boundary.png)
+Editable source: [agt-004-workflow-boundary.excalidraw](../../assets/diagrams/en/agt-004-workflow-boundary.excalidraw).
 
-Source: [agt-004-workflow-boundary.excalidraw](../../assets/diagrams/agt-004-workflow-boundary.excalidraw). The figure text is in Chinese.
+Compare three course-service requirements:
 
-In *Building Effective Agents*, Anthropic gives a widely cited distinction:
+| Requirement | Starting design | Why |
+|---|---|---|
+| Read learning progress | Workflow | Authenticate, read progress, display it; finite branches |
+| Diagnose playback failure | Hybrid | Fixed access checks; evidence determines further read-only queries |
+| Send a makeup-class notice | Workflow approval step | Draft with a model; verify recipients and text before sending |
 
-- **Workflow**: LLMs and tools are orchestrated along **code paths written in advance**, for example "classify the intent first → route by the classification result to the matching fixed processing chain → generate the final reply". Even if every step calls an LLM, the overall **control flow is deterministic**. The developer knows which step is running and what comes next.
-- **Agent**: the LLM **decides the control flow on its own at runtime**. Whether to call a tool, which one, with which arguments, whether to call again, and when the task is done: these decisions are left to the model. They are not branch logic written in advance.
+Predefined control flow does not guarantee deterministic outputs. A model-based classifier can be unstable; workflows may branch, loop and run in parallel. Agents can also run inside one graph node. The useful distinction is model-directed action selection, not the framework's branding.
 
-**Why prefer a Workflow.** The benefits of determinism are real. Unit tests are easy to write. When something fails, it is easy to locate the exact node. Cost and latency can be estimated. Behavior is predictable, which matters especially in settings that demand stability, such as customer service and finance. Many needs that "look like they need an Agent" turn out, once broken down, to be a few fixed steps with an LLM generating content or making a judgment at each step. A Workflow covers them, and there is no need to take on the complexity and unpredictability of an Agent.
+Start with a fixed-path baseline. Inspect historical requests for cases that need new paths or further evidence. Add agent autonomy only there, with allowed tools and stop conditions. External writes retain code-defined approval and execution paths.
 
-**When an Agent is really needed.** When the number and order of steps **cannot be listed in advance**. For example, "research an open-ended question for me and give a conclusion": how many searches are needed, which keywords to search, and whether to follow up all depend on intermediate results. A Workflow's fixed DAG structure cannot cover this kind of openness. Only then is it worth bringing in an Agent's ability to decide on its own, along with the uncertainty and debugging cost that come with it.
-
-My rule of thumb: **start with a Workflow, and bring in an Agent submodule locally only when you clearly hit "an explosion of branches that a fixed path cannot cover"**, instead of starting with one big Agent that covers the whole system.
-
-**Do not use an Agent at all in these cases:**
-
-1. The steps can be drawn as a complete flowchart. A fixed path is easier to test and cheaper.
-2. Latency or cost must be stable. You do not know in advance how many rounds an Agent will run, and in the worst case it runs up to the step limit.
-3. A mistake cannot be undone. For transfers, deleting data, or sending messages to outside parties, let the model make a suggestion, and ask a person before executing. The confirmation screen should state clearly what will be done, what the parameters are, and which information it is based on.
-4. A regular expression or a few rules can solve it. Wrapping it in an Agent only adds uncertainty.
-
-Not using an Agent does not mean not using a model. Every step in a Workflow can call a model. What is ruled out is deciding the path on its own, not the model itself.
-
-## Diagram
-
-```mermaid
-flowchart TB
-    subgraph WF["Workflow: fixed path"]
-        direction LR
-        W1[Intent classification] --> W2{Route}
-        W2 -->|type A| W3[Fixed chain A]
-        W2 -->|type B| W4[Fixed chain B]
-        W3 --> W5[Generate reply]
-        W4 --> W5
-    end
-
-    subgraph AG["Agent: path decided by the model"]
-        direction LR
-        A1[LLM decides] -.chooses dynamically.-> A2[Tool 1]
-        A1 -.chooses dynamically.-> A3[Tool 2]
-        A1 -.chooses dynamically.-> A4[Answer directly]
-        A2 --> A1
-        A3 --> A1
-    end
-```
+**Exercise:** of 90 hypothetical labeled requests, 80 fit three fixed paths and 10 need exploration. That is coverage, not evidence of cost savings. Compare task success, latency, cost and safety failures on the same cases.
 
 ## Follow-ups
 
-**L1 (concept):** Is a system that uses an LLM called an Agent?
-→ No. Look at who owns the control flow. If the path is fixed in code and the LLM only fills in content, it is a Workflow. If the model decides at runtime what to do next, it is an Agent. The name does not matter. The boundary has to be clear.
+**L1 (concept):** Is it still a workflow if every node calls an LLM?
+→ Possibly. The model handles content while code defines allowed branches. Distinguish classification from open-ended action selection.
 
-**L2 (engineering):** How do you mix a Workflow and an Agent? Where do you draw the boundary?
-→ A top-level Workflow orchestrates the business stages. The step with high uncertainty is wrapped as an Agent submodule, which looks like a single node from outside. Draw the boundary at "can the path of this step be listed in advance". What can be listed belongs to code. What cannot belongs to the model. Give the submodule a step limit and a timeout, so it cannot stall the whole flow.
+**L2 (engineering):** Which decisions should not depend on the model?
+→ Tenant access, authorization, quotas and final-state verification. An exploratory component must return control when a limit is reached.
 
-**L3 (verification):** Give an example where you removed an Agent and went back to a Workflow. Why did you remove it? How did the metrics change afterward?
-→ This question tests judgment, not technique. Being able to say "we planned to use an Agent, but after breaking it down there were only three fixed branches, and after going back to a Workflow latency and cost dropped by this much" scores more than describing ten Agent architectures. When judging whether "the uncertainty is high enough", it is best to let historical logs speak: how many different paths people took for this kind of task, and what share the most common few paths covered.
+**L3 (verification):** How would you decide to remove an agent?
+→ Compare coverage, completion, P95, cost and safety failures on comparable requests. Give denominators and uncovered cases. If not deployed, describe the reproducible prototype.
 
 ## Common pitfalls
 
-- Calling a system an Agent because it uses an LLM. If the path is written in code, it is a Workflow.
-- Forcing an Agent on a task whose steps can all be listed in advance. Latency and cost become harder to control.
-- In a mixed architecture, an Agent submodule with no step limit and no timeout, which stalls the whole flow.
+- Classifying by model presence instead of control flow.
+- Replacing a workflow merely because it branches.
+- Delegating permission and execution decisions to the model.
 
 ## Evidence and sources
 
-- [Anthropic — Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) — official: the distinction between Workflow and Agent, and the five Workflow patterns (Prompt Chaining / Routing / Parallelization / Orchestrator-Workers / Evaluator-Optimizer), all come from this post
-- [OpenAI — A Practical Guide to Building Agents](https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf) — official: three criteria for when building an Agent is worth it
-- Evidence note: the definition and the criteria have official sources. "Start with a Workflow and bring in an Agent locally" is the direction both official sources agree on, and I follow it.
+- [Anthropic — Building effective agents](https://www.anthropic.com/research/building-effective-agents) — Distinguishes predefined orchestration from model-directed execution and discusses feedback and stopping.
+- [OpenAI — A practical guide to building agents](https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf) — Guidance on suitability and safeguards; the course examples are teaching fixtures.
+- See the [China interview source notes](../../interviews/china-hot/SOURCES.md) for sample scope; question wording is paraphrased.
 
 ## Pass criteria
 
-- [ ] Say the 30-second answer with the book closed, without stalling
-- [ ] Given a requirement, decide within two minutes whether it needs a Workflow or an Agent, and explain why
-- [ ] Answer the L3 follow-up with numbers from your own project
+- [ ] Choose designs for three new requirements with reasons.
+- [ ] Draw access and exit boundaries for a hybrid flow.
+- [ ] Explain 80/90 and the missing evaluation data.

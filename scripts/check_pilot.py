@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mechanical checks for the five bilingual pilot lessons.
+"""Mechanical checks for bilingual lessons on the current quality gate.
 
 These checks establish file/metadata integrity, not translation quality,
 factual accuracy, or whether a reader can answer the interview questions.
@@ -21,9 +21,35 @@ PILOT = {
 }
 
 
-def check(root=ROOT):
+CORE_CHAPTERS = {
+    "03-agent-fundamentals/01-react-vs-plan-and-execute.md": "agt-001-react-vs-plan",
+    "03-agent-fundamentals/03-reflexion-self-critique.md": "agt-003-reflexion",
+    "03-agent-fundamentals/04-agent-vs-workflow.md": "agt-004-workflow-boundary",
+    "03-agent-fundamentals/06-avoiding-loops-and-hallucinated-tools.md": "agt-006-loop-guards",
+    "03-agent-fundamentals/08-intent-recognition-and-routing.md": "agt-008-intent-routing",
+    "05-tool-use-function-calling/02-tool-schema-design.md": "tol-002-schema",
+    "05-tool-use-function-calling/03-too-many-tools.md": None,
+    "05-tool-use-function-calling/04-error-retry-fallback.md": None,
+    "05-tool-use-function-calling/05-async-long-running-tools.md": "tol-005-durable-job",
+}
+BILINGUAL = {**PILOT, **CORE_CHAPTERS}
+CHAPTER_DIRS = ("03-agent-fundamentals", "05-tool-use-function-calling")
+
+
+def check_coverage(root):
     errors = []
-    for rel, diagram in PILOT.items():
+    for folder in CHAPTER_DIRS:
+        zh = {str(p.relative_to(root / "questions")) for p in (root / "questions" / folder).glob("*.md") if p.name != "README.md"}
+        en = {str(p.relative_to(root / "questions-en")) for p in (root / "questions-en" / folder).glob("*.md") if p.name != "README.md"}
+        required = {rel for rel in BILINGUAL if rel.startswith(folder + "/")}
+        if zh != required or en != required:
+            errors.append(f"{folder}: bilingual gate must cover every question; zh={len(zh)} en={len(en)} expected={len(required)}")
+    return errors
+
+
+def check(root=ROOT):
+    errors = check_coverage(root)
+    for rel, diagram in BILINGUAL.items():
         paths = [root / "questions" / rel, root / "questions-en" / rel]
         if not all(p.is_file() for p in paths):
             errors.append(f"{rel}: missing Chinese or English question")
@@ -72,7 +98,7 @@ def check(root=ROOT):
                     except ValueError:
                         errors.append(f"{rel}: malformed {lang} diagram source")
                 expected = f"../../assets/diagrams/{'en/' if lang == 'en' else ''}{diagram}.png"
-                if expected not in text:
+                if expected not in text or expected.replace(".png", ".excalidraw") not in text:
                     errors.append(f"{rel}: wrong {lang} diagram locale")
     return errors
 
@@ -82,4 +108,4 @@ if __name__ == "__main__":
     if problems:
         print("\n".join(problems))
         raise SystemExit(1)
-    print(f"Pilot integrity checks passed ({len(PILOT)} Chinese/English pairs).")
+    print(f"Bilingual integrity checks passed ({len(BILINGUAL)} Chinese/English pairs; both core chapters fully covered).")
