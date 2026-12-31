@@ -9,9 +9,9 @@
 <!-- STATS_START -->
 ![Questions](https://img.shields.io/badge/题目总数-123-blueviolet)
 ![Categories](https://img.shields.io/badge/分类-20-blue)
-![Last Update](https://img.shields.io/badge/最近更新-2026-12-30-green)
+![Last Update](https://img.shields.io/badge/最近更新-2026-12-31-green)
 <!-- STATS_END -->
-![Labs](https://img.shields.io/badge/可运行_Lab-36-teal)
+![Labs](https://img.shields.io/badge/可运行_Lab-39-teal)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey)
 ![Stars](https://img.shields.io/github/stars/luckyhong/awesome-ai-agent-interview?style=flat&color=yellow)
 
@@ -226,12 +226,11 @@ awesome-ai-agent-interview/
 
 ## 路线图
 
-已经做完的：123 题、36 个 Lab、30 张手绘图、面经回流入口、英文 README 和 14 道旗舰题英译。明细在 [CHANGELOG.md](CHANGELOG.md)。
+已经做完的：123 题、39 个 Lab、30 张手绘图、面经回流入口、英文 README 和 16 道旗舰题英译。明细在 [CHANGELOG.md](CHANGELOG.md)。
 
 还没做完的：
 
 - [ ] 其余题目英译，进度见 [docs/TRANSLATION.md](docs/TRANSLATION.md)
-- [ ] 多智能体、MCP、微调还没有 Lab，按需补零依赖实验
 - [ ] 面经回流仍然空着，高频只能等真实反馈，不能靠编写补上
 
 ## 参与贡献

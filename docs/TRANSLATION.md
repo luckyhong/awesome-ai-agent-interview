@@ -24,11 +24,13 @@
 | LLM-002 采样参数 | [questions-en/01-llm-fundamentals/02-sampling-parameters.md](../questions-en/01-llm-fundamentals/02-sampling-parameters.md) |
 | LLM-001 自注意力 | [questions-en/01-llm-fundamentals/01-self-attention-mechanism.md](../questions-en/01-llm-fundamentals/01-self-attention-mechanism.md) |
 | LLM-004 Token 怎么切 | [questions-en/01-llm-fundamentals/04-tokenization-bpe.md](../questions-en/01-llm-fundamentals/04-tokenization-bpe.md) |
+| RAG-002 切块 | [questions-en/07-rag/02-chunking-strategies.md](../questions-en/07-rag/02-chunking-strategies.md) |
+| RAG-003 混合检索 | [questions-en/07-rag/03-hybrid-search.md](../questions-en/07-rag/03-hybrid-search.md) |
 
-题目：14 / 123。
+题目：16 / 123。
 
 ## 还没译
 
-其余 109 道题、各分类 README、CONTRIBUTING、CHANGELOG、题目里的白板图文字。学习路线里尚未英译的步骤，英文 README 直接链到中文原题。
+其余 107 道题、各分类 README、CONTRIBUTING、CHANGELOG、题目里的白板图文字。学习路线第 1 段和第 2 段已经译完。尚未英译的步骤，英文 README 直接链到中文原题。
 
-下一轮优先译学习路线第 1 段还没译完的题，以及 RAG 切块、混合检索。
+下一轮优先译学习路线第 3 段：工具 Schema、RAG 排查、上下文怎么管。
