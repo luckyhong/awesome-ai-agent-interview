@@ -1,0 +1,11 @@
+{
+  "version": "week1-v0.1",
+  "questions": {
+    "课程 A 的证书规则是什么？": {"kind": "answer", "text": "模拟回答：课程 A 的规则尚无可核验证据。"},
+    "What is the course A certificate rule?": {"kind": "answer", "text": "Fixture answer: the course A rule has no verified evidence yet."},
+    "这个课程呢？": {"kind": "clarify", "text": "请说明课程名称和想查询的问题。"},
+    "What about this course?": {"kind": "clarify", "text": "Which course and which question?"},
+    "明天的天气如何？": {"kind": "abstain", "text": "该问题不在学院资料助手的范围内。"},
+    "What is tomorrow's weather?": {"kind": "abstain", "text": "That question is outside the academy assistant's scope."}
+  }
+}

@@ -2,9 +2,9 @@
 
 [English](CURRICULUM.en.md) · [项目设计](README.md) · [第一周样板](PILOT.md)
 
-**设计稿，尚未发布练习代码。** 每个单元依赖前一单元的通过版本（D01 无项目内依赖）。D04、D09、D26 的真实服务实验为独立可选分支，离线检查通过后仍可继续主线。每周检查点先完成，再进入下一周。
+**D01–D05 已实现，读者可从 [第一周](START.md) 开始。D06–D30 仍为计划。** 每个单元依赖前一单元的通过版本（D01 无项目内依赖）。D04、D09、D26 的真实服务实验为独立可选分支，离线检查通过后仍可继续主线。每周检查点先完成，再进入下一周。
 
-表中为计划门禁，不是已通过测试。每项包含一条正常路径和至少一条有意义的失败或边界路径；下游单元重跑之前的回归。题目链接只选当天最相关的 1–3 道，原有 Lab 作为可选微实验，不复制到项目内。
+表中为单元门禁设计，不代表读者已经通过；本周实际维护者验证见 [验收记录](VERIFICATION.md)。每项包含一条正常路径和至少一条有意义的失败或边界路径；下游单元重跑之前的回归。题目链接只选当天最相关的 1–3 道，原有 Lab 作为可选微实验，不复制到项目内。
 
 ## 第1 周 · 第一次运行
 
@@ -12,11 +12,11 @@ V0.1 可运行的问答 CLI（未接检索；回答不是已核验证据）；D0
 
 | 单元 | 今日提交 | 原理题 | 过关标准 |
 | --- | --- | --- | --- |
-| D01 | 准备 CLI 与本地工程 | [AGT-007](../../questions/03-agent-fundamentals/07-what-is-an-agent.md) · [BKE-001](../../questions/17-backend-foundations/01-http-and-api-design.md) | 固定输入有明确输出；空输入、命令错误返回可区分状态 |
-| D02 | 可替换模型接口 | [LLM-002](../../questions/01-llm-fundamentals/02-sampling-parameters.md) · [PRM-002](../../questions/02-prompt-engineering/02-few-shot-vs-zero-shot.md) | 假模型可替换、调用次数可观察；错误不产生假答案 |
-| D03 | 结构化响应与验证 | [PRM-003](../../questions/02-prompt-engineering/03-structured-output.md) · [LLM-006](../../questions/01-llm-fundamentals/06-hallucination.md) | 拒绝缺字段、未知类型、重复键、超长或截断输出 |
-| D04 | 可选真实模型适配、重试预算 | [COD-005](../../questions/16-coding-challenges/05-llm-api-retry-wrapper.md) · [TOL-004](../../questions/05-tool-use-function-calling/04-error-retry-fallback.md) | 离线传输测试零网络；超时、限流、预算耗尽有明确结果 |
-| D05 | 第一轮基线评测与独立变体 | [EVL-001](../../questions/11-evaluation-observability/01-how-to-evaluate-agents.md) · [PRM-006](../../questions/02-prompt-engineering/06-prompt-iteration-workflow.md) | 固定 8 例全过；独立变体闭卷实现并记录未测项 |
+| [D01](curriculum/D01.md) | 准备 CLI 与本地工程 | [AGT-007](../../questions/03-agent-fundamentals/07-what-is-an-agent.md) · [BKE-001](../../questions/17-backend-foundations/01-http-and-api-design.md) | 固定输入有明确输出；空输入、命令错误返回可区分状态 |
+| [D02](curriculum/D02.md) | 可替换模型接口 | [LLM-002](../../questions/01-llm-fundamentals/02-sampling-parameters.md) · [PRM-002](../../questions/02-prompt-engineering/02-few-shot-vs-zero-shot.md) | 假模型可替换、调用次数可观察；错误不产生假答案 |
+| [D03](curriculum/D03.md) | 结构化响应与验证 | [PRM-003](../../questions/02-prompt-engineering/03-structured-output.md) · [LLM-006](../../questions/01-llm-fundamentals/06-hallucination.md) | 拒绝缺字段、未知类型、重复键、超长或截断输出 |
+| [D04](curriculum/D04.md) | 可选真实模型适配、重试预算 | [COD-005](../../questions/16-coding-challenges/05-llm-api-retry-wrapper.md) · [TOL-004](../../questions/05-tool-use-function-calling/04-error-retry-fallback.md) | 离线传输测试零网络；超时、限流、预算耗尽有明确结果 |
+| [D05](curriculum/D05.md) | 第一轮基线评测与独立变体 | [EVL-001](../../questions/11-evaluation-observability/01-how-to-evaluate-agents.md) · [PRM-006](../../questions/02-prompt-engineering/06-prompt-iteration-workflow.md) | 固定 8 例全过；独立变体闭卷实现并记录未测项 |
 
 ## 第2 周 · 从文档获得答案
 
