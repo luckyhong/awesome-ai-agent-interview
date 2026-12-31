@@ -28,6 +28,23 @@ def test_chunking_mechanics():
     assert chunk_words(words, 10, overlap=5)[1] == list(range(5, 15))
 
 
+def test_offset_and_overlap_counterexamples():
+    assert top1(30, 0, 0)["completeness"] == 1
+    assert top1(30, 10, 0)["completeness"] < 1
+    assert top1(30, 0, 25)["completeness"] == .5
+    assert top1(30, 10, 25)["completeness"] == 1
+
+
+def test_invalid_chunk_settings():
+    for size, overlap in ((0, 0), (3, 3), (3, -1)):
+        try:
+            chunk_words([1, 2], size, overlap)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("invalid window accepted")
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

@@ -61,3 +61,5 @@ An online education platform needs to answer “Why can't I access my certificat
 Produce a whiteboard diagram, state definitions, tool contracts and at least five test cases, including a normal path, two failures and a recovery case. Then give a two-minute interview explanation: why that architecture, what proves success, and how failures stop. Separate observed logs from unimplemented assumptions.
 
 This is a design exercise, not a real interview report or hiring predictor.
+
+Next: [knowledge and memory](KNOWLEDGE-MEMORY.en.md).

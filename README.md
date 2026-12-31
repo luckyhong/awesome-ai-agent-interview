@@ -11,7 +11,7 @@
 ![Categories](https://img.shields.io/badge/分类-20-blue)
 ![Last Update](https://img.shields.io/badge/最近更新-2026--12--31-green)
 <!-- STATS_END -->
-![Labs](https://img.shields.io/badge/可运行_Lab-47-teal)
+![Labs](https://img.shields.io/badge/可运行_Lab-50-teal)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey)
 ![Stars](https://img.shields.io/github/stars/luckyhong/awesome-ai-agent-interview?style=flat&color=yellow)
 
@@ -60,7 +60,7 @@
 
 ## 学习路线
 
-首次接触 Agent？建议先完成 [五道核心样板：从决策、工具到检索与评测](docs/CORE-PILOT.md)。每道有独立理解与验收任务，实验不需要付费 API。接下来完成[核心架构与工具调用（12 题、8 个 Lab）](docs/CORE-MECHANISMS.md)，从决策、工具到错误恢复。完整路线在下面。
+首次接触 Agent？建议先完成 [五道核心样板：从决策、工具到检索与评测](docs/CORE-PILOT.md)。每道有独立理解与验收任务，实验不需要付费 API。接下来完成[核心架构与工具调用（12 题、8 个 Lab）](docs/CORE-MECHANISMS.md)，从决策、工具到错误恢复。之后学习 [知识获取与记忆（16 题、11 个 Lab）](docs/KNOWLEDGE-MEMORY.md)。完整路线在下面。
 
 按这个顺序走。前一段没讲清楚，先别跳到系统设计。
 
@@ -232,7 +232,7 @@ awesome-ai-agent-interview/
 
 ## 路线图
 
-已经做完的：126 题、47 个 Lab、36 张中文手绘图（其中 11 张已提供英文版）、面经回流入口、国内高频汇总、英文 README 和 33 道题英译。明细在 [CHANGELOG.md](CHANGELOG.md)。
+已经做完的：126 题、50 个 Lab、38 张中文手绘图（其中 20 张已提供英文版）、面经回流入口、国内高频汇总、英文 README 和 43 道题英译。明细在 [CHANGELOG.md](CHANGELOG.md)。
 
 还没做完的：
 

@@ -12,9 +12,12 @@ POINTS = {
     "e": (5.2, 4.8),
     "f": (8.0, 1.0),
 }
-# 上层入口，只放稀疏的几个点
+# Upper entries and precomputed toy neighborhoods. Not a graph index.
+# Do not scan all points at query time to construct neighborhoods.
 TOP = ["a", "d", "f"]
 QUERY = (5.1, 5.0)
+NEIGHBORHOODS = {"a": ["a", "b", "c"], "d": ["d", "e"], "f": ["f"]}
+MISS_QUERY = (-1, 7)
 
 
 def dist(p, q):
@@ -28,7 +31,7 @@ def nearest(names, query):
 def search(query):
     entry = nearest(TOP, query)
     # 下层：只看入口附近的点，不扫全部
-    local = [name for name, point in POINTS.items() if dist(point, POINTS[entry]) <= 1.0]
+    local = NEIGHBORHOODS[entry]
     best = nearest(local, query)
     return entry, local, best
 
@@ -39,3 +42,4 @@ if __name__ == "__main__":
     print("上层先落到", entry)
     print("下层只比", local, "得到", best)
     print("全量最近邻是", exact)
+    print("近似漏检:", MISS_QUERY, search(MISS_QUERY)[-1], nearest(list(POINTS), MISS_QUERY))

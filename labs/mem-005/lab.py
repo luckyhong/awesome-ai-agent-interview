@@ -6,7 +6,10 @@ python3 lab.py
 STORE = {}
 
 
-def remember(user, key, value):
+def remember(user, key, value, *, confirmed=False):
+    # Simulated provenance gate only; no actual identity or consent verification.
+    if not confirmed:
+        raise ValueError("unconfirmed source")
     STORE.setdefault(user, {})
     old = STORE[user].get(key)
     STORE[user][key] = value
@@ -17,7 +20,13 @@ def recall(user, key):
     return STORE.get(user, {}).get(key)
 
 
+def forget(user, key):
+    STORE.get(user, {}).pop(key, None)
+
+
 if __name__ == "__main__":
-    remember("lin", "spice", "吃辣")
-    old = remember("lin", "spice", "不吃辣")
+    remember("lin", "spice", "吃辣", confirmed=True)
+    old = remember("lin", "spice", "不吃辣", confirmed=True)
     print("旧值", old, "现值", recall("lin", "spice"))
+    forget("lin", "spice")
+    print("删除后", recall("lin", "spice"))

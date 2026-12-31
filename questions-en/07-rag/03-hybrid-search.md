@@ -6,7 +6,7 @@ chapter: Retrieval-augmented generation
 tracks: [agent, application]
 difficulty: 3
 evidence_level: official
-verified_at: 2026-12-18
+verified_at: 2026-12-31
 half_life_days: 180
 lab: labs/rag-003/lab.py
 asked_in_interviews: 0
@@ -14,75 +14,70 @@ source: questions/07-rag/03-hybrid-search.md
 ---
 -->
 
-# Q3. Why do many RAG systems use hybrid search? Isn't vector search enough?
+# Q3. Why combine lexical and vector search?
 
-`Foundations` · `Difficulty` ⭐⭐⭐ · `Track` Agent / application · `Evidence` official · `Verified` 2026-12-18
+`Foundations` · `Difficulty` ⭐⭐⭐ · `Track` Agent / application · `Evidence` official · `Verified` 2026-12-31
 
 Chinese original: [questions/07-rag/03-hybrid-search.md](../../questions/07-rag/03-hybrid-search.md)
 
 ## 30-second answer
 
-> Vector search is good at meaning. "Vehicle" and "car" can match. It is weaker when the query is an exact keyword, a product name, an abbreviation, or a code symbol. The embedding model may never have seen that name, or it may place a different string nearby because the meaning is close. Hybrid search runs vector search and a keyword method such as BM25, then merges the two ranked lists. Reciprocal Rank Fusion is the usual merge. Production RAG systems treat this as the default, not as an optional extra.
+> Lexical retrieval preserves literal signals such as error codes and identifiers. Dense retrieval can find paraphrases, but either can miss. Hybrid retrieval combines rankings and should be evaluated under a fixed budget. RRF merges ranks without assuming comparable scores; it does not improve every query. Exact identifiers may deserve a dedicated lookup.
 
 ## Principle
 
-Look at the two paths separately. Vectors look for meaning. Keywords look for the literal string. The lists are then merged by rank.
+![RAG-003 — principle diagram](../../assets/diagrams/en/rag-003-hybrid.png)
 
-![The two paths of hybrid search and RRF](../../assets/diagrams/rag-003-hybrid.png)
+Editable source: [rag-003-hybrid.excalidraw](../../assets/diagrams/en/rag-003-hybrid.excalidraw).
 
-Source: [rag-003-hybrid.excalidraw](../../assets/diagrams/rag-003-hybrid.excalidraw). The figure text is in Chinese.
+BM25 scores token matches using frequency, length and inverse document frequency. Dense retrieval ranks by a model's similarity measure. Raw scores may not be on the same scale, so do not add them without calibration.
 
-**What vector search does well, and where it misses.** It generalizes by meaning. A user asks how to get a refund, and a document titled "return process" can still match. It is weak on exact strings: a model number such as "GPT-4o", an error code such as "ERR_504", a person or a place. Those tokens may not sit close to the query in embedding space, especially if the embedding model was not trained on that domain.
+RRF uses `score(d)=Σ 1/(k+rank_i(d))`; ranks start at 1, absence contributes zero. The original paper found k=60 near-optimal in its experiments, not universally. Weighted variants multiply contributions by tuned route weights.
 
-**What BM25 does well, and where it misses.** BM25 is a keyword ranking method based on term statistics. It has been used in search for decades, and it is stable on proper nouns and exact phrases. It does not understand meaning. If the query and the document say the same thing in different words, BM25 misses it.
+| Query | Candidate strategy |
+|---|---|
+| ERR_504 | Exact field or lexical search; dense retrieval adds explanations |
+| How do I send clothes back for a refund? | Semantic matches |
+| Code plus natural language | Separate routes and fusion, followed by evidence checks |
 
-**How the lists are merged.** The usual method is Reciprocal Rank Fusion, RRF. Each path returns its own ranked list. RRF scores a document by the reciprocal of its rank in each list, then adds those scores. A higher rank contributes more. The two scores do not need to be normalized onto one scale, which is why the method is simple and steady. Several vector databases, including Weaviate and Qdrant, ship it as a default merge. A simpler alternative is a weighted sum of normalized scores, which needs the weight to be tuned.
-
-**Where hybrid search helps most.** Queries that contain a proper noun, a model number, a code snippet, or an exact date. Technical docs, legal search, and support knowledge bases full of product codes are typical. On open-domain questions written in ordinary language, vector search alone is closer to hybrid search.
-
-**A cheaper variant.** A model such as BGE-M3 can produce a dense vector, sparse term weights, and multi-vector output in one pass. The sparse path is learned keyword matching, so you do not have to keep a separate BM25 index. My choice: if Elasticsearch or OpenSearch is already there, use real BM25. If you are starting from zero and want one less system, the dense and sparse outputs of BGE-M3 are enough.
-
-## Diagram
-
-```mermaid
-flowchart LR
-    Q[User query] --> V[Vector search<br/>meaning]
-    Q --> B[BM25 keyword search<br/>literal match]
-    V --> F[RRF merge]
-    B --> F
-    F --> Top[Final top-K]
-```
+Counterexample: a correct document ranks first lexically but low on the vector route. Documents scoring well on both can push it out of the fused Top-2. Evaluate by query class; route depth and weights also matter. Apply access and active-version filtering before presenting evidence.
 
 ## Runnable Lab
 
-`labs/rag-003/lab.py` has no dependencies. Run it locally. `test_lab.py` next to it is the self-check. It does not call a paid API.
+[Mechanism exercise: labs/rag-003](../../labs/rag-003/lab.py) (Python standard library; no model API or real service).
+
+```bash
+python3 labs/rag-003/lab.py
+(cd labs/rag-003 && python3 test_lab.py)
+```
+
+Rankings are fixed fixtures; no embedding or BM25 engine runs. The ERR_504 example improves, but in a second fixture the lexical-first A falls outside fused Top-2. Calculate first, then verify.
 
 ## Follow-ups
 
-**L1 (concept):** What is the RRF formula, and why is k often 60?
-→ `score(d) = Σ 1 / (k + rank_i(d))`. Add the reciprocal of the rank from each list. k=60 was near the best value in the 2009 paper's pilot on TREC. It keeps one list's first place from dominating. Values from 20 to 100 behave similarly, so it does not need fine tuning.
+**L1 (concept):** Why use ranks rather than raw scores?
+→ Route scores may be incomparable. Rank fusion avoids calibration but discards score magnitude.
 
-**L2 (engineering):** Besides BM25 and vectors, what else can be a path?
-→ A structured filter on time, permission, or category. Graph retrieval for multi-hop questions. The idea is the same: another signal covers a blind spot. Filtering is not the same as merging. A hard constraint such as permission must filter. It cannot rely on the merge score to "probably rank it lower".
+**L2 (engineering):** Exact codes fall in the fused list. What next?
+→ Evaluate exact lookup or query-aware routing; keep abstention and multi-evidence paths.
 
-**L3 (verification):** After you added hybrid search, how much did recall move? Which queries moved most?
-→ Report by query type: how much queries with a model number or an error code improved, and whether plain semantic queries got worse. One overall average means the measurement was not careful.
+**L3 (verification):** How much better is hybrid?
+→ Fix tasks, K and access scope. Report recall, evidence coverage and latency separately for literal, semantic and multi-condition queries.
 
 ## Common pitfalls
 
-- The knowledge base is full of model numbers and error codes, and search is vector-only. The proper nouns do not match.
-- Leaving permission filtering to the merge score. A hard constraint has to filter first.
-- Reporting one overall recall gain, without separating code-like queries from plain semantic queries.
+- Assuming RRF helps every query.
+- Confusing k=60 with output Top-K.
+- Ignoring access or expired candidates.
 
 ## Evidence and sources
 
-- [Reciprocal Rank Fusion (Cormack et al., SIGIR 2009)](https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf) — official: the RRF formula and the source of k=60
-- [Anthropic — Contextual Retrieval](https://www.anthropic.com/research/contextual-retrieval) — official: BM25 covering exact matches that vector search misses, including the TS-999 error-code example
-- [BGE-M3 (Chen et al., 2024)](https://arxiv.org/abs/2402.03216v4) — official: one model producing dense, sparse, and multi-vector output
-- Evidence note: the method and the formula are from those sources. The choice between BM25 and BGE-M3's sparse path is my judgment.
+- [Reciprocal rank fusion (Cormack et al., 2009)](https://cormack.uwaterloo.ca/cormack/cormacksigir09-rrf.pdf) — Original formula and empirical choice of k.
+- [Anthropic — Contextual Retrieval](https://www.anthropic.com/research/contextual-retrieval) — Public experiments with contextualized chunks, BM25 and reranking; numbers are specific to that setup.
+- [BGE-M3 (Chen et al., 2024)](https://arxiv.org/abs/2402.03216) — Supports dense, sparse and multi-vector retrieval.
 
 ## Pass criteria
 
-- [ ] Explain, with the book closed, which gap vector search and BM25 each cover
-- [ ] Write the RRF formula and say where k=60 comes from
-- [ ] Answer the L3 follow-up with recall changes split by query type
+- [ ] Calculate a two-route RRF ranking.
+- [ ] Run both an improvement and a regression fixture.
+- [ ] Design a per-query-class evaluation.

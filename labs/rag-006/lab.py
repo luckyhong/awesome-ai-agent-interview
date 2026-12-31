@@ -1,34 +1,39 @@
-"""Lab: RAG 排查二分。先把正确材料塞进去，看是检索锅还是生成锅。
+"""Diagnose with labeled evidence and a scripted generator.
 
-python3 lab.py
-生成器用一个死板的规则模拟：材料里有「三十天」才能答对。
+Gold evidence is a diagnostic control; no LLM is called.
 """
-
-CORPUS = {
-    "good": "退款期限是签收后三十天。",
-    "bad": "退款请联系客服。",
-}
+CORPUS = {"good": "退款期限是签收后三十天。", "bad": "退款请联系客服。"}
 
 
 def retrieve(query):
-    # 故意写坏：问退款期限时返回了不含答案的段落
     return CORPUS["bad"]
 
 
-def generate(context):
-    return "三十天" if "三十天" in context else "不知道"
+def generate(context, broken=False):
+    return "三十天" if "三十天" in context and not broken else "不知道"
+
+
+def diagnose_case(actual, gold, generator_broken=False):
+    evidence_missing = "三十天" not in actual
+    actual_answer = generate(actual, generator_broken)
+    oracle_answer = generate(gold, generator_broken)
+    if "三十天" not in gold:
+        return "oracle_invalid"
+    if evidence_missing and oracle_answer != "三十天":
+        return "both"
+    if evidence_missing:
+        return "evidence_missing"
+    if actual_answer != "三十天":
+        return "generation"
+    return "ok"
 
 
 def diagnose(query, gold_passage):
-    retrieved = retrieve(query)
-    first = generate(retrieved)
-    if first == "三十天":
-        return "这次答对了，先不用二分"
-    oracle = generate(gold_passage)
-    if oracle == "三十天":
-        return "检索问题"
-    return "生成问题"
+    return diagnose_case(retrieve(query), gold_passage)
 
 
 if __name__ == "__main__":
-    print(diagnose("退款期限", CORPUS["good"]))
+    for actual in CORPUS.values():
+        for broken in (False, True):
+            print("actual:", actual, "broken generator:", broken,
+                  "diagnosis:", diagnose_case(actual, CORPUS["good"], broken))
