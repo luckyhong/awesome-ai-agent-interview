@@ -5,14 +5,14 @@ chapter: 开放性系统设计题
 tracks: [agent, 应用, fde, 平台, 端侧]
 difficulty: 4
 evidence_level: official
-verified_at: 2026-12-18
+verified_at: 2026-12-31
 half_life_days: 180
 asked_in_interviews: 0
 ---
 
 # Q5. 设计一个高并发的 LLM 服务，需要考虑哪些问题？
 
-`区分卷` · `难度` ⭐⭐⭐⭐ · `轨道` Agent/应用/FDE/平台/端侧 · `证据` 官方一手+作者推断 · `保质期` 2026-12-18 核验
+`区分卷` · `难度` ⭐⭐⭐⭐ · `轨道` Agent/应用/FDE/平台/端侧 · `证据` 官方一手+作者推断 · `保质期` 2026-12-31 核验
 
 ## 30 秒速答
 
@@ -61,15 +61,17 @@ flowchart TB
 
 ## 常见踩坑
 
-- 只给 QPS，不给输入输出长度。同样的 QPS，短请求和长上下文不是一种负载。
-- 把用户侧并发直接透传给上游。高峰期先撞上的是 RPM 和 TPM 配额。
-- 网关、客户端、SDK 三层都重试。一次故障会被放大成多倍流量。
-- 没有成本熔断。一次死循环或刷量，账单可以超过正常月份。
+下面是准备建议，不是面试统计。
+
+- 只给 QPS，不给输入输出长度。同样的 QPS，短请求和长上下文不是一种负载。报容量时，同时说出平均输入和输出 token 数。
+- 把用户侧并发直接透传给上游。高峰期先撞上的是 RPM 和 TPM 配额。算一下峰值时每分钟的请求数和 token 数，和上游配额比一比。
+- 网关、客户端、SDK 三层都重试。一次故障会被放大成多倍流量。列出你的链路里哪些层会重试，确认只在一层做。
+- 没有成本熔断。一次死循环或刷量，账单可以超过正常月份。说说单个用户或单个任务的花费超过多少时，系统会停下来。
 
 ## 证据与来源
 
 - [OpenAI — Rate limits](https://developers.openai.com/api/docs/guides/rate-limits) — 官方一手：RPM/TPM 等限流维度、配额按组织与项目计的规则
-- [vLLM — OpenAI-Compatible Server](https://docs.vllm.ai/en/latest/serving/online_serving/openai_compatible_server/) — 官方文档：自部署推理服务的形态。旧路径 `.../v0.19.0/serving/openai_compatible_server/` 今天还能打开，现行文档已经迁到这条路径
+- [vLLM — OpenAI-Compatible Server](https://docs.vllm.ai/en/latest/serving/online_serving/openai_compatible_server/) — 官方文档：自部署推理服务的形态。2026-12-31 打开核对，现行文档在这条路径
 - 证据等级说明：限流规则与自部署服务形态为官方文档；队列、熔断、降级顺序与容量估算为我的设计推断，数字为标注假设的量级估算，单卡吞吐须按实际模型与卡型实测
 
 ## 过关标准（掌握门禁）
