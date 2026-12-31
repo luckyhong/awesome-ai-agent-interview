@@ -185,22 +185,60 @@ Java、Go 做 Agent，框架怎么选？
 
 按一场面试往下走。
 
-1. **自我介绍和项目。** 准备一条从输入到结果的链路。[VER-001 项目深挖](../../questions/19-verification/01-project-deep-dive.md)
-2. **后端和手撕。** 先看 [BKE-003 数据库与索引](../../questions/17-backend-foundations/03-database-and-indexes.md)、[BKE-004 缓存与 Redis](../../questions/17-backend-foundations/04-cache-and-redis.md)。算法手撕本库不收，见下一节。
-3. **Agent 和 RAG。** [AGT-002 Agent Loop](../../questions/03-agent-fundamentals/02-agent-loop-state-machine.md)、[RAG-001 RAG 链路](../../questions/07-rag/01-rag-pipeline-overview.md)、[MEM-001 记忆分层](../../questions/04-agent-memory/01-memory-hierarchy.md)、[FRM-006 Agent Skills](../../questions/09-agent-frameworks/06-agent-skills.md)、[MCP-001 MCP 是什么](../../questions/08-mcp-protocol/01-what-is-mcp.md)
-4. **工程追问。** [EVL-001 怎么评估](../../questions/11-evaluation-observability/01-how-to-evaluate-agents.md)、[EVL-003 失败怎么查](../../questions/11-evaluation-observability/03-tracing-observability.md)、[CTX-006 缓存什么时候省钱](../../questions/10-context-engineering/06-prompt-caching.md)、[BKE-009 流式输出](../../questions/17-backend-foundations/09-websocket-and-streaming.md)、[TOL-005 长任务](../../questions/05-tool-use-function-calling/05-async-long-running-tools.md)
-5. **场景设计。** [SYS-001 客服 Agent](../../questions/14-system-design/01-design-customer-service-agent.md)、[SYS-002 代码 Agent](../../questions/14-system-design/02-design-coding-agent.md)、[SYS-003 企业知识库](../../questions/14-system-design/03-design-enterprise-knowledge-qa.md)
+1. **自我介绍和项目。** 准备一条从输入到结果的链路。
+   - [VER-001 项目深挖](../../questions/19-verification/01-project-deep-dive.md)
+2. **后端和手撕。** 算法手撕本库不收，见下一节。
+   - [BKE-003 数据库与索引](../../questions/17-backend-foundations/03-database-and-indexes.md)
+   - [BKE-004 缓存与 Redis](../../questions/17-backend-foundations/04-cache-and-redis.md)
+3. **Agent 和 RAG。**
+   - [AGT-002 Agent Loop](../../questions/03-agent-fundamentals/02-agent-loop-state-machine.md)
+   - [RAG-001 RAG 链路](../../questions/07-rag/01-rag-pipeline-overview.md)
+   - [MEM-001 记忆分层](../../questions/04-agent-memory/01-memory-hierarchy.md)
+   - [FRM-006 Agent Skills](../../questions/09-agent-frameworks/06-agent-skills.md)
+   - [MCP-001 MCP 是什么](../../questions/08-mcp-protocol/01-what-is-mcp.md)
+4. **工程追问。**
+   - [EVL-001 怎么评估](../../questions/11-evaluation-observability/01-how-to-evaluate-agents.md)
+   - [EVL-003 失败怎么查](../../questions/11-evaluation-observability/03-tracing-observability.md)
+   - [CTX-006 缓存什么时候省钱](../../questions/10-context-engineering/06-prompt-caching.md)
+   - [BKE-009 流式输出](../../questions/17-backend-foundations/09-websocket-and-streaming.md)
+   - [TOL-005 长任务](../../questions/05-tool-use-function-calling/05-async-long-running-tools.md)
+5. **场景设计。**
+   - [SYS-001 客服 Agent](../../questions/14-system-design/01-design-customer-service-agent.md)
+   - [SYS-002 代码 Agent](../../questions/14-system-design/02-design-coding-agent.md)
+   - [SYS-003 企业知识库](../../questions/14-system-design/03-design-enterprise-knowledge-qa.md)
 6. **反问。** 可以问团队现在怎么评测、工具权限怎么收、失败样本怎么回流。
 
 ## 按学习路线读
 
 还有几周时，沿用首页学习路线，只把每段里问得多的题提前。
 
-1. 零基础：[AGT-007 什么是 AI Agent](../../questions/03-agent-fundamentals/07-what-is-an-agent.md)、[LLM-003 上下文窗口](../../questions/01-llm-fundamentals/03-context-window-and-long-text.md)、[LLM-006 幻觉](../../questions/01-llm-fundamentals/06-hallucination.md)
-2. 核心原理：[AGT-002 Agent Loop](../../questions/03-agent-fundamentals/02-agent-loop-state-machine.md)、[AGT-001 ReAct](../../questions/03-agent-fundamentals/01-react-vs-plan-and-execute.md)、[TOL-001 Function Calling](../../questions/05-tool-use-function-calling/01-function-calling-mechanism.md)、[RAG-001 RAG 链路](../../questions/07-rag/01-rag-pipeline-overview.md)、[MEM-001 记忆分层](../../questions/04-agent-memory/01-memory-hierarchy.md)、[MCP-001 MCP 是什么](../../questions/08-mcp-protocol/01-what-is-mcp.md)
-3. 工程：[RAG-006 RAG 排查](../../questions/07-rag/06-rag-troubleshooting.md)、[CTX-002 上下文怎么管](../../questions/10-context-engineering/02-context-window-management.md)、[CTX-006 Prompt Caching](../../questions/10-context-engineering/06-prompt-caching.md)、[BKE-009 流式输出](../../questions/17-backend-foundations/09-websocket-and-streaming.md)、[AGT-008 意图识别](../../questions/03-agent-fundamentals/08-intent-recognition-and-routing.md)
-4. 系统设计：[EVL-001 怎么评估](../../questions/11-evaluation-observability/01-how-to-evaluate-agents.md)、[EVL-003 可观测性](../../questions/11-evaluation-observability/03-tracing-observability.md)、[MAS-002 什么时候用多 Agent](../../questions/06-multi-agent-systems/02-when-to-use-multi-agent.md)、[FRM-006 Agent Skills](../../questions/09-agent-frameworks/06-agent-skills.md)、[TOL-005 长任务](../../questions/05-tool-use-function-calling/05-async-long-running-tools.md)
-5. 模拟面试：[VER-001 项目深挖](../../questions/19-verification/01-project-deep-dive.md)、[VER-008 平时怎么用 AI 编程工具](../../questions/19-verification/08-ai-coding-tools-daily.md)、[VER-005 现场用 AI 写代码](../../questions/19-verification/05-live-coding-with-ai.md)
+1. 零基础
+   - [AGT-007 什么是 AI Agent](../../questions/03-agent-fundamentals/07-what-is-an-agent.md)
+   - [LLM-003 上下文窗口](../../questions/01-llm-fundamentals/03-context-window-and-long-text.md)
+   - [LLM-006 幻觉](../../questions/01-llm-fundamentals/06-hallucination.md)
+2. 核心原理
+   - [AGT-002 Agent Loop](../../questions/03-agent-fundamentals/02-agent-loop-state-machine.md)
+   - [AGT-001 ReAct](../../questions/03-agent-fundamentals/01-react-vs-plan-and-execute.md)
+   - [TOL-001 Function Calling](../../questions/05-tool-use-function-calling/01-function-calling-mechanism.md)
+   - [RAG-001 RAG 链路](../../questions/07-rag/01-rag-pipeline-overview.md)
+   - [MEM-001 记忆分层](../../questions/04-agent-memory/01-memory-hierarchy.md)
+   - [MCP-001 MCP 是什么](../../questions/08-mcp-protocol/01-what-is-mcp.md)
+3. 工程
+   - [RAG-006 RAG 排查](../../questions/07-rag/06-rag-troubleshooting.md)
+   - [CTX-002 上下文怎么管](../../questions/10-context-engineering/02-context-window-management.md)
+   - [CTX-006 Prompt Caching](../../questions/10-context-engineering/06-prompt-caching.md)
+   - [BKE-009 流式输出](../../questions/17-backend-foundations/09-websocket-and-streaming.md)
+   - [AGT-008 意图识别](../../questions/03-agent-fundamentals/08-intent-recognition-and-routing.md)
+4. 系统设计
+   - [EVL-001 怎么评估](../../questions/11-evaluation-observability/01-how-to-evaluate-agents.md)
+   - [EVL-003 可观测性](../../questions/11-evaluation-observability/03-tracing-observability.md)
+   - [MAS-002 什么时候用多 Agent](../../questions/06-multi-agent-systems/02-when-to-use-multi-agent.md)
+   - [FRM-006 Agent Skills](../../questions/09-agent-frameworks/06-agent-skills.md)
+   - [TOL-005 长任务](../../questions/05-tool-use-function-calling/05-async-long-running-tools.md)
+5. 模拟面试
+   - [VER-001 项目深挖](../../questions/19-verification/01-project-deep-dive.md)
+   - [VER-008 平时怎么用 AI 编程工具](../../questions/19-verification/08-ai-coding-tools-daily.md)
+   - [VER-005 现场用 AI 写代码](../../questions/19-verification/05-live-coding-with-ai.md)
 
 Java 或 Go 背景，再加 [FRM-007 Java 和 Go 做 Agent](../../questions/09-agent-frameworks/07-java-go-agent-frameworks.md)。
 
@@ -209,7 +247,7 @@ Java 或 Go 背景，再加 [FRM-007 Java 和 Go 做 Agent](../../questions/09-a
 - **LeetCode 手撕。** 第一段样本里 50 位作者提到手撕或算法题。本库不新开算法题库。Agent 相关的手写题在 [手写代码题](../../questions/16-coding-challenges/)。
 - **Java 语言本身的八股。** 有面经问到集合、线程。本库不新开。后端地基只覆盖和 Agent 系统直接相关的部分。
 - **GraphRAG。** 第一段低频，6 位作者。先把普通 RAG 链路讲清。
-- **A2A。** 第一段低频，2 位作者。已有 [MAS-005 A2A](../../questions/06-multi-agent-systems/05-a2a-protocol.md)。
+- **A2A。** 第一段低频，2 位作者。已有题目见 [MAS-005](../../questions/06-multi-agent-systems/05-a2a-protocol.md)。
 - **规格驱动开发。** 后一段样本 13 位作者。先观察。可以先看 [VER-008](../../questions/19-verification/08-ai-coding-tools-daily.md) 里「先写清验收再让 AI 写」。
 - **Dify、Coze。** 招聘要求里常见。打开过的考频统计没有把它们列成高频题，所以不标高频。
 - **知识库更新时不停服。** 有面经提到，没有单独的作者数。见 [VDB-005 索引增量更新](../../questions/12-vector-db-embedding/05-index-incremental-update.md)。
