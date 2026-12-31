@@ -24,7 +24,7 @@ china_hot:
 
 ## 30 秒速答
 
-> 最常见的是 **Supervisor（主管/编排者）模式**：一个中心 Agent 负责拆解任务、分配给专职子 Agent、汇总结果，子 Agent 之间不直接通信，所有协调经过 Supervisor，结构清晰、易调试，工程上用得很多，不过这个「最多」没有公开统计支撑，属于常见说法。此外还有 **Pipeline（流水线）模式**（Agent 按固定顺序接力处理，上一个的输出是下一个的输入）、**Blackboard（黑板）模式**（多个 Agent 共享一块公共状态区，谁看到有能处理的信息谁就介入）、**Peer-to-peer/辩论模式**（多个 Agent 平等对话、互相质疑校验，常用于需要多视角审阅的场景，如代码评审）。
+> 最常见的是 **Supervisor（主管/编排者）模式**：一个中心 Agent 负责拆解任务、分配给专职子 Agent、汇总结果，子 Agent 之间不直接通信，所有协调经过 Supervisor，结构清晰、易调试，工程上用得很多，但「最常见」没有公开统计支撑，是常见说法。此外还有 **Pipeline（流水线）模式**（Agent 按固定顺序接力处理，上一个的输出是下一个的输入）、**Blackboard（黑板）模式**（多个 Agent 共享一块公共状态区，谁看到有能处理的信息谁就介入）、**Peer-to-peer/辩论模式**（多个 Agent 平等对话、互相质疑校验，常用于需要多视角审阅的场景，如代码评审）。
 
 ## 原理图解
 
@@ -60,7 +60,6 @@ flowchart TB
     end
 
     subgraph PIPE["Pipeline 模式"]
-        direction LR
         P1[Agent A] --> P2[Agent B] --> P3[Agent C]
     end
 
