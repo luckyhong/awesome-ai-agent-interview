@@ -11,7 +11,7 @@
 ![Categories](https://img.shields.io/badge/分类-20-blue)
 ![Last Update](https://img.shields.io/badge/最近更新-2026-12-31-green)
 <!-- STATS_END -->
-![Labs](https://img.shields.io/badge/可运行_Lab-41-teal)
+![Labs](https://img.shields.io/badge/可运行_Lab-42-teal)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey)
 ![Stars](https://img.shields.io/github/stars/luckyhong/awesome-ai-agent-interview?style=flat&color=yellow)
 
@@ -230,7 +230,7 @@ awesome-ai-agent-interview/
 
 ## 路线图
 
-已经做完的：126 题、41 个 Lab、33 张手绘图、面经回流入口、国内高频汇总、英文 README 和 16 道旗舰题英译。明细在 [CHANGELOG.md](CHANGELOG.md)。
+已经做完的：126 题、42 个 Lab、33 张手绘图、面经回流入口、国内高频汇总、英文 README 和 16 道旗舰题英译。明细在 [CHANGELOG.md](CHANGELOG.md)。
 
 还没做完的：
 
