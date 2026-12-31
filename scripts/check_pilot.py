@@ -106,12 +106,34 @@ SYSTEM_CHAPTERS = {
     '17-backend-foundations/11-cost-and-capacity-basics.md': None,
     '17-backend-foundations/12-backend-system-design-drill.md': 'bke-012-task-platform',
 }
-BILINGUAL = {**PILOT, **CORE_CHAPTERS, **KNOWLEDGE_CHAPTERS, **RELIABILITY_CHAPTERS, **INTEGRATION_CHAPTERS, **SYSTEM_CHAPTERS}
+MODEL_CHAPTERS = {
+    '01-llm-fundamentals/01-self-attention-mechanism.md': 'llm-001-attention',
+    '01-llm-fundamentals/02-sampling-parameters.md': None,
+    '01-llm-fundamentals/03-context-window-and-long-text.md': 'llm-003-context-window',
+    '01-llm-fundamentals/04-tokenization-bpe.md': None,
+    '01-llm-fundamentals/05-pretrain-sft-alignment.md': 'llm-005-training',
+    '01-llm-fundamentals/06-hallucination.md': None,
+    '01-llm-fundamentals/07-quantization.md': None,
+    '01-llm-fundamentals/08-kv-cache.md': 'llm-008-kv-cache',
+    '02-prompt-engineering/01-chain-of-thought.md': None,
+    '02-prompt-engineering/02-few-shot-vs-zero-shot.md': None,
+    '02-prompt-engineering/03-structured-output.md': 'prm-003-validation',
+    '02-prompt-engineering/04-system-prompt-design.md': None,
+    '02-prompt-engineering/05-self-consistency.md': None,
+    '02-prompt-engineering/06-prompt-iteration-workflow.md': 'prm-006-evaluation',
+    '13-fine-tuning-alignment/01-when-to-fine-tune.md': 'ftn-001-when-to-finetune',
+    '13-fine-tuning-alignment/02-rlhf-vs-dpo.md': 'ftn-002-preference',
+    '13-fine-tuning-alignment/03-lora.md': 'ftn-003-lora',
+    '13-fine-tuning-alignment/04-full-finetune-vs-lora-vs-qlora.md': None,
+    '13-fine-tuning-alignment/05-catastrophic-forgetting.md': None,
+}
+BILINGUAL = {**PILOT, **CORE_CHAPTERS, **KNOWLEDGE_CHAPTERS, **RELIABILITY_CHAPTERS, **INTEGRATION_CHAPTERS, **SYSTEM_CHAPTERS, **MODEL_CHAPTERS}
 CHAPTER_DIRS = ("03-agent-fundamentals", "05-tool-use-function-calling",
                 "04-agent-memory", "07-rag", "12-vector-db-embedding",
                 "10-context-engineering", "11-evaluation-observability", "15-safety-security",
                 "06-multi-agent-systems", "08-mcp-protocol", "09-agent-frameworks",
-                "14-system-design", "17-backend-foundations")
+                "14-system-design", "17-backend-foundations",
+                "01-llm-fundamentals", "02-prompt-engineering", "13-fine-tuning-alignment")
 
 
 def check_coverage(root):
@@ -186,4 +208,4 @@ if __name__ == "__main__":
     if problems:
         print("\n".join(problems))
         raise SystemExit(1)
-    print(f"Bilingual integrity checks passed ({len(BILINGUAL)} Chinese/English pairs; all thirteen chapters fully covered).")
+    print(f"Bilingual integrity checks passed ({len(BILINGUAL)} Chinese/English pairs; all sixteen chapters fully covered).")

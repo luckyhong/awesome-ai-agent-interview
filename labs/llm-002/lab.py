@@ -14,7 +14,11 @@ LOGITS = [3.0, 2.2, 1.8, 1.2, 0.6, 0.0, -0.8, -1.5]
 
 
 def softmax(logits: list[float], temperature: float = 1.0) -> list[float]:
-    scaled = [x / temperature for x in logits]
+    if not logits or not math.isfinite(temperature) or temperature <= 0 or any(not math.isfinite(x) for x in logits):
+        raise ValueError("finite nonempty logits and positive temperature required")
+    # Subtract max before scaling to avoid overflow for small temperature.
+    maximum = max(logits)
+    scaled = [(x - maximum) / temperature for x in logits]
     m = max(scaled)
     exps = [math.exp(x - m) for x in scaled]
     s = sum(exps)
@@ -28,6 +32,8 @@ def entropy(probs: list[float]) -> float:
 
 def top_p_pool(probs: list[float], p: float) -> int:
     """累积概率达到 p 需要几个候选（probs 需已按降序）。"""
+    if not probs or not 0 < p <= 1 or any(not math.isfinite(x) or x < 0 for x in probs) or not math.isclose(sum(probs),1):
+        raise ValueError("normalized probabilities and 0 < p <= 1 required")
     acc = 0.0
     for i, prob in enumerate(sorted(probs, reverse=True), 1):
         acc += prob

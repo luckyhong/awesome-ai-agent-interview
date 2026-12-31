@@ -11,7 +11,7 @@
 ![Categories](https://img.shields.io/badge/categories-20-blue)
 ![Last Update](https://img.shields.io/badge/last_verified-2026--12--31-green)
 <!-- STATS_END -->
-![Labs](https://img.shields.io/badge/runnable_labs-61-teal)
+![Labs](https://img.shields.io/badge/runnable_labs-66-teal)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey)
 ![Stars](https://img.shields.io/github/stars/luckyhong/awesome-ai-agent-interview?style=flat&color=yellow)
 
@@ -27,7 +27,7 @@ This is a Chinese-first interview bank, and also a sequence you can study in ord
 
 This repo does not promise you will pass. What it does promise: frequent questions have an answer, follow-ups, and a source. When an answer goes stale, a script can flag it.
 
-The bank is bilingual in progress. This page is the English entry: the full learning path, how to read a question, and 87 questions translated in [questions-en/](questions-en/). Translation progress is in [docs/TRANSLATION.md](docs/TRANSLATION.md).
+The bank is bilingual in progress. This page is the English entry: the full learning path, how to read a question, and 99 questions translated in [questions-en/](questions-en/). Translation progress is in [docs/TRANSLATION.md](docs/TRANSLATION.md).
 
 ## Contents
 
@@ -62,7 +62,7 @@ The difference from a "10,000 questions" dump is concrete. The bank is capped ar
 
 ## Learning path
 
-New to agents? Start with the [five-lesson bilingual pilot](docs/CORE-PILOT.en.md), with independent practice and free local exercises. Then study [agent fundamentals and tool use (12 questions, 8 labs)](docs/CORE-MECHANISMS.en.md), including decisions, execution and recovery. Both [Agent fundamentals](questions-en/03-agent-fundamentals/README.md) and [Tool use](questions-en/05-tool-use-function-calling/README.md) have complete English chapter indexes. Next, study [knowledge and memory (16 questions, 11 labs)](docs/KNOWLEDGE-MEMORY.en.md), with complete English chapters in [RAG](questions-en/07-rag/README.md), [embeddings](questions-en/12-vector-db-embedding/README.md) and [memory](questions-en/04-agent-memory/README.md). Continue with [agent reliability (17 questions, 12 labs)](docs/RELIABILITY.en.md): complete English chapters on [context](questions-en/10-context-engineering/README.md), [evaluation](questions-en/11-evaluation-observability/README.md) and [safety](questions-en/15-safety-security/README.md). Next, work through [integration: MCP, frameworks and multi-agent systems](docs/INTEGRATION.en.md) (17 questions, 8 topic labs and one capstone), with paths for different backgrounds. Finish this section with [system design and backend engineering](docs/SYSTEM-ENGINEERING.en.md) (18 questions), including real process-exit and durable task recovery. The full study route follows.
+New to agents? Start with the [five-lesson bilingual pilot](docs/CORE-PILOT.en.md), with independent practice and free local exercises. Then study [agent fundamentals and tool use (12 questions, 8 labs)](docs/CORE-MECHANISMS.en.md), including decisions, execution and recovery. Both [Agent fundamentals](questions-en/03-agent-fundamentals/README.md) and [Tool use](questions-en/05-tool-use-function-calling/README.md) have complete English chapter indexes. Next, study [knowledge and memory (16 questions, 11 labs)](docs/KNOWLEDGE-MEMORY.en.md), with complete English chapters in [RAG](questions-en/07-rag/README.md), [embeddings](questions-en/12-vector-db-embedding/README.md) and [memory](questions-en/04-agent-memory/README.md). Continue with [agent reliability (17 questions, 12 labs)](docs/RELIABILITY.en.md): complete English chapters on [context](questions-en/10-context-engineering/README.md), [evaluation](questions-en/11-evaluation-observability/README.md) and [safety](questions-en/15-safety-security/README.md). Next, work through [integration: MCP, frameworks and multi-agent systems](docs/INTEGRATION.en.md) (17 questions, 8 topic labs and one capstone), with paths for different backgrounds. Finish this section with [system design and backend engineering](docs/SYSTEM-ENGINEERING.en.md) (18 questions), including real process-exit and durable task recovery. Study [model fundamentals, prompts and alignment](docs/MODEL-ENGINEERING.en.md) (19 questions) alongside the appropriate stage, with numerical and tiered exercises. The full study route follows.
 
 Walk this order. If the previous stage is still fuzzy, do not jump to system design.
 
@@ -73,9 +73,9 @@ Build the intuition first. Do not rush to memorize framework names.
 1. [What an AI Agent is](questions-en/03-agent-fundamentals/07-what-is-an-agent.md) — Chinese original: [07-what-is-an-agent.md](questions/03-agent-fundamentals/07-what-is-an-agent.md)
 2. [What self-attention is doing](questions-en/01-llm-fundamentals/01-self-attention-mechanism.md)
 3. [How tokens are split](questions-en/01-llm-fundamentals/04-tokenization-bpe.md)
-4. [Why the context window cannot grow forever](questions-en/01-llm-fundamentals/03-context-window-and-long-text.md) — Chinese original: [03-context-window-and-long-text.md](questions/01-llm-fundamentals/03-context-window-and-long-text.md)
-5. [Why hallucination happens](questions-en/01-llm-fundamentals/06-hallucination.md) — Chinese original: [06-hallucination.md](questions/01-llm-fundamentals/06-hallucination.md)
-6. [How temperature and top-p change the output](questions-en/01-llm-fundamentals/02-sampling-parameters.md) — Chinese original: [02-sampling-parameters.md](questions/01-llm-fundamentals/02-sampling-parameters.md)
+4. [Why the context window cannot grow forever](questions-en/01-llm-fundamentals/03-context-window-and-long-text.md) — Chinese original: [03-context-window-and-long-text.md](questions-en/01-llm-fundamentals/03-context-window-and-long-text.md)
+5. [Why hallucination happens](questions-en/01-llm-fundamentals/06-hallucination.md) — Chinese original: [06-hallucination.md](questions-en/01-llm-fundamentals/06-hallucination.md)
+6. [How temperature and top-p change the output](questions-en/01-llm-fundamentals/02-sampling-parameters.md) — Chinese original: [02-sampling-parameters.md](questions-en/01-llm-fundamentals/02-sampling-parameters.md)
 
 Goal for this stage: when someone says "context", "hallucination", or "sampling", you know what they mean.
 
@@ -141,8 +141,8 @@ The live index is generated into the Chinese [README](README.md#题库导航). C
 
 | Category | Questions |
 |---|---|
-| [LLM fundamentals](questions/01-llm-fundamentals/) | 8 |
-| [Prompt engineering](questions/02-prompt-engineering/) | 6 |
+| [LLM fundamentals](questions-en/01-llm-fundamentals/README.md) | 8 |
+| [Prompt engineering](questions-en/02-prompt-engineering/README.md) | 6 |
 | [Agent fundamentals](questions/03-agent-fundamentals/) | 7 |
 | [Agent memory](questions/04-agent-memory/) | 5 |
 | [Tool use / Function Calling](questions/05-tool-use-function-calling/) | 5 |
@@ -153,7 +153,7 @@ The live index is generated into the Chinese [README](README.md#题库导航). C
 | [Context engineering](questions/10-context-engineering/) | 6 |
 | [Evaluation and observability](questions/11-evaluation-observability/) | 5 |
 | [Vector DB and embeddings](questions/12-vector-db-embedding/) | 5 |
-| [Fine-tuning and alignment](questions/13-fine-tuning-alignment/) | 5 |
+| [Fine-tuning and alignment](questions-en/13-fine-tuning-alignment/README.md) | 5 |
 | [System design](questions-en/14-system-design/README.md) | 6 |
 | [Safety and security](questions/15-safety-security/) | 6 |
 | [Coding challenges](questions/16-coding-challenges/) | 5 |
@@ -162,7 +162,7 @@ The live index is generated into the Chinese [README](README.md#题库导航). C
 | [Verification](questions/19-verification/) | 8 |
 | [Role tracks](questions/20-role-tracks/) | 6 |
 
-Open a category folder to see difficulty and the last verification date. Thirteen categories have complete English chapter indexes; others link to Chinese originals.
+Open a category folder to see difficulty and the last verification date. Sixteen categories have complete English chapter indexes; others link to Chinese originals.
 
 ## How to read a question
 
@@ -236,7 +236,7 @@ awesome-ai-agent-interview/
 
 ## Roadmap
 
-Already done: 126 questions, 61 Labs, 45 Chinese whiteboard figures (41 with English editions), an interview-report intake, a China hot-question index, the English README, and 87 translations. Details are in [CHANGELOG.md](CHANGELOG.md).
+Already done: 126 questions, 66 Labs, 51 Chinese whiteboard figures (50 with English editions), an interview-report intake, a China hot-question index, the English README, and 99 translations. Details are in [CHANGELOG.md](CHANGELOG.md).
 
 Still open:
 

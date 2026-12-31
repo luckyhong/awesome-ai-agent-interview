@@ -1,22 +1,20 @@
-"""Lab 自检。python3 test_lab.py"""
-from lab import SAMPLES, judge
-
-
-def test_prompt_text_is_not_json():
-    assert judge(SAMPLES["prompt_only"]) == "不是合法 JSON"
-
-
-def test_json_can_miss_fields():
-    assert judge(SAMPLES["json_but_incomplete"]).startswith("缺字段")
-
-
-def test_schema_does_not_catch_business_rule():
-    assert "天数" in judge(SAMPLES["schema_ok_but_false"])
-
-
-def test_complete_answer_passes():
-    assert judge(SAMPLES["all_ok"]) == "通过"
-
+from lab import judge
+def test_api_outcome_first():
+    for s in ("refusal","incomplete","error"):
+        assert judge(s,'{"course_id":"A","days":3}',"alice")=="blocked_outcome"
+def test_parser():
+    for x in ('{','{"course_id":"A","days":3,"days":4}','{"course_id":"A","days":NaN}'):
+        assert judge("completed",x,"alice")=="invalid_json"
+def test_schema():
+    for x in ('[]','null','{"course_id":"A"}','{"course_id":"A","days":true}','{"course_id":"A","days":0}','{"course_id":"A","days":3,"extra":1}'):
+        assert judge("completed",x,"alice")=="invalid_schema"
+def test_owner():
+    for cid in ("B","missing"):
+        assert judge("completed",f'{{"course_id":"{cid}","days":3}}',"alice")=="denied_or_missing"
+def test_dynamic_limit():
+    assert judge("completed",'{"course_id":"A","days":7}',"alice")=="invalid_business"
+def test_valid_preview_never_writes():
+    assert judge("completed",'{"course_id":"A","days":3}',"alice")=="preview_only"
 
 if __name__ == "__main__":
     for name, fn in list(globals().items()):

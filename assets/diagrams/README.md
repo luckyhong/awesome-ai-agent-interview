@@ -63,5 +63,11 @@ python3 scripts/render_diagrams.py
 | SYS-005 高并发准入 | `sys-005-capacity.png` |
 | BKE-005 事务 Outbox | `bke-005-outbox.png` |
 | BKE-012 持久任务平台 | `bke-012-task-platform.png` |
+| LLM-001 自注意力数值 | `llm-001-attention.png` |
+| LLM-005 三种训练信号 | `llm-005-training.png` |
+| PRM-003 结构化输出门禁 | `prm-003-validation.png` |
+| PRM-006 Prompt 迭代 | `prm-006-evaluation.png` |
+| FTN-002 RLHF 与 DPO | `ftn-002-preference.png` |
+| FTN-003 LoRA 低秩增量 | `ftn-003-lora.png` |
 
-中文 45 张，英文 41 张；可编辑 Excalidraw 源文件与图片同目录。
+中文 51 张，英文 50 张；可编辑 Excalidraw 源文件与图片同目录。

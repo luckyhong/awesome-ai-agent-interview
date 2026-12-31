@@ -24,6 +24,16 @@ def test_top_p_pool():
     assert top_p_pool(softmax(LOGITS, 0.2), 0.9) == 1
 
 
+def test_illegal_input():
+    for t in (0,-1,float("nan")):
+        try: softmax([1,2],t)
+        except ValueError: pass
+        else: raise AssertionError("bad temperature")
+    try: top_p_pool([.1,.2],.9)
+    except ValueError: pass
+    else: raise AssertionError("unnormalized")
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

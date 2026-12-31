@@ -1747,6 +1747,90 @@ def stage6():
             paired_figure(definition, lang)
 
 
+STAGE7 = {
+    'llm-001-attention': ('llm-001-attention', 1070,
+        ('自注意力：匹配再汇聚', 'Self-attention: match then aggregate'),
+        ('单头、两个可见位置的数值例子', 'Numeric example with one head and two positions'),
+        [
+            (('Q 与 K', 'Q and K'), ('Q=[1,0]；K=[1,0]、[0,1]。', 'Q=[1,0]; K=[1,0], [0,1].'), '#eef3fb', BLUE),
+            (('缩放与 mask', 'Scale and mask'), ('分数 [0.707,0]；屏蔽位置为负无穷。', 'Scores [0.707,0]; masked positions are −∞.'), '#e7f4f1', TEAL),
+            (('Softmax 与 V', 'Softmax and V'), ('权重约 0.670/0.330；V=[2,0]、[0,4]。', 'Weights ≈ 0.670/0.330; V=[2,0], [0,4].'), '#fff4e8', ACCENT),
+            (('输出', 'Output'), ('约 [1.340,1.321]；屏蔽第二位置 → [2,0]。', '≈ [1.340,1.321]; mask second position → [2,0].'), '#eef3fb', BLUE),
+        ], True, ('权重不是模型决策的因果证明。', 'Attention weights are not causal proof.')),
+    'llm-003-context-window': ('llm-003-context-window', 1071,
+        ('上下文窗口：做输入预算', 'Context window: budget the input'),
+        ('假设 8192 token 总窗口', 'Assume 8192-token total window'),
+        [
+            (('预留输出 2048', 'Reserve output 2048'), ('输入预算 6144；接口另有限制需核对。', 'Input budget 6144; check separate API limits.'), '#eef3fb', BLUE),
+            (('输入共 6300', 'Input totals 6300'), ('规则 500 + 状态 400 + 历史 1500 + 证据 3000 + 工具 900。', 'Rules 500 + state 400 + history 1500 + evidence 3000 + tool 900.'), '#e7f4f1', TEAL),
+            (('超出 156', 'Overflow 156'), ('剪非关键历史、外部化结果；保护证据与批准。', 'Trim noncritical history or externalize; protect evidence and approvals.'), '#fff4e8', ACCENT),
+        ], True, ('装得下不等于证据利用有效。', 'Fitting does not guarantee evidence utilization.')),
+    'llm-005-training': ('llm-005-training', 1072,
+        ('训练信号：目标不同', 'Training signals: distinct objectives'),
+        ('典型配方，不是所有模型固定流程', 'Typical recipe, not a universal pipeline'),
+        [
+            (('预训练', 'Pretraining'), ('文本预测：学习语言统计、知识与能力。', 'Text prediction: language, associations and capabilities.'), '#eef3fb', BLUE),
+            (('监督微调', 'Supervised fine-tuning'), ('指令与目标回答：学习任务行为。', 'Instruction/target pairs: learn task behavior.'), '#e7f4f1', TEAL),
+            (('偏好或强化学习', 'Preference or RL'), ('比较或程序奖励：优化目标行为。', 'Comparisons or programmatic reward: optimize behavior.'), '#fff4e8', ACCENT),
+        ], False, ('任何训练信号都不能代替独立事实和安全验证。', 'No training signal replaces independent factual/safety verification.')),
+    'llm-008-kv-cache': ('llm-008-kv-cache', 1073,
+        ('KV Cache：先算裸缓存', 'KV cache: calculate raw storage'),
+        ('32 层，头维 128，FP16，8192 token', '32 layers, head dim 128, FP16, 8192 tokens'),
+        [
+            (('MHA：32 KV 头', 'MHA: 32 KV heads'), ('每 token 512 KiB；每请求 4 GiB。', '512 KiB/token; 4 GiB/request.'), '#eef3fb', BLUE),
+            (('GQA：8 KV 头', 'GQA: 8 KV heads'), ('每 token 128 KiB；每请求 1 GiB。', '128 KiB/token; 1 GiB/request.'), '#e7f4f1', TEAL),
+            (('理想 60 GiB KV 预算', 'Ideal 60 GiB KV-only budget'), ('MHA 15；GQA 60。不是设备真实并发。', 'MHA 15; GQA 60. Not actual device concurrency.'), '#fff4e8', ACCENT),
+        ], False, ('仍需关注历史 KV；权重、缓冲、分配另计。', 'History attention remains; weights, buffers and allocation excluded.')),
+    'prm-003-validation': ('prm-003-validation', 1074,
+        ('结构化输出：四层检查', 'Structured output: four gates'),
+        ('合法 JSON 不是执行凭据', 'Valid JSON does not authorize execution'),
+        [
+            (('接口终态', 'API outcome'), ('拒绝、截断、传输错误 → 停止。', 'Refusal, incomplete, transport error: stop.'), '#eef3fb', BLUE),
+            (('解析与 Schema', 'Parse and schema'), ('对象、必填字段、类型、重复键。', 'Object, required fields, types, duplicate keys.'), '#e7f4f1', TEAL),
+            (('业务与授权', 'Business and authorization'), ('真实身份、资源、动态规则、具体批准。', 'Trusted identity, resource, dynamic rules, exact approval.'), '#fff4e8', ACCENT),
+            (('执行与核验', 'Execute and verify'), ('幂等操作与真实回执；未批准只预览。', 'Idempotent operation and actual receipt; preview otherwise.'), '#eef3fb', BLUE),
+        ], True, ('约束解码仍需处理失败与业务规则。', 'Constrained decoding still needs failure and business handling.')),
+    'prm-006-evaluation': ('prm-006-evaluation', 1075,
+        ('Prompt 迭代：先定发布门槛', 'Prompt iteration: set release gates first'),
+        ('虚构固定 100 题评估例', 'Fictional fixed 100-item evaluation'),
+        [
+            (('基线', 'Baseline'), ('85/100 正确；关键失败 0。', '85/100 correct; zero critical failures.'), '#eef3fb', BLUE),
+            (('候选', 'Candidate'), ('90/100 正确；新出现一次未授权效果。', '90/100 correct; one new unauthorized effect.'), '#e7f4f1', TEAL),
+            (('门禁', 'Gate'), ('整体提升 5pp，但安全门禁失败 → 不发布。', 'Overall +5pp, critical gate fails → do not release.'), '#fff4e8', ACCENT),
+        ], True, ('开发集调参；冻结后用独立保留集验收。', 'Tune on development; evaluate frozen holdout independently.')),
+    'ftn-001-when-to-finetune': ('ftn-001-when-to-finetune', 1076,
+        ('先诊断，再考虑微调', 'Diagnose before fine-tuning'),
+        ('同一任务，先建评估基线', 'One task, evaluation baseline first'),
+        [
+            (('缺动态知识 / 出处', 'Missing current facts / sources'), ('受权检索、版本管理与证据验证。', 'Authorized retrieval, revisions and evidence checks.'), '#eef3fb', BLUE),
+            (('缺格式 / 行为', 'Missing format / behavior'), ('明确指令、示例、schema，先测基线。', 'Clear instructions, examples, schema; evaluate baseline.'), '#e7f4f1', TEAL),
+            (('高频持续行为差距', 'Persistent high-volume gap'), ('有合规数据和保留评测，再比较微调。', 'With licensed data and holdout, compare fine-tuning.'), '#fff4e8', ACCENT),
+        ], False, ('微调与 RAG 可组合；价格与能力以实测为准。', 'Fine-tuning and RAG can coexist; measure cost and quality.')),
+    'ftn-002-preference': ('ftn-002-preference', 1077,
+        ('经典 RLHF 与 DPO', 'Classical RLHF versus DPO'),
+        ('偏好目标有关联，训练流程不同', 'Related objectives, differing pipelines'),
+        [
+            (('经典 RLHF', 'Classical RLHF'), ('偏好对 → 奖励模型 → rollout 与策略优化。', 'Pairs → reward model → rollout and policy optimization.'), '#eef3fb', BLUE),
+            (('DPO', 'DPO'), ('偏好对 + 冻结参考 log probability → 直接偏好损失。', 'Pairs + fixed reference log probabilities → direct preference loss.'), '#e7f4f1', TEAL),
+            (('独立评估', 'Independent evaluation'), ('目标质量、通用能力、关键失败；不能只看 loss / reward。', 'Task/general quality, critical failures; do not rely on loss/reward.'), '#fff4e8', ACCENT),
+        ], False, ('原始 DPO 的推导有具体假设，不替代所有 RL。', 'Original DPO has assumptions; not a substitute for all RL.')),
+    'ftn-003-lora': ('ftn-003-lora', 1078,
+        ('LoRA：冻结基座，训练增量', 'LoRA: frozen base, learned update'),
+        ('4096 × 4096，rank=8，单个矩阵', '4096 × 4096, rank=8, one matrix'),
+        [
+            (('W 基座', 'Base W'), ('16,777,216 参数，冻结。', '16,777,216 parameters, frozen.'), '#eef3fb', BLUE),
+            (('A、B 适配器', 'Adapters A and B'), ('8×4096 + 4096×8 = 65,536。', '8×4096 + 4096×8 = 65,536.'), '#e7f4f1', TEAL),
+            (('输出', 'Output'), ('y=(W+sBA)x；兼容条件下可合并增量。', 'y=(W+sBA)x; merge when compatible.'), '#fff4e8', ACCENT),
+        ], True, ('可训练参数比约 1/256，不代表总显存缩小 256 倍。', 'Trainable count ≈1/256; not 256× less total memory.')),
+}
+
+
+def stage7():
+    for definition in STAGE7.values():
+        for lang in ("zh", "en"):
+            paired_figure(definition, lang)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--pilot", action="store_true", help="regenerate only the four bilingual core figures")
@@ -1755,7 +1839,11 @@ def main():
     parser.add_argument("--stage4", action="store_true", help="regenerate seven bilingual reliability figures")
     parser.add_argument("--stage5", action="store_true", help="regenerate bilingual integration figures")
     parser.add_argument("--stage6", action="store_true", help="regenerate bilingual system-design figures")
+    parser.add_argument("--stage7", action="store_true", help="regenerate bilingual model-foundation figures")
     args = parser.parse_args()
+    if args.stage7:
+        stage7()
+        return
     if args.stage6:
         stage6()
         return
@@ -1778,15 +1866,13 @@ def main():
     function_calling()
     rag_pipeline()
     eval_layers()
-    kv_cache()
-    finetune_or_rag()
-    context_window()
     ai_coding_daily()
     stage2()
     stage3()
     stage4()
     stage5()
     stage6()
+    stage7()
     for fn in (agent_loop, function_calling, rag_pipeline, eval_layers):
         fn("en")
 

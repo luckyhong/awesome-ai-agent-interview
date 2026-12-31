@@ -23,6 +23,12 @@ def test_quantized_kv():
     assert max_concurrency(60, 32, 8, 128, 8192, bytes_per_elem=1) == 120
 
 
+def test_invalid_dimensions():
+    try: kv_bytes_per_token(32,0,128)
+    except ValueError: pass
+    else: raise AssertionError("zero KV heads")
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

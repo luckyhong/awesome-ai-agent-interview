@@ -100,14 +100,27 @@
 | BKE-011 容量和成本怎么估算？一个 Agent 产品要多少机器、花多少钱？ | [英文](../questions-en/17-backend-foundations/11-cost-and-capacity-basics.md) |
 | BKE-012 系统设计实战：设计一个 Agent 任务平台 | [英文](../questions-en/17-backend-foundations/12-backend-system-design-drill.md) |
 
-题目：87 / 126。
+| LLM-007 模型量化是什么？为什么 INT8/INT4 量化能加速推理、降低显存占用？ | [英文](../questions-en/01-llm-fundamentals/07-quantization.md) |
+| PRM-001 Chain-of-Thought（思维链）为什么有效？什么场景下用它，什么场景下不需要？ | [英文](../questions-en/02-prompt-engineering/01-chain-of-thought.md) |
+| PRM-002 Few-shot 和 Zero-shot Prompting 怎么选？示例数量和质量怎么权衡？ | [英文](../questions-en/02-prompt-engineering/02-few-shot-vs-zero-shot.md) |
+| PRM-003 怎么保证 LLM 输出严格符合指定的 JSON 格式？ | [英文](../questions-en/02-prompt-engineering/03-structured-output.md) |
+| PRM-004 设计一个 System Prompt 有哪些核心原则？ | [英文](../questions-en/02-prompt-engineering/04-system-prompt-design.md) |
+| PRM-005 Self-Consistency（自洽性）是什么？和 CoT 是什么关系？ | [英文](../questions-en/02-prompt-engineering/05-self-consistency.md) |
+| PRM-006 Prompt 效果不稳定，你会怎么系统性地调优？ | [英文](../questions-en/02-prompt-engineering/06-prompt-iteration-workflow.md) |
+| FTN-001 什么时候该考虑微调，而不是靠 Prompt Engineering 或 RAG？ | [英文](../questions-en/13-fine-tuning-alignment/01-when-to-fine-tune.md) |
+| FTN-002 RLHF 和 DPO 分别是什么，有什么区别？ | [英文](../questions-en/13-fine-tuning-alignment/02-rlhf-vs-dpo.md) |
+| FTN-003 LoRA 是什么原理？为什么能大幅降低微调成本？ | [英文](../questions-en/13-fine-tuning-alignment/03-lora.md) |
+| FTN-004 全量微调、LoRA、QLoRA 有什么区别？实际项目里怎么选？ | [英文](../questions-en/13-fine-tuning-alignment/04-full-finetune-vs-lora-vs-qlora.md) |
+| FTN-005 微调时的"灾难性遗忘"是什么？怎么缓解？ | [英文](../questions-en/13-fine-tuning-alignment/05-catastrophic-forgetting.md) |
 
-[核心学习路线](CORE-MECHANISMS.en.md) 已覆盖 Agent 架构和工具调用两章的全部 12 题，并提供两个英文分类入口。第三阶段新增 [知识获取与记忆](KNOWLEDGE-MEMORY.en.md)，完整覆盖 RAG、向量数据库与 Embedding、Memory 三章 16 道题。第四阶段新增 [Agent 工程可靠性](RELIABILITY.en.md)：上下文工程、评估与可观测性、Agent 安全三章 17 题。第五阶段新增 [系统集成](INTEGRATION.en.md)，覆盖 MCP、框架和多智能体三章 17 题。第六阶段新增 [系统设计与后端](SYSTEM-ENGINEERING.en.md)，两章 18 题。合计十三章 80 道题纳入双语校验；41 张图已提供英文版本及可编辑源文件。
+题目：99 / 126。
+
+[核心学习路线](CORE-MECHANISMS.en.md) 已覆盖 Agent 架构和工具调用两章的全部 12 题，并提供两个英文分类入口。第三阶段新增 [知识获取与记忆](KNOWLEDGE-MEMORY.en.md)，完整覆盖 RAG、向量数据库与 Embedding、Memory 三章 16 道题。第四阶段新增 [Agent 工程可靠性](RELIABILITY.en.md)：上下文工程、评估与可观测性、Agent 安全三章 17 题。第五阶段新增 [系统集成](INTEGRATION.en.md)，覆盖 MCP、框架和多智能体三章 17 题。第六阶段新增 [系统设计与后端](SYSTEM-ENGINEERING.en.md)，两章 18 题。第七阶段新增 [模型工程](MODEL-ENGINEERING.en.md)，三章 19 题。合计十六章 99 道题纳入双语校验；50 张图已提供英文版本及可编辑源文件。
 
 历史英译修订见 [CHANGELOG.md](../CHANGELOG.md)。本轮以中英章节映射与文件完整性校验；不把机器检查当人工语言评分。
 
 ## 还没译
 
-其余 39 道题、另外 7 个分类的英文 README、CONTRIBUTING、CHANGELOG、题目里的白板图文字。学习路线第 1 段和第 2 段已经译完，第 3 段的前四题也已译完。尚未英译的步骤，英文 README 直接链到中文原题。
+其余 27 道题、另外 4 个分类的英文 README、CONTRIBUTING、CHANGELOG、题目里的白板图文字。学习路线第 1 段和第 2 段已经译完，第 3 段的前四题也已译完。尚未英译的步骤，英文 README 直接链到中文原题。
 
-后续完善模型与提示基础、微调对齐、编码挑战和分轨验真。
+后续完善编码挑战、转型、验真与岗位分轨。
