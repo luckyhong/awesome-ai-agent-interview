@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: COD-003
 volume: 地基卷
@@ -10,6 +11,7 @@ half_life_days: 180
 lab: labs/cod-003/lab.py
 asked_in_interviews: 0
 ---
+-->
 
 # Q3. 手写一个最简版的 RAG 检索流程
 

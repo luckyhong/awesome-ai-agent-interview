@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: PRM-003
 volume: 地基卷
@@ -16,6 +17,7 @@ china_hot:
   checked_at: 2026-12-31
 
 ---
+-->
 
 # Q3. 怎么保证 LLM 输出严格符合指定的 JSON 格式？
 

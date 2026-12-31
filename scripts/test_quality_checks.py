@@ -6,6 +6,7 @@ import unittest
 
 from check_pilot import PILOT, ROOT, check
 from validate_format import parse_frontmatter, validate_file, validate_frontmatter
+from question_metadata import hide_metadata, has_hidden_metadata, metadata_block
 
 
 class QualityChecks(unittest.TestCase):
@@ -30,6 +31,42 @@ asked_in_interviews: 0
         ]:
             with self.subTest(new=new):
                 self.assertTrue(validate_frontmatter(valid.replace(old, new)))
+
+    def test_hidden_metadata_roundtrip(self):
+        raw = """---
+id: TST-002
+china_hot:
+  tier: 高
+  basis: "样本 #1"
+  source: interviews/china-hot/SOURCES.md#s1
+  checked_at: 2026-12-31
+---
+
+# Q2. Example
+
+## 30 秒速答
+"""
+        hidden = hide_metadata(raw)
+        self.assertTrue(has_hidden_metadata(hidden))
+        self.assertEqual(hide_metadata(hidden), hidden)
+        self.assertEqual(metadata_block(hidden), metadata_block(raw))
+        self.assertEqual(parse_frontmatter(hidden), parse_frontmatter(raw))
+        self.assertEqual(parse_frontmatter(hidden)["china_hot"]["basis"], "样本 #1")
+        for invalid in (hidden.replace("-->\n", "", 1), hidden.replace("question-metadata", "random-comment", 1),
+                        hidden.replace("样本 #1", "样本 --> #1")):
+            with self.subTest(invalid=invalid):
+                self.assertFalse(has_hidden_metadata(invalid))
+                self.assertIsNone(parse_frontmatter(invalid))
+
+    def test_visible_metadata_rejected_by_release_gate(self):
+        source = ROOT / "questions/03-agent-fundamentals/07-what-is-an-agent.md"
+        text = source.read_text(encoding="utf-8")
+        self.assertTrue(has_hidden_metadata(text))
+        legacy = text.replace("<!-- question-metadata\n", "", 1).replace("-->\n", "", 1)
+        with TemporaryDirectory() as temporary:
+            target = Path(temporary) / "question.md"
+            target.write_text(legacy, encoding="utf-8")
+            self.assertTrue(any("HTML 注释" in error for error in validate_file(target)))
 
     def test_missing_pitfalls_section(self):
         source = ROOT / "questions/03-agent-fundamentals/07-what-is-an-agent.md"

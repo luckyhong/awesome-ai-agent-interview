@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: FDE-001
 volume: 分轨卷
@@ -9,6 +10,7 @@ verified_at: 2026-12-31
 half_life_days: 180
 asked_in_interviews: 0
 ---
+-->
 
 # Q1. FDE 现场：客户说要一个 AI 助手，你怎么挖出真问题？
 

@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: AGT-004
 volume: 地基卷
@@ -15,6 +16,7 @@ china_hot:
   checked_at: 2026-12-31
 
 ---
+-->
 
 # Q4. Agent 和 Workflow 的边界怎么划？什么时候不该用 Agent？
 

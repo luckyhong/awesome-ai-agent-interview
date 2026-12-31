@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: PRM-006
 volume: 地基卷
@@ -9,6 +10,7 @@ verified_at: 2026-12-31
 half_life_days: 180
 asked_in_interviews: 0
 ---
+-->
 
 # Q6. Prompt 效果不稳定，你会怎么系统性地调优？
 

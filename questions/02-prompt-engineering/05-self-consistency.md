@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: PRM-005
 volume: 地基卷
@@ -10,6 +11,7 @@ half_life_days: 180
 lab: labs/prm-005/lab.py
 asked_in_interviews: 0
 ---
+-->
 
 # Q5. Self-Consistency（自洽性）是什么？和 CoT 是什么关系？
 

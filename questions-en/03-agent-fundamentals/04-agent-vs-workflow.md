@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: AGT-004
 volume: Foundations
@@ -15,6 +16,7 @@ china_hot:
   checked_at: 2026-12-31
 source: questions/03-agent-fundamentals/04-agent-vs-workflow.md
 ---
+-->
 
 # Q4. Where is the line between an Agent and a Workflow? When should you not use an Agent?
 

@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: BKE-005
 volume: 地基卷
@@ -9,6 +10,7 @@ verified_at: 2026-12-31
 half_life_days: 365
 asked_in_interviews: 0
 ---
+-->
 
 # Q5. Agent 长任务为什么要走消息队列？削峰、重试、死信怎么设计？
 

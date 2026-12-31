@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: BKE-009
 volume: 地基卷
@@ -16,6 +17,7 @@ china_hot:
   checked_at: 2026-12-31
 
 ---
+-->
 
 # Q9. LLM 流式输出该用 SSE 还是 WebSocket？
 

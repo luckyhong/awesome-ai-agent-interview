@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: TOL-001
 volume: 地基卷
@@ -16,6 +17,7 @@ china_hot:
   checked_at: 2026-12-31
 
 ---
+-->
 
 # Q1. Function Calling（工具调用）的底层原理是什么？
 

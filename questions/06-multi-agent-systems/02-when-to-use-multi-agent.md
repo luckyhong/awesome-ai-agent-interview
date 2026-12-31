@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: MAS-002
 volume: 分轨卷
@@ -16,6 +17,7 @@ china_hot:
   checked_at: 2026-12-31
 
 ---
+-->
 
 # Q2. 什么时候该用多智能体系统，而不是单个 Agent + 多个工具？
 

@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: COD-004
 volume: 地基卷
@@ -10,6 +11,7 @@ half_life_days: 180
 lab: labs/cod-004/lab.py
 asked_in_interviews: 0
 ---
+-->
 
 # Q4. 手写对话历史的 token 裁剪逻辑
 

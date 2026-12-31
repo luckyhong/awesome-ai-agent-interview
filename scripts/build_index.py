@@ -9,6 +9,7 @@
 import re
 from pathlib import Path
 from collections import defaultdict
+from question_metadata import parse_frontmatter
 
 ROOT = Path(__file__).resolve().parent.parent
 QUESTIONS_DIR = ROOT / "questions"
@@ -44,47 +45,6 @@ META_RE = re.compile(
 V2_META_RE = re.compile(
     r"`难度`\s*(?P<diff>⭐+)\s*·\s*`轨道`\s*(?P<tracks>.+?)\s*·\s*`证据`\s*(?P<evidence>.+?)\s*·\s*`保质期`\s*(?P<date>[\d-]+)"
 )
-FRONTMATTER_RE = re.compile(r"^---\n(.*?)\n---", re.DOTALL)
-
-
-def _strip_comment(value: str) -> str:
-    value = value.strip()
-    if value.startswith('"') or value.startswith("'"):
-        return value
-    return value.split(" #")[0].strip()
-
-
-def parse_frontmatter(text: str) -> dict:
-    match = FRONTMATTER_RE.match(text)
-    if not match:
-        return {}
-    fm = {}
-    nested_key = None
-    nested = {}
-    for line in match.group(1).splitlines():
-        if nested_key and (line.startswith("  ") or line.startswith("\t")):
-            item = re.match(r"^\s+([\w-]+):\s*(.*)$", line)
-            if item:
-                nested[item.group(1)] = _strip_comment(item.group(2)).strip("\"'")
-            continue
-        if nested_key:
-            fm[nested_key] = nested
-            nested_key = None
-            nested = {}
-        item = re.match(r"^([\w-]+):\s*(.*)$", line)
-        if not item:
-            continue
-        key, raw = item.group(1), item.group(2)
-        if key == "china_hot" and raw.strip() in ("", "|", ">"):
-            nested_key = "china_hot"
-            nested = {}
-            continue
-        fm[key] = _strip_comment(raw)
-    if nested_key:
-        fm[nested_key] = nested
-    return fm
-
-
 def stars(difficulty) -> str:
     try:
         n = int(str(difficulty).strip())
@@ -99,7 +59,7 @@ def parse_question_file(path: Path):
     text = path.read_text(encoding="utf-8")
     title_match = TITLE_RE.search(text)
     title = title_match.group(1).strip() if title_match else path.stem
-    fm = parse_frontmatter(text)
+    fm = parse_frontmatter(text) or {}
     meta_match = META_RE.search(text)
     v2_match = V2_META_RE.search(text)
 

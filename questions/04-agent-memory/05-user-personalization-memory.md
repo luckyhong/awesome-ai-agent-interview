@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: MEM-005
 volume: 地基卷
@@ -10,6 +11,7 @@ half_life_days: 180
 lab: labs/mem-005/lab.py
 asked_in_interviews: 0
 ---
+-->
 
 # Q5. 怎么实现 Agent 对用户的个性化记忆？
 

@@ -6,14 +6,14 @@
 
 - 题目长什么样：[templates/question-template.md](templates/question-template.md)
 - 文字怎么写：[docs/WRITING-STYLE.md](docs/WRITING-STYLE.md)
-- 分类和难度从哪来：各题文件头的 YAML
+- 分类和难度从哪来：各题文件头的 YAML（在 `<!-- question-metadata ... -->` 注释中，需从源码查看）
 
 现在一共 20 个分类，目录在 [questions/](questions/)。
 
 ## 改一道已有的题
 
 1. 直接改对应的 markdown。
-2. 把文件头的 `verified_at` 改成你核对的日期。
+2. 从源码编辑隐藏元数据中的 `verified_at`，仅在实际复核内容后更新。保留注释起止标记，GitHub 预览直接展示题目标题。
 3. 如果是框架或协议变了，在 PR 里写上来源链接。
 4. 如果动了题目数量或标题，运行 `python3 scripts/build_index.py`。
 

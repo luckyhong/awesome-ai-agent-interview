@@ -7,6 +7,7 @@ import re
 from datetime import date
 import sys
 from pathlib import Path
+from question_metadata import parse_frontmatter, has_hidden_metadata, metadata_block
 
 ROOT = Path(__file__).resolve().parent.parent
 QUESTIONS_DIR = ROOT / "questions"
@@ -31,52 +32,11 @@ META_RE = re.compile(r"`难度`\s*.+?\s*·\s*`标签`\s*.+?\s*·\s*`更新`\s*\d
 CHINA_HOT_LINE_RE = re.compile(r"^国内高频\s+[高中低观察]", re.MULTILINE)
 
 
-def _strip_comment(value):
-    value = value.strip()
-    if value.startswith('"') or value.startswith("'"):
-        return value
-    return value.split(" #")[0].strip()
-
-
-def parse_frontmatter(text):
-    """解析文件头 YAML frontmatter。支持一层嵌套的 china_hot。无则返回 None。"""
-    if not text.startswith("---\n"):
-        return None
-    end = text.find("\n---", 4)
-    if end == -1:
-        return None
-    fm = {}
-    nested_key = None
-    nested = {}
-    for line in text[4:end].splitlines():
-        if nested_key and (line.startswith("  ") or line.startswith("\t")):
-            item = re.match(r"^\s+([\w-]+):\s*(.*)$", line)
-            if item:
-                nested[item.group(1)] = _strip_comment(item.group(2)).strip("\"'")
-            continue
-        if nested_key:
-            fm[nested_key] = nested
-            nested_key = None
-            nested = {}
-        m = re.match(r"^([\w-]+):\s*(.*)$", line)
-        if not m:
-            continue
-        key, raw = m.group(1), m.group(2)
-        if key == "china_hot" and raw.strip() in ("", "|", ">"):
-            nested_key = "china_hot"
-            nested = {}
-            continue
-        fm[key] = _strip_comment(raw)
-    if nested_key:
-        fm[nested_key] = nested
-    return fm
-
-
 def validate_frontmatter(text):
     errors = []
     fm = parse_frontmatter(text)
     if fm is None:
-        return ["缺少 YAML frontmatter（可运行 scripts/migrate_frontmatter.py 补齐）"]
+        return ["缺少或损坏题目 YAML 元数据（见 templates/question-template.md）"]
     for field in REQUIRED_FRONTMATTER:
         if not fm.get(field):
             errors.append(f"frontmatter 缺少必填字段：{field}")
@@ -128,6 +88,11 @@ def validate_file(path: Path):
     errors = []
     text = path.read_text(encoding="utf-8")
     errors.extend(validate_frontmatter(text))
+    if not has_hidden_metadata(text):
+        errors.append("题目 YAML 必须放在 question-metadata HTML 注释中，避免 GitHub 展开元数据表")
+    block = metadata_block(text)
+    if block and not TITLE_RE.match(block[1].lstrip("\n")):
+        errors.append("元数据之后必须直接是题目标题")
     if not TITLE_RE.search(text):
         errors.append("缺少 `# Q<N>. 标题` 格式的一级标题")
     fm = parse_frontmatter(text)
@@ -163,6 +128,14 @@ def main():
                 ids[qid] = f.relative_to(ROOT)
             if errors:
                 all_errors[str(f.relative_to(ROOT))] = errors
+
+    for f in sorted((ROOT / "questions-en").glob("*/*.md")):
+        if f.name == "README.md":
+            continue
+        text = f.read_text(encoding="utf-8")
+        block = metadata_block(text)
+        if not has_hidden_metadata(text) or not block or not TITLE_RE.match(block[1].lstrip("\n")):
+            all_errors[str(f.relative_to(ROOT))] = ["English question must start with hidden metadata followed by its question title"]
 
     if all_errors:
         print("格式校验未通过：\n")

@@ -45,7 +45,7 @@
 
 ## 五、保鲜机制
 
-- 每题 frontmatter 带 `verified_at`（最后核验日）与 `half_life_days`（概念半衰期：原理 365 / 协议 180 / 框架 90）。
+- 每题文件头的 YAML 元数据（封装在 HTML 注释 `<!-- question-metadata ... -->` 中）带 `verified_at`（最后核验日）与 `half_life_days`（概念半衰期：原理 365 / 协议 180 / 框架 90）。
 - 每周 freshness workflow 扫描，过期或缺元数据时任务失败并输出清单；修订后更新 verified_at，变更原因记入 CHANGELOG。
 - 面经回流：读者通过 Issue 模板反馈真实面试被问到的题，`asked_in_interviews` 计数形成真实频率信号。
 - 保鲜飞轮：一手源监测 → 判断收录 → 出题+Lab+追问链 → CI 验证 → 读者实战反馈 → 修订/标过期。

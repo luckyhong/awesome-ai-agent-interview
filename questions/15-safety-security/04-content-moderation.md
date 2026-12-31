@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: SEC-004
 volume: 区分卷
@@ -9,6 +10,7 @@ verified_at: 2026-12-18
 half_life_days: 180
 asked_in_interviews: 0
 ---
+-->
 
 # Q4. 国内做 AI 产品，内容安全审核这块怎么设计？
 

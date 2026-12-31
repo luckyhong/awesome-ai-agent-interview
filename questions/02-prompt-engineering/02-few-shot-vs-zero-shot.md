@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: PRM-002
 volume: 地基卷
@@ -9,6 +10,7 @@ verified_at: 2026-12-31
 half_life_days: 180
 asked_in_interviews: 0
 ---
+-->
 
 # Q2. Few-shot 和 Zero-shot Prompting 怎么选？示例数量和质量怎么权衡？
 

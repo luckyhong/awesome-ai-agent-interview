@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: AGT-002
 volume: Foundations
@@ -16,6 +17,7 @@ china_hot:
   checked_at: 2026-12-31
 source: questions/03-agent-fundamentals/02-agent-loop-state-machine.md
 ---
+-->
 
 # Q2. How is an Agent's core execution loop designed?
 

@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: SEC-006
 volume: 区分卷
@@ -10,6 +11,7 @@ half_life_days: 180
 lab: labs/sec-006/lab.py
 asked_in_interviews: 0
 ---
+-->
 
 # Q6. Guardrails（护栏）应该挡在哪几层？只靠提示词行不行？
 

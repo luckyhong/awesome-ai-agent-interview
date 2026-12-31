@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: SYS-005
 volume: 区分卷
@@ -9,6 +10,7 @@ verified_at: 2026-12-31
 half_life_days: 180
 asked_in_interviews: 0
 ---
+-->
 
 # Q5. 设计一个高并发的 LLM 服务，需要考虑哪些问题？
 

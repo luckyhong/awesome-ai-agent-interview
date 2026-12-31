@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: LLM-003
 volume: 地基卷
@@ -16,6 +17,7 @@ china_hot:
   checked_at: 2026-12-31
 
 ---
+-->
 
 # Q3. LLM 的上下文窗口是什么？为什么不能无限大？
 

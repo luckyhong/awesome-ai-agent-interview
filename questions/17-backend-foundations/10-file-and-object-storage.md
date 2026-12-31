@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: BKE-010
 volume: 地基卷
@@ -9,6 +10,7 @@ verified_at: 2026-12-31
 half_life_days: 365
 asked_in_interviews: 0
 ---
+-->
 
 # Q10. 用户上传的图片和文档，文件该怎么存、怎么传？
 

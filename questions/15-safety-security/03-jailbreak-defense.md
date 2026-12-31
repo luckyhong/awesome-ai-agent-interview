@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: SEC-003
 volume: 区分卷
@@ -9,6 +10,7 @@ verified_at: 2026-12-18
 half_life_days: 180
 asked_in_interviews: 0
 ---
+-->
 
 # Q3. 什么是越狱（Jailbreak）攻击？怎么防御？
 

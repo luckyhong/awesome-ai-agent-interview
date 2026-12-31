@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: CTX-005
 volume: 区分卷
@@ -9,6 +10,7 @@ verified_at: 2026-12-18
 half_life_days: 180
 asked_in_interviews: 0
 ---
+-->
 
 # Q5. 多轮对话进行很久之后，模型开始"忘记"最初的系统指令，怎么办？
 

@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: LLM-005
 volume: Foundations
@@ -10,6 +11,7 @@ half_life_days: 365
 asked_in_interviews: 0
 source: questions/01-llm-fundamentals/05-pretrain-sft-alignment.md
 ---
+-->
 
 # Q5. What stages does large-model training usually have, and what problem does each stage solve?
 

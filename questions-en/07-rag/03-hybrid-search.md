@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: RAG-003
 volume: Foundations
@@ -11,6 +12,7 @@ lab: labs/rag-003/lab.py
 asked_in_interviews: 0
 source: questions/07-rag/03-hybrid-search.md
 ---
+-->
 
 # Q3. Why do many RAG systems use hybrid search? Isn't vector search enough?
 

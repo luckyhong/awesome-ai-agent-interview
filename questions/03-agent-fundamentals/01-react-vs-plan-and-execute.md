@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: AGT-001
 volume: 地基卷
@@ -15,6 +16,7 @@ china_hot:
   checked_at: 2026-12-31
 
 ---
+-->
 
 # Q1. ReAct 和 Plan-and-Execute 两种 Agent 范式有什么区别？
 

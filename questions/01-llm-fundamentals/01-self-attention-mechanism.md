@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: LLM-001
 volume: 地基卷
@@ -9,6 +10,7 @@ verified_at: 2026-12-18
 half_life_days: 365
 asked_in_interviews: 0
 ---
+-->
 
 # Q1. Transformer 的自注意力机制（Self-Attention）是怎么工作的？
 

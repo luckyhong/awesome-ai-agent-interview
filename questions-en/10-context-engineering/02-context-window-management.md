@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: CTX-002
 volume: Differentiators
@@ -16,6 +17,7 @@ china_hot:
   checked_at: 2026-12-31
 source: questions/10-context-engineering/02-context-window-management.md
 ---
+-->
 
 # Q2. After many steps, an Agent's context overflows. How do you manage it?
 

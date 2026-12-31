@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: FRM-007
 volume: 分轨卷
@@ -14,6 +15,7 @@ china_hot:
   source: interviews/china-hot/SOURCES.md#s1
   checked_at: 2026-12-31
 ---
+-->
 
 # Q7. Java 和 Go 做 Agent，框架怎么选？
 

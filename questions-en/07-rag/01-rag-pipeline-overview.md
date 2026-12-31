@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: RAG-001
 volume: Foundations
@@ -16,6 +17,7 @@ china_hot:
   checked_at: 2026-12-31
 source: questions/07-rag/01-rag-pipeline-overview.md
 ---
+-->
 
 # Q1. What does the full RAG pipeline look like?
 

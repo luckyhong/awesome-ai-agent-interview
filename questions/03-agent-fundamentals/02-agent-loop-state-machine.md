@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: AGT-002
 volume: 地基卷
@@ -16,6 +17,7 @@ china_hot:
   checked_at: 2026-12-31
 
 ---
+-->
 
 # Q2. Agent 的核心执行循环（Agent Loop）是怎么设计的？
 

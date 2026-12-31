@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: LLM-006
 volume: Foundations
@@ -15,6 +16,7 @@ china_hot:
   checked_at: 2026-12-31
 source: questions/01-llm-fundamentals/06-hallucination.md
 ---
+-->
 
 # Q6. Why do large models hallucinate, and what actually reduces it?
 

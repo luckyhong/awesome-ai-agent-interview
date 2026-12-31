@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: BKE-011
 volume: 地基卷
@@ -10,6 +11,7 @@ half_life_days: 365
 lab: labs/bke-011/lab.py
 asked_in_interviews: 0
 ---
+-->
 
 # Q11. 容量和成本怎么估算？一个 Agent 产品要多少机器、花多少钱？
 

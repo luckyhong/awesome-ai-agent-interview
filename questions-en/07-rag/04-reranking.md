@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: RAG-004
 volume: Foundations
@@ -16,6 +17,7 @@ china_hot:
   checked_at: 2026-12-31
 source: questions/07-rag/04-reranking.md
 ---
+-->
 
 # Q4. What does reranking do in RAG? Why rank again after the first retrieval?
 

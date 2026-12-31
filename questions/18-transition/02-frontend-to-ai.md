@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: TRN-002
 volume: 转型卷
@@ -9,6 +10,7 @@ verified_at: 2026-12-31
 half_life_days: 365
 asked_in_interviews: 0
 ---
+-->
 
 # Q2. 前端转 AI 应用：除了聊天框，你还能做什么？
 

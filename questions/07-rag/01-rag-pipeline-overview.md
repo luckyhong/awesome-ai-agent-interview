@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: RAG-001
 volume: 地基卷
@@ -16,6 +17,7 @@ china_hot:
   checked_at: 2026-12-31
 
 ---
+-->
 
 # Q1. RAG 的完整链路是怎样的？
 

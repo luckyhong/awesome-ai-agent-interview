@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: FDE-002
 volume: 分轨卷
@@ -9,6 +10,7 @@ verified_at: 2026-12-31
 half_life_days: 180
 asked_in_interviews: 0
 ---
+-->
 
 # Q2. FDE 交付：POC 演示很成功，怎么活着走到生产？
 

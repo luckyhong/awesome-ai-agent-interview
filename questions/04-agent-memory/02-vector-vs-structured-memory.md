@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: MEM-002
 volume: 地基卷
@@ -9,6 +10,7 @@ verified_at: 2026-12-18
 half_life_days: 180
 asked_in_interviews: 0
 ---
+-->
 
 # Q2. 长期记忆该用向量存储还是结构化存储？
 

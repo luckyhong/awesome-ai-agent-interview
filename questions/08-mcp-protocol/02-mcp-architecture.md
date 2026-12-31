@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: MCP-002
 volume: 分轨卷
@@ -15,6 +16,7 @@ china_hot:
   checked_at: 2026-12-31
 
 ---
+-->
 
 # Q2. MCP 的架构组成是怎样的？Host、Client、Server 各自的角色是什么？
 

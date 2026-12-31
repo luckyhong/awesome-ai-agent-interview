@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: LLM-005
 volume: 地基卷
@@ -9,6 +10,7 @@ verified_at: 2026-12-18
 half_life_days: 365
 asked_in_interviews: 0
 ---
+-->
 
 # Q5. 大模型训练一般分哪几个阶段？每个阶段分别解决什么问题？
 

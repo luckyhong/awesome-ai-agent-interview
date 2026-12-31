@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: PLT-001
 volume: 分轨卷
@@ -9,6 +10,7 @@ verified_at: 2026-12-31
 half_life_days: 180
 asked_in_interviews: 0
 ---
+-->
 
 # Q5. 模型网关：多模型路由、限流、成本归因怎么做？
 

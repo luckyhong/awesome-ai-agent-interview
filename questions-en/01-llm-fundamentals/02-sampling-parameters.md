@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: LLM-002
 volume: Foundations
@@ -11,6 +12,7 @@ lab: labs/llm-002/lab.py
 asked_in_interviews: 0
 source: questions/01-llm-fundamentals/02-sampling-parameters.md
 ---
+-->
 
 # Q2. What do temperature, top-p, and top-k do, and how do you set them?
 

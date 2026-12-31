@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: VER-008
 volume: 验真卷
@@ -14,6 +15,7 @@ china_hot:
   source: interviews/china-hot/SOURCES.md#s1
   checked_at: 2026-12-31
 ---
+-->
 
 # Q8. 平时用哪些 AI Coding 工具？你怎么用？
 

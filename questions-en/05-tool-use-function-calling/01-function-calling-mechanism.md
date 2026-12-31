@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: TOL-001
 volume: Foundations
@@ -16,6 +17,7 @@ china_hot:
   checked_at: 2026-12-31
 source: questions/05-tool-use-function-calling/01-function-calling-mechanism.md
 ---
+-->
 
 # Q1. How does Function Calling actually work?
 

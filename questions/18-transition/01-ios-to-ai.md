@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: TRN-001
 volume: 转型卷
@@ -9,6 +10,7 @@ verified_at: 2026-12-31
 half_life_days: 365
 asked_in_interviews: 0
 ---
+-->
 
 # Q1. iOS / 客户端转 AI：存量资产怎么迁移，暗坑怎么补？
 

@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: FRM-004
 volume: 分轨卷
@@ -16,6 +17,7 @@ china_hot:
   checked_at: 2026-12-31
 
 ---
+-->
 
 # Q4. 什么情况下应该自己写 Agent Loop，而不是直接用现成框架？
 

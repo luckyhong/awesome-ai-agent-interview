@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: SYS-004
 volume: 区分卷
@@ -16,6 +17,7 @@ china_hot:
   checked_at: 2026-12-31
 
 ---
+-->
 
 # Q4. LLM 应用怎么做成本和延迟优化？
 

@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: AGT-007
 volume: Foundations
@@ -15,6 +16,7 @@ china_hot:
   checked_at: 2026-12-31
 source: questions/03-agent-fundamentals/07-what-is-an-agent.md
 ---
+-->
 
 # Q7. What is an AI Agent, really? How is it different from a chatbot or RPA?
 

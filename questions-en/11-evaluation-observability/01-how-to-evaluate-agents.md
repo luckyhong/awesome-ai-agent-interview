@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: EVL-001
 volume: Differentiators
@@ -16,6 +17,7 @@ china_hot:
   checked_at: 2026-12-31
 source: questions/11-evaluation-observability/01-how-to-evaluate-agents.md
 ---
+-->
 
 # Q1. How do you evaluate an Agent system?
 

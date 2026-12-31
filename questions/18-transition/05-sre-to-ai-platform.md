@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: TRN-005
 volume: 转型卷
@@ -9,6 +10,7 @@ verified_at: 2026-12-31
 half_life_days: 365
 asked_in_interviews: 0
 ---
+-->
 
 # Q5. 运维 / SRE 转 AI 平台：成本和可靠性的守门人
 

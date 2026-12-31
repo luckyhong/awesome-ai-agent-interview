@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: TOL-005
 volume: 地基卷
@@ -15,6 +16,7 @@ china_hot:
   checked_at: 2026-12-31
 
 ---
+-->
 
 # Q5. 工具调用耗时很长（几十秒甚至几分钟），架构上怎么处理？
 

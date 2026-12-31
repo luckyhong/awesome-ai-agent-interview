@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: VDB-005
 volume: 地基卷
@@ -9,6 +10,7 @@ verified_at: 2026-12-31
 half_life_days: 365
 asked_in_interviews: 0
 ---
+-->
 
 # Q5. 知识库文档更新了，向量索引怎么做增量更新？
 

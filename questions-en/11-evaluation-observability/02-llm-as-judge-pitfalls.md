@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: EVL-002
 volume: Differentiators
@@ -11,6 +12,7 @@ lab: labs/evl-002/lab.py
 asked_in_interviews: 0
 source: questions/11-evaluation-observability/02-llm-as-judge-pitfalls.md
 ---
+-->
 
 # Q2. What are the pitfalls of using an LLM as a judge (LLM-as-Judge) to evaluate quality?
 

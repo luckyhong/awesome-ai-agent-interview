@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: EVL-005
 volume: 区分卷
@@ -10,6 +11,7 @@ half_life_days: 180
 lab: labs/evl-005/lab.py
 asked_in_interviews: 0
 ---
+-->
 
 # Q5. RAG 系统怎么评估？有哪些常用指标？
 

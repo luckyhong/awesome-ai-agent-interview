@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: AGT-007
 volume: 地基卷
@@ -15,6 +16,7 @@ china_hot:
   checked_at: 2026-12-31
 
 ---
+-->
 
 # Q7. 到底什么是 AI Agent？和普通 Chatbot、RPA 有什么本质区别？
 

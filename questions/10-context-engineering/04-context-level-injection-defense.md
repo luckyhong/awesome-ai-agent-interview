@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: CTX-004
 volume: 区分卷
@@ -9,6 +10,7 @@ verified_at: 2026-12-18
 half_life_days: 180
 asked_in_interviews: 0
 ---
+-->
 
 # Q4. 外部检索/工具返回的内容里混入恶意指令（Prompt Injection），在上下文层面怎么防御？
 

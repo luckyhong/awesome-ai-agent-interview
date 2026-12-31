@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: BKE-004
 volume: 地基卷
@@ -9,6 +10,7 @@ verified_at: 2026-12-31
 half_life_days: 365
 asked_in_interviews: 0
 ---
+-->
 
 # Q4. 缓存与 Redis：穿透、击穿、雪崩，LLM 响应能缓存吗？
 

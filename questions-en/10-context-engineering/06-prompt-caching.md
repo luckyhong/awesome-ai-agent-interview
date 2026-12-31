@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: CTX-006
 volume: Differentiators
@@ -16,6 +17,7 @@ china_hot:
   checked_at: 2026-12-31
 source: questions/10-context-engineering/06-prompt-caching.md
 ---
+-->
 
 # Q6. When does Prompt Caching actually save money?
 

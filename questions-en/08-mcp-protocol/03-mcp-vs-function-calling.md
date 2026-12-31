@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: MCP-003
 volume: Role track
@@ -15,6 +16,7 @@ china_hot:
   checked_at: 2026-12-31
 source: questions/08-mcp-protocol/03-mcp-vs-function-calling.md
 ---
+-->
 
 # Q3. How does MCP differ from traditional Function Calling? Does one replace the other?
 

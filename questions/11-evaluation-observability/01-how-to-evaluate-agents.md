@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: EVL-001
 volume: 区分卷
@@ -16,6 +17,7 @@ china_hot:
   checked_at: 2026-12-31
 
 ---
+-->
 
 # Q1. 怎么评估一个 Agent 系统的效果？
 
