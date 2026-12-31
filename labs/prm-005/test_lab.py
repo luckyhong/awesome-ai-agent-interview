@@ -1,19 +1,16 @@
-"""Lab 自检。python3 test_lab.py"""
-from lab import RUNS, vote
-
-
-def test_vote_recovers_when_errors_scatter():
-    assert vote(RUNS["scattered_errors"]) == "42"
-
-
-def test_identical_answers_do_not_change():
-    assert vote(RUNS["always_same"]) == "42"
-    assert len(set(RUNS["always_same"])) == 1
-
-
-def test_systematic_error_wins_the_vote():
-    assert vote(RUNS["systematic_wrong"]) == "41"
-
+from lab import vote,independent_three
+def test_scattered_errors():
+    assert vote(["42","41","42","7","42"])=="42"
+def test_systematic_wrong():
+    assert vote(["41","41","42","41","41"])=="41"
+def test_tie_and_plurality():
+    assert vote(["42","41"]) is None
+    assert vote(["42","42","41","7","8"]) is None
+def test_empty_and_refused():
+    assert vote([]) is None and vote([None,None]) is None
+    assert vote(["42",None,None]) is None
+def test_independence_arithmetic():
+    assert abs(independent_three(.7)-.784)<1e-12
 
 if __name__ == "__main__":
     for name, fn in list(globals().items()):

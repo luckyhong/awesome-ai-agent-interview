@@ -1,0 +1,383 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "awesome-ai-agent-interview",
+  "elements": [
+    {
+      "id": "el1",
+      "type": "text",
+      "x": 32,
+      "y": 18,
+      "width": 632,
+      "height": 48,
+      "strokeColor": "#2b2a28",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "LoRA: frozen base, learned update",
+      "fontSize": 40,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el2",
+      "type": "text",
+      "x": 32,
+      "y": 74,
+      "width": 452,
+      "height": 38,
+      "strokeColor": "#b45309",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "4096 × 4096, rank=8, one matrix",
+      "fontSize": 30,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el3",
+      "type": "line",
+      "x": 30,
+      "y": 131,
+      "width": 840,
+      "height": -1.97252755524147,
+      "strokeColor": "#1d4e89",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          840,
+          -1.97252755524147
+        ]
+      ]
+    },
+    {
+      "id": "el4",
+      "type": "rectangle",
+      "x": 28,
+      "y": 130,
+      "width": 844,
+      "height": 112,
+      "strokeColor": "#1d4e89",
+      "backgroundColor": "#eef3fb",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "el5",
+      "type": "text",
+      "x": 44,
+      "y": 141,
+      "width": 113,
+      "height": 42,
+      "strokeColor": "#1d4e89",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "Base W",
+      "fontSize": 34,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el6",
+      "type": "text",
+      "x": 44,
+      "y": 191,
+      "width": 427,
+      "height": 38,
+      "strokeColor": "#5c584f",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "16,777,216 parameters, frozen.",
+      "fontSize": 30,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el7",
+      "type": "line",
+      "x": 450.0,
+      "y": 242,
+      "width": 0.0,
+      "height": 40,
+      "strokeColor": "#2b2a28",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0.0,
+          40
+        ]
+      ]
+    },
+    {
+      "id": "el8",
+      "type": "arrow",
+      "x": 450.0,
+      "y": 242,
+      "width": 0.0,
+      "height": 40,
+      "strokeColor": "#2b2a28",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0.0,
+          40
+        ]
+      ]
+    },
+    {
+      "id": "el9",
+      "type": "line",
+      "x": 30,
+      "y": 283,
+      "width": 840,
+      "height": -1.4662607811908401,
+      "strokeColor": "#0f6e62",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          840,
+          -1.4662607811908401
+        ]
+      ]
+    },
+    {
+      "id": "el10",
+      "type": "rectangle",
+      "x": 28,
+      "y": 282,
+      "width": 844,
+      "height": 112,
+      "strokeColor": "#0f6e62",
+      "backgroundColor": "#e7f4f1",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "el11",
+      "type": "text",
+      "x": 44,
+      "y": 293,
+      "width": 268,
+      "height": 42,
+      "strokeColor": "#0f6e62",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "Adapters A and B",
+      "fontSize": 34,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el12",
+      "type": "text",
+      "x": 44,
+      "y": 343,
+      "width": 386,
+      "height": 38,
+      "strokeColor": "#5c584f",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "8×4096 + 4096×8 = 65,536.",
+      "fontSize": 30,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el13",
+      "type": "line",
+      "x": 450.0,
+      "y": 394,
+      "width": 0.0,
+      "height": 40,
+      "strokeColor": "#2b2a28",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0.0,
+          40
+        ]
+      ]
+    },
+    {
+      "id": "el14",
+      "type": "arrow",
+      "x": 450.0,
+      "y": 394,
+      "width": 0.0,
+      "height": 40,
+      "strokeColor": "#2b2a28",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0.0,
+          40
+        ]
+      ]
+    },
+    {
+      "id": "el15",
+      "type": "line",
+      "x": 30,
+      "y": 435,
+      "width": 840,
+      "height": 0.08425645709382934,
+      "strokeColor": "#b45309",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          840,
+          0.08425645709382934
+        ]
+      ]
+    },
+    {
+      "id": "el16",
+      "type": "rectangle",
+      "x": 28,
+      "y": 434,
+      "width": 844,
+      "height": 112,
+      "strokeColor": "#b45309",
+      "backgroundColor": "#fff4e8",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "el17",
+      "type": "text",
+      "x": 44,
+      "y": 445,
+      "width": 113,
+      "height": 42,
+      "strokeColor": "#b45309",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "Output",
+      "fontSize": 34,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el18",
+      "type": "text",
+      "x": 44,
+      "y": 495,
+      "width": 523,
+      "height": 38,
+      "strokeColor": "#5c584f",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "y=(W+sBA)x; merge when compatible.",
+      "fontSize": 30,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el19",
+      "type": "text",
+      "x": 32,
+      "y": 571,
+      "width": 746,
+      "height": 38,
+      "strokeColor": "#b45309",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "Trainable count ≈1/256; not 256× less total memory.",
+      "fontSize": 30,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    }
+  ],
+  "appState": {
+    "viewBackgroundColor": "#f6f0e4",
+    "gridSize": null
+  },
+  "files": {}
+}

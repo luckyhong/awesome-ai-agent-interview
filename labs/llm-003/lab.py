@@ -10,7 +10,7 @@ FILLER = [
     "发票开具时间，也不是退款条件。",
     "包装破损怎么拍照，仍然不是答案。",
 ]
-ANSWER = "质量问题 15 天内可退。"
+ANSWER = "虚构课程规则：质量问题 15 天内可退。"
 
 
 def position_weight(index, n):
@@ -33,7 +33,15 @@ def scores_for(docs):
     return scores
 
 
+def budget(total, reserve, parts):
+    if total<=0 or not 0<=reserve<=total or any(v<0 for v in parts):
+        raise ValueError("invalid budget")
+    return total-reserve, sum(parts), max(0,sum(parts)-(total-reserve))
+
+
 if __name__ == "__main__":
+    print("budget, input, overflow",budget(8192,2048,[500,400,1500,3000,900]))
+    print("以下位置权重人为设定，不是模型测量")
     for pos in (0, 2, 4):
         docs = build(pos)
         scores = scores_for(docs)

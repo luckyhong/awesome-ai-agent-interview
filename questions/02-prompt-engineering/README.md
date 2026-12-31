@@ -1,6 +1,6 @@
 # Prompt 工程
 
-[← 返回总目录](../../README.md)
+[← 返回总目录](../../README.md) · [English](../../questions-en/02-prompt-engineering/README.md)
 
 共 **6** 题。持续更新中——按 [CONTRIBUTING.md](../../CONTRIBUTING.md) 的模板即可新增。
 

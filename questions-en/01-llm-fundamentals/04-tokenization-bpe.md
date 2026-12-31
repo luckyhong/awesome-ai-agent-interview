@@ -6,7 +6,7 @@ chapter: LLM fundamentals
 tracks: [agent, application]
 difficulty: 2
 evidence_level: official
-verified_at: 2026-12-18
+verified_at: 2026-12-31
 half_life_days: 365
 lab: labs/llm-004/lab.py
 asked_in_interviews: 0
@@ -14,61 +14,59 @@ source: questions/01-llm-fundamentals/04-tokenization-bpe.md
 ---
 -->
 
-# Q4. How does tokenization work, and why does the same content often use more tokens in Chinese than in English?
+# Q4. How does tokenization work, and is Chinese always more expensive?
 
-`Foundations` · `Difficulty` ⭐⭐ · `Track` Agent / application · `Evidence` official · `Verified` 2026-12-18
+`Foundations` · `Difficulty` ⭐⭐ · `Track` agent / application · `Evidence` official · `Verified` 2026-12-31
 
-Chinese original: [questions/01-llm-fundamentals/04-tokenization-bpe.md](../../questions/01-llm-fundamentals/04-tokenization-bpe.md)
+Chinese original: [中文](../../questions/01-llm-fundamentals/04-tokenization-bpe.md)
 
 ## 30-second answer
 
-> A model does not read characters directly. Text is first split into tokens, which may be a whole word, a piece of a word, or a single character. Each token is then mapped to an integer id. Most large models build that vocabulary with BPE, byte-pair encoding, or a close variant. They start from characters or bytes, count the most frequent adjacent pairs in the training text, and keep merging those pairs into new tokens until the vocabulary reaches the target size. Chinese often uses more tokens because the merge rules were learned mostly from English text. Common English words and roots become one token. Chinese is often split by character or by a short piece, so the same meaning produces a longer token sequence.
+> Tokenizers encode text as token IDs. BPE starts from base symbols and repeatedly merges frequent adjacent pairs; inference applies learned merges. Chinese/English efficiency depends on vocabulary, corpus, model and text, so Chinese is not necessarily more expensive. Count with the target tokenizer.
 
 ## Principle
 
-**Why tokenize at all.** The model predicts the next token from the tokens before it. Raw text has to become a sequence from a finite vocabulary. Character-level modeling keeps the vocabulary small, but the sequence gets very long. Whole-word modeling makes the vocabulary huge, and a word the model never saw has no entry. Subword tokenization sits between the two. Common words stay whole. Rare or new words are broken into smaller pieces that the vocabulary already has. The vocabulary stays bounded, and the model can still represent text it did not see in training.
+Toy corpus [abab, abab], base symbols a,b: adjacent ab occurs four times, ba twice. Merge ab into AB, each word becomes [AB,AB]; next merge yields one token per word. Training learns rules; encoding does not relearn frequencies on each sentence.
 
-**How BPE builds the vocabulary:**
+Byte-level BPE starts with bytes and can encode text losslessly. Some tokenizers add normalization, pretokenization and special tokens. Characters, UTF-8 bytes and tokens differ; emoji, code, digits and mixed text vary. Count the complete message envelope and actual tokenizer; API usage can include tools and system instructions beyond a bare string.
 
-1. Start with the basic characters or bytes.
-2. Count every adjacent pair in the training text. Merge the most frequent pair into a new token.
-3. Repeat until the vocabulary reaches the chosen size, often tens of thousands to a bit over a hundred thousand.
-
-The merges come from corpus statistics, not from hand-written grammar. The language mix of that corpus decides which languages tokenize efficiently.
-
-**Why Chinese often costs more.** If the BPE training text is mostly English, which was true of many early open models, the frequent pairs that get merged into long tokens are English words and roots. Chinese character combinations show up less often, so they are less likely to be merged the same way. The same meaning then becomes a longer token sequence in Chinese. That hits two places: inference cost, when billing is by token, and effective context, because the same token window holds less Chinese text. Many later models, including a number of Chinese models, put more Chinese text into vocabulary training and added Chinese merges. The gap is smaller than it was. It is not gone. The only reliable number is the one you get by running your own text through the tokenizer of the model you will actually call.
+Compare many semantically comparable Chinese/English samples, code and tables. Record tokenizer version, tokens/character and tokens/sample rather than selecting one example.
 
 ## Runnable Lab
 
-`labs/llm-004/lab.py` has no dependencies. Run it locally. `test_lab.py` next to it is the self-check. It does not call a paid API.
+[Local exercise](../../labs/llm-004/lab.py)
 
-The Lab is a toy counter: English by word, Chinese by character. It only shows that the same meaning, split differently, produces a different count. It is not any vendor's real BPE tokenizer. To estimate tokens for your own project, run real text through the target model's tokenizer.
+```bash
+python3 labs/llm-004/lab.py
+(cd labs/llm-004 && python3 test_lab.py)
+```
+
+Standard-library byte-BPE teaching implementation with deterministic merge order and UTF-8 reconstruction, not any model vocabulary.
 
 ## Follow-ups
 
-**L1 (concept):** Besides BPE, what other tokenizers are there?
-→ WordPiece, used by BERT, merges by likelihood gain rather than raw frequency. Unigram starts from a large vocabulary and deletes entries; SentencePiece often uses it for languages without spaces. Byte-level BPE works on bytes, so every character can be represented and there is no out-of-vocabulary character. The Hugging Face tokenizer summary compares these.
+**L1 (concept)**：Does BPE split on spaces?
+→ Not inherently. Pretokenization may use spaces; BPE learns symbol merges.
 
-**L2 (engineering):** Is the Chinese token penalty still serious?
-→ Less than a few years ago. Early tokenizers trained mostly on English often split Chinese into small pieces. Later models enlarged the vocabulary and raised the share of Chinese text, so a character or a common phrase more often fits in one token. The gap depends on the model. Do not recite a fixed ratio. Run your real text through that model's tokenizer.
+**L2 (engineering)**：How estimate context usage?
+→ Encode actual input including schemas and message framing; reserve output and margin, reconcile API usage.
 
-**L3 (verification):** Have you estimated the token cost of your own project? Roughly how many Chinese characters make one token? How did you measure it?
-→ Name the tokenizer, the sample, the average characters per token, and the monthly cost that follows. "One Chinese character is one token" is a slogan. "I ran 500 real tickets and got 1.6 characters per token" is a measurement. The 1.6 is an example of the shape of the answer, not a number to memorize.
+**L3 (verification)**：How verify Chinese efficiency?
+→ Pin tokenizer, compare meaning-matched samples and report distribution/exceptions. A toy rule cannot establish it.
 
 ## Common pitfalls
 
-- Treating the toy Lab's character count as a real model's token count.
-- Saying one Chinese character is one token. Tokenizers differ. Measure on the model you will use.
-- Talking only about vocabulary size, and not about cost or how much text fits in the context window.
+- Equating UTF-8 bytes and tokens.
+- Hardcoding English words and Chinese characters to prove a universal claim.
+- Counting only user text.
 
 ## Evidence and sources
 
-- [Neural Machine Translation of Rare Words with Subword Units (Sennrich et al., 2016)](https://arxiv.org/pdf/1508.07909) — official: the paper that brought BPE into tokenization
-- [Hugging Face docs: Tokenization algorithms](https://huggingface.co/docs/transformers/en/tokenizer_summary.md) — official: BPE, Unigram, WordPiece, and SentencePiece
-- Evidence note: the algorithm definitions are from those sources. The note on Chinese token efficiency is my observation. Measure it on your model.
+- [Sennrich et al. — Subword Units](https://arxiv.org/abs/1508.07909) — BPE subword approach.
+- [Hugging Face — Tokenization algorithms](https://huggingface.co/docs/transformers/en/tokenizer_summary) — Algorithms and tokenization stages.
 
 ## Pass criteria
 
-- [ ] Say the 30-second answer with the book closed, without stalling
-- [ ] Explain why BPE merges the most frequent adjacent pair first
-- [ ] Name the tokenizer and the sample you used to measure your own text
+- [ ] Calculate two merges by hand.
+- [ ] Run lossless byte-BPE experiment.
+- [ ] Compare Chinese/English, code and emoji with a real tokenizer if available.

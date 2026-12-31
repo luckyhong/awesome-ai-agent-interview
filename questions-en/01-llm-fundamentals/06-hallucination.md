@@ -6,7 +6,7 @@ chapter: LLM fundamentals
 tracks: [agent, application]
 difficulty: 2
 evidence_level: official
-verified_at: 2026-12-18
+verified_at: 2026-12-31
 half_life_days: 365
 asked_in_interviews: 0
 china_hot:
@@ -18,66 +18,57 @@ source: questions/01-llm-fundamentals/06-hallucination.md
 ---
 -->
 
-# Q6. Why do large models hallucinate, and what actually reduces it?
+# Q6. Why do language models hallucinate and how can we reduce it?
 
-`Foundations` · `Difficulty` ⭐⭐ · `Track` Agent / application · `Evidence` official · `Verified` 2026-12-18
+`Foundations` · `Difficulty` ⭐⭐ · `Track` agent / application · `Evidence` official · `Verified` 2026-12-31
 
-Chinese original: [questions/01-llm-fundamentals/06-hallucination.md](../../questions/01-llm-fundamentals/06-hallucination.md)
+Chinese original: [中文](../../questions/01-llm-fundamentals/06-hallucination.md)
 
-Frequently asked in China: medium · Common wording in China: How do you reduce hallucination? When the conclusion must rest on facts, how do you stop the model from making things up?
+China interview survey: medium · See sample scope in source notes.
 
 ## 30-second answer
 
-> A hallucination is fluent, confident text that does not match the facts or the given material. The training goal is to predict the next likely token. That rewards fluent, statistically plausible language, not a built-in check that a sentence is true. Nothing removes it completely. The practical mix is RAG, so the answer can rest on retrieved material; a lower temperature, which reduces wild sampling but not a confident wrong belief; asking for citations; and alignment that rewards saying "I don't know". High-stakes use still needs a human check.
+> Hallucination is output inconsistent with verifiable facts or provided evidence. Next-token prediction and preference objectives are not fact verification; missing evidence, bad retrieval, stale knowledge and incentives to guess contribute. Reduce errors with trusted sources, calibrated abstention, tool verification and independent evaluation, not low temperature alone.
 
 ## Principle
 
-**In one sentence.** The training goal is to predict the next token in a way that sounds right, not to guarantee that the content is true. So the model can fluently make up things that sound plausible.
+If a course policy specifies completion but not grade, "80 or above" is unsupported even if plausible. An existing citation ID does not prove support. Distinguish factual falsehood from unfaithfulness to source; faithful output may still be false if the source is outdated.
 
-**Why.** When an autoregressive language model is trained, it maximizes the probability of predicting the correct next token given the text so far. That goal learns **statistical patterns of language**: which word combinations and sentence structures are reasonable and common in the training text. It is not an explicit fact check.
+| Cause | Response |
+|---|---|
+| Necessary evidence missing | Abstain/clarify or retrieve more |
+| Stale/conflicting source | Verify authority, version and validity |
+| Distorted summary | Check necessary fields and support in original |
+| Tool reports success | Verify actual receipt/state |
+| Confident systematic error | Independent gold label, not voting or low temperature |
 
-So when a question was not well covered in training, or is vague or contradictory to begin with, the model still follows those patterns and writes an answer that reads fluently. Details in it, such as a citation that does not exist or a made-up number, may be invented. **The model cannot tell "I really know this" apart from "I am generating plausible-sounding content from a pattern".**
-
-**Three common shapes:**
-
-- **Factual hallucination**: invented facts, people, events, or citations.
-- **Faithfulness hallucination**: when clear reference material exists, such as documents retrieved by RAG, the answer contradicts it or stretches past it. This matters especially in RAG, because there is a "standard answer" to check against.
-- **Logical hallucination**: the reasoning contradicts itself or jumps without logic, but the wording is smooth, so it is hard to spot.
-
-**What helps, and what it does not do:**
-
-1. **RAG (retrieval-augmented generation).** Give the model real external material it can retrieve, so it summarizes and reasons from that material instead of relying only on knowledge stored in its parameters, which may be wrong or out of date. See the [RAG category](../../questions/07-rag/). This is one of the most effective engineering tools against **factual hallucination**, but it does not stop faithfulness hallucination.
-2. **Lower the sampling temperature.** A lower temperature makes the model more likely to pick the highest-probability, more conservative output, which reduces wild invention. But when the model is already "sure" (high probability) of something wrong, lowering the temperature does not help.
-3. **Ask for citations or stated uncertainty.** In the prompt, ask the model to cite a source for factual statements, and to say "not sure" when it is unsure. This depends on the model having alignment training that gives it some ability to know what it does not know. Results vary by model.
-4. **Training-stage optimization.** In the alignment stage (see the [fine-tuning and alignment category](../../questions/13-fine-tuning-alignment/)), add training signals that reward honestly saying "not sure" and penalize fabrication and overconfident wrong answers. This goes deeper than a prompt-level instruction, and it is harder to get fully right.
-
-**Conclusion.** Hallucination is an **inherent trait** of the current LLM approach, not a bug in one model, and no method can guarantee it is 100% gone. The engineering goal is to bring how often it happens, and how much damage it does, down to what a given scenario can accept. High-risk settings such as medical, legal, and financial decisions must add human review.
+Eval should include answerable, unanswerable, conflict, cross-tenant and updates. Report correct-answer coverage, unsupported statements, appropriate abstention and critical authorization failures; refusing everything should not win a single-error metric.
 
 ## Follow-ups
 
-**L1 (concept):** If we add RAG, is hallucination solved?
-→ No. RAG supplies evidence. The model can still misread or stretch that evidence. If retrieval brings back the wrong passage, the answer can be wrong and look cited. RAG lowers the rate. It does not zero it.
+**L1 (concept)**：Does RAG eliminate hallucination?
+→ No. Retrieval may miss evidence or return irrelevant/stale data; generation may misinterpret it.
 
-**L2 (engineering):** How do you measure a system's hallucination rate?
-→ Build an eval set: factual questions with known answers, plus cases where you give material and check whether the answer stays inside it. Score with human labels or a calibrated LLM judge. See [LLM-as-Judge pitfalls](../../questions/11-evaluation-observability/02-llm-as-judge-pitfalls.md). A cheap extra check: sample the same question several times. If each run invents a different detail, the answer probably had no basis. A 2025 paper from OpenAI authors puts the incentive plainly: training and evals often reward guessing, and do not reward admitting uncertainty.
+**L2 (engineering)**：Why can a real citation accompany a false answer?
+→ Existence is not support; inspect the cited passage and revision.
 
-**L3 (verification):** What is your system's hallucination rate? On how many samples? How do you keep finding it after launch?
-→ Give the eval-set size, the rate, the labeling rule, and the production backstop: citation checks, human spot checks, user reports. "We use RAG, so we basically do not hallucinate" means it was never measured.
+**L3 (verification)**：How evaluate low temperature?
+→ Hold prompts/evidence fixed, repeat and compare to verified gold labels, not consistency alone.
 
 ## Common pitfalls
 
-- Saying RAG removes hallucination. A bad retrieval can make the wrong answer look sourced.
-- Treating a lower temperature as a cure. A confident wrong fact survives a lower temperature.
-- Reporting that hallucination went down, without sample size, who labeled it, and what counted as a hallucination.
+- Confidence as truth.
+- Citation existence as sufficient evidence.
+- Scoring all refusals as high quality.
 
 ## Evidence and sources
 
-- [Why Language Models Hallucinate (Kalai et al., 2025)](https://arxiv.org/abs/2509.04664) — official: hallucination is tied to training and evals that reward guessing over admitting uncertainty
-- [Survey of Hallucination in Natural Language Generation (Ji et al., 2022)](https://arxiv.org/abs/2202.03629) — official: taxonomy, measurement, and mitigation
-- Evidence note: the cause and the taxonomy are from those sources. The order of mitigations is my engineering judgment.
+- [Kalai et al. — Why Language Models Hallucinate](https://arxiv.org/abs/2509.04664) — Research on incentives to guess.
+- [Ji et al. — Survey of Hallucination](https://arxiv.org/abs/2202.03629) — Taxonomy and metrics.
+- [China interview survey](../../interviews/china-hot/SOURCES.md); not reports submitted here.
 
 ## Pass criteria
 
-- [ ] Say the 30-second answer with the book closed, without stalling
-- [ ] Separate factual hallucination from faithfulness hallucination
-- [ ] Answer the L3 follow-up with eval-set size and the labeling rule
+- [ ] Give an example faithful to a false source.
+- [ ] Design answerable, missing and conflicting evidence cases.
+- [ ] Explain independent reliability gates.

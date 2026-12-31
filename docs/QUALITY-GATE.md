@@ -1,6 +1,6 @@
 # 内容质量门禁
 
-本规范已用于五道核心样板和完整的 Agent 核心架构、工具调用、RAG、Embedding、Memory、Context Engineering、评估与可观测性、Agent 安全、MCP、Agent 框架、多智能体、系统设计与后端地基十三章，后续再分批推广。机器负责结构和可复现检查；技术读者与真实学习者负责判断内容是否讲透。不能因为 CI 通过就声称通过了真实面试。
+本规范已用于五道核心样板和完整的 Agent 核心架构、工具调用、RAG、Embedding、Memory、Context Engineering、评估与可观测性、Agent 安全、MCP、Agent 框架、多智能体、系统设计、后端地基、LLM 基础、Prompt 工程、微调与对齐十六章，后续再分批推广。机器负责结构和可复现检查；技术读者与真实学习者负责判断内容是否讲透。不能因为 CI 通过就声称通过了真实面试。
 
 ## 编辑原则
 
@@ -53,4 +53,4 @@ PR 说明格式：基线、题目 ID、修正的事实或教学问题、运行�
 
 ## 当前样板
 
-入门五道：AGT-007、AGT-002、TOL-001、RAG-001、EVL-001（[中文](CORE-PILOT.md) / [English](CORE-PILOT.en.md)）。进阶两章：Agent 核心架构与工具调用 12 题（[中文](CORE-MECHANISMS.md) / [English](CORE-MECHANISMS.en.md)）。重叠三题，再进阶：[知识获取与记忆](KNOWLEDGE-MEMORY.md) / [English](KNOWLEDGE-MEMORY.en.md)（16 题）。可靠性进阶：[中文](RELIABILITY.md) / [English](RELIABILITY.en.md)（17 题，包含 EVL-001）。系统集成：[中文](INTEGRATION.md) / [English](INTEGRATION.en.md)（17 题，含分层学习与综合 Lab）。系统与后端：[中文](SYSTEM-ENGINEERING.md) / [English](SYSTEM-ENGINEERING.en.md)（18 题，真实本地进程退出恢复实验）。合计十三章 80 对纳入双语结构与路径检查。没有真实学习者数据，不能把结构通过当作面试能力评分。
+入门五道：AGT-007、AGT-002、TOL-001、RAG-001、EVL-001（[中文](CORE-PILOT.md) / [English](CORE-PILOT.en.md)）。进阶两章：Agent 核心架构与工具调用 12 题（[中文](CORE-MECHANISMS.md) / [English](CORE-MECHANISMS.en.md)）。重叠三题，再进阶：[知识获取与记忆](KNOWLEDGE-MEMORY.md) / [English](KNOWLEDGE-MEMORY.en.md)（16 题）。可靠性进阶：[中文](RELIABILITY.md) / [English](RELIABILITY.en.md)（17 题，包含 EVL-001）。系统集成：[中文](INTEGRATION.md) / [English](INTEGRATION.en.md)（17 题，含分层学习与综合 Lab）。系统与后端：[中文](SYSTEM-ENGINEERING.md) / [English](SYSTEM-ENGINEERING.en.md)（18 题，真实本地进程退出恢复实验）。模型工程：[中文](MODEL-ENGINEERING.md) / [English](MODEL-ENGINEERING.en.md)（19 题，数值实验与分层验收）。合计十六章 99 对纳入双语结构与路径检查。没有真实学习者数据，不能把结构通过当作面试能力评分。

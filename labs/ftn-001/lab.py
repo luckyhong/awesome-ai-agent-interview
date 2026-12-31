@@ -1,28 +1,14 @@
-"""Lab: 缺的是知识，还是缺的是固定说法。玩具，不是真的微调。
-
-知识库里补一条事实，回答就能用上，模型原来的说法不用改。
-要把回答改成固定格式，得改模型自己的规则，检索补不上这个。
-python3 lab.py
-"""
-
-KNOWLEDGE = {"年假": "入职满一年有 5 天年假"}
-
-
-def answer_with_retrieval(question, knowledge):
-    for key, fact in knowledge.items():
-        if key in question:
-            return fact
-    return "资料里没有"
-
-
-def answer_with_style(text, style):
-    if style == "short":
-        return "答：" + text
-    return text
-
-
-if __name__ == "__main__":
-    print("检索前", answer_with_retrieval("年假有几天", {}))
-    print("检索后", answer_with_retrieval("年假有几天", KNOWLEDGE))
-    print("原来的说法", answer_with_style("5 天", "plain"))
-    print("改成固定格式", answer_with_style("5 天", "short"))
+"""Hypothetical method selection and break-even, not model training."""
+import math
+def options(fact_gap,format_gap,persistent_behavior=False,eval_ready=False):
+    methods=[]
+    if fact_gap: methods.append("retrieval")
+    if format_gap: methods.append("schema_or_prompt")
+    if persistent_behavior and eval_ready: methods.append("compare_finetuning")
+    return methods or ["diagnose_first"]
+def break_even(investment,savings):
+    if investment<0 or savings<=0: return None
+    return math.ceil(investment/savings)
+if __name__=="__main__":
+    print(options(True,True),options(False,False,True,True))
+    print("break even",break_even(2000,.02))

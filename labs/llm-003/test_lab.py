@@ -10,6 +10,11 @@ def test_middle_score_is_lower_than_edges():
     assert end > middle
 
 
+def test_budget_arithmetic():
+    from lab import budget
+    assert budget(8192,2048,[500,400,1500,3000,900])==(6144,6300,156)
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

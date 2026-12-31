@@ -2,7 +2,7 @@
 
 零依赖，python3 lab.py 直接跑。配套题目：questions/01-llm-fundamentals/08-kv-cache.md
 核心直觉：32 层、32 个 KV 头的模型，8K 上下文光 KV Cache 就吃掉 4GiB/请求。
-GQA 把 KV 头砍到 8 个，同样显存并发直接翻 4 倍——这就是新模型普遍上 GQA 的原因。
+GQA 减少 KV 头，理想固定 KV 预算的上限变化；不是实际吞吐或并发测量。
 """
 
 GIB = 1024 ** 3
@@ -10,17 +10,21 @@ GIB = 1024 ** 3
 
 def kv_bytes_per_token(layers: int, kv_heads: int, head_dim: int, bytes_per_elem: int = 2) -> int:
     """每 token 的 KV Cache 字节数。乘 2 是因为 K 和 V 各一份。"""
+    if min(layers,kv_heads,head_dim,bytes_per_elem)<=0:
+        raise ValueError("positive dimensions required")
     return 2 * layers * kv_heads * head_dim * bytes_per_elem
 
 
 def kv_gib_per_request(layers: int, kv_heads: int, head_dim: int,
                        seq_len: int, bytes_per_elem: int = 2) -> float:
+    if seq_len<=0: raise ValueError("positive sequence required")
     return kv_bytes_per_token(layers, kv_heads, head_dim, bytes_per_elem) * seq_len / GIB
 
 
 def max_concurrency(kv_budget_gib: float, layers: int, kv_heads: int,
                     head_dim: int, seq_len: int, bytes_per_elem: int = 2) -> int:
     """留给 KV Cache 的显存预算内，最多同时跑多少个请求（向下取整）。"""
+    if kv_budget_gib<0: raise ValueError("nonnegative budget required")
     per_req = kv_gib_per_request(layers, kv_heads, head_dim, seq_len, bytes_per_elem)
     return int(kv_budget_gib // per_req)
 
@@ -32,7 +36,7 @@ if __name__ == "__main__":
         per_tok_kb = kv_bytes_per_token(layers, heads, head_dim) // 1024
         per_req = kv_gib_per_request(layers, heads, head_dim, seq)
         conc = max_concurrency(60, layers, heads, head_dim, seq)
-        print(f"  {name:<14} {per_tok_kb:>4}KB/token  {per_req:5.2f}GiB/请求  60GiB预算并发 {conc}")
+        print(f"  {name:<14} {per_tok_kb:>4}KiB/token  {per_req:5.2f}GiB/请求  60GiB预算并发 {conc}")
     print()
     print("上下文翻倍到 16K，GQA 并发从",
           max_concurrency(60, layers, 8, head_dim, 8192), "掉到",

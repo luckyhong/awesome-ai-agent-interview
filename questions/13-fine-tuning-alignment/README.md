@@ -1,6 +1,6 @@
 # 微调与对齐
 
-[← 返回总目录](../../README.md)
+[← 返回总目录](../../README.md) · [English](../../questions-en/13-fine-tuning-alignment/README.md)
 
 共 **5** 题。持续更新中——按 [CONTRIBUTING.md](../../CONTRIBUTING.md) 的模板即可新增。
 
