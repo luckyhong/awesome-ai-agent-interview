@@ -23,6 +23,8 @@ china_hot:
 
 `区分卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-31 核验
 
+[English](../../questions-en/10-context-engineering/06-prompt-caching.md)
+
 国内高频 中 · 国内常见问法：Token 成本怎么控？缓存命中率为什么不一样？
 
 ## 30 秒速答

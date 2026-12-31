@@ -6,10 +6,28 @@ import unittest
 
 from check_pilot import PILOT, ROOT, check, check_coverage
 from validate_format import parse_frontmatter, validate_file, validate_frontmatter
+from check_release import anchors, check_links, check_inventory
 from question_metadata import hide_metadata, has_hidden_metadata, metadata_block
 
 
 class QualityChecks(unittest.TestCase):
+    def test_release_inventory(self):
+        self.assertEqual(check_inventory(ROOT), [])
+
+    def test_release_links_and_heading_anchors(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "target.md").write_text("# 中文 Title\n## Repeat\n## Repeat\n")
+            (root / "index.md").write_text(
+                "[correct](target.md#中文-title) [second](target.md#repeat-1) "
+                "[broken](target.md#other) [missing](absent.md)")
+            errors, count = check_links(root)
+            self.assertEqual(count, 4)
+            self.assertEqual(len(errors), 2)
+            self.assertTrue(any("heading anchor" in e for e in errors))
+            self.assertTrue(any("missing/escaping path" in e for e in errors))
+        self.assertEqual(anchors("# Title\n# Title\n"), {"title", "title-1"})
+
     def test_metadata_validation(self):
         valid = """---
 id: TST-001

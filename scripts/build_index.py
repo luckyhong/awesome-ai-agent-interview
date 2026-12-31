@@ -38,6 +38,29 @@ CATEGORY_TITLES = {
     "20-role-tracks": "分轨卷",
 }
 
+CATEGORY_TITLES_EN = {
+    "01-llm-fundamentals": "LLM fundamentals",
+    "02-prompt-engineering": "Prompt engineering",
+    "03-agent-fundamentals": "Agent fundamentals",
+    "04-agent-memory": "Agent memory",
+    "05-tool-use-function-calling": "Tool use / Function Calling",
+    "06-multi-agent-systems": "Multi-agent systems",
+    "07-rag": "Retrieval-augmented generation",
+    "08-mcp-protocol": "MCP",
+    "09-agent-frameworks": "Agent frameworks",
+    "10-context-engineering": "Context engineering",
+    "11-evaluation-observability": "Evaluation and observability",
+    "12-vector-db-embedding": "Vector databases and embeddings",
+    "13-fine-tuning-alignment": "Fine-tuning and alignment",
+    "14-system-design": "System design",
+    "15-safety-security": "Agent safety and security",
+    "16-coding-challenges": "Coding challenges",
+    "17-backend-foundations": "Backend foundations",
+    "18-transition": "Career transition",
+    "19-verification": "Interview verification",
+    "20-role-tracks": "Specialist tracks",
+}
+
 TITLE_RE = re.compile(r"^#\s*(Q\d+\.\s*.+)$", re.MULTILINE)
 META_RE = re.compile(
     r"`难度`\s*(?P<diff>[^\s`]+)\s*·\s*`标签`\s*(?P<tags>.+?)\s*·\s*`更新`\s*(?P<date>[\d-]+)"
@@ -94,6 +117,8 @@ def parse_question_file(path: Path):
 
     return {
         "file": path.name,
+        "id": fm.get("id", ""),
+        "lab": fm.get("lab"),
         "title": title,
         "difficulty": difficulty,
         "tags": tags,
@@ -102,27 +127,25 @@ def parse_question_file(path: Path):
     }
 
 
-def build_category_readme(cat_dir: Path, title: str, items):
-    navigation = "[← 返回总目录](../../README.md)"
-    if (ROOT / "questions-en" / cat_dir.name / "README.md").is_file():
-        navigation += f" · [English](../../questions-en/{cat_dir.name}/README.md)"
-    lines = [
-        f"# {title}",
-        "",
-        navigation,
-        "",
-        f"共 **{len(items)}** 题。持续更新中——按 [CONTRIBUTING.md](../../CONTRIBUTING.md) 的模板即可新增。",
-        "",
-        "| # | 题目 | 难度 | 轨道 | 国内高频 | 核验日期 |",
-        "| --- | --- | --- | --- | --- | --- |",
-    ]
-    for i, item in enumerate(items, 1):
-        q_title = item["title"].split(".", 1)[-1].strip() if "." in item["title"] else item["title"]
-        hot = item.get("china_hot") or "—"
-        lines.append(
-            f"| {i} | [{q_title}]({item['file']}) | {item['difficulty']} | {item['tags']} | {hot} | {item['date']} |"
-        )
-    lines.append("")
+def build_category_readme(cat_dir: Path, title: str, items, english=False):
+    other = "questions" if english else "questions-en"
+    home = "README.en.md" if english else "README.md"
+    guide = "CONTRIBUTING.en.md" if english else "CONTRIBUTING.md"
+    nav = (f"[Home](../../{home}) · [中文](../../{other}/{cat_dir.name}/README.md)"
+           if english else f"[总目录](../../{home}) · [English](../../{other}/{cat_dir.name}/README.md)")
+    count = (f"**{len(items)} questions** · [Contribute](../../{guide})"
+             if english else f"共 **{len(items)}** 题 · [参与贡献](../../{guide})")
+    header = "| ID | Question | Difficulty | Lab |" if english else "| ID | 题目 | 难度 / 国内高频 | Lab |"
+    lines = [f"# {title}", "", nav, "", count, "", header, "|---|---|---|---|"]
+    for item in items:
+        q_title = item["title"].split(".", 1)[-1].strip().replace("|", "&#124;")
+        difficulty = item["difficulty"]
+        if not english and item["china_hot"]:
+            difficulty += " / " + item["china_hot"]
+        lab = f"[Lab](../../{item['lab']})" if item["lab"] else "—"
+        lines.append(f"| `{item['id']}` | [{q_title}]({item['file']}) | {difficulty} | {lab} |")
+    lines += ["", ("Verification dates, role tracks and sources are shown on each question page."
+                   if english else "详细轨道、核验日期与证据见每道题。国内高频为外部调研，不是本仓库面经次数。"), ""]
     (cat_dir / "README.md").write_text("\n".join(lines), encoding="utf-8")
 
 
@@ -174,11 +197,24 @@ def build_root_index(all_items_by_cat):
             f"![Last Update](https://img.shields.io/badge/last_verified-{badge_date}-green)",
         ]
         en_text = replace_block(en_text, "<!-- STATS_START -->", "<!-- STATS_END -->", "\n".join(en_stats))
+        en_index = ["| Category | Questions |", "|---|---|"]
+        for key, label in CATEGORY_TITLES_EN.items():
+            en_index.append(f"| [{label}](questions-en/{key}/README.md) | {len(all_items_by_cat.get(key, []))} |")
+        en_text = replace_block(en_text, "<!-- INDEX_START -->", "<!-- INDEX_END -->", "\n".join(en_index))
         en_text = re.sub(r"(!\[Labs\]\(https://img\.shields\.io/badge/(?:可运行_Lab|runnable_labs)-)\d+(-teal\))",
                          rf"\g<1>{lab_count}\g<2>", en_text)
         en_text = en_text.replace("badge/可运行_Lab-", "badge/runnable_labs-")
         english.write_text(en_text, encoding="utf-8")
 
+    for name in ("learning-map.svg", "learning-map.en.svg"):
+        asset = ROOT / "assets" / name
+        if asset.exists():
+            svg = asset.read_text(encoding="utf-8")
+            svg = re.sub(r"<!-- counts -->[^<]+<!-- /counts -->",
+                         f"<!-- counts -->{total} questions · {len(CATEGORY_TITLES)} chapters · {lab_count} labs<!-- /counts -->"
+                         if name.endswith(".en.svg") else
+                         f"<!-- counts -->{total} 题 · {len(CATEGORY_TITLES)} 章 · {lab_count} 个实验<!-- /counts -->", svg)
+            asset.write_text(svg, encoding="utf-8")
     architecture = ROOT / "assets/architecture.svg"
     if architecture.exists():
         svg = architecture.read_text(encoding="utf-8")
@@ -197,6 +233,21 @@ def main():
         items = [parse_question_file(f) for f in files]
         all_items_by_cat[cat_key] = items
         build_category_readme(cat_dir, cat_title, items)
+        en_dir = ROOT / "questions-en" / cat_key
+        if en_dir.exists():
+            en_items = [parse_question_file(f) for f in sorted(en_dir.glob("[0-9]*.md"))]
+            build_category_readme(en_dir, CATEGORY_TITLES_EN[cat_key], en_items, english=True)
+
+    for tree, titles, title, home, other in (
+        ("questions", CATEGORY_TITLES, "中文题库", "../README.md", "questions-en"),
+        ("questions-en", CATEGORY_TITLES_EN, "English question bank", "../README.en.md", "questions"),
+    ):
+        rows = [f"# {title}", "", f"[Home]({home}) · [Other language](../{other}/README.md)", "",
+                "| Category | Questions |", "|---|---|"]
+        for key, label in titles.items():
+            rows.append(f"| [{label}]({key}/README.md) | {len(all_items_by_cat.get(key, []))} |")
+        rows += ["", f"**{sum(len(items) for items in all_items_by_cat.values())} questions**", ""]
+        (ROOT / tree / "README.md").write_text("\n".join(rows), encoding="utf-8")
 
     build_root_index(all_items_by_cat)
     total = sum(len(v) for v in all_items_by_cat.values())

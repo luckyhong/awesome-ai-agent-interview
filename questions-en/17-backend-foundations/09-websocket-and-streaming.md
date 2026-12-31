@@ -54,6 +54,8 @@ python3 labs/bke-009/lab.py
 
 Standard-library assembly by call ID and event deduplication; no actual SSE transport or tool side effect.
 
+The lab rejects duplicate JSON keys, extra fields and malformed event envelopes. Successful assembly means ready for authorization, not tool execution.
+
 ## Follow-ups
 
 **L1 (concept)**：Does SSE guarantee replay?

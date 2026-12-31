@@ -92,6 +92,8 @@ Predict the write count before and after approval. The first run returns `paused
 
 **Limit:** the budget counts model decisions only, not total duration or spend. State and receipts are in memory. A real service needs persistence and tests for crashes, concurrent retries and changing permissions. In-process deduplication is not an exactly-once guarantee for external operations. See the [COD-001 coding exercise (Chinese)](../../questions/16-coding-challenges/01-minimal-react-loop.md) for a timed implementation drill.
 
+Approval is trusted application state. A truthy string such as "false" is not a boolean approval. The lab rejects it before consuming the pending request.
+
 ## Follow-ups
 
 **L1 (concept):** How is an agent loop different from an ordinary API loop?

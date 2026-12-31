@@ -23,6 +23,8 @@ china_hot:
 
 `地基卷` · `难度` ⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-31 核验
 
+[English](../../questions-en/03-agent-fundamentals/02-agent-loop-state-machine.md)
+
 国内高频 高 · 国内常见问法：你怎么理解 Harness？Harness、Agent Loop、Runtime 各管什么？
 
 ## 30 秒速答
@@ -89,6 +91,8 @@ cd labs/agt-002 && python3 test_lab.py
 先预测：模型提出保存操作时，未确认和确认后的写入次数各是多少？程序先返回 `paused`，写入为 0；确认同一请求后返回 `done`，写入为 1。再观察拒绝、重复调用、未知工具和步数耗尽。这里 `done` 只表示循环结束，不代表所有任务都成功。
 
 **边界：** Lab 的预算只统计模型决策次数；不等于工具时间和总费用限制。状态与回执也只存在内存里。真实服务要持久化，并在断电、跨进程、并发重试和权限变化时验证恢复语义。不能把实验里的同进程去重当作外部操作的 exactly-once（恰好一次）保证。限时手写练习见 [COD-001](../16-coding-challenges/01-minimal-react-loop.md)。
+
+审批参数来自可信应用状态；即使字符串 "false" 在 Python 中是真值，也不是布尔批准。Lab 在消费待审批状态前拒绝非布尔值。
 
 ## 追问链
 

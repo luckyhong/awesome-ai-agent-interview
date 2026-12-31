@@ -22,6 +22,8 @@ china_hot:
 
 `地基卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-31 核验
 
+[English](../../questions-en/03-agent-fundamentals/08-intent-recognition-and-routing.md)
+
 国内高频 中 · 国内常见问法：意图怎么分？一句里有两个意图怎么办？分到预设之外怎么办？
 
 ## 30 秒速答

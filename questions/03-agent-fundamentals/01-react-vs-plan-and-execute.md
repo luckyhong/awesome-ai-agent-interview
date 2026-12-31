@@ -22,6 +22,8 @@ china_hot:
 
 `地基卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-31 核验
 
+[English](../../questions-en/03-agent-fundamentals/01-react-vs-plan-and-execute.md)
+
 国内高频 中 · 国内常见问法：ReAct 有什么缺点？和先规划再执行分别适合什么场景？
 
 ## 30 秒速答

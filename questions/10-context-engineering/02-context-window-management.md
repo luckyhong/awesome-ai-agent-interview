@@ -23,6 +23,8 @@ china_hot:
 
 `区分卷` · `难度` ⭐⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-31 核验
 
+[English](../../questions-en/10-context-engineering/02-context-window-management.md)
+
 国内高频 高 · 国内常见问法：上下文太长怎么办？压缩之后留什么？
 
 ## 30 秒速答

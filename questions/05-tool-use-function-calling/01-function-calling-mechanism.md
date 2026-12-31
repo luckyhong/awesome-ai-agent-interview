@@ -23,6 +23,8 @@ china_hot:
 
 `地基卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-31 核验
 
+[English](../../questions-en/05-tool-use-function-calling/01-function-calling-mechanism.md)
+
 国内高频 低 · 国内常见问法：模型怎么决定调哪个工具？是模型自己执行，还是外面的运行时执行？
 
 ## 30 秒速答

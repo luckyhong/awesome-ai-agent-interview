@@ -17,6 +17,8 @@ asked_in_interviews: 0
 
 `区分卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用/FDE/平台 · `证据` 官方一手 · `保质期` 2026-12-31 核验
 
+[English](../../questions-en/11-evaluation-observability/05-rag-evaluation.md)
+
 ## 30 秒速答
 
 > 把检索、证据、生成、端到端结果拆开评。Recall@K 看已标注相关项被召回多少，Precision@K 看返回前 K 位中的相关比例；MRR 看第一条相关项的倒数排名，nDCG 还考虑分级相关性。多条件问题需量完整证据覆盖；忠实性检查是否依据材料，任务正确性还需材料真实有效。

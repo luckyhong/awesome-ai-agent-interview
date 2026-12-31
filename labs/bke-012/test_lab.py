@@ -75,6 +75,17 @@ def test_attempt_budget():
         assert p.claim(2,ttl=1,max_attempts=2) is None
         assert p.status("alice",tid)["state"]=="failed" and p.report_count()==0
 
+def test_exhausted_old_task_does_not_hide_queued_work():
+    with tempfile.TemporaryDirectory() as d:
+        p=Platform(Path(d)/"tasks.sqlite")
+        _,first=p.submit("alice","a","A")
+        p.claim(0,ttl=1,max_attempts=1)
+        _,second=p.submit("bob","b","B")
+        lease=p.claim(1,ttl=1,max_attempts=1)
+        assert lease.task_id==second
+        assert p.status("alice",first)["state"]=="failed"
+        assert p.complete(lease,1)=="succeeded"
+
 if __name__=="__main__":
     for name,fn in list(globals().items()):
         if name.startswith("test_"):

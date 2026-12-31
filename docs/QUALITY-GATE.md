@@ -41,10 +41,11 @@
 ```bash
 python3 scripts/validate_format.py
 python3 scripts/check_pilot.py
+python3 scripts/check_release.py
 python3 scripts/test_quality_checks.py
 python3 scripts/build_index.py
 python3 scripts/check_freshness.py
-for t in labs/*/test_lab.py; do (cd "$(dirname "$t")" && python3 test_lab.py) || exit 1; done
+python3 scripts/run_labs.py --smoke
 ```
 
 索引仅根据题目真实的核验日期生成，不应随运行日期或时区变更。每周 freshness workflow 只报告时效问题，并不自动修改题目、开启 PR 或更改面经计数。
@@ -54,3 +55,5 @@ PR 说明格式：基线、题目 ID、修正的事实或教学问题、运行�
 ## 当前样板
 
 入门五道：AGT-007、AGT-002、TOL-001、RAG-001、EVL-001（[中文](CORE-PILOT.md) / [English](CORE-PILOT.en.md)）。进阶两章：Agent 核心架构与工具调用 12 题（[中文](CORE-MECHANISMS.md) / [English](CORE-MECHANISMS.en.md)）。重叠三题，再进阶：[知识获取与记忆](KNOWLEDGE-MEMORY.md) / [English](KNOWLEDGE-MEMORY.en.md)（16 题）。可靠性进阶：[中文](RELIABILITY.md) / [English](RELIABILITY.en.md)（17 题，包含 EVL-001）。系统集成：[中文](INTEGRATION.md) / [English](INTEGRATION.en.md)（17 题，含分层学习与综合 Lab）。系统与后端：[中文](SYSTEM-ENGINEERING.md) / [English](SYSTEM-ENGINEERING.en.md)（18 题，真实本地进程退出恢复实验）。模型工程：[中文](MODEL-ENGINEERING.md) / [English](MODEL-ENGINEERING.en.md)（19 题，数值实验与分层验收）。面试实战与分轨：[中文](INTERVIEW-READINESS.md) / [English](INTERVIEW-READINESS.en.md)（27 题）。合计二十章 126 对纳入双语结构与路径检查。没有真实学习者数据，不能把结构通过当作面试能力评分。
+
+发布级验收见 [RELEASE-AUDIT.md](RELEASE-AUDIT.md)。两套目录与根索引由同一脚本生成，检查全部内链、双向语言跳转、配对引用和 Lab/图解清单；这些不替代真实学习者或真实模型验证。

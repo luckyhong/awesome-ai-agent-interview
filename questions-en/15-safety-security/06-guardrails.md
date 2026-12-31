@@ -54,6 +54,8 @@ python3 labs/sec-006/lab.py
 
 Harmless mock actions and output marker only. Trusted approval state is a local fixture; self-asserted approval will not write, unknown tools are rejected, and actual mock effects are counted separately from output.
 
+Require the expected object; validate the complete field set and strict integer type before comparing trusted approval. Reject non-objects, extra fields and bool-as-int.
+
 ## Follow-ups
 
 **L1 (concept)**: Can parallel input checks guarantee no side effects?

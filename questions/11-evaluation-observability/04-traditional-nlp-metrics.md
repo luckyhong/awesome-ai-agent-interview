@@ -16,6 +16,8 @@ asked_in_interviews: 0
 
 `区分卷` · `难度` ⭐⭐ · `轨道` Agent/应用/FDE/平台 · `证据` 官方一手 · `保质期` 2026-12-31 核验
 
+[English](../../questions-en/11-evaluation-observability/04-traditional-nlp-metrics.md)
+
 ## 30 秒速答
 
 > BLEU 用修正 n-gram 精确率和短句惩罚比较译文与参考；ROUGE 是摘要领域的一族重合指标，常见 ROUGE-N 可测参考 n-gram 覆盖，也可报精确率与 F1。Perplexity 衡量模型给实际 token 序列分配的概率。三者适合限定口径的回归信号，不能代替开放问答的事实、证据和真实任务结果。

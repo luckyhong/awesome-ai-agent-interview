@@ -33,6 +33,15 @@ def test_actual_write_and_replay():
     assert s.effects == 1
 
 
+def test_bool_and_float_cannot_reuse_integer_approval():
+    s = MockService("u1", "plan1")
+    approved = Approval(Request("x", "u1", "plan1", 1), 10)
+    for value in (True, 1.0, "1"):
+        assert s.run(Request("x", "u1", "plan1", value), approved, 1) == "denied"
+    assert s.effects == 0
+    assert s.run(approved.request, approved, 1) == "applied"
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

@@ -69,15 +69,17 @@ class Platform:
             raise ValueError("positive ttl and attempts required")
         with self.tx() as db:
             # BEGIN IMMEDIATE serializes competing local writers.
-            row=db.execute("""SELECT * FROM tasks WHERE state='queued'
-                OR (state='running' AND deadline<=?) ORDER BY id LIMIT 1""",(now,)).fetchone()
-            if row is None:
-                return None
-            version=row["version"]+1
-            if row["attempts"]>=max_attempts:
+            while True:
+                row=db.execute("""SELECT * FROM tasks WHERE state='queued'
+                    OR (state='running' AND deadline<=?) ORDER BY id LIMIT 1""",(now,)).fetchone()
+                if row is None:
+                    return None
+                version=row["version"]+1
+                if row["attempts"] < max_attempts:
+                    break
+                # Terminalize exhausted work, then continue to other queued work.
                 db.execute("UPDATE tasks SET state='failed',version=?,deadline=NULL WHERE id=?",(version,row["id"]))
                 self.event(db,row["id"],"failed",version)
-                return None
             deadline=now+ttl
             db.execute("UPDATE tasks SET state='running',version=?,deadline=?,attempts=attempts+1 WHERE id=?",(version,deadline,row["id"]))
             self.event(db,row["id"],"running",version)

@@ -16,6 +16,8 @@ asked_in_interviews: 0
 
 `地基卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-31 核验
 
+[English](../../questions-en/12-vector-db-embedding/01-vector-db-selection.md)
+
 ## 30 秒速答
 
 > 先从业务约束出发：向量数量与维度、更新频率、查询并发、过滤选择性、延迟和召回目标，再看团队现有数据库与运维能力。已有 PostgreSQL 可以优先验证 pgvector；规模、隔离、分片或托管需求复杂时再比较专用方案。不能用单一条数划分产品胜负。

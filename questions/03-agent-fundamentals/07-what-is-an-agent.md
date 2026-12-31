@@ -22,6 +22,8 @@ china_hot:
 
 `地基卷` · `难度` ⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-31 核验
 
+[English](../../questions-en/03-agent-fundamentals/07-what-is-an-agent.md)
+
 国内高频 中 · 国内常见问法：你怎么理解 Agent？它和一次普通的模型调用差在哪？
 
 ## 30 秒速答

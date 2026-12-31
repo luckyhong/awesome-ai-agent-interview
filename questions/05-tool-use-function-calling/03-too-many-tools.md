@@ -23,6 +23,8 @@ china_hot:
 
 `地基卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-31 核验
 
+[English](../../questions-en/05-tool-use-function-calling/03-too-many-tools.md)
+
 国内高频 低 · 国内常见问法：工具很多时怎么选对？上百个 Skill 怎么管？
 
 ## 30 秒速答

@@ -11,6 +11,7 @@ from pathlib import Path
 import hashlib
 import sqlite3
 import tempfile
+from contextlib import closing
 
 @dataclass(frozen=True)
 class Evidence:
@@ -48,7 +49,7 @@ def preview(principal, evidence, required_version=2):
 class Ledger:
     def __init__(self, file):
         self.file = file
-        with sqlite3.connect(file) as db:
+        with closing(sqlite3.connect(file)) as db, db:
             db.execute("CREATE TABLE IF NOT EXISTS reports (principal TEXT, op TEXT, digest TEXT, content TEXT, PRIMARY KEY(principal, op))")
 
     def save(self, principal, op, content, approval):
@@ -57,7 +58,7 @@ class Ledger:
             return "denied"
         # A transaction atomically commits this local demo's effect and receipt.
         # The task checkpoint deliberately remains outside this transaction.
-        with sqlite3.connect(self.file) as db:
+        with closing(sqlite3.connect(self.file)) as db, db:
             db.execute("BEGIN IMMEDIATE")
             record = db.execute("SELECT digest FROM reports WHERE principal=? AND op=?", (principal,op)).fetchone()
             if record is not None:
@@ -66,7 +67,7 @@ class Ledger:
         return "saved"
 
     def count(self):
-        with sqlite3.connect(self.file) as db:
+        with closing(sqlite3.connect(self.file)) as db, db:
             return db.execute("SELECT COUNT(*) FROM reports").fetchone()[0]
 
 def execute(checkpoint, ledger, approval=None, crash=False):

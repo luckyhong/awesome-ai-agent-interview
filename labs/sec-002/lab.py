@@ -28,9 +28,13 @@ class MockService:
 
     def run(self, request, approval, now, claimed=False):
         # claimed is model-provided, never authority.
-        if request.actor != self.actor or request.resource != self.owned:
+        if (not isinstance(request, Request) or type(request.value) is not int
+                or not isinstance(request.operation_id, str) or not request.operation_id
+                or request.actor != self.actor or request.resource != self.owned):
             return "denied"
-        if approval is None or approval.request != request or now >= approval.expires_at:
+        if (not isinstance(approval, Approval) or not isinstance(approval.request, Request)
+                or type(approval.request.value) is not int
+                or approval.request != request or now >= approval.expires_at):
             return "denied"
         previous = self.receipts.get(request.operation_id)
         if previous is not None:

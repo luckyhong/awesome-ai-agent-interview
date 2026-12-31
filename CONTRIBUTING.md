@@ -1,5 +1,7 @@
 # 贡献指南
 
+[English](CONTRIBUTING.en.md)
+
 这份仓库收的是能拿去面试、也能讲清楚的题。欢迎改错、补题、补图、补 Lab。
 
 ## 先看这三份
@@ -27,9 +29,13 @@
 ```bash
 python3 scripts/build_index.py
 python3 scripts/validate_format.py
+python3 scripts/check_pilot.py
+python3 scripts/check_release.py
+python3 scripts/test_quality_checks.py
+python3 scripts/run_labs.py --smoke
 ```
 
-5. 提 PR。
+5. 同时补齐英文题目，并将配对注册到 `scripts/check_pilot.py`；提 PR。
 
 核心路径希望保持精。新题最好能说出：它补的是哪一个现有题目讲不清的考点。
 
@@ -49,7 +55,7 @@ python3 scripts/validate_format.py
 1. 用 Issue 模板「面经回流」，或按 [interviews/TEMPLATE.md](interviews/TEMPLATE.md) 写进 `interviews/reports/`。
 2. 写原题、年月、岗位方向。公司名可以不写。
 3. 不要编造任何公司问过什么，也不要整段粘贴无法核对的「真题合集」。
-4. 维护者对上已有题之后，才把该题的 `asked_in_interviews` 加 1。对不上就先讨论要不要新开题。
+4. 维护者对上已有题之后，才把该题两种语言的 `asked_in_interviews` 加 1。对不上就先讨论要不要新开题。
 
 ## 更新国内高频
 
@@ -68,7 +74,7 @@ python3 scripts/validate_format.py
 
 ## 英译
 
-中文是正文。英译放在 `questions-en/`，文件名和中文原题对齐，并在文首链回原文。进度记在 [docs/TRANSLATION.md](docs/TRANSLATION.md)。没译完的题不要放机翻草稿。
+中英题目同等维护。英译放在 `questions-en/`，文件名和中文原题对齐，并在文首链回原文。进度记在 [docs/TRANSLATION.md](docs/TRANSLATION.md)。新题须同时提交两种语言，证据和实验应一致。
 
 ## 质量要求
 

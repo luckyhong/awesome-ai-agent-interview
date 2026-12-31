@@ -175,8 +175,8 @@ def check_coverage(root):
         if actual - set(CHAPTER_DIRS):
             errors.append(f"{tree}: uncovered chapters {sorted(actual - set(CHAPTER_DIRS))}")
     for folder in CHAPTER_DIRS:
-        zh = {str(p.relative_to(root / "questions")) for p in (root / "questions" / folder).glob("*.md") if p.name != "README.md"}
-        en = {str(p.relative_to(root / "questions-en")) for p in (root / "questions-en" / folder).glob("*.md") if p.name != "README.md"}
+        zh = {p.relative_to(root / "questions").as_posix() for p in (root / "questions" / folder).glob("*.md") if p.name != "README.md"}
+        en = {p.relative_to(root / "questions-en").as_posix() for p in (root / "questions-en" / folder).glob("*.md") if p.name != "README.md"}
         required = {rel for rel in BILINGUAL if rel.startswith(folder + "/")}
         if zh != required or en != required:
             errors.append(f"{folder}: bilingual gate must cover every question; zh={len(zh)} en={len(en)} expected={len(required)}")
