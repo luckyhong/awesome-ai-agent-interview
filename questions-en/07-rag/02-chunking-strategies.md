@@ -9,6 +9,11 @@ verified_at: 2026-12-18
 half_life_days: 180
 lab: labs/rag-002/lab.py
 asked_in_interviews: 0
+china_hot:
+  tier: 高
+  basis: "牛客 2026-08-18 至 10-18 统计：RAG 链路 67 位作者 / 82 场，切分是其中常问的一步"
+  source: interviews/china-hot/SOURCES.md#s1
+  checked_at: 2026-12-31
 source: questions/07-rag/02-chunking-strategies.md
 ---
 
@@ -18,27 +23,35 @@ source: questions/07-rag/02-chunking-strategies.md
 
 Chinese original: [questions/07-rag/02-chunking-strategies.md](../../questions/07-rag/02-chunking-strategies.md)
 
+Frequently asked in China: high · Common wording in China: How do you split documents? Why this chunk size?
+
 ## 30-second answer
 
 > There is no universal chunk size. A chunk that is too large mixes several topics, so the vector is diluted and retrieval gets less precise. A chunk that is too small cuts a complete passage and loses context. From simple to more involved: fixed-size splits, splits on paragraph or sentence boundaries, recursive splits that try a large boundary first and then a smaller one, and semantic splits that cut where neighboring sentences stop looking alike. In practice, recursive splitting plus a modest overlap is the usual tradeoff.
 
 ## Principle
 
-**Fixed-size chunking.** Cut every N characters or tokens. It is simple, and it often cuts a sentence in half. The retrieved piece then has no clear start or end.
+**In one sentence.** Chunking balances "chunks too large, so one chunk mixes several topics" against "chunks too small, so context is lost". The usual approach is recursive splitting plus a modest overlap.
 
-**Structure-aware chunking.** Use the document's own boundaries: Markdown headings, paragraphs, lists. Each chunk stays closer to one complete unit. This works better than fixed sizes on structured documents such as technical manuals.
+**Ways to split, from simple to more careful:**
 
-**Recursive chunking.** Try a large boundary first, such as a section. If a piece is still too large, split it again on paragraphs, then on sentences, until it fits the target size. This is the idea behind LangChain's `RecursiveCharacterTextSplitter`. It is the usual default because size stays under control and sentences are less often cut in half.
+- **Fixed-size chunking.** Cut every N characters or tokens. It is the simplest, but it ignores semantic boundaries and often cuts a sentence in half, so the retrieved piece has no clear start or end.
+- **Structure-aware chunking.** Use the document's own structure (Markdown heading levels, paragraphs, lists) as boundaries, so each chunk stays as close as possible to one complete unit of meaning. On structured documents such as technical docs and codebases, it is clearly better than fixed sizes.
+- **Recursive chunking.** Split on the largest unit of meaning first, such as a section. If a piece is still too large, split it again on finer separators (paragraphs, then sentences) until it fits the target size. LangChain's `RecursiveCharacterTextSplitter` follows this idea. It keeps meaning intact while keeping size under control, and it is the most common default.
+- **Semantic chunking.** Compare the embedding similarity of neighboring sentences, sentence by sentence, and cut where the similarity drops sharply, which marks a topic change. It usually beats rule-based splits, but it needs extra embedding computation. It suits cases where precision matters and the document volume is not especially large.
 
-**Overlap.** Neighboring chunks share a slice of text, often 10–20%. That keeps a sentence that sits on a boundary from being incomplete in both chunks. Too much overlap wastes storage. Too little does not help. The right amount depends on the documents.
+**Overlap.** Neighboring chunks share a slice of text, for example 10–20%, so a unit of meaning that sits right on a boundary is not incomplete in both chunks. Too much overlap adds storage and retrieval redundancy. Too little does not cushion the boundary.
 
-**Semantic chunking.** Walk sentence by sentence and cut where the embedding similarity drops, which often means the topic changed. It can beat rule-based splits. It also costs an extra embedding pass, so it fits a smaller corpus where retrieval precision matters more.
+**Special cases.** Tables and code do not suit text chunking rules and need dedicated parsers: turn a table into a structured description or index it separately, and split code by function or class.
 
-**Tables and code.** Do not split these like ordinary paragraphs. Tables usually need a parser, or their own index. Code is usually split by function or class, not by character count.
+**A newer idea since 2024: add context back to the chunk.** Once a chunk is taken out of its document, it can lose its start and end. "The company's revenue grew 3%": which company, which quarter, is all gone. Two ways to add it back:
 
-**Adding context back.** A chunk taken out of its document often loses the subject. "Revenue grew 3%" does not say which company or which quarter. Two ways to put context back: Anthropic's Contextual Retrieval asks a model to write a 50–100 token note for each chunk before indexing. On their test, Contextual Embeddings alone moved the top-20 retrieval failure rate from 5.7% to 3.7%. Late Chunking encodes the whole document with a long-context embedding model, then pools the token vectors into chunks, so each chunk keeps the surrounding context without an extra generation step. The first costs an offline model call. The second needs an embedding model that can read a long document. My order: tune recursive splitting first, and add one of these only if recall is still short.
+- **Anthropic's Contextual Retrieval.** At indexing time, a model writes a 50–100 token note that places each chunk, and the note is embedded together with the chunk. In their tests, the top-20 retrieval failure rate went from 5.7% to 3.7%. The cost is one extra offline generation step.
+- **Late Chunking.** Encode the whole document first with a long-context embedding model, then split and pool the token vectors into chunks. Each chunk naturally carries the context of the full document, with no extra model call. The cost is that the embedding model must support long context.
 
-**Match the chunk to the question.** If the goal is one specific fact, use smaller chunks. If the goal is a whole argument, keep more context. Chunks that are too small leave the model with fragments it cannot reason from.
+My order: tune recursive splitting first, and add one of these two only if recall is still short.
+
+**Chunk size depends on the retrieval goal.** To pinpoint one specific fact, use small chunks. To understand a complete argument, keep chunks reasonably large. Too small, and the pieces are fragmented, so the model has trouble reasoning from them.
 
 ## Runnable Lab
 

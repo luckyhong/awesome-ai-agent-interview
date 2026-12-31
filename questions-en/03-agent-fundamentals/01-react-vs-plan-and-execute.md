@@ -8,6 +8,11 @@ evidence_level: official
 verified_at: 2026-12-29
 half_life_days: 365
 asked_in_interviews: 0
+china_hot:
+  tier: 中
+  basis: "牛客 2026-08-18 至 10-18 统计：29 位作者 / 32 场"
+  source: interviews/china-hot/SOURCES.md#s1
+  checked_at: 2026-12-31
 source: questions/03-agent-fundamentals/01-react-vs-plan-and-execute.md
 ---
 
@@ -16,6 +21,8 @@ source: questions/03-agent-fundamentals/01-react-vs-plan-and-execute.md
 `Foundations` · `Difficulty` ⭐⭐⭐ · `Track` Agent / application · `Evidence` official · `Verified` 2026-12-29
 
 Chinese original: [questions/03-agent-fundamentals/01-react-vs-plan-and-execute.md](../../questions/03-agent-fundamentals/01-react-vs-plan-and-execute.md)
+
+Frequently asked in China: medium · Common wording in China: What are the drawbacks of ReAct? Which scenarios suit ReAct, and which suit planning first and executing after?
 
 ## 30-second answer
 
@@ -80,6 +87,12 @@ flowchart TB
 
 **L3 (verification):** You said the project used Plan-and-Execute. How many steps on average? What was the re-plan rate? How many calls did it save versus plain ReAct?
 → If you cannot give step count and trigger rate, you probably did not run it. Prepare three numbers: average steps, re-plan rate, average model calls per task. Then one sentence on why this task was worth planning first.
+
+## Common pitfalls
+
+- Describing the Plan-and-Solve prompting paper as if it were the Plan-and-Execute architecture itself.
+- Saying Plan-and-Execute never replans. When the plan goes off track, there has to be a re-plan, or the system keeps executing a plan that is already wrong.
+- Not being able to give the average step count and the re-plan rate, which suggests you never actually ran it.
 
 ## Evidence and sources
 

@@ -8,6 +8,11 @@ evidence_level: official
 verified_at: 2026-12-18
 half_life_days: 365
 asked_in_interviews: 0
+china_hot:
+  tier: 中
+  basis: "牛客 2026-08-18 至 10-18 统计：20 位作者 / 23 场"
+  source: interviews/china-hot/SOURCES.md#s1
+  checked_at: 2026-12-31
 source: questions/03-agent-fundamentals/07-what-is-an-agent.md
 ---
 
@@ -16,6 +21,8 @@ source: questions/03-agent-fundamentals/07-what-is-an-agent.md
 `Foundations` · `Difficulty` ⭐⭐ · `Track` Agent / application · `Evidence` official · `Verified` 2026-12-18
 
 Chinese original: [questions/03-agent-fundamentals/07-what-is-an-agent.md](../../questions/03-agent-fundamentals/07-what-is-an-agent.md)
+
+Frequently asked in China: medium · Common wording in China: How do you understand an Agent? How is it different from one ordinary model call?
 
 ## 30-second answer
 
@@ -43,6 +50,12 @@ Two words first. An LLM, a large language model, continues text from what came b
 
 **L3 (verification):** On your resume this is an "Agent". Where does the autonomy show up? Give one time it took a path you did not expect.
 → This is a verification question. Someone who built it can name the unexpected path and how they contained it. Someone who only memorized the definition gets stuck. Prepare a real case.
+
+## Common pitfalls
+
+- Treating "it uses a large model" as enough to be an Agent. If the path is fixed and the model only fills in a sentence, it is a Workflow.
+- Calling a chatbot an Agent. If it calls no tools and changes no outside state, it is still a chatbot.
+- Writing Agent on the resume, then being unable to describe one time it changed course on its own.
 
 ## Evidence and sources
 

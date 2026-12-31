@@ -9,6 +9,11 @@ verified_at: 2026-12-29
 half_life_days: 180
 lab: labs/rag-001/lab.py
 asked_in_interviews: 0
+china_hot:
+  tier: 高
+  basis: "牛客 2026-08-18 至 10-18 统计：67 位作者 / 82 场"
+  source: interviews/china-hot/SOURCES.md#s1
+  checked_at: 2026-12-31
 source: questions/07-rag/01-rag-pipeline-overview.md
 ---
 
@@ -17,6 +22,8 @@ source: questions/07-rag/01-rag-pipeline-overview.md
 `Foundations` · `Difficulty` ⭐⭐ · `Track` Agent / application · `Evidence` official · `Verified` 2026-12-29
 
 Chinese original: [questions/07-rag/01-rag-pipeline-overview.md](../../questions/07-rag/01-rag-pipeline-overview.md)
+
+Frequently asked in China: high · Common wording in China: How does the retrieval pipeline run? How are documents chunked? Why rerank?
 
 ## 30-second answer
 
@@ -84,8 +91,20 @@ flowchart TB
 **L3 (verification):** You said RAG reduced hallucination. By how much, and how did you measure it?
 → You need: how many items in the test set, who labeled them, whether the baseline was the bare model or the previous version, and how hallucination was defined and judged (human spot check, or automatic citation check). If you cannot give the denominator, "reduced hallucination" is a slogan.
 
+## Common pitfalls
+
+- Using RAG when the knowledge base is small. Under about 200,000 tokens, the full text plus caching is often simpler.
+- Quoting the 3.7% for Contextual Embeddings as 2.9%. The 2.9% also includes Contextual BM25.
+- Evaluating retrieval and generation together, so when something breaks you cannot tell which part failed.
+
 ## Evidence and sources
 
 - [RAG paper (Lewis et al., 2020)](https://arxiv.org/abs/2005.11401) — official: the original RAG proposal
 - [Anthropic — Contextual Retrieval](https://www.anthropic.com/research/contextual-retrieval) — official: the under-200k-token rule of thumb; failure rate 5.7% → 3.7% (Contextual Embeddings) → 2.9% (plus Contextual BM25) → 1.9% (plus rerank)
 - Evidence note: the pipeline and the numbers are from primary sources. Widening the candidate set and handing it to a long-context model is my own engineering tradeoff.
+
+## Pass criteria
+
+- [ ] Draw the offline index-building line and the online question-answering line with the book closed
+- [ ] Explain when you should not use RAG
+- [ ] Answer the L3 follow-up with the denominator behind a hallucination or recall number

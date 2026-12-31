@@ -9,6 +9,11 @@ verified_at: 2026-12-30
 half_life_days: 365
 lab: labs/llm-003/lab.py
 asked_in_interviews: 0
+china_hot:
+  tier: 高
+  basis: "牛客 2026-08-18 至 10-18 统计：上下文太长 49 位作者 / 64 场"
+  source: interviews/china-hot/SOURCES.md#s1
+  checked_at: 2026-12-31
 source: questions/01-llm-fundamentals/03-context-window-and-long-text.md
 ---
 
@@ -17,6 +22,8 @@ source: questions/01-llm-fundamentals/03-context-window-and-long-text.md
 `Foundations` · `Difficulty` ⭐⭐ · `Track` Agent / application · `Evidence` official · `Verified` 2026-12-30
 
 Chinese original: [questions/01-llm-fundamentals/03-context-window-and-long-text.md](../../questions/01-llm-fundamentals/03-context-window-and-long-text.md)
+
+Frequently asked in China: high · Common wording in China: What if a document is longer than the window? How do you handle material of one or two hundred pages?
 
 ## 30-second answer
 

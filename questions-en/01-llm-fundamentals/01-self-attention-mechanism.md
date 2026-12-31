@@ -25,15 +25,22 @@ Chinese original: [questions/01-llm-fundamentals/01-self-attention-mechanism.md]
 
 Three words first. A token is a piece of text the model reads and writes. It may be a word, a character, or half a word. The next lesson explains how text is split. Softmax turns a list of scores into weights that add up to 1. An RNN is an older model that reads text one step at a time.
 
-**Query, Key, and Value.** For each token, the model learns three vectors. The Query asks what this token needs. The Key says what this token can offer, so others can match against it. The Value is the content that gets pulled in if the match is strong. To build a token's new representation, the model dots its Query with the Key of every token, including itself. Softmax turns those dots into weights that add up to 1. The weighted sum of the Values is the new representation. In plain terms, each token absorbs information from the rest of the sequence, in proportion to how relevant each piece is.
+**How it is computed:**
+
+1. Each token is mapped to three vectors: a **Query** (asking: what information do I need), a **Key** (stating: what I can offer, for others to match against), and a **Value** (the information it actually carries).
+2. Its Query is dotted with the Key of **every** token in the sequence, including itself. The result stands for how relevant they are.
+3. Softmax turns those scores into weights that add up to 1. The weighted sum of all the Values is the new representation.
 
 **Why it is called self-attention.** Query, Key, and Value all come from the same sequence. Cross-attention is different: the Query comes from one sequence, and the Key and Value come from another. In translation, the decoder attends to the encoder output.
 
-**Compared with an RNN.** An RNN passes information along the time axis one step at a time. Two distant tokens influence each other only after many steps, and the signal can fade. In self-attention, any two tokens are one dot product apart, so distance in the sequence is not a chain of steps. During training, each token's attention can be computed without waiting for the previous token. That parallelism is a large part of why Transformers train faster than RNNs. Generation is still one token at a time. Parallel training does not mean the model ignores history when it writes the next token.
+**Two advantages over an RNN:**
 
-**Multi-head attention.** The model does not compute one set of Query, Key, and Value. It splits them into several heads, runs attention in each head, and concatenates the results. Different heads can pick up different relations, such as syntax in one head and meaning in another, instead of using a single similarity score.
+- **Long-range dependencies.** An RNN passes information along the time axis one step at a time. Two tokens far apart influence each other only after many steps, and long-range dependencies tend to fade (vanishing gradients, diluted information). In self-attention, any two tokens are compared directly by one Query-Key dot product. It takes one step, distance in the sequence does not limit it, and it captures long-range dependencies better.
+- **Parallelism.** Each token's computation does not wait for the previous token's result, unlike the recursive structure of an RNN, so it can be **parallelized**. That is one of the key reasons Transformers train far faster than RNNs.
 
-**The cost.** Self-attention compares every token with every other token, which is $O(n^2)$ in the sequence length. A longer context window makes both compute and memory grow quickly. Sparse attention and KV-cache work exist because of this cost. The $O(n^2)$ figure is the naive attention compute. The KV cache itself grows linearly with sequence length. Those are two different bills. See the context-window question.
+**Multi-head attention.** Query, Key, and Value are split into several groups (several "heads"). Each head computes attention on its own, and the results are concatenated. This lets the model capture relations between tokens from several angles, or subspaces, at once. One head may lean toward syntax, another toward meaning.
+
+**The cost.** Self-attention computes the relation between every pair of tokens, which is $O(n^2)$ for a sequence of length n. The longer the context window, the faster compute and memory grow. Long-context techniques such as sparse attention and KV Cache optimization exist to deal with this problem.
 
 ## Follow-ups
 
