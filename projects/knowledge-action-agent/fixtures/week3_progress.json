@@ -1,0 +1,8 @@
+{
+  "schema": "week3-progress-v1",
+  "records": [
+    {"identity": "alice", "course": "A", "completed": 4, "total": 6, "score": 85},
+    {"identity": "bob", "course": "A", "completed": 6, "total": 6, "score": 80},
+    {"identity": "alice", "course": "B", "completed": 3, "total": 3, "score": null}
+  ]
+}

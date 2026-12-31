@@ -23,7 +23,7 @@ def run():
     minimum = {"documents":6,"chunks":7,"search":8,"answer":10,"evaluate":10}[args.command]
     if args.command == "search" and args.method == "fixed-vector":
         minimum = 9
-    if not minimum <= STAGE <= 10:
+    if not minimum <= STAGE <= 15:
         return {"error":"finish_required_stage"}, 1
     from .documents import load_documents, visible_documents
     documents = load_documents()

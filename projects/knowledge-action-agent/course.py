@@ -26,6 +26,11 @@ DAY_FILES = {
     8: {"lexical.py"},
     9: {"vectors.py"},
     10: {"evidence.py", "retrieval_eval.py"},
+    11: {"tools.py", "action.py"},
+    12: {"routing.py"},
+    13: {"agent_loop.py"},
+    14: {"history.py"},
+    15: {"loop_guard.py", "loop_eval.py"},
 }
 
 
@@ -51,8 +56,11 @@ def prepare(dest, *, day=None):
         name = f"test_d{n:02d}.py"
         shutil.copyfile(ROOT / "tests" / name, dest / "tests" / name)
     for source in (ROOT / "fixtures").glob("*.json"):
-        if not source.name.startswith("week2_") or (day is not None and day >= 6):
-            shutil.copyfile(source, dest / "fixtures" / source.name)
+        if source.name.startswith("week2_") and (day is None or day < 6):
+            continue
+        if source.name.startswith("week3_") and (day is None or day < 11):
+            continue
+        shutil.copyfile(source, dest / "fixtures" / source.name)
     shutil.copyfile(ROOT / "check.py", dest / "check.py")
     (dest / ".gitignore").write_text("__pycache__/\n*.pyc\n.venv/\n.env\n.env.*\nprogress.md\n", encoding="utf-8")
     shutil.copyfile(ROOT / "portfolio" / "PROGRESS.md", dest / "progress.md")
@@ -64,33 +72,38 @@ def prepare(dest, *, day=None):
 
 # The byte hash of the published 11B checker, normalized for CRLF.
 OLD_CHECK = "e3fb966e08d0d63604ae326fd3f872cd8466458f8a2184737b9f0c5a2923a606"
+WEEK2_CHECK = "2bb959bba312e2ff1bdb9838c8cef9e02c35e175a0c8edeabef61b13ec63cb80"
 
 
 def upgrade(dest):
-    """Add week-two exercises without changing learner code or progress."""
+    """Add the next week at D05 or D10 without overwriting learner work."""
     dest = Path(dest).expanduser().resolve()
     package = dest / "academy_agent"
-    if (package / "stage.txt").read_text(encoding="utf-8").strip() != "5":
-        raise ValueError("Finish D05 before adding week two.")
+    stage = (package / "stage.txt").read_text(encoding="utf-8").strip()
+    if stage not in {"5", "10"}:
+        raise ValueError("Finish D05 or D10 before adding the next week.")
+    previous = int(stage)
+    week = 2 if previous == 5 else 3
     checker = dest / "check.py"
     current = checker.read_text(encoding="utf-8")
     new = (ROOT / "check.py").read_text(encoding="utf-8")
-    if current != new and hashlib.sha256(current.encode("utf-8")).hexdigest() != OLD_CHECK:
+    accepted = {OLD_CHECK, WEEK2_CHECK} if previous == 5 else {WEEK2_CHECK}
+    if current != new and hashlib.sha256(current.encode("utf-8")).hexdigest() not in accepted:
         raise ValueError("Your checker was edited; compare and update it manually. Nothing copied.")
     additions = {}
-    for n in range(6,11):
+    for n in range(previous+1,previous+6):
         for name in DAY_FILES[n]:
             additions[package / name] = ROOT / "starter" / "academy_agent" / name
         name = f"test_d{n:02d}.py"
         additions[dest / "tests" / name] = ROOT / "tests" / name
-    for source in (ROOT / "fixtures").glob("week2_*.json"):
+    for source in (ROOT / "fixtures").glob(f"week{week}_*.json"):
         additions[dest / "fixtures" / source.name] = source
     # Preflight every target. A repeat is safe only for byte-identical files.
     for target, source in additions.items():
         if target.exists() and (not target.is_file() or target.read_bytes() != source.read_bytes()):
             raise ValueError(f"Conflicting learner file: {target.name}. Nothing copied.")
-    if run_check(dest,5).returncode:
-        raise ValueError("D05 regression failed; fix it before upgrading. Nothing copied.")
+    if run_check(dest,previous).returncode:
+        raise ValueError(f"D{previous:02d} regression failed; fix it before upgrading. Nothing copied.")
     for target, source in additions.items():
         if not target.exists():
             with target.open("xb") as output:
@@ -108,7 +121,7 @@ def run_check(workspace, day):
 
 
 def verify_materials():
-    """Keep the bilingual roadmap and published week-one/two contracts aligned."""
+    """Keep the bilingual roadmap and published week-one through three contracts aligned."""
     def read(name):
         return (ROOT / name).read_text(encoding="utf-8")
 
@@ -138,6 +151,9 @@ def verify_materials():
     week2_ids = [row["id"] for row in json.loads(read("fixtures/week2_eval.json"))["cases"]]
     if week2_ids != [f"W2-{i:02d}" for i in range(1,9)]:
         raise ValueError("Week-two baseline case IDs diverge")
+    week3_ids = [row["id"] for row in json.loads(read("fixtures/week3_eval.json"))["cases"]]
+    if week3_ids != [f"W3-{i:02d}" for i in range(1,17)]:
+        raise ValueError("Week-three baseline case IDs diverge")
     for lang in ("", ".en"):
         if ids(f"PILOT{lang}.md", r"\bP0[1-4]-\d{2}\b") != test_ids:
             raise ValueError("Pilot test IDs and public test methods diverge")
@@ -145,10 +161,10 @@ def verify_materials():
             raise ValueError("Pilot baseline case IDs diverge")
         if ids(f"README{lang}.md", r"\bE2E-\d{2}\b") != {f"E2E-{i:02d}" for i in range(1,9)}:
             raise ValueError("Planned E2E contracts diverge")
-        for day, expected in zh[:10]:
+        for day, expected in zh[:15]:
             if ids(f"curriculum/{day}{lang}.md", r"\[([A-Z]+-\d{3})\]\(") != set(expected):
                 raise ValueError(f"{day} reading links diverge from the roadmap")
-    print("Materials: 30 paired units, 57 mapped questions, 16 detailed pilot IDs, 8 W1 + 8 W2 baseline IDs.")
+    print("Materials: 30 paired units, 57 mapped questions, 16 detailed pilot IDs, 8 W1 + 8 W2 + 16 W3 baseline IDs.")
 
 
 def verify():
@@ -169,7 +185,7 @@ def verify():
         else:
             print("ERROR: nonempty workspace accepted.")
             return 1
-        for day in range(1, 11):
+        for day in range(1, 16):
             checkpoint = prepare(tmp / f"day {day}", day=day)
             result = run_check(checkpoint, day)
             if result.returncode != 0:
@@ -205,11 +221,11 @@ def verify():
         old_cli = incremental / "academy_agent" / "cli.py"
         # Reconstruct the published checker only to exercise its exact hash guard.
         checker = incremental / "check.py"
-        old_checker = checker.read_text(encoding="utf-8").replace("range(1, 11)", "range(1, 6)").replace("STAGE <= 10", "STAGE <= 5").replace("through 10", "through 5")
+        old_checker = checker.read_text(encoding="utf-8").replace("range(1, 16)", "range(1, 6)").replace("STAGE <= 15", "STAGE <= 5").replace("through 15", "through 5")
         if hashlib.sha256(old_checker.encode("utf-8")).hexdigest() != OLD_CHECK:
             raise ValueError("Old checker fixture no longer matches 11B")
         checker.write_text(old_checker,encoding="utf-8")
-        old_cli.write_text(old_cli.read_text(encoding="utf-8").replace("STAGE <= 10","STAGE <= 5"),encoding="utf-8")
+        old_cli.write_text(old_cli.read_text(encoding="utf-8").replace("STAGE <= 15","STAGE <= 5"),encoding="utf-8")
         old_bytes = old_cli.read_bytes()
         collision = incremental / "academy_agent" / "documents.py"
         collision.write_text("# my learner code",encoding="utf-8")
@@ -254,6 +270,52 @@ def verify():
         if (report2["passed"],report2["total"],report2["real_embedding"]) != (8,8,"not_run"):
             raise ValueError("Week-two evaluation gate failed")
         print("Week-two CLI:",json.dumps(report2["metrics"]), "8/8 answer gates; real embedding not run.")
+        # Rehearse upgrading from the already published D10 checker and entry points.
+        w2_checker = checker.read_text(encoding="utf-8").replace("range(1, 16)", "range(1, 11)").replace("STAGE <= 15", "STAGE <= 10").replace("through 15", "through 10")
+        if hashlib.sha256(w2_checker.encode("utf-8")).hexdigest() != WEEK2_CHECK:
+            raise ValueError("Old checker no longer matches 11C")
+        checker.write_text(w2_checker, encoding="utf-8")
+        knowledge = incremental / "academy_agent" / "knowledge.py"
+        knowledge.write_text(knowledge.read_text(encoding="utf-8").replace("STAGE <= 15","STAGE <= 10"),encoding="utf-8")
+        preserved = {p: p.read_bytes() for p in (old_cli, knowledge, marker, incremental / "academy_agent" / "evidence.py")}
+        upgrade(incremental)
+        upgrade(incremental)
+        if any(p.read_bytes() != content for p,content in preserved.items()):
+            raise ValueError("Week-three upgrade overwrote learner work")
+        # Learner manually extends earlier entry-point caps on D11.
+        for p in (old_cli,knowledge):
+            p.write_text(p.read_text(encoding="utf-8").replace("STAGE <= 10","STAGE <= 15"),encoding="utf-8")
+        (incremental / "academy_agent" / "stage.txt").write_text("11\n",encoding="utf-8")
+        unfinished = run_check(incremental,11)
+        if unfinished.returncode != 1 or "NotImplementedError" not in unfinished.stderr:
+            raise ValueError("D11 starter was not unfinished")
+        for day in range(11,16):
+            for name in DAY_FILES[day]:
+                shutil.copyfile(ROOT / "reference" / "academy_agent" / name, incremental / "academy_agent" / name)
+            (incremental / "academy_agent" / "stage.txt").write_text(f"{day}\n",encoding="utf-8")
+            result = run_check(incremental,day)
+            if result.returncode:
+                print(result.stdout,result.stderr)
+                return 1
+        if marker.read_text(encoding="utf-8") != "local learner marker\n":
+            raise ValueError("Progress overwritten")
+        print("Single workspace D01–D15: PASS; D10 upgrade, unfinished D11 and learner files preserved.")
+        third = subprocess.run([sys.executable,"-m","academy_agent.action","evaluate"],
+                               cwd=incremental,capture_output=True,encoding="utf-8",
+                               env={**os.environ,"PYTHONUTF8":"1","PYTHONIOENCODING":"utf-8"},timeout=30)
+        if third.returncode:
+            print(third.stdout,third.stderr)
+            return 1
+        report3 = json.loads(third.stdout)
+        if (report3["passed"],report3["total"],report3["live"]) != (16,16,"not_run"):
+            raise ValueError("Week-three evaluation gate failed")
+        print("Week-three CLI: 16/16 scripted behavior gates; live model not run.")
+        # Confirm W2 remains functional after all new stages.
+        second = subprocess.run([sys.executable,"-m","academy_agent.knowledge","evaluate","--k","1"],
+                                cwd=incremental,capture_output=True,encoding="utf-8",timeout=30,
+                                env={**os.environ,"PYTHONUTF8":"1","PYTHONIOENCODING":"utf-8"})
+        if second.returncode or json.loads(second.stdout)["passed"] != 8:
+            raise ValueError("Week-two regression after D15")
         # Test the final user's documented command and report from the workspace.
         final = subprocess.run([sys.executable, "-m", "academy_agent", "evaluate", "--json"],
                                cwd=incremental, capture_output=True, encoding="utf-8",
@@ -276,9 +338,9 @@ def main():
     start = sub.add_parser("start", help="create an unfinished learner workspace")
     start.add_argument("destination")
     cp = sub.add_parser("checkpoint", help="copy a reference into a separate workspace")
-    cp.add_argument("day", choices=[f"D{i:02d}" for i in range(1,11)])
+    cp.add_argument("day", choices=[f"D{i:02d}" for i in range(1,16)])
     cp.add_argument("destination")
-    up = sub.add_parser("upgrade", help="add week-two TODOs to a D05 workspace")
+    up = sub.add_parser("upgrade", help="add next-week TODOs to a D05 or D10 workspace")
     up.add_argument("destination")
     sub.add_parser("verify", help="maintainer acceptance on clean temporary directories")
     args = parser.parse_args()
@@ -286,7 +348,7 @@ def main():
         if args.command == "verify":
             return verify()
         if args.command == "upgrade":
-            print(f"Week-two exercises added: {upgrade(args.destination)}")
+            print(f"Next-week exercises added: {upgrade(args.destination)}")
             return 0
         dest = prepare(args.destination, day=int(args.day[1:]) if args.command == "checkpoint" else None)
         print(f"Workspace: {dest}")

@@ -15,6 +15,11 @@ Do not upload this file by default. No keys or personal details.
 | D08 | week2-v0.2 | | | | | |
 | D09 | fixed-vectors-v1 | | | | | |
 | D10 | week2-eval-v1 | | | | | |
+| D11 | week3-progress-v1 | | | | | |
+| D12 | week3-progress-v1 | | | | | |
+| D13 | week3-progress-v1 | | | | | |
+| D14 | week3-progress-v1 | | | | | |
+| D15 | week3-eval-v1 | | | | | |
 
 Help: independent / hint / review / solution viewed.
 帮助层级：独立 / 提示 / 审阅 / 看过解答。
