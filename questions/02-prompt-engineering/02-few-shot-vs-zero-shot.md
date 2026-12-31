@@ -60,7 +60,7 @@ asked_in_interviews: 0
 ## 证据与来源
 
 - [Language Models are Few-Shot Learners（Brown et al., 2020）](https://arxiv.org/abs/2005.14165v2) — 官方一手：few-shot 能力的原始验证
-- [Anthropic — Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) — 官方一手：现行建议是 3–5 个相关、多样的示例。总览页只指路，示例数量写在这篇里
+- [Anthropic — Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) — 官方一手：现行建议是 3–5 个相关、多样的示例。总览页只指路，示例数量写在这篇里。本机访问该页被转到地区不可用页面，2026-12-31 通过搜索结果中的官方文档摘录核对
 - 证据等级说明：论文与官方建议为官方一手；缓存成本那笔账是我的工程判断，标推断，具体折扣以各家计费页为准
 
 ## 过关标准（掌握门禁）

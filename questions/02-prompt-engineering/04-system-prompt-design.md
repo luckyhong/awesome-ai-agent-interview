@@ -63,7 +63,7 @@ china_hot:
 
 ## 证据与来源
 
-- [Anthropic — Prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) — 官方一手：清晰直接、给示例、说明理由等现行官方原则
+- [Anthropic — Prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) — 官方一手：清晰直接、给示例、说明理由等现行官方原则。本机访问该页被转到地区不可用页面，2026-12-31 通过搜索结果中的官方文档摘录核对
 - [Anthropic — Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) — 官方一手：system prompt 要写在「合适的高度」，出自这篇
 - 证据等级说明：官方原则为官方一手；缓存失效与拆分加载是我结合计费方式的判断，标推断
 

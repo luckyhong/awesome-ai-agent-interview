@@ -56,11 +56,11 @@ asked_in_interviews: 0
 
 - 改完看一两个例子觉得变好了就上线，没有回归集。数一数你最近一次改 prompt 时，跑了多少条测试样本。
 - 一次改好几处，分数变了也不知道是哪一处起的作用。回想最近一次改动，能不能说出是哪一处让分数变了。
-- 换了模型还沿用旧 prompt，不重跑评测集。上次换模型时，有没有把评测集完整重跑一遍。
+- 换了模型还沿用旧 prompt，不重跑评测集。回想上次换模型时，有没有把评测集完整重跑一遍？
 
 ## 证据与来源
 
-- [Anthropic — Prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) — 官方一手：官方的迭代式优化方法论
+- [Anthropic — Prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) — 官方一手：官方的迭代式优化方法论。本机访问该页被转到地区不可用页面，2026-12-31 通过搜索结果中的官方文档摘录核对
 - 证据等级说明：官方方法论为官方一手；自动优化过拟合、换模型要删旧规则是我的实测判断，标推断
 
 ## 过关标准（掌握门禁）

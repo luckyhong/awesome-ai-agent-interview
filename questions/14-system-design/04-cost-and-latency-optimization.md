@@ -86,11 +86,11 @@ flowchart TD
 - 没看 Trace（一次请求各步骤的耗时记录）就压缩提示词。瓶颈可能是某个慢工具，不是提示词长度。拿一次请求的 Trace，找出耗时最长的那一步。
 - 前缀里放了时间戳或用户 ID，还指望前缀缓存命中。检查提示词开头有没有每次都会变的内容。
 - 语义缓存阈值拍脑袋。阈值太松，关键条件不同的问题会拿到同一个旧答案。说说你的阈值是怎么定的，抽查过多少条命中结果。
-- 只报成本降了多少，不报质量有没有掉。优化前后的质量指标各是多少，用的是哪个评估集。
+- 只报成本降了多少，不报质量有没有掉。写下优化前后的质量指标，以及用的是哪个评估集。
 
 ## 证据与来源
 
-- [Anthropic — Prompt Caching 文档](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) — 官方一手：前缀缓存的机制、写入溢价与命中价的倍率规则（旧 docs.anthropic.com 地址已迁至此）
+- [Anthropic — Prompt Caching 文档](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) — 官方一手：前缀缓存的机制、写入溢价与命中价的倍率规则（旧 docs.anthropic.com 地址已迁至此）。本机访问该页被转到地区不可用页面，2026-12-31 通过搜索结果中的官方文档摘录核对
 - [OpenAI — Prompt Caching 201](https://developers.openai.com/cookbook/examples/prompt_caching_201) — 官方一手：精确前缀匹配、固定内容前置、命中对 TTFT 与输入成本的影响量级
 - 证据等级说明：前缀缓存机制与计价量级为官方文档；五刀排序、相对单位成本账为我的推断，数字为标注假设的演示算法，不是实测
 

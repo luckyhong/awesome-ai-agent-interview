@@ -36,7 +36,7 @@ asked_in_interviews: 0
 
 ## 追问链
 
-**L1（概念层）**：Few-shot CoT 和 Zero-shot CoT（只加一句「let's think step by step」）差在哪？
+**L1（概念层）**：Few-shot CoT（给几个带推理过程的示例）和 Zero-shot CoT（只加一句「let's think step by step」）差在哪？
 → 给了带推理过程的示例，推理的形状更可控、格式更稳；只加一句话省 token，强模型上效果也不差，但过程质量飘。2026 年我更常问的是另一个问题：这模型本身带不带内部推理？带的话，两种都不用写。
 
 **L2（工程层）**：线上任务要不要开显式 CoT，你怎么决策？
@@ -56,7 +56,7 @@ asked_in_interviews: 0
 ## 证据与来源
 
 - [Chain-of-Thought Prompting Elicits Reasoning in Large Language Models（Wei et al., 2022）](https://arxiv.org/abs/2201.11903) — 官方一手：CoT 原始论文，GSM8K 上 PaLM 540B 从 17.9% 到 56.9%
-- [Anthropic — Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) — 官方一手：思考引导的现行口径在这篇。总览页只指路，不写具体做法
+- [Anthropic — Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) — 官方一手：思考引导的现行口径在这篇。总览页只指路，不写具体做法。本机访问该页被转到地区不可用页面，2026-12-31 通过搜索结果中的官方文档摘录核对
 - 证据等级说明：原理与论文数字为官方一手；「推理模型时代显式 CoT 收益衰减、优先调推理强度」是我结合官方指南的判断，标推断，换模型要重测
 
 ## 过关标准（掌握门禁）
