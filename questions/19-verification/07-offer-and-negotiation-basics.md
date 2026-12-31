@@ -27,7 +27,7 @@ asked_in_interviews: 0
 落到找工作，作者建议按这个顺序准备：
 
 ```mermaid
-flowchart LR
+flowchart TD
     A[先定替代方案<br/>谈不拢去哪] --> B[由它推出底线<br/>低于此数不接]
     B --> C[再定目标<br/>用薪资范围和真实的其他 offer 支撑]
     C --> D[谈的时候<br/>谈目标和理由<br/>底线自己掌握]

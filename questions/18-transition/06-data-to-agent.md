@@ -40,7 +40,7 @@ asked_in_interviews: 0
 补法顺序是作者的建议：
 
 ```mermaid
-flowchart LR
+flowchart TD
     A[后端基础<br/>HTTP/鉴权/数据库/队列] --> B[Agent 架构<br/>循环/工具/记忆]
     B --> C[工具与 MCP<br/>把数据能力做成工具]
     C --> D[系统设计<br/>成本账/限流/兜底]
