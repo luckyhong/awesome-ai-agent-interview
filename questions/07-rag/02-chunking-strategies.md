@@ -72,7 +72,7 @@ china_hot:
 
 ## 证据与来源
 
-- [Anthropic — Contextual Retrieval](https://www.anthropic.com/engineering/contextual-retrieval) — 官方一手：给 chunk 补上下文的方法与 5.7%→3.7% 实测
+- [Anthropic — Contextual Retrieval](https://www.anthropic.com/research/contextual-retrieval) — 官方一手：给 chunk 补上下文的方法与 5.7%→3.7% 实测
 - [Late Chunking（Günther et al., 2024）](https://arxiv.org/abs/2409.04701) — 官方一手：先编码整篇再切块池化的原始论文
 - 证据等级说明：两种补上下文的方法为一手源；300–800 token 起点和优化顺序是我的经验判断
 

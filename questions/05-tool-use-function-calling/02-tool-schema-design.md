@@ -62,7 +62,7 @@ asked_in_interviews: 0
 
 ## 证据与来源
 
-- [Anthropic — Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) — 官方一手：工具接口（ACI）值得投入和人机界面同等的打磨；防呆设计
+- [Anthropic — Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) — 官方一手：工具接口（ACI）值得投入和人机界面同等的打磨；防呆设计
 - [Anthropic — Introducing advanced tool use](https://www.anthropic.com/engineering/advanced-tool-use) — 官方一手：Tool Use Examples 给复杂参数加调用示例的官方做法
 - 证据等级说明：描述与示例的原则有官方出处；合并优先于加示例的顺序是我的经验
 

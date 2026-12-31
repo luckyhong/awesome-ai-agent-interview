@@ -87,5 +87,5 @@ flowchart TB
 ## Evidence and sources
 
 - [RAG paper (Lewis et al., 2020)](https://arxiv.org/abs/2005.11401) — official: the original RAG proposal
-- [Anthropic — Contextual Retrieval](https://www.anthropic.com/engineering/contextual-retrieval) — official: the under-200k-token rule of thumb; failure rate 5.7% → 3.7% (Contextual Embeddings) → 2.9% (plus Contextual BM25) → 1.9% (plus rerank)
+- [Anthropic — Contextual Retrieval](https://www.anthropic.com/research/contextual-retrieval) — official: the under-200k-token rule of thumb; failure rate 5.7% → 3.7% (Contextual Embeddings) → 2.9% (plus Contextual BM25) → 1.9% (plus rerank)
 - Evidence note: the pipeline and the numbers are from primary sources. Widening the candidate set and handing it to a long-context model is my own engineering tradeoff.

@@ -98,7 +98,7 @@ flowchart TB
 ## 证据与来源
 
 - [RAG 原始论文（Lewis et al., 2020）](https://arxiv.org/abs/2005.11401) — 官方一手：RAG 概念的最初提出
-- [Anthropic — Contextual Retrieval](https://www.anthropic.com/engineering/contextual-retrieval) — 官方一手：20 万 token 以内别上 RAG 的经验线；失败率 5.7%→3.7%（Contextual Embeddings）→2.9%（再加 Contextual BM25）→1.9%（再加 Rerank）
+- [Anthropic — Contextual Retrieval](https://www.anthropic.com/research/contextual-retrieval) — 官方一手：20 万 token 以内别上 RAG 的经验线；失败率 5.7%→3.7%（Contextual Embeddings）→2.9%（再加 Contextual BM25）→1.9%（再加 Rerank）
 - 证据等级说明：链路结构与数字为一手源；「候选放宽交给长上下文」是我自己的工程取舍
 
 ## 过关标准（掌握门禁）

@@ -5,7 +5,7 @@ chapter: Prompt 工程
 tracks: [agent, 应用]
 difficulty: 3
 evidence_level: official
-verified_at: 2026-12-18
+verified_at: 2026-12-31
 half_life_days: 180
 lab: labs/prm-003/lab.py
 asked_in_interviews: 0
@@ -19,7 +19,7 @@ china_hot:
 
 # Q3. 怎么保证 LLM 输出严格符合指定的 JSON 格式？
 
-`地基卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-18 核验
+`地基卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-31 核验
 
 国内高频 低 · 国内常见问法：模型输出的 JSON 不稳，有哪些办法？
 
@@ -61,13 +61,15 @@ Function Calling / Tool Use 也是结构化输出的一种应用——工具的�
 
 ## 常见踩坑
 
-- 停在 JSON mode，以为字段结构也被保证了。JSON mode 只保证是合法 JSON。
-- 用了约束解码就不再做应用层校验。拒绝、截断和业务规则，schema 都管不了。
-- 把「字段齐全」当成「内容是真的」。编造的数据照样能过校验。
+下面是准备建议，不是面试统计。
+
+- 停在 JSON mode，以为字段结构也被保证了。JSON mode 只保证是合法 JSON。说说 JSON mode 和 schema 约束解码分别保证什么。
+- 用了约束解码就不再做应用层校验。拒绝、截断和业务规则，schema 都管不了。把 `max_tokens` 调小，制造一次截断，看应用层有没有拦住半截 JSON。
+- 把「字段齐全」当成「内容是真的」。编造的数据照样能过校验。跑一遍 Lab，看字段齐全但天数为 0 的输出是在哪一步被拦下的。
 
 ## 证据与来源
 
-- [OpenAI — Structured model outputs](https://platform.openai.com/docs/guides/structured-outputs) — 官方一手：schema 约束、拒绝与截断的处理、JSON mode 与 structured outputs 的区别，我 2026-12-18 核过原文
+- [OpenAI — Structured model outputs](https://developers.openai.com/api/docs/guides/structured-outputs) — 官方一手：schema 约束、拒绝与截断的处理、JSON mode 与 structured outputs 的区别，2026-12-31 在新地址打开核对：页面写明约束只作用于完整、非拒绝的输出，应用仍要处理拒绝、截断和业务规则
 - 证据等级说明：机制与逃逸口为官方一手；重试一次的上限是我的工程取舍，标推断
 
 ## 过关标准（掌握门禁）

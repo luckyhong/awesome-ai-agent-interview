@@ -72,7 +72,7 @@ flowchart LR
 ## 证据与来源
 
 - [Reciprocal Rank Fusion 原论文（Cormack et al., SIGIR 2009）](https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf) — 官方一手：RRF 公式与 k=60 的出处
-- [Anthropic — Contextual Retrieval](https://www.anthropic.com/engineering/contextual-retrieval) — 官方一手：BM25 补向量检索精确匹配短板的实测（错误码 TS-999 的例子）
+- [Anthropic — Contextual Retrieval](https://www.anthropic.com/research/contextual-retrieval) — 官方一手：BM25 补向量检索精确匹配短板的实测（错误码 TS-999 的例子）
 - [BGE-M3（Chen et al., 2024）](https://arxiv.org/abs/2402.03216v4) — 官方一手：一个模型同时产出稠密、稀疏、多向量
 - 证据等级说明：方法与公式为一手源；BM25 与 BGE-M3 稀疏路怎么选是我的取舍
 

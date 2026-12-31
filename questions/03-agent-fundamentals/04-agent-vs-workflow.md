@@ -96,7 +96,7 @@ flowchart TB
 
 ## 证据与来源
 
-- [Anthropic — Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) — 官方一手：Workflow 与 Agent 的区分、五种 Workflow 模式（Prompt Chaining / Routing / Parallelization / Orchestrator-Workers / Evaluator-Optimizer）都出自这篇
+- [Anthropic — Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) — 官方一手：Workflow 与 Agent 的区分、五种 Workflow 模式（Prompt Chaining / Routing / Parallelization / Orchestrator-Workers / Evaluator-Optimizer）都出自这篇
 - [OpenAI — A Practical Guide to Building Agents](https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf) — 官方一手：什么情况才值得做 Agent 的三条判据
 - 证据等级说明：定义与判据有官方出处；「从 Workflow 开始、局部引入 Agent」是两家官方建议一致的方向，我照此执行
 

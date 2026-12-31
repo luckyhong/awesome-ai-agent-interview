@@ -70,13 +70,13 @@ Java 后端不用推倒重来。Spring 有对应的 AI 集成项目 Spring AI。
 
 下面是准备建议，不是面试统计。
 
-- 把 Agent 当普通微服务讲。自测：能不能说出模型这一侧会出哪三种错，以及你分别怎么拦。
-- 说做过 Agent，却报不出完成率的分母、口径和单任务成本。自测：把这三个数写在一张纸上，看缺不缺。
-- 用了框架，却讲不清循环在哪一步停、失败怎么回到模型。自测：不用框架，把循环的停止条件写出来。
+- 把 Agent 当普通微服务讲。说出模型这一侧会出现哪三种错误，以及你分别怎么拦。
+- 说做过 Agent，却报不出完成率的分母、口径和单任务成本。把这三个数写在一张纸上，缺哪个就补哪个。
+- 用了框架，却讲不清循环在哪一步停、失败怎么回到模型。不用框架，把循环的停止条件写出来。
 
 ## 证据与来源
 
-- [Anthropic：Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) — 官方：Agent 适合开放问题；每一步从环境获得真实反馈；常用最大迭代次数等停止条件；延迟和成本的取舍。2026-12-31 打开核对
+- [Anthropic：Building effective agents](https://www.anthropic.com/research/building-effective-agents) — 官方：Agent 适合开放问题；每一步从环境获得真实反馈；常用最大迭代次数等停止条件；延迟和成本的取舍。2026-12-31 打开核对
 - [Anthropic：Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) — 官方评测方法，支撑「评测习惯要专门补」
 - [Spring AI 参考文档](https://docs.spring.io/spring-ai/reference/) — Spring 官方的 AI 集成项目，支撑 Java 线的说明
 - [转型分流路径](../../docs/LEARNING-PATHS.md) — 后端路的资产、暗坑、验真角度与本题一致

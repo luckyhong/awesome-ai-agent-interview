@@ -60,7 +60,7 @@ china_hot:
 
 ## 证据与来源
 
-- [Anthropic — Contextual Retrieval](https://www.anthropic.com/engineering/contextual-retrieval) — 官方一手：加 Rerank 后检索失败率 2.9%→1.9% 的实测（候选 150→20）
+- [Anthropic — Contextual Retrieval](https://www.anthropic.com/research/contextual-retrieval) — 官方一手：加 Rerank 后检索失败率 2.9%→1.9% 的实测（候选 150→20）
 - [Cohere Rerank 官方文档](https://docs.cohere.com/docs/rerank) — 官方一手：现行模型档位与上下文长度
 - 证据等级说明：两阶段原理与实测数字为一手源；「先加 Rerank 再换 Embedding」的顺序是我的经验
 

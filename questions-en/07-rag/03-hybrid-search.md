@@ -75,7 +75,7 @@ flowchart LR
 ## Evidence and sources
 
 - [Reciprocal Rank Fusion (Cormack et al., SIGIR 2009)](https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf) — official: the RRF formula and the source of k=60
-- [Anthropic — Contextual Retrieval](https://www.anthropic.com/engineering/contextual-retrieval) — official: BM25 covering exact matches that vector search misses, including the TS-999 error-code example
+- [Anthropic — Contextual Retrieval](https://www.anthropic.com/research/contextual-retrieval) — official: BM25 covering exact matches that vector search misses, including the TS-999 error-code example
 - [BGE-M3 (Chen et al., 2024)](https://arxiv.org/abs/2402.03216v4) — official: one model producing dense, sparse, and multi-vector output
 - Evidence note: the method and the formula are from those sources. The choice between BM25 and BGE-M3's sparse path is my judgment.
 

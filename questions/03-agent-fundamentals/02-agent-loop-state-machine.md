@@ -91,7 +91,7 @@ stateDiagram-v2
 
 ## 证据与来源
 
-- [Anthropic — Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) — 官方一手：Agent 是「模型在循环里自主使用工具」的定义出处
+- [Anthropic — Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) — 官方一手：Agent 是「模型在循环里自主使用工具」的定义出处
 - [OpenAI — A Practical Guide to Building Agents](https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf) — 官方一手：run loop 与退出条件（最终输出 / 无工具调用 / 出错 / 达到最大轮次）
 - 证据等级说明：循环结构有官方定义支撑；状态瘦身的先后顺序是我的经验排序
 

@@ -5,7 +5,7 @@ chapter: Prompt 工程
 tracks: [agent, 应用]
 difficulty: 3
 evidence_level: official
-verified_at: 2026-12-18
+verified_at: 2026-12-31
 half_life_days: 180
 asked_in_interviews: 0
 china_hot:
@@ -18,7 +18,7 @@ china_hot:
 
 # Q4. 设计一个 System Prompt 有哪些核心原则？
 
-`地基卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-18 核验
+`地基卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-31 核验
 
 国内高频 低 · 国内常见问法：系统提示怎么设计？里面通常有哪几块？
 
@@ -55,13 +55,15 @@ china_hot:
 
 ## 常见踩坑
 
-- 规则互相打架，却不写哪条优先。模型只能自己猜。
-- 同一条工具使用规则，在 system prompt 和工具描述里各写一版，还写得不一样。
-- prompt 长到自己都记不清有哪些规则，还继续往里加。
+下面是准备建议，不是面试统计。
+
+- 规则互相打架，却不写哪条优先。模型只能自己猜。在自己的 system prompt 里找一对可能冲突的规则，看有没有写明哪条优先。
+- 同一条工具使用规则，在 system prompt 和工具描述里各写一版，还写得不一样。把两处关于同一个工具的描述并排看，有没有说法不一致的地方。
+- prompt 长到自己都记不清有哪些规则，还继续往里加。不看原文，试着列出 system prompt 里的主要规则，列不全就该重组了。
 
 ## 证据与来源
 
-- [Anthropic — Prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) — 官方一手：清晰直接、给示例、说明理由等现行官方原则
+- [Anthropic — Prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) — 官方一手：清晰直接、给示例、说明理由等现行官方原则。本机访问该页被转到地区不可用页面，2026-12-31 通过搜索结果中的官方文档摘录核对
 - [Anthropic — Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) — 官方一手：system prompt 要写在「合适的高度」，出自这篇
 - 证据等级说明：官方原则为官方一手；缓存失效与拆分加载是我结合计费方式的判断，标推断
 

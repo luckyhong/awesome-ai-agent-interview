@@ -76,13 +76,13 @@ china_hot:
 
 下面是准备建议，不是面试统计。
 
-- 任务还没跑通，先引入重型框架。自测：能不能说出你的任务需要框架提供的哪一项能力，比如中断恢复或多 Agent 协调。
-- 手写 loop 却不设最大步数，循环失控。自测：能不能说出上限设成多少、到达上限后返回什么。
-- 业务逻辑和框架代码缠在一起，框架停更时迁不动。自测：假设要换框架，工具实现和业务规则能不能原样搬走。
+- 任务还没跑通，先引入重型框架。你的任务需要框架提供哪一项能力？比如中断恢复或多 Agent 协调。
+- 手写 loop 却不设最大步数，循环失控。试着说出上限设成多少、到达上限后返回什么。
+- 业务逻辑和框架代码缠在一起，框架停更时迁不动。假设现在要换框架，检查一下工具实现和业务规则能不能原样搬走。
 
 ## 证据与来源
 
-- [Anthropic：Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) — "先用最简单的方案、只在必要时增加复杂度"，以及先直接用模型 API 的建议
+- [Anthropic：Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) — "先用最简单的方案、只在必要时增加复杂度"，以及先直接用模型 API 的建议
 - [microsoft/autogen 仓库](https://github.com/microsoft/autogen) — 2026 年归档、不再提供安全修复，框架生命周期风险的实例
 - [LangChain 官方博客：双 1.0 发布](https://www.langchain.com/blog/langchain-langgraph-1dot0) — 旧功能迁入 langchain-classic 的版本变动实例
 - [PyPI：autogen-agentchat](https://pypi.org/project/autogen-agentchat/) — 2026-12-31 查到最新版仍是 0.7.5

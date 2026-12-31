@@ -51,7 +51,7 @@
 
 频率看 s1、s2。答案仍追官方文档：
 
-- [Anthropic — Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents)
+- [Anthropic — Building Effective Agents](https://www.anthropic.com/research/building-effective-agents)
 - [Anthropic — Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview)
 - [MCP Transports（2025-11-25 规范页）](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports)
 - [MCP 2026-07-28 规范说明](https://blog.modelcontextprotocol.io/posts/2026-07-28/)

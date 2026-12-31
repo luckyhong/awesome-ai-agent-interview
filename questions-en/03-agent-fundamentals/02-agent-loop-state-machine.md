@@ -70,7 +70,7 @@ stateDiagram-v2
 
 ## Evidence and sources
 
-- [Anthropic — Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) — official: the definition of an Agent as a model using tools in a loop
+- [Anthropic — Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) — official: the definition of an Agent as a model using tools in a loop
 - [OpenAI — A Practical Guide to Building Agents](https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf) — official: the run loop and exit conditions (final output / no tool call / error / max turns)
 - Evidence note: the loop structure has official support. The order for slimming state is my own habit.
 

@@ -75,9 +75,9 @@ flowchart TD
 
 下面是准备建议，不是面试统计。
 
-- 还按旧说法答「LangChain 是组件层、LangGraph 是编排层」，不提 1.0 之后 `create_agent` 跑在 LangGraph 上。自测：能不能说出 `create_agent` 底下跑的是什么，以及什么时候该自己画图。
-- 把 `create_react_agent` 当成现行入口。它已经弃用，替代是 `langchain.agents.create_agent`。自测：看一眼自己项目的依赖版本和 import，确认用的是哪一个。
-- 图画了环，却没说状态怎么合并、检查点存在哪。自测：能不能说出检查点存在哪里，以及恢复时靠什么找到之前的状态。
+- 还按旧说法答「LangChain 是组件层、LangGraph 是编排层」，不提 1.0 之后 `create_agent` 跑在 LangGraph 上。试着说出 `create_agent` 底下跑的是什么，以及什么时候该自己画图。
+- 把 `create_react_agent` 当成现行入口。它已经弃用，替代是 `langchain.agents.create_agent`。打开自己的项目，核对依赖版本和 import，看实际用的是哪一个。
+- 图画了环，却没说状态怎么合并、检查点存在哪。合上文档，看看自己能不能说出检查点存在哪里，以及恢复时靠什么找到之前的状态。
 
 ## 证据与来源
 

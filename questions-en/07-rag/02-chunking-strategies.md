@@ -69,7 +69,7 @@ In this toy, 10 words hit the right document but cut the condition away, and com
 
 ## Evidence and sources
 
-- [Anthropic — Contextual Retrieval](https://www.anthropic.com/engineering/contextual-retrieval) — official: how context is added to a chunk, and the 5.7% → 3.7% measurement for Contextual Embeddings alone
+- [Anthropic — Contextual Retrieval](https://www.anthropic.com/research/contextual-retrieval) — official: how context is added to a chunk, and the 5.7% → 3.7% measurement for Contextual Embeddings alone
 - [Late Chunking (Günther et al., 2024)](https://arxiv.org/abs/2409.04701) — official: encode the whole document first, then pool token vectors into chunks
 - Evidence note: both methods are from those sources. The 300–800 token starting range and the order of fixes are my judgment.
 

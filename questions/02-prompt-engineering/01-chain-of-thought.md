@@ -5,18 +5,18 @@ chapter: Prompt 工程
 tracks: [agent, 应用]
 difficulty: 2
 evidence_level: official
-verified_at: 2026-12-18
+verified_at: 2026-12-31
 half_life_days: 180
 asked_in_interviews: 0
 ---
 
 # Q1. Chain-of-Thought（思维链）为什么有效？什么场景下用它，什么场景下不需要？
 
-`地基卷` · `难度` ⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-18 核验
+`地基卷` · `难度` ⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-31 核验
 
 ## 30 秒速答
 
-> CoT 让模型在给出最终答案前，先输出中间推理步骤。有效的原因主要有两点：一是把复杂问题拆成一步步更简单的子问题，降低单步推理的难度；二是自回归模型生成的每个 token 都能"看到"前面已经生成的内容，中间推理步骤本身成为后续生成的额外上下文，相当于让模型有更多"计算步骤"来处理复杂问题，而不是被迫在一个 token 内直接跳到答案。对多步推理、数学计算、逻辑判断类任务提升明显；对简单的事实检索、格式转换类任务收益很小甚至会增加不必要的延迟。
+> CoT 让模型在给出最终答案前，先输出中间推理步骤。有效的原因主要有两点：一是把复杂问题拆成一步步更简单的子问题，降低单步推理的难度；二是自回归模型（根据前面的内容逐个生成下一个 token 的模型）生成的每个 token 都能"看到"前面已经生成的内容，中间推理步骤本身成为后续生成的额外上下文，相当于让模型有更多"计算步骤"来处理复杂问题，而不是被迫在一个 token 内直接跳到答案。对多步推理、数学计算、逻辑判断类任务提升明显；对简单的事实检索、格式转换类任务收益很小甚至会增加不必要的延迟。
 
 ## 原理图解
 
@@ -36,7 +36,7 @@ asked_in_interviews: 0
 
 ## 追问链
 
-**L1（概念层）**：Few-shot CoT 和 Zero-shot CoT（只加一句「let's think step by step」）差在哪？
+**L1（概念层）**：Few-shot CoT（给几个带推理过程的示例）和 Zero-shot CoT（只加一句「let's think step by step」）差在哪？
 → 给了带推理过程的示例，推理的形状更可控、格式更稳；只加一句话省 token，强模型上效果也不差，但过程质量飘。2026 年我更常问的是另一个问题：这模型本身带不带内部推理？带的话，两种都不用写。
 
 **L2（工程层）**：线上任务要不要开显式 CoT，你怎么决策？
@@ -47,14 +47,16 @@ asked_in_interviews: 0
 
 ## 常见踩坑
 
-- 对已经会内部推理的模型，还在提示词里写「请一步步思考」。收益小，有时还会拖慢。
-- 把模型写出来的思维链，当成它真实的决策依据。高风险场景不能拿它当可解释性证据。
-- 简单分类和抽取也开显式 CoT，延迟和 token 先涨，准确率几乎不动。
+下面是准备建议，不是面试统计。
+
+- 对已经会内部推理的模型，还在提示词里写「请一步步思考」。收益小，有时还会拖慢。先确认你用的模型会不会自己推理，再决定提示词里要不要加这句话。
+- 把模型写出来的思维链，当成它真实的决策依据。高风险场景不能拿它当可解释性证据。试着找一个例子：推理过程写得头头是道，答案却是错的。
+- 简单分类和抽取也开显式 CoT，延迟和 token 先涨，准确率几乎不动。拿同一批简单题分别直接答和开 CoT，记下准确率、P95 延迟和 token 数，看差距有多大。
 
 ## 证据与来源
 
-- [Chain-of-Thought Prompting Elicits Reasoning in Large Language Models（Wei et al., 2022）](https://arxiv.org/abs/2201.11903?context=cs) — 官方一手：CoT 原始论文，GSM8K 上 PaLM 540B 从 17.9% 到 56.9%
-- [Anthropic — Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) — 官方一手：思考引导的现行口径在这篇。总览页只指路，不写具体做法
+- [Chain-of-Thought Prompting Elicits Reasoning in Large Language Models（Wei et al., 2022）](https://arxiv.org/abs/2201.11903) — 官方一手：CoT 原始论文，GSM8K 上 PaLM 540B 从 17.9% 到 56.9%
+- [Anthropic — Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) — 官方一手：思考引导的现行口径在这篇。总览页只指路，不写具体做法。本机访问该页被转到地区不可用页面，2026-12-31 通过搜索结果中的官方文档摘录核对
 - 证据等级说明：原理与论文数字为官方一手；「推理模型时代显式 CoT 收益衰减、优先调推理强度」是我结合官方指南的判断，标推断，换模型要重测
 
 ## 过关标准（掌握门禁）

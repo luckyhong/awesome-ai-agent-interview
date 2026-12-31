@@ -75,7 +75,7 @@ flowchart TD
 
 ## 证据与来源
 
-- [Anthropic — Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) — 官方一手：给 Agent 设护栏、工具设计要防呆（poka-yoke）的讨论
+- [Anthropic — Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) — 官方一手：给 Agent 设护栏、工具设计要防呆（poka-yoke）的讨论
 - [Claude 官方文档 — Strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use) — 官方一手：strict 模式用约束解码保证参数合 Schema、工具名合法；治的是格式，不治选错工具
 - 证据等级说明：护栏与 strict 的能力边界有官方说明；重复检测的分层顺序是我的工程排序
 
