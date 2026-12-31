@@ -38,7 +38,9 @@ china_hot:
 - **Edge**：定义节点之间的执行顺序。**普通边**是固定的"执行完 A 一定接着执行 B"；**条件边**是根据当前 State 的内容动态决定下一步走向哪个节点（比如"如果模型输出包含工具调用请求，走向工具执行节点；否则走向结束节点"）——这是实现 ReAct 循环、路由分支的关键机制
 - **Checkpointer**：LangGraph 提供的状态持久化机制，可以在图执行的任意节点保存当前 State，支持长时间运行的任务中断后恢复、以及"人在回路"（Human-in-the-loop）场景下暂停等待人工输入后再继续
 
-**和 LangChain 的关系（1.0 之后变了）**：2025 年 10 月 LangChain 和 LangGraph 一起发了 1.0，分工重新划过。LangGraph 定位成底层的**编排运行时**——图、状态、检查点、人在回路这些；LangChain 1.0 收缩成一个 agent 框架，核心 API 是 `create_agent`，底下跑的就是 LangGraph，靠 middleware（中间件，在模型调用前后统一插入的逻辑）做护栏、摘要、人工审批这类横切逻辑。旧的链和 retriever 挪去了 `langchain-classic` 包。`langgraph.prebuilt.create_react_agent` 也已弃用，换成 `langchain.agents.create_agent`。
+**和 LangChain 的关系（1.0 之后变了）**：2025 年 10 月 LangChain 和 LangGraph 一起发了 1.0，分工重新划过。
+
+LangGraph 定位成底层的**编排运行时**——图、状态、检查点、人在回路这些；LangChain 1.0 收缩成一个 agent 框架，核心 API 是 `create_agent`，底下跑的就是 LangGraph，靠 middleware（中间件，在模型调用前后统一插入的逻辑）做护栏、摘要、人工审批这类横切逻辑。旧的链和 retriever 挪去了 `langchain-classic` 包。`langgraph.prebuilt.create_react_agent` 也已弃用，换成 `langchain.agents.create_agent`。
 
 所以现在面试里再答"LangChain 是组件层、LangGraph 是编排层"，只对了一半。准确说法是：**标准 agent 循环用 LangChain 的 `create_agent` 起步，要精细控制状态和控制流时下沉到 LangGraph 自己画图**。LangGraph 本身不依赖 LangChain，单独用完全可以。
 

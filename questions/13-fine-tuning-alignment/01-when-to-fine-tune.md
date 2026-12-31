@@ -44,7 +44,9 @@ asked_in_interviews: 0
 
 前提条件一个都不能少：有评测集能证明微调后比微调前好（还要测通用能力有没有退化，见 [05-catastrophic-forgetting.md](05-catastrophic-forgetting.md)）；有维护预算，基座升级、业务口径变化都要重训。
 
-一个 2026 年 12 月的现状提醒：OpenAI 自助微调已经关了。官方 deprecations 页写明，2026-12-15 起微调 API 和控制台里的 Fine-tuning 页不可用，`/v1/fine_tuning` 下的接口返回 410，不能再新建任务。已经训好的模型还能拿来推理，直到对应基座下线——比如基于 `gpt-4.1-2025-04-14` 的微调模型，官方写的下线日是 2027-01-14。所以今天选型不能只问「微调效果好不好」，还要问「这个微调产物能活多久、基座下线时我迁到哪」。开源权重自己微调（LoRA/QLoRA，见 [03-lora.md](03-lora.md)、[04-full-finetune-vs-lora-vs-qlora.md](04-full-finetune-vs-lora-vs-qlora.md)）没有这个问题，代价是训练和部署的活全归自己。
+一个 2026 年 12 月的现状提醒：OpenAI 自助微调已经关了。官方 deprecations 页写明，2026-12-15 起微调 API 和控制台里的 Fine-tuning 页不可用，`/v1/fine_tuning` 下的接口返回 410，不能再新建任务。已经训好的模型还能拿来推理，直到对应基座下线——比如基于 `gpt-4.1-2025-04-14` 的微调模型，官方写的下线日是 2027-01-14。
+
+所以今天选型不能只问「微调效果好不好」，还要问「这个微调产物能活多久、基座下线时我迁到哪」。开源权重自己微调（LoRA/QLoRA，见 [03-lora.md](03-lora.md)、[04-full-finetune-vs-lora-vs-qlora.md](04-full-finetune-vs-lora-vs-qlora.md)）没有这个问题，代价是训练和部署的活全归自己。
 
 ## 可运行 Lab
 
