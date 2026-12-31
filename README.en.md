@@ -27,7 +27,7 @@ This is a Chinese-first interview bank, and also a sequence you can study in ord
 
 This repo does not promise you will pass. What it does promise: frequent questions have an answer, follow-ups, and a source. When an answer goes stale, a script can flag it.
 
-The question text is still mostly Chinese. This page is the English entry: the full learning path, how to read a question, and twenty flagship questions translated in [questions-en/](questions-en/). Translation progress is in [docs/TRANSLATION.md](docs/TRANSLATION.md).
+The question text is still mostly Chinese. This page is the English entry: the full learning path, how to read a question, and twenty-eight flagship questions translated in [questions-en/](questions-en/). Translation progress is in [docs/TRANSLATION.md](docs/TRANSLATION.md).
 
 ## Contents
 
@@ -234,7 +234,7 @@ awesome-ai-agent-interview/
 
 ## Roadmap
 
-Already done: 126 questions, 42 Labs, 33 whiteboard figures, an interview-report intake, a China hot-question index, the English README, and 20 flagship translations. Details are in [CHANGELOG.md](CHANGELOG.md).
+Already done: 126 questions, 42 Labs, 33 whiteboard figures, an interview-report intake, a China hot-question index, the English README, and 28 flagship translations. Details are in [CHANGELOG.md](CHANGELOG.md).
 
 Still open:
 

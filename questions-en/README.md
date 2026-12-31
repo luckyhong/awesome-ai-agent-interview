@@ -24,6 +24,14 @@ These are full translations of flagship questions. The Chinese files remain the 
 | RAG-006 | [Troubleshooting a weak RAG system](07-rag/06-rag-troubleshooting.md) | [原文](../questions/07-rag/06-rag-troubleshooting.md) |
 | CTX-002 | [Managing context after many steps](10-context-engineering/02-context-window-management.md) | [原文](../questions/10-context-engineering/02-context-window-management.md) |
 | CTX-006 | [When Prompt Caching saves money](10-context-engineering/06-prompt-caching.md) | [原文](../questions/10-context-engineering/06-prompt-caching.md) |
+| LLM-005 | [Training stages: pre-training, SFT, alignment](01-llm-fundamentals/05-pretrain-sft-alignment.md) | [原文](../questions/01-llm-fundamentals/05-pretrain-sft-alignment.md) |
+| LLM-008 | [KV Cache](01-llm-fundamentals/08-kv-cache.md) | [原文](../questions/01-llm-fundamentals/08-kv-cache.md) |
+| AGT-004 | [Agent vs Workflow](03-agent-fundamentals/04-agent-vs-workflow.md) | [原文](../questions/03-agent-fundamentals/04-agent-vs-workflow.md) |
+| AGT-008 | [Intent recognition and routing](03-agent-fundamentals/08-intent-recognition-and-routing.md) | [原文](../questions/03-agent-fundamentals/08-intent-recognition-and-routing.md) |
+| RAG-004 | [Reranking](07-rag/04-reranking.md) | [原文](../questions/07-rag/04-reranking.md) |
+| MCP-003 | [MCP vs Function Calling](08-mcp-protocol/03-mcp-vs-function-calling.md) | [原文](../questions/08-mcp-protocol/03-mcp-vs-function-calling.md) |
+| CTX-001 | [Context engineering vs prompt engineering](10-context-engineering/01-context-vs-prompt-engineering.md) | [原文](../questions/10-context-engineering/01-context-vs-prompt-engineering.md) |
+| EVL-002 | [LLM-as-Judge pitfalls](11-evaluation-observability/02-llm-as-judge-pitfalls.md) | [原文](../questions/11-evaluation-observability/02-llm-as-judge-pitfalls.md) |
 
 Progress and what is still untranslated: [docs/TRANSLATION.md](../docs/TRANSLATION.md).
 

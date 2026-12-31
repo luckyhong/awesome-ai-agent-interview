@@ -2,6 +2,10 @@
 
 本项目按天更新，记录每次新增/修订的内容。格式：`YYYY-MM-DD`。
 
+## 2026-12-31 · 英译补到 28 道
+
+- 英译 8 题：LLM-005 训练阶段、LLM-008 KV Cache、AGT-004 Agent 和 Workflow 的边界、AGT-008 意图识别和路由、RAG-004 重排序、MCP-003 MCP 和 Function Calling、CTX-001 上下文工程、EVL-002 LLM-as-Judge 的坑，英译进度 28 / 126
+
 ## 2026-12-31 · 英译补到 20 道，并按中文现版更新旧译文
 
 - 英译学习路线第 3 段四题：TOL-002 工具 Schema、RAG-006 RAG 排查、CTX-002 上下文管理、CTX-006 Prompt Caching，英译进度 20 / 126

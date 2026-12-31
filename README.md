@@ -230,7 +230,7 @@ awesome-ai-agent-interview/
 
 ## 路线图
 
-已经做完的：126 题、42 个 Lab、33 张手绘图、面经回流入口、国内高频汇总、英文 README 和 20 道旗舰题英译。明细在 [CHANGELOG.md](CHANGELOG.md)。
+已经做完的：126 题、42 个 Lab、33 张手绘图、面经回流入口、国内高频汇总、英文 README 和 28 道旗舰题英译。明细在 [CHANGELOG.md](CHANGELOG.md)。
 
 还没做完的：
 
