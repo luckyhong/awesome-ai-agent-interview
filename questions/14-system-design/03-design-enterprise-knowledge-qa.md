@@ -83,7 +83,7 @@ flowchart TB
 
 ## 证据与来源
 
-- [Anthropic — Introducing Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval) — 官方一手：给 chunk 补上下文再建向量与 BM25 索引、叠加 Rerank，官方实测 top-20 检索失败率从 5.7% 降到 1.9%（其自有语料，非独立基准）
+- [Anthropic — Introducing Contextual Retrieval](https://www.anthropic.com/research/contextual-retrieval) — 官方一手：给 chunk 补上下文再建向量与 BM25 索引、叠加 Rerank，官方实测 top-20 检索失败率从 5.7% 降到 1.9%（其自有语料，非独立基准）
 - 证据等级说明：混合检索与 Rerank 的收益有官方实测支撑；五层骨架、权限下推、容量估算为我的设计推断，数字为标注假设的量级估算
 
 ## 过关标准（掌握门禁）

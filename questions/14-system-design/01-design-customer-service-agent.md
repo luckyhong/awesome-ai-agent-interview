@@ -81,7 +81,7 @@ flowchart TB
 
 ## 证据与来源
 
-- [Anthropic — Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) — 官方一手：routing（按问题类型分流）和客服作为 Agent 典型场景的出处
+- [Anthropic — Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) — 官方一手：routing（按问题类型分流）和客服作为 Agent 典型场景的出处
 - 证据等级说明：分流与 Workflow/Agent 取舍有官方工程博客支撑；四层骨架、风险分三档、容量与席位估算为我的设计推断，数字均为标注假设的量级估算，不是实测
 
 ## 过关标准（掌握门禁）

@@ -80,7 +80,7 @@ china_hot:
 ## 证据与来源
 
 - [美国人事管理局（OPM）：Structured Interviews](https://www.opm.gov/policy-data-oversight/assessment-and-selection/structured-interviews/) — 官方：结构化面试系统地询问候选人过去经历中的行为。作为背景，说明深挖围绕过去做过的事展开。2026-12-31 打开核对
-- [Anthropic：Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) — 官方：Agent 适合步骤数难以事先确定的开放问题；路径明确的任务用 workflow 更可预测。支撑 L1 的答法。2026-12-31 打开核对
+- [Anthropic：Building effective agents](https://www.anthropic.com/research/building-effective-agents) — 官方：Agent 适合步骤数难以事先确定的开放问题；路径明确的任务用 workflow 更可预测。支撑 L1 的答法。2026-12-31 打开核对
 - 第 4 环口径见 VER-003，故障讲法见 VER-002，数字卡见 TRN-008
 - 证据等级说明：六环框架是作者归纳的准备方法，没有公开的面试官行为统计，标 inference。把它当准备框架用，不要当成行业标准
 

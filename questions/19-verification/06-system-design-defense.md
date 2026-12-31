@@ -82,7 +82,7 @@ Agent 系统设计里常被挑战的三处，可以提前准备翻转条件：�
 
 ## 证据与来源
 
-- [Anthropic：Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) — 官方：建议先找最简单的方案，只在需要时增加复杂度；Agent 系统常常用延迟和成本换取更好的任务效果。用于「要不要上多 Agent」这类取舍。2026-12-31 打开核对
+- [Anthropic：Building effective agents](https://www.anthropic.com/research/building-effective-agents) — 官方：建议先找最简单的方案，只在需要时增加复杂度；Agent 系统常常用延迟和成本换取更好的任务效果。用于「要不要上多 Agent」这类取舍。2026-12-31 打开核对
 - 证据等级说明：本题没有关于面试官如何评分的官方资料。三类挑战的划分、应对说法和翻转条件来自作者参与评审和被评审的经验，标 inference。各公司的评分标准不同，这套做法的目的是在有分歧时把理由和代价讲清楚
 
 ## 过关标准（掌握门禁）

@@ -82,7 +82,7 @@ china_hot:
 
 ## 证据与来源
 
-- [Anthropic：Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) — "先用最简单的方案、只在必要时增加复杂度"，以及先直接用模型 API 的建议
+- [Anthropic：Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) — "先用最简单的方案、只在必要时增加复杂度"，以及先直接用模型 API 的建议
 - [microsoft/autogen 仓库](https://github.com/microsoft/autogen) — 2026 年归档、不再提供安全修复，框架生命周期风险的实例
 - [LangChain 官方博客：双 1.0 发布](https://www.langchain.com/blog/langchain-langgraph-1dot0) — 旧功能迁入 langchain-classic 的版本变动实例
 - [PyPI：autogen-agentchat](https://pypi.org/project/autogen-agentchat/) — 2026-12-31 查到最新版仍是 0.7.5

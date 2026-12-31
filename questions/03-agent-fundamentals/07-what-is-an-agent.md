@@ -57,7 +57,7 @@ china_hot:
 
 ## 证据与来源
 
-- [Anthropic — Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) — 官方一手：Agent 的定义——模型动态主导自己的流程与工具使用
+- [Anthropic — Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) — 官方一手：Agent 的定义——模型动态主导自己的流程与工具使用
 - [OpenAI — A Practical Guide to Building Agents](https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf) — 官方一手：「独立替用户完成任务的系统」，且能在失败时停下把控制权交还用户
 - 证据等级说明：定义有两家官方出处；与 RPA 的分界问法是我自己的话术
 

@@ -90,7 +90,7 @@ flowchart TD
 
 ## 证据与来源
 
-- [Anthropic — Claude Code Best Practices](https://www.anthropic.com/engineering/claude-code-best-practices) — 官方一手：代码 Agent 工程实践，探索、验证、权限的出处
+- [Anthropic — Claude Code Best Practices](https://code.claude.com/docs/en/best-practices) — 官方一手：代码 Agent 工程实践，探索、验证、权限的出处
 - [Anthropic — Effective Context Engineering for AI Agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) — 官方一手：即时检索与预加载的混合策略、上下文是有限资源的论述
 - 证据等级说明：探索/验证/权限的实践有官方工程博客支撑；五模块划分、权限三档和容量成本估算为我的设计推断，数字为标注假设的量级估算
 

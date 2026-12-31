@@ -76,7 +76,7 @@ Java 后端不用推倒重来。Spring 有对应的 AI 集成项目 Spring AI。
 
 ## 证据与来源
 
-- [Anthropic：Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) — 官方：Agent 适合开放问题；每一步从环境获得真实反馈；常用最大迭代次数等停止条件；延迟和成本的取舍。2026-12-31 打开核对
+- [Anthropic：Building effective agents](https://www.anthropic.com/research/building-effective-agents) — 官方：Agent 适合开放问题；每一步从环境获得真实反馈；常用最大迭代次数等停止条件；延迟和成本的取舍。2026-12-31 打开核对
 - [Anthropic：Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) — 官方评测方法，支撑「评测习惯要专门补」
 - [Spring AI 参考文档](https://docs.spring.io/spring-ai/reference/) — Spring 官方的 AI 集成项目，支撑 Java 线的说明
 - [转型分流路径](../../docs/LEARNING-PATHS.md) — 后端路的资产、暗坑、验真角度与本题一致

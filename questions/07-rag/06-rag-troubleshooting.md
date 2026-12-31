@@ -100,7 +100,7 @@ flowchart TB
 
 ## 证据与来源
 
-- [Anthropic — Contextual Retrieval](https://www.anthropic.com/engineering/contextual-retrieval) — 官方一手：检索失败率的量化方法（1 − recall@20）和逐层改进的实测
+- [Anthropic — Contextual Retrieval](https://www.anthropic.com/research/contextual-retrieval) — 官方一手：检索失败率的量化方法（1 − recall@20）和逐层改进的实测
 - [HyDE（Gao et al., 2022）](https://arxiv.org/abs/2212.10496) — 官方一手：假想答案检索的原始论文
 - 证据等级说明：量化方法与 HyDE 为一手源；二分定位和逐段排查顺序是我的工程经验
 

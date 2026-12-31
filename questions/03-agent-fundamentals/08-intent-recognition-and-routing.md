@@ -84,7 +84,7 @@ flowchart LR
 
 ## 证据与来源
 
-- [Anthropic — Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) — 官方一手：Routing 先分类再交给专门的后续步骤；客服里把退款、技术支持等分到不同流程
+- [Anthropic — Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) — 官方一手：Routing 先分类再交给专门的后续步骤；客服里把退款、技术支持等分到不同流程
 - [LangChain4j 介绍](https://docs.langchain4j.dev/intro/) — 官方一手：分类和路由是常见积木，用来把工单或请求分到不同处理路径
 - 国内问法的频率依据见 [interviews/china-hot/SOURCES.md](../../interviews/china-hot/SOURCES.md)。问法是改写，不是面经原文
 - 证据等级说明：先分类再路由有官方出处；规则、小模型、大模型的分层是工程上的常见做法，具体阈值要按自己的标注集定

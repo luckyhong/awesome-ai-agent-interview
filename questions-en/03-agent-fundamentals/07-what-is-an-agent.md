@@ -46,7 +46,7 @@ Two words first. An LLM, a large language model, continues text from what came b
 
 ## Evidence and sources
 
-- [Anthropic — Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) — official: an Agent is a system where the model dynamically directs its own process and tool use
+- [Anthropic — Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) — official: an Agent is a system where the model dynamically directs its own process and tool use
 - [OpenAI — A Practical Guide to Building Agents](https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf) — official: a system that completes tasks for the user, and can stop and hand control back when it fails
 - Evidence note: the definition has two official sources. The RPA contrast is my own interview wording.
 
