@@ -26,7 +26,8 @@ def test_externalize():
     r = simulate("externalize")
     assert r["overflow_at"] is None
     assert r["peak"] == 25_000 + 40 * 550   # 47K
-    assert r["raw_steps"] == 40             # 原文一步不少，随时取回
+    assert r["raw_steps"] == 40
+    assert r["tool_raw_external"] == 40 and r["tool_raw_in_context"] == 0
 
 
 if __name__ == "__main__":

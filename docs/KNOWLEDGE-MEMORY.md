@@ -61,3 +61,5 @@ done
 | 正确证据完整但回答仍错 | 用理想证据对照；单独记录生成失败 |
 
 交付：一张白板图、一份带版本的数据模型、至少七条测试、一个录音或口述答案（两分钟）。说明每项测试怎样判定，不得把教学样本的命中率当真实线上指标。下一步学习[评估](../questions/11-evaluation-observability/01-how-to-evaluate-agents.md)。
+
+下一阶段：[Agent 工程可靠性](RELIABILITY.md)。

@@ -49,9 +49,28 @@ KNOWLEDGE_CHAPTERS = {
     "12-vector-db-embedding/04-similarity-metrics.md": None,
     "12-vector-db-embedding/05-index-incremental-update.md": "vdb-005-version-switch",
 }
-BILINGUAL = {**PILOT, **CORE_CHAPTERS, **KNOWLEDGE_CHAPTERS}
+RELIABILITY_CHAPTERS = {
+    "10-context-engineering/01-context-vs-prompt-engineering.md": None,
+    "10-context-engineering/02-context-window-management.md": "ctx-002-compression",
+    "10-context-engineering/03-just-in-time-context.md": None,
+    "10-context-engineering/04-context-level-injection-defense.md": None,
+    "10-context-engineering/05-instruction-drift.md": None,
+    "10-context-engineering/06-prompt-caching.md": "ctx-006-cache-hit",
+    "11-evaluation-observability/02-llm-as-judge-pitfalls.md": None,
+    "11-evaluation-observability/03-tracing-observability.md": "evl-003-trace",
+    "11-evaluation-observability/04-traditional-nlp-metrics.md": None,
+    "11-evaluation-observability/05-rag-evaluation.md": "evl-005-rag-metrics",
+    "15-safety-security/01-prompt-injection-taxonomy.md": "sec-001-injection-path",
+    "15-safety-security/02-excessive-agency-least-privilege.md": "sec-002-authority",
+    "15-safety-security/03-jailbreak-defense.md": None,
+    "15-safety-security/04-content-moderation.md": None,
+    "15-safety-security/05-data-privacy.md": None,
+    "15-safety-security/06-guardrails.md": "sec-006-guardrails",
+}
+BILINGUAL = {**PILOT, **CORE_CHAPTERS, **KNOWLEDGE_CHAPTERS, **RELIABILITY_CHAPTERS}
 CHAPTER_DIRS = ("03-agent-fundamentals", "05-tool-use-function-calling",
-                "04-agent-memory", "07-rag", "12-vector-db-embedding")
+                "04-agent-memory", "07-rag", "12-vector-db-embedding",
+                "10-context-engineering", "11-evaluation-observability", "15-safety-security")
 
 
 def check_coverage(root):
@@ -126,4 +145,4 @@ if __name__ == "__main__":
     if problems:
         print("\n".join(problems))
         raise SystemExit(1)
-    print(f"Bilingual integrity checks passed ({len(BILINGUAL)} Chinese/English pairs; all five core chapters fully covered).")
+    print(f"Bilingual integrity checks passed ({len(BILINGUAL)} Chinese/English pairs; all eight core chapters fully covered).")

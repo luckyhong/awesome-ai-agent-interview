@@ -61,3 +61,5 @@ Sketch ingestion, search, ranking, context, memory and business state from memor
 | Complete correct evidence, wrong answer | Compare with gold evidence; record generation failure separately |
 
 Submit a whiteboard diagram, versioned data model, at least seven tests and a two-minute spoken explanation. State how each outcome is verified. Fixture metrics do not represent deployment performance. Continue to [evaluation](../questions-en/11-evaluation-observability/01-how-to-evaluate-agents.md).
+
+Next: [agent reliability](RELIABILITY.en.md).
