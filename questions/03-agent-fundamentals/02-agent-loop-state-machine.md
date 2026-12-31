@@ -28,11 +28,17 @@ china_hot:
 
 ## 原理图解
 
-图上是五步。正文按这五步讲，不要另记一套「四个组件」。
+先看图，再按五步往下读。不要另记一套「四个组件」。
+
+![Agent Loop 的五步手绘图](../../assets/diagrams/agt-002-agent-loop.png)
+
+源文件：[agt-002-agent-loop.excalidraw](../../assets/diagrams/agt-002-agent-loop.excalidraw)。
+
+按编号走：先看状态，模型决定，代码执行，结果写回。没踩到刹车，就回到第 1 步。
 
 1. **看状态**：通常是一个消息列表（system prompt，也就是放在对话最前面的固定指令，加上历史对话和工具调用记录），也可以是更结构化的对象（LangGraph 里是一个显式定义的 State 对象）。状态是 Agent 记性的唯一来源。模型本身不记得上一轮，全靠每次把状态重新喂进去。
 2. **模型决定**：把当前状态喂给模型，让它输出下一步做什么。可能是自然语言回答，也可能是一次或多次工具调用请求。
-3. **代码执行**：真正跑工具的是你的代码，不是模型。查数据库、发 HTTP、跑代码，拿到 Observation。
+3. **代码执行**：真正跑工具的是你的代码，不是模型。查数据库、发 HTTP、跑代码，拿到 Observation，也就是这次工具返回的结果。
 4. **写回结果**：把 Observation 写回状态，准备下一圈。
 5. **刹车**：模型给出最终答案、步数到上限、或者下一步是高风险操作要人确认，就停。没停，回到第 1 步。
 
@@ -49,14 +55,6 @@ china_hot:
 只画一个 while 循环，面试官下一句通常是：工具谁执行、高风险操作谁拦住、跑到一半进程没了怎么办。这三句分别落在 Harness 和 Runtime 上。代码 Agent 怎么把这层做成沙箱和验证循环，见 [SYS-002](../14-system-design/02-design-coding-agent.md)。
 
 能跑的最小循环在 [手写 ReAct Loop](../16-coding-challenges/01-minimal-react-loop.md)，代码是 [labs/cod-001/lab.py](../../labs/cod-001/lab.py)。
-
-## 图解
-
-按编号走：先看状态，模型决定，代码执行，结果写回。没踩到刹车，就回到第 1 步。
-
-![Agent Loop 的五步手绘图](../../assets/diagrams/agt-002-agent-loop.png)
-
-源文件：[agt-002-agent-loop.excalidraw](../../assets/diagrams/agt-002-agent-loop.excalidraw)。
 
 ```mermaid
 stateDiagram-v2
