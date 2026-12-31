@@ -50,8 +50,10 @@ def token_cost_per_task(input_tokens: int, output_tokens: int,
 
 def estimate(dau=10_000, tasks_per_user=5, peak_factor=4.0, duration_s=90,
              input_tokens=20_000, output_tokens=3_000,
-             price_in_per_m=1.0, price_out_per_m=5.0, mb_per_task=2.0) -> dict:
+             price_in_per_m=1.0, price_out_per_m=5.0, mb_per_task=2.0, queue_wait_s=0) -> dict:
     """一个 Agent 产品的容量与成本全景。默认参数就是题目里的例子。"""
+    if not 0 <= queue_wait_s <= duration_s:
+        raise ValueError("queue wait must fit total residence")
     tasks_day = dau * tasks_per_user
     pk = peak_qps(dau, tasks_per_user, peak_factor)
     conc = concurrency(pk, duration_s)
@@ -62,7 +64,8 @@ def estimate(dau=10_000, tasks_per_user=5, peak_factor=4.0, duration_s=90,
         "avg_qps": avg_qps(dau, tasks_per_user),
         "peak_qps": pk,
         "peak_concurrency": conc,
-        "workers": workers_needed(conc),
+        "workers": workers_needed(concurrency(pk, duration_s-queue_wait_s)),
+        "mean_running": concurrency(pk, duration_s-queue_wait_s),
         "storage_gb_day": storage_gb_per_day(dau, tasks_per_user, mb_per_task),
         "cost_per_task": cost_task,
         "cost_per_day": cost_task * tasks_day,

@@ -1,32 +1,28 @@
-"""Lab 自检。python3 test_lab.py"""
-from lab import StreamAssembler
-
-
-def test_partial_json_does_not_execute():
-    stream = StreamAssembler()
-    assert stream.feed("1", '{"order_id":') == "还没收齐，不执行"
-    assert stream.executed == []
-
-
-def test_complete_json_executes_once():
-    stream = StreamAssembler()
-    stream.feed("1", '{"order_id":')
-    assert stream.feed("1", '"A-9"}', done=True) == "执行 A-9"
-    assert stream.executed == ["A-9"]
-
-
-def test_reconnect_skips_duplicate_event():
-    stream = StreamAssembler()
-    stream.feed("1", '{"order_id":"A-9"}', done=True)
-    assert stream.feed("1", '{"order_id":"A-9"}', done=True) == "重复事件，跳过"
-    assert stream.executed == ["A-9"]
-
-
-def test_broken_json_does_not_execute():
-    stream = StreamAssembler()
-    assert stream.feed("2", '{"order_id":', done=True) == "JSON 不完整，不执行"
-    assert stream.executed == []
-
+from lab import Assembler
+def test_interleaved():
+    a=Assembler()
+    assert a.feed("1","a",'{"course_id":')=="partial"
+    assert a.feed("2","b",'{"course_id":"B"}',True)=="ready_for_authorization"
+    assert a.feed("3","a",'"A"}',True)=="ready_for_authorization"
+    assert a.ready==[("b","B"),("a","A")]
+def test_duplicate_chunk():
+    a=Assembler()
+    a.feed("1","a",'{"course_id":')
+    assert a.feed("1","a",'{"course_id":')=="duplicate"
+    assert a.feed("2","a",'"A"}',True)=="ready_for_authorization"
+    assert a.feed("2","a",'"A"}',True)=="duplicate"
+    assert len(a.ready)==1
+def test_event_id_conflict():
+    a=Assembler();a.feed("1","a","{")
+    assert a.feed("1","b","{")=="conflict"
+def test_invalid_complete():
+    for payload in ('{','[]','{"course_id":null}','{"course_id":""}'):
+        a=Assembler();assert a.feed("1","a",payload,True)=="invalid"
+        assert not a.ready
+def test_finished_call_never_reopens():
+    a=Assembler();a.feed("1","a",'{"course_id":"A"}',True)
+    assert a.feed("2","a",'{"course_id":"B"}',True)=="closed"
+    assert len(a.ready)==1
 
 if __name__ == "__main__":
     for name, fn in list(globals().items()):

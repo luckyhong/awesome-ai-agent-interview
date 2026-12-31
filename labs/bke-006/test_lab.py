@@ -39,6 +39,16 @@ def test_token_cost():
     assert sum(b.try_acquire(cost=30_000) for _ in range(10)) == 6
 
 
+def test_oversized_and_invalid():
+    b=TokenBucket(10,2,FakeClock())
+    assert not b.try_acquire(11) and b.wait_seconds(11)==float("inf")
+    for cost in (-1,0,float("nan")):
+        try: b.try_acquire(cost)
+        except ValueError: pass
+        else: raise AssertionError("invalid cost")
+    assert b.tokens==10
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

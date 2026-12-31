@@ -7,12 +7,15 @@ questions/17-backend-foundations/06-concurrency-and-rate-limit.md。
 能放行几个？等 3 秒再来 15 个，又能放行几个？
 """
 import time
+import math
 
 
 class TokenBucket:
     """令牌桶：容量决定能扛多大的突发，补充速率决定长期平均流量。"""
 
     def __init__(self, capacity: float, refill_per_sec: float, clock=time.monotonic):
+        if not math.isfinite(capacity) or not math.isfinite(refill_per_sec) or capacity <= 0 or refill_per_sec <= 0:
+            raise ValueError("positive finite capacity and refill expected")
         self.capacity = capacity
         self.refill_per_sec = refill_per_sec
         self.tokens = capacity
@@ -22,11 +25,15 @@ class TokenBucket:
     def _refill(self) -> None:
         now = self.clock()
         elapsed = now - self.updated_at
+        if elapsed < 0:
+            raise ValueError("clock moved backwards")
         self.tokens = min(self.capacity, self.tokens + elapsed * self.refill_per_sec)
         self.updated_at = now
 
     def try_acquire(self, cost: float = 1.0) -> bool:
         """够令牌就扣掉放行，不够就拒绝（对应 API 的 429）。"""
+        if not math.isfinite(cost) or cost <= 0:
+            raise ValueError("cost must be positive and finite")
         self._refill()
         if self.tokens >= cost:
             self.tokens -= cost
@@ -35,10 +42,12 @@ class TokenBucket:
 
     def wait_seconds(self, cost: float = 1.0) -> float:
         """还要等多久才够——这就是 429 响应里 retry-after 的来历。"""
+        if not math.isfinite(cost) or cost <= 0:
+            raise ValueError("cost must be positive and finite")
         self._refill()
         if self.tokens >= cost:
             return 0.0
-        return (cost - self.tokens) / self.refill_per_sec
+        return math.inf if cost > self.capacity else (cost - self.tokens) / self.refill_per_sec
 
 
 class FakeClock:

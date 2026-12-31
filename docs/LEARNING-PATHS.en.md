@@ -68,3 +68,5 @@ The Chinese original is [LEARNING-PATHS.md](LEARNING-PATHS.md). The study order 
 ## Starting with basics or existing engineering experience?
 
 The [tiered integration path](INTEGRATION.en.md) provides distinct starting points for beginners, students, career changers, backend, mobile, QA and senior engineers. Offline work needs no paid model; actual SDK/host interoperability is tested separately.
+
+Continue with [system design and backend engineering](SYSTEM-ENGINEERING.en.md), including durable tasks, crash recovery and cross-principal checks.
