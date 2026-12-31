@@ -8,11 +8,19 @@ evidence_level: official
 verified_at: 2026-12-29
 half_life_days: 365
 asked_in_interviews: 0
+china_hot:
+  tier: 中
+  basis: "牛客 2026-08-18 至 10-18 统计：29 位作者 / 32 场"
+  source: interviews/china-hot/SOURCES.md#s1
+  checked_at: 2026-12-31
+
 ---
 
 # Q1. ReAct 和 Plan-and-Execute 两种 Agent 范式有什么区别？
 
 `地基卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-29 核验
+
+`国内高频` 中 · 国内常见问法：ReAct 有什么缺点？和先规划再执行分别适合什么场景？
 
 ## 30 秒速答
 

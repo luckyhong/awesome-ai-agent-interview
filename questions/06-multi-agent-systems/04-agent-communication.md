@@ -8,11 +8,19 @@ evidence_level: official
 verified_at: 2026-12-18
 half_life_days: 180
 asked_in_interviews: 0
+china_hot:
+  tier: 高
+  basis: "牛客 2026-08-18 至 10-18 统计：多 Agent 50 位作者 / 63 场，常接着问怎么通信"
+  source: interviews/china-hot/SOURCES.md#s1
+  checked_at: 2026-12-31
+
 ---
 
 # Q4. 多智能体之间怎么通信？消息传递和共享状态有什么区别？
 
 `分轨卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-18 核验
+
+`国内高频` 高 · 国内常见问法：多个 Agent 之间怎么分配任务、怎么共享信息？
 
 ## 30 秒速答
 

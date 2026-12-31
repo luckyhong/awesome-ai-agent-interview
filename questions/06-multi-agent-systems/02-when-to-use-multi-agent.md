@@ -9,11 +9,19 @@ verified_at: 2026-12-18
 half_life_days: 180
 lab: labs/mas-002/lab.py
 asked_in_interviews: 0
+china_hot:
+  tier: 高
+  basis: "牛客 2026-08-18 至 10-18 统计：50 位作者 / 63 场"
+  source: interviews/china-hot/SOURCES.md#s1
+  checked_at: 2026-12-31
+
 ---
 
 # Q2. 什么时候该用多智能体系统，而不是单个 Agent + 多个工具？
 
 `分轨卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-18 核验
+
+`国内高频` 高 · 国内常见问法：为什么要拆成多个 Agent？单 Agent 为什么不行？
 
 ## 30 秒速答
 

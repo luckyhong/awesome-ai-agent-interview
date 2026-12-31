@@ -9,11 +9,19 @@ verified_at: 2026-12-18
 half_life_days: 180
 lab: labs/sys-004/lab.py
 asked_in_interviews: 0
+china_hot:
+  tier: 中
+  basis: "牛客 2026-08-18 至 10-18 统计：Token 成本 30 位作者 / 33 场；流式与延迟 26 位作者 / 31 场"
+  source: interviews/china-hot/SOURCES.md#s1
+  checked_at: 2026-12-31
+
 ---
 
 # Q4. LLM 应用怎么做成本和延迟优化？
 
 `区分卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用/FDE/平台/端侧 · `证据` 官方一手+作者推断 · `保质期` 2026-12-18 核验
+
+`国内高频` 中 · 国内常见问法：成本和延迟怎么一起压？哪一步最慢？
 
 ## 30 秒速答
 

@@ -9,11 +9,19 @@ verified_at: 2026-12-18
 half_life_days: 180
 lab: labs/ctx-002/lab.py
 asked_in_interviews: 0
+china_hot:
+  tier: 高
+  basis: "牛客 2026-08-18 至 10-18 统计：49 位作者 / 64 场"
+  source: interviews/china-hot/SOURCES.md#s1
+  checked_at: 2026-12-31
+
 ---
 
 # Q2. Agent 运行很多步之后，上下文会超限，怎么管理？
 
 `区分卷` · `难度` ⭐⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-18 核验
+
+`国内高频` 高 · 国内常见问法：上下文太长怎么办？压缩之后留什么？
 
 ## 30 秒速答
 

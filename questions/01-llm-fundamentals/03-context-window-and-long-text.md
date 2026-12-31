@@ -9,11 +9,19 @@ verified_at: 2026-12-30
 half_life_days: 365
 lab: labs/llm-003/lab.py
 asked_in_interviews: 0
+china_hot:
+  tier: 高
+  basis: "牛客 2026-08-18 至 10-18 统计：上下文太长 49 位作者 / 64 场"
+  source: interviews/china-hot/SOURCES.md#s1
+  checked_at: 2026-12-31
+
 ---
 
 # Q3. LLM 的上下文窗口是什么？为什么不能无限大？
 
 `地基卷` · `难度` ⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-30 核验
+
+`国内高频` 高 · 国内常见问法：文档超过窗口怎么办？一两百页的材料怎么处理？
 
 ## 30 秒速答
 

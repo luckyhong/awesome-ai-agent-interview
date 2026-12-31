@@ -8,11 +8,19 @@ evidence_level: official
 verified_at: 2026-12-18
 half_life_days: 180
 asked_in_interviews: 0
+china_hot:
+  tier: 高
+  basis: "牛客 2026-08-18 至 10-18 统计：记忆设计 48 位作者 / 56 场，常接着问遗忘和过期"
+  source: interviews/china-hot/SOURCES.md#s1
+  checked_at: 2026-12-31
+
 ---
 
 # Q3. 记忆会一直累积增长，怎么做遗忘/压缩？
 
 `地基卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-18 核验
+
+`国内高频` 高 · 国内常见问法：记忆怎么遗忘、怎么过期？
 
 ## 30 秒速答
 

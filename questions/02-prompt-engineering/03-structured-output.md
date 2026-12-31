@@ -9,11 +9,19 @@ verified_at: 2026-12-18
 half_life_days: 180
 lab: labs/prm-003/lab.py
 asked_in_interviews: 0
+china_hot:
+  tier: 低
+  basis: "牛客 2026-08-18 至 10-18 统计：18 位作者 / 18 场"
+  source: interviews/china-hot/SOURCES.md#s1
+  checked_at: 2026-12-31
+
 ---
 
 # Q3. 怎么保证 LLM 输出严格符合指定的 JSON 格式？
 
 `地基卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-18 核验
+
+`国内高频` 低 · 国内常见问法：模型输出的 JSON 不稳，有哪些办法？
 
 ## 30 秒速答
 

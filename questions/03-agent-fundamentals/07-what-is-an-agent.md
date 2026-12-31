@@ -8,11 +8,19 @@ evidence_level: official
 verified_at: 2026-12-18
 half_life_days: 365
 asked_in_interviews: 0
+china_hot:
+  tier: 中
+  basis: "牛客 2026-08-18 至 10-18 统计：20 位作者 / 23 场"
+  source: interviews/china-hot/SOURCES.md#s1
+  checked_at: 2026-12-31
+
 ---
 
 # Q7. 到底什么是 AI Agent？和普通 Chatbot、RPA 有什么本质区别？
 
 `地基卷` · `难度` ⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-18 核验
+
+`国内高频` 中 · 国内常见问法：你怎么理解 Agent？它和一次普通的模型调用差在哪？
 
 ## 30 秒速答
 
