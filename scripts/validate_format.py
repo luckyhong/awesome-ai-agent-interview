@@ -24,7 +24,7 @@ VALID_CHINA_HOT_TIERS = {"高", "中", "低", "观察"}
 CHINA_HOT_FIELDS = ("tier", "basis", "source", "checked_at")
 TITLE_RE = re.compile(r"^#\s*Q\d+\.\s*.+$", re.MULTILINE)
 META_RE = re.compile(r"`难度`\s*.+?\s*·\s*`标签`\s*.+?\s*·\s*`更新`\s*\d{4}-\d{2}-\d{2}")
-CHINA_HOT_LINE_RE = re.compile(r"^`国内高频`", re.MULTILINE)
+CHINA_HOT_LINE_RE = re.compile(r"^国内高频\s+[高中低观察]", re.MULTILINE)
 
 
 def _strip_comment(value):
@@ -119,7 +119,7 @@ def validate_file(path: Path):
             errors.append(f"缺少必需章节：{' / '.join(group)}")
     if fm and fm.get("china_hot"):
         if not CHINA_HOT_LINE_RE.search(text):
-            errors.append("有 china_hot 字段时，正文标题下应有一行以 `国内高频` 开头的国内常见问法")
+            errors.append("有 china_hot 字段时，正文标题下应有一行以「国内高频」开头的国内常见问法")
         if "国内常见问法" not in text:
             errors.append("有 china_hot 字段时，正文应写出「国内常见问法」")
     return errors

@@ -19,7 +19,7 @@ china_hot:
 
 `分轨卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用/平台 · `证据` 官方一手 · `保质期` 2026-12-31 核验
 
-`国内高频` 低 · 国内常见问法：团队是 Java 或 Go，做 Agent 用 Spring AI、LangChain4j 还是 Eino？
+国内高频 低 · 国内常见问法：团队是 Java 或 Go，做 Agent 用 Spring AI、LangChain4j 还是 Eino？
 
 ## 30 秒速答
 
@@ -27,13 +27,17 @@ china_hot:
 
 ## 原理图解
 
+先看语言，再看框架。
+
+![Java 和 Go 做 Agent 时先看什么](../../assets/diagrams/frm-007-java-go-frameworks.png)
+
+源文件：[frm-007-java-go-frameworks.excalidraw](../../assets/diagrams/frm-007-java-go-frameworks.excalidraw)。
+
 这题容易答成「哪个框架更火」。面试官更想听你按团队现状做选择。
 
-| 你的现状 | 先看什么 | 官方页面上能核对的定位 |
-|---|---|---|
-| Java，而且已经是 Spring Boot | Spring AI | 给 Spring 应用接模型、向量库和工具。有 ChatClient、工具调用、MCP、RAG、结构化输出。文档写明需要 Java 17 或更新，以及 Spring Boot 4 |
-| Java，但不想绑在 Spring 上 | LangChain4j | Java 库。一套 API 接多家模型和向量库。可以用在普通 Java，也可以接到 Spring Boot、Quarkus 等。文档写明它不是 LangChain Python 的移植 |
-| Go | Eino | Go 的大模型应用框架。提供 ChatModel、Tool、Retriever 这类组件，能把组件连成图，ADK 里有工具调用、多 Agent、人工介入时的中断和恢复 |
+- **Java，而且已经是 Spring Boot。** 先看 Spring AI。它给 Spring 应用接模型、向量库和工具，有 ChatClient、工具调用、MCP、RAG、结构化输出。文档写明需要 Java 17 或更新，以及 Spring Boot 4。
+- **Java，但不想绑在 Spring 上。** 可以看 LangChain4j。它是 Java 库，一套 API 接多家模型和向量库，可以用在普通 Java，也可以接到 Spring Boot、Quarkus。文档写明它不是 LangChain Python 的移植。
+- **Go。** 看 Eino。这是 Go 的大模型应用框架，有 ChatModel、Tool、Retriever 这类组件，能把组件连成图。ADK 里有工具调用、多 Agent，以及人工介入时的中断和恢复。
 
 选型时再问四句：
 
@@ -66,7 +70,7 @@ Python 生态里的 LangGraph、LangChain 怎么选，见 [FRM-001](01-langgraph
 - [Spring AI 参考文档](https://docs.spring.io/spring-ai/reference/) — 官方一手：Spring 应用里的模型、工具、MCP、RAG 抽象；Java 17 与 Spring Boot 4 的要求。2026-12-31 打开核对
 - [LangChain4j 介绍](https://docs.langchain4j.dev/intro/) — 官方一手：Java 库、不是 Python 移植、可接 Spring Boot 等。2026-12-31 打开核对
 - [Eino 仓库 README](https://github.com/cloudwego/eino) — 官方一手：Go 框架、组件、图编排、ADK 的中断与恢复。用户手册页当天几乎只有一句介绍，所以能力以 README 为准
-- 频率依据见 [interviews/china-hot/SOURCES.md](../../interviews/china-hot/SOURCES.md)。第二段样本 16 位作者 / 18 场，所以标低，不标高
+- 频率依据见 [interviews/china-hot/SOURCES.md](../../interviews/china-hot/SOURCES.md)。后一段样本里 16 位作者、18 场提到，所以放在低这一档
 - 证据等级说明：各框架定位为官方一手；「先看现有语言和栈」是选型顺序上的作者判断
 
 ## 过关标准（掌握门禁）

@@ -46,5 +46,8 @@ python3 scripts/render_diagrams.py
 | LLM-003 上下文窗口 | `llm-003-context-window.png` |
 | TOL-002 工具 Schema | `tol-002-schema.png` |
 | VDB-003 HNSW 怎么一层层找近邻 | `vdb-003-hnsw.png` |
+| AGT-008 意图识别和路由 | `agt-008-intent-routing.png` |
+| VER-008 平时怎么用 AI 写代码 | `ver-008-ai-coding-daily.png` |
+| FRM-007 Java 和 Go 的框架怎么选 | `frm-007-java-go-frameworks.png` |
 
 还值得继续画的：系统设计题里还没配图的架构。

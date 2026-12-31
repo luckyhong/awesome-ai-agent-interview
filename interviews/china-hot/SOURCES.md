@@ -1,8 +1,10 @@
 # 国内高频：来源登记
 
-这页只登记**打开核对过**的来源。数字用来源页面自己给出的统计。本库没有把原始面经逐篇重数一遍。
+汇总页上的作者数，都能在这里找到出处。这里只登记打开核对过的页面。数字用来源自己给出的统计，本库没有把原始面经逐篇重数一遍。
 
 核对日期：2026-12-31。
+
+读汇总页时如果只想知道「高」是怎么定的，看完 s1 就够。后面几节是交叉印证、一手面经和写答案时用的官方文档。
 
 ## s1. 牛客考频统计（主依据）
 
@@ -38,12 +40,10 @@
 
 这些帖用来确认「这类问法确实出现过」。它们没有样本数，不能单独把一道题标成高频。
 
-| 编号 | 页面 | 发帖或页面日期 | 本库看到的内容 |
-|---|---|---|---|
-| s3-1 | [秋招-字节跳动-抖音电商-Agent开发一/二/三面](https://www.nowcoder.com/discuss/937314680270311424) | 2026-10-06 | 一面大量 MySQL、Redis、LRU。二面追问 AI Coding、长文档、评估也会幻觉、非 AI 校验、CLI / MCP / Skill。三面要求现场跑项目，并问为什么持久化执行过程 |
-| s3-2 | [美团Agent一面](https://www.nowcoder.com/feed/main/detail/18fa4134edb14e8c901787ee5cd33ace) | 页面显示 2026-10-15，面试日期写的是 10-09 | 项目全链路、哪些环节要人确认、失败结果怎么回流、为什么适合 Workflow、Skill 的理解、Skill / MCP / Function Calling / Workflow / SubAgent 怎么组合、AI Coding 题、短长期记忆、Redis |
-| s3-3 | [字节 AI Agent 开发一面](https://www.nowcoder.com/feed/main/detail/9cd459d87a754e07a490ba7f1c03b495) | 页面显示 2026-10-16 | RAG 流程与排查、Agent 与 Workflow、多工具、多 Agent 分工、MySQL、Redis、MCP 底层协议、Skills 本质、从零设计 AI IDE、消息积压、二叉树层序遍历 |
-| s3-4 | [Agent 开发面经总结【04/24】](https://www.nowcoder.com/discuss/877151327091027968) | 2026-04-24 | 汇总帖。调研报告打开过。本轮没有重新打开全文，不新增引用 |
+- **s3-1** [秋招-字节跳动-抖音电商-Agent开发一/二/三面](https://www.nowcoder.com/discuss/937314680270311424)，2026-10-06。一面大量 MySQL、Redis、LRU。二面追问 AI Coding、长文档、评估也会幻觉、非 AI 校验、CLI / MCP / Skill。三面要求现场跑项目，并问为什么持久化执行过程。
+- **s3-2** [美团Agent一面](https://www.nowcoder.com/feed/main/detail/18fa4134edb14e8c901787ee5cd33ace)。页面显示 2026-10-15，面试日期写的是 10-09。问了项目全链路、哪些环节要人确认、失败结果怎么回流、为什么适合 Workflow、Skill 的理解，以及 Skill / MCP / Function Calling / Workflow / SubAgent 怎么组合。
+- **s3-3** [字节 AI Agent 开发一面](https://www.nowcoder.com/feed/main/detail/9cd459d87a754e07a490ba7f1c03b495)，页面显示 2026-10-16。问了 RAG 流程与排查、Agent 与 Workflow、多工具、多 Agent 分工、MySQL、Redis、MCP 底层协议、Skills 本质，以及从零设计 AI IDE。
+- **s3-4** [Agent 开发面经总结【04/24】](https://www.nowcoder.com/discuss/877151327091027968)，2026-04-24。这是汇总帖。调研时打开过。本轮没有重新打开全文，不新增引用。
 
 二次解读、聚合题单、没有样本数的「高频 100 题」，只当线索，不进频率档。
 

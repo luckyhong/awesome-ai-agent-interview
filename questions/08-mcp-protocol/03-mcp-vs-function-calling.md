@@ -20,7 +20,7 @@ china_hot:
 
 `分轨卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-31 核验
 
-`国内高频` 高 · 国内常见问法：MCP 和 Function Calling 有什么区别？有了 MCP 为什么还要 Skill？
+国内高频 高 · 国内常见问法：MCP 和 Function Calling 有什么区别？有了 MCP 为什么还要 Skill？
 
 ## 30 秒速答
 

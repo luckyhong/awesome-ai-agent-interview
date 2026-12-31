@@ -20,7 +20,7 @@ china_hot:
 
 `地基卷` · `难度` ⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-31 核验
 
-`国内高频` 高 · 国内常见问法：你怎么理解 Harness？Harness、Agent Loop、Runtime 各管什么？
+国内高频 高 · 国内常见问法：你怎么理解 Harness？Harness、Agent Loop、Runtime 各管什么？
 
 ## 30 秒速答
 
