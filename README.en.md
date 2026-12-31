@@ -27,7 +27,7 @@ This is a Chinese-first interview bank, and also a sequence you can study in ord
 
 This repo does not promise you will pass. What it does promise: frequent questions have an answer, follow-ups, and a source. When an answer goes stale, a script can flag it.
 
-The question text is still mostly Chinese. This page is the English entry: the full learning path, how to read a question, and sixteen flagship questions translated in [questions-en/](questions-en/). Translation progress is in [docs/TRANSLATION.md](docs/TRANSLATION.md).
+The question text is still mostly Chinese. This page is the English entry: the full learning path, how to read a question, and twenty flagship questions translated in [questions-en/](questions-en/). Translation progress is in [docs/TRANSLATION.md](docs/TRANSLATION.md).
 
 ## Contents
 
@@ -95,10 +95,10 @@ Goal for this stage: you can draw the loop, the retrieval path, and a tool call 
 
 This is where things break: too many tools, retrieval misses, context that keeps growing, a cache that never hits.
 
-1. [How to write a tool schema](questions/05-tool-use-function-calling/02-tool-schema-design.md)
-2. [RAG is weak. How do you locate the cause?](questions/07-rag/06-rag-troubleshooting.md)
-3. [How to manage the context window](questions/10-context-engineering/02-context-window-management.md)
-4. [When Prompt Caching actually saves money](questions/10-context-engineering/06-prompt-caching.md)
+1. [How to write a tool schema](questions-en/05-tool-use-function-calling/02-tool-schema-design.md) — Chinese original: [02-tool-schema-design.md](questions/05-tool-use-function-calling/02-tool-schema-design.md)
+2. [RAG is weak. How do you locate the cause?](questions-en/07-rag/06-rag-troubleshooting.md) — Chinese original: [06-rag-troubleshooting.md](questions/07-rag/06-rag-troubleshooting.md)
+3. [How to manage the context window](questions-en/10-context-engineering/02-context-window-management.md) — Chinese original: [02-context-window-management.md](questions/10-context-engineering/02-context-window-management.md)
+4. [When Prompt Caching actually saves money](questions-en/10-context-engineering/06-prompt-caching.md) — Chinese original: [06-prompt-caching.md](questions/10-context-engineering/06-prompt-caching.md)
 5. [Backend foundations](questions/17-backend-foundations/): HTTP, auth, cache, queues, streaming
 6. [Coding questions](questions/16-coding-challenges/): write it yourself, then check the answer
 
@@ -234,7 +234,7 @@ awesome-ai-agent-interview/
 
 ## Roadmap
 
-Already done: 126 questions, 42 Labs, 33 whiteboard figures, an interview-report intake, a China hot-question index, the English README, and 16 flagship translations. Details are in [CHANGELOG.md](CHANGELOG.md).
+Already done: 126 questions, 42 Labs, 33 whiteboard figures, an interview-report intake, a China hot-question index, the English README, and 20 flagship translations. Details are in [CHANGELOG.md](CHANGELOG.md).
 
 Still open:
 
