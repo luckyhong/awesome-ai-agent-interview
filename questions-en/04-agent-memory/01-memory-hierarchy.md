@@ -5,17 +5,24 @@ chapter: Agent memory
 tracks: [agent, application]
 difficulty: 3
 evidence_level: official
-verified_at: 2026-12-18
+verified_at: 2026-12-31
 half_life_days: 180
 asked_in_interviews: 0
+china_hot:
+  tier: 高
+  basis: "牛客 2026-08-18 至 10-18 统计：48 位作者 / 56 场"
+  source: interviews/china-hot/SOURCES.md#s1
+  checked_at: 2026-12-31
 source: questions/04-agent-memory/01-memory-hierarchy.md
 ---
 
 # Q1. How is Agent memory usually layered?
 
-`Foundations` · `Difficulty` ⭐⭐⭐ · `Track` Agent / application · `Evidence` official · `Verified` 2026-12-18
+`Foundations` · `Difficulty` ⭐⭐⭐ · `Track` Agent / application · `Evidence` official · `Verified` 2026-12-31
 
 Chinese original: [questions/04-agent-memory/01-memory-hierarchy.md](../../questions/04-agent-memory/01-memory-hierarchy.md)
+
+Frequently asked in China: high · Common wording in China: How do you separate short-term memory from long-term memory? How does long-term memory differ from retrieval augmentation?
 
 ## 30-second answer
 
@@ -23,13 +30,21 @@ Chinese original: [questions/04-agent-memory/01-memory-hierarchy.md](../../quest
 
 ## Principle
 
+**In one sentence.** Agent memory has three layers, and they differ in how close they are to the model and how long they last. Only working memory is seen by the model directly. The other two layers have to be brought in first.
+
 **Working memory** is what the model actually sees on this call: the system prompt, the current conversation, recent tool results. Its size is capped by the context window. Larger windows exist, but stuffing them still costs more, and "lost in the middle" gets worse. See [just-in-time context](../../questions/10-context-engineering/03-just-in-time-context.md). This is the only layer the model can use directly. Every other layer has to be retrieved or loaded into working memory before it can change the output.
 
 **Short-term / session memory** is the full history of the current session or task. It may already be larger than working memory, so it needs management: compress the overflow (see [context window management](../../questions/10-context-engineering/02-context-window-management.md)), or store it outside the prompt and pull pieces back when needed. Short-term memory usually **does not cross sessions**. Open a new session, and that history is gone unless something was written into long-term memory.
 
 **Long-term memory** survives across sessions. Typical contents: lasting user preferences, facts that keep coming up, lessons from a Reflexion-style loop (see [Reflexion](../../questions/03-agent-fundamentals/03-reflexion-self-critique.md)). Storage is often a vector database for semantic lookup, or a structured database for exact keys and facts. Which one depends on the kind of memory. See [vector vs structured memory](../../questions/04-agent-memory/02-vector-vs-structured-memory.md). Long-term memory does not appear in working memory by itself. There has to be an explicit **retrieval** step, at the start of a task or when the conversation needs history.
 
-**How the three layers work together.** At the start of a task, retrieve relevant long-term memory into working memory. New information during the task stays in short-term memory. When the session ends, decide what is worth keeping — a preference the user stated, a lesson from this run — and write that into long-term memory. Not everything deserves to be kept. Without a filter, long-term memory fills with low-value notes.
+**How the three layers work together:**
+
+1. When a task starts, retrieve relevant history from long-term memory and load it into working memory as background.
+2. New information produced during the task stays in short-term memory.
+3. When the task or session ends, pick out what is worth keeping, such as a new preference the user stated or a lesson learned this time, and write it into long-term memory.
+
+Step 3 needs a clear filter or trigger. Otherwise long-term memory fills up with low-value information.
 
 **What changed in 2026.** The three layers are the same. Long-term memory is now often split further: semantic memory (facts: the user lives in Hangzhou), episodic memory (events: last week's booking failed), and procedural memory (habits: this user's reports should start with the conclusion). In an interview I state the three layers first, then these three kinds. Memory products such as Mem0, Letta, and Zep already package extraction, dedup, and conflict handling. Build vs buy is a real 2026 choice. Their published scores on LoCoMo and LongMemEval are not comparable: the answering model, the judge, and the retrieval count differ. I only quote numbers I have reproduced myself.
 
@@ -55,6 +70,9 @@ flowchart TB
 
 ## Follow-ups
 
+**L1 (concept):** How is long-term memory different from RAG? If the window is already long, do you still need to separate them?
+→ RAG looks up documents in a knowledge base, and the answer should point back to the source text. Long-term memory holds the facts and preferences built up for this user and this task. Both can use retrieval to bring content back into context, but they differ in where writes come from, expiry rules, and permissions. A longer window does not mean these records show up by themselves in this call.
+
 **L1 (concept):** What is the difference between working memory and short-term memory? Aren't both "recent conversation"?
 → Working memory is what this model call actually sees. Short-term memory is the whole session history. The first is a subset of the second. When history is long, only the part selected into context counts as working memory. If you cannot say that, later talk about compression and retrieval has nowhere to stand.
 
@@ -63,6 +81,12 @@ flowchart TB
 
 **L3 (verification):** You said the memory system "remembers the user". How do you prove it? What happens when it remembers wrong?
 → You need numbers: how recall across sessions was measured, how many items were in the test set, who labeled them. You also need the fallback when memory is wrong: can the user see it, delete it, and which record wins on conflict. Architecture talk without those three numbers usually means it never shipped.
+
+## Common pitfalls
+
+- Blurring working memory and short-term memory into "recent conversation". Working memory is what the model sees on this call.
+- Saving everything into long-term memory, so after a few weeks the store is full of low-value sentences.
+- Keeping both records when a new preference conflicts with an old one, so retrieval lands on one of them at random.
 
 ## Evidence and sources
 

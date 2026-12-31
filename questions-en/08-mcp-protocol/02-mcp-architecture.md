@@ -8,6 +8,11 @@ evidence_level: official
 verified_at: 2026-12-29
 half_life_days: 180
 asked_in_interviews: 0
+china_hot:
+  tier: 中
+  basis: "牛客 2026-08-18 至 10-18 统计：MCP 原理和传输 25 位作者 / 26 场"
+  source: interviews/china-hot/SOURCES.md#s1
+  checked_at: 2026-12-31
 source: questions/08-mcp-protocol/02-mcp-architecture.md
 ---
 
@@ -16,6 +21,8 @@ source: questions/08-mcp-protocol/02-mcp-architecture.md
 `Role track` · `Difficulty` ⭐⭐⭐ · `Track` Agent / application · `Evidence` official · `Verified` 2026-12-29
 
 Chinese original: [questions/08-mcp-protocol/02-mcp-architecture.md](../../questions/08-mcp-protocol/02-mcp-architecture.md)
+
+Frequently asked in China: medium · Common wording in China: How do the MCP client and server split the work? How does one call run from start to finish?
 
 ## 30-second answer
 
@@ -70,6 +77,12 @@ flowchart TB
 
 **L3 (verification):** In a Host or Client you built, how many Servers did you connect? How many tools in total? Did you measure how often the model picked the wrong tool?
 → Name the Server count, the tool count, and either a wrong-tool rate or one real wrong-tool case. Once there are many tools, selection accuracy drops. That is the first wall after connecting MCP. Talking only about the architecture diagram usually means it never shipped.
+
+## Common pitfalls
+
+- Calling the Client the app the user opens. The user opens the Host. The Client is inside the Host.
+- Still describing protocol sessions from the old spec. Current requests are stateless.
+- Letting one slow Server hold up the whole Host, and calling that a problem with the protocol itself.
 
 ## Evidence and sources
 

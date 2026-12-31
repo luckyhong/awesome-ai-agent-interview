@@ -2,7 +2,7 @@
 
 原则：先把入口和学习路线译完，题目少译、译准。没译的题继续链到中文原文，不放机翻草稿。
 
-核验日期：2026-12-30。
+核验日期：2026-12-31。
 
 ## 已完成
 
@@ -26,11 +26,17 @@
 | LLM-004 Token 怎么切 | [questions-en/01-llm-fundamentals/04-tokenization-bpe.md](../questions-en/01-llm-fundamentals/04-tokenization-bpe.md) |
 | RAG-002 切块 | [questions-en/07-rag/02-chunking-strategies.md](../questions-en/07-rag/02-chunking-strategies.md) |
 | RAG-003 混合检索 | [questions-en/07-rag/03-hybrid-search.md](../questions-en/07-rag/03-hybrid-search.md) |
+| TOL-002 工具 Schema | [questions-en/05-tool-use-function-calling/02-tool-schema-design.md](../questions-en/05-tool-use-function-calling/02-tool-schema-design.md) |
+| RAG-006 RAG 排查 | [questions-en/07-rag/06-rag-troubleshooting.md](../questions-en/07-rag/06-rag-troubleshooting.md) |
+| CTX-002 上下文管理 | [questions-en/10-context-engineering/02-context-window-management.md](../questions-en/10-context-engineering/02-context-window-management.md) |
+| CTX-006 Prompt Caching | [questions-en/10-context-engineering/06-prompt-caching.md](../questions-en/10-context-engineering/06-prompt-caching.md) |
 
-题目：16 / 126。
+题目：20 / 126。
+
+已有译文按 2026-12-31 的中文原题核对过：13 篇补上了国内高频标注、后来新增的常见踩坑，以及重写后的原理段；LLM-002、LLM-004、RAG-003 与中文一致，未改。
 
 ## 还没译
 
-其余 107 道题、各分类 README、CONTRIBUTING、CHANGELOG、题目里的白板图文字。学习路线第 1 段和第 2 段已经译完。尚未英译的步骤，英文 README 直接链到中文原题。
+其余 106 道题、各分类 README、CONTRIBUTING、CHANGELOG、题目里的白板图文字。学习路线第 1 段和第 2 段已经译完，第 3 段的前四题也已译完。尚未英译的步骤，英文 README 直接链到中文原题。
 
-下一轮优先译学习路线第 3 段：工具 Schema、RAG 排查、上下文怎么管。
+下一轮优先补 LLM 基础剩下的题（训练阶段、KV Cache）和 Agent 基础题（AGT-004、AGT-008），再看 MCP 对比、Rerank、LLM-as-Judge 和上下文工程的其余题。

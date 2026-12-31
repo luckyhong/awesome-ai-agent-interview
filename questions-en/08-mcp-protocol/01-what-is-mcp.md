@@ -7,7 +7,13 @@ difficulty: 2
 evidence_level: official
 verified_at: 2026-12-29
 half_life_days: 180
+lab: labs/mcp-001/lab.py
 asked_in_interviews: 0
+china_hot:
+  tier: 中
+  basis: "牛客 2026-08-18 至 10-18 统计：25 位作者 / 26 场"
+  source: interviews/china-hot/SOURCES.md#s1
+  checked_at: 2026-12-31
 source: questions/08-mcp-protocol/01-what-is-mcp.md
 ---
 
@@ -16,6 +22,8 @@ source: questions/08-mcp-protocol/01-what-is-mcp.md
 `Role track` · `Difficulty` ⭐⭐ · `Track` Agent / application · `Evidence` official · `Verified` 2026-12-29
 
 Chinese original: [questions/08-mcp-protocol/01-what-is-mcp.md](../../questions/08-mcp-protocol/01-what-is-mcp.md)
+
+Frequently asked in China: medium · Common wording in China: What does MCP run over underneath? How do a local process and a remote service differ?
 
 ## 30-second answer
 
@@ -51,6 +59,12 @@ This is a toy, not the MCP protocol. With 3 apps and 2 tools, writing each pair 
 
 **L3 (verification):** You said you integrated MCP. Which Server? Which protocol version? What broke?
 → Name the Server, the transport, and a version-compatibility problem (for example a client still on the old handshake). Reciting "M×N becomes M+N" is not enough. The next question is usually version and transport.
+
+## Common pitfalls
+
+- Calling MCP a replacement for Function Calling. The model still proposes the call through Function Calling.
+- Describing the 2025 initialize handshake as if the current spec still used it.
+- Only reciting that M×N becomes M+N, without naming a Server you integrated, the transport, and the version.
 
 ## Evidence and sources
 

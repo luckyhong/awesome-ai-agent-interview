@@ -20,6 +20,10 @@ These are full translations of flagship questions. The Chinese files remain the 
 | LLM-004 | [How tokens are split](01-llm-fundamentals/04-tokenization-bpe.md) | [原文](../questions/01-llm-fundamentals/04-tokenization-bpe.md) |
 | RAG-002 | [How to choose a chunking strategy](07-rag/02-chunking-strategies.md) | [原文](../questions/07-rag/02-chunking-strategies.md) |
 | RAG-003 | [Why hybrid search](07-rag/03-hybrid-search.md) | [原文](../questions/07-rag/03-hybrid-search.md) |
+| TOL-002 | [Designing a tool schema](05-tool-use-function-calling/02-tool-schema-design.md) | [原文](../questions/05-tool-use-function-calling/02-tool-schema-design.md) |
+| RAG-006 | [Troubleshooting a weak RAG system](07-rag/06-rag-troubleshooting.md) | [原文](../questions/07-rag/06-rag-troubleshooting.md) |
+| CTX-002 | [Managing context after many steps](10-context-engineering/02-context-window-management.md) | [原文](../questions/10-context-engineering/02-context-window-management.md) |
+| CTX-006 | [When Prompt Caching saves money](10-context-engineering/06-prompt-caching.md) | [原文](../questions/10-context-engineering/06-prompt-caching.md) |
 
 Progress and what is still untranslated: [docs/TRANSLATION.md](../docs/TRANSLATION.md).
 

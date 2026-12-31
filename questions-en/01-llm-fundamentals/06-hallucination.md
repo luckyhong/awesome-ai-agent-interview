@@ -8,6 +8,11 @@ evidence_level: official
 verified_at: 2026-12-18
 half_life_days: 365
 asked_in_interviews: 0
+china_hot:
+  tier: 中
+  basis: "牛客 2026-08-18 至 10-18 统计：24 位作者 / 28 场"
+  source: interviews/china-hot/SOURCES.md#s1
+  checked_at: 2026-12-31
 source: questions/01-llm-fundamentals/06-hallucination.md
 ---
 
@@ -17,28 +22,34 @@ source: questions/01-llm-fundamentals/06-hallucination.md
 
 Chinese original: [questions/01-llm-fundamentals/06-hallucination.md](../../questions/01-llm-fundamentals/06-hallucination.md)
 
+Frequently asked in China: medium · Common wording in China: How do you reduce hallucination? When the conclusion must rest on facts, how do you stop the model from making things up?
+
 ## 30-second answer
 
 > A hallucination is fluent, confident text that does not match the facts or the given material. The training goal is to predict the next likely token. That rewards fluent, statistically plausible language, not a built-in check that a sentence is true. Nothing removes it completely. The practical mix is RAG, so the answer can rest on retrieved material; a lower temperature, which reduces wild sampling but not a confident wrong belief; asking for citations; and alignment that rewards saying "I don't know". High-stakes use still needs a human check.
 
 ## Principle
 
-**The cause.** An autoregressive model is trained to raise the probability of the next token given the previous text. That learns which word patterns are common. It is not a fact checker. When the question is thin, contradictory, or outside what the model saw, it still produces a fluent answer. Details such as a paper that does not exist, or a number that was never measured, can be invented because they sound right. The model does not reliably separate "I know this" from "I am continuing a plausible pattern".
+**In one sentence.** The training goal is to predict the next token in a way that sounds right, not to guarantee that the content is true. So the model can fluently make up things that sound plausible.
+
+**Why.** When an autoregressive language model is trained, it maximizes the probability of predicting the correct next token given the text so far. That goal learns **statistical patterns of language**: which word combinations and sentence structures are reasonable and common in the training text. It is not an explicit fact check.
+
+So when a question was not well covered in training, or is vague or contradictory to begin with, the model still follows those patterns and writes an answer that reads fluently. Details in it, such as a citation that does not exist or a made-up number, may be invented. **The model cannot tell "I really know this" apart from "I am generating plausible-sounding content from a pattern".**
 
 **Three common shapes:**
 
-- **Factual hallucination**: invented facts, people, events, or citations
-- **Faithfulness hallucination**: material was provided, and the answer still contradicts it or stretches past it. This matters in RAG, because there is a source to check against
-- **Logical hallucination**: the steps contradict each other, while the prose still sounds smooth
+- **Factual hallucination**: invented facts, people, events, or citations.
+- **Faithfulness hallucination**: when clear reference material exists, such as documents retrieved by RAG, the answer contradicts it or stretches past it. This matters especially in RAG, because there is a "standard answer" to check against.
+- **Logical hallucination**: the reasoning contradicts itself or jumps without logic, but the wording is smooth, so it is hard to spot.
 
 **What helps, and what it does not do:**
 
-1. **RAG.** Give the model retrieved material and ask it to reason from that material. This is one of the stronger engineering tools for factual hallucination. It does not remove faithfulness errors, and a bad retrieval can make a wrong answer look sourced. See the [RAG category](../../questions/07-rag/).
-2. **Lower temperature.** The model sticks closer to high-probability tokens, so wild invention drops somewhat. If the model is already confident in a wrong fact, temperature does not fix it.
-3. **Citations and stated uncertainty.** Ask the model to mark sources, or to say when it is unsure. This depends on the model having been trained to admit uncertainty. Results vary.
-4. **Alignment.** Reward honest uncertainty and penalize confident fabrication. This changes the model's habits more than a prompt does, and it is harder to get fully right.
+1. **RAG (retrieval-augmented generation).** Give the model real external material it can retrieve, so it summarizes and reasons from that material instead of relying only on knowledge stored in its parameters, which may be wrong or out of date. See the [RAG category](../../questions/07-rag/). This is one of the most effective engineering tools against **factual hallucination**, but it does not stop faithfulness hallucination.
+2. **Lower the sampling temperature.** A lower temperature makes the model more likely to pick the highest-probability, more conservative output, which reduces wild invention. But when the model is already "sure" (high probability) of something wrong, lowering the temperature does not help.
+3. **Ask for citations or stated uncertainty.** In the prompt, ask the model to cite a source for factual statements, and to say "not sure" when it is unsure. This depends on the model having alignment training that gives it some ability to know what it does not know. Results vary by model.
+4. **Training-stage optimization.** In the alignment stage (see the [fine-tuning and alignment category](../../questions/13-fine-tuning-alignment/)), add training signals that reward honestly saying "not sure" and penalize fabrication and overconfident wrong answers. This goes deeper than a prompt-level instruction, and it is harder to get fully right.
 
-**The practical target.** Hallucination is part of this training setup, not a bug in one product. The engineering goal is to push the rate and the damage down to what the use case can accept. Medical, legal, and financial decisions still need human review.
+**Conclusion.** Hallucination is an **inherent trait** of the current LLM approach, not a bug in one model, and no method can guarantee it is 100% gone. The engineering goal is to bring how often it happens, and how much damage it does, down to what a given scenario can accept. High-risk settings such as medical, legal, and financial decisions must add human review.
 
 ## Follow-ups
 

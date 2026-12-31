@@ -8,6 +8,11 @@ evidence_level: official
 verified_at: 2026-12-18
 half_life_days: 180
 asked_in_interviews: 0
+china_hot:
+  tier: 低
+  basis: "牛客 2026-08-18 至 10-18 统计：14 位作者 / 14 场"
+  source: interviews/china-hot/SOURCES.md#s1
+  checked_at: 2026-12-31
 source: questions/05-tool-use-function-calling/01-function-calling-mechanism.md
 ---
 
@@ -16,6 +21,8 @@ source: questions/05-tool-use-function-calling/01-function-calling-mechanism.md
 `Foundations` · `Difficulty` ⭐⭐⭐ · `Track` Agent / application · `Evidence` official · `Verified` 2026-12-18
 
 Chinese original: [questions/05-tool-use-function-calling/01-function-calling-mechanism.md](../../questions/05-tool-use-function-calling/01-function-calling-mechanism.md)
+
+Frequently asked in China: low · Common wording in China: How does the model decide which tool to call? Does the model run the tool itself, or does the runtime outside it?
 
 ## 30-second answer
 
@@ -48,6 +55,12 @@ Source: [tol-001-function-calling.excalidraw](../../assets/diagrams/tol-001-func
 
 **L3 (verification):** In your project, what was the argument-error rate for tool calls? How did you bring it down? Did you turn on strict mode?
 → If you cannot give an error rate, you did not measure it. If strict mode is on, say what it fixes and what it does not: it fixes format. It does not fix choosing the wrong tool or filling the wrong value.
+
+## Common pitfalls
+
+- Saying the model "called the function". The model only writes the call request. Execution happens in application code.
+- Leaving out one result after parallel calls, so the next request does not match up.
+- Assuming strict mode means the model will not pick the wrong tool. Strict mode controls format, not whether the right tool was chosen.
 
 ## Evidence and sources
 
