@@ -7,10 +7,20 @@ import unittest
 from check_pilot import PILOT, ROOT, check, check_coverage
 from validate_format import parse_frontmatter, validate_file, validate_frontmatter
 from check_release import anchors, check_links, check_inventory
+from build_index import grouped_root_index, CATEGORY_TITLES
 from question_metadata import hide_metadata, has_hidden_metadata, metadata_block
 
 
 class QualityChecks(unittest.TestCase):
+    def test_grouped_home_index(self):
+        items = {key: [object()] for key in CATEGORY_TITLES}
+        for english, tree in ((False, "questions"), (True, "questions-en")):
+            index = grouped_root_index(items, english=english)
+            self.assertEqual(len(index.splitlines()), 7)
+            for key in CATEGORY_TITLES:
+                self.assertEqual(index.count(f"({tree}/{key}/README.md)"), 1)
+            self.assertEqual(index.count(" (1)]"), len(CATEGORY_TITLES))
+
     def test_release_inventory(self):
         self.assertEqual(check_inventory(ROOT), [])
 

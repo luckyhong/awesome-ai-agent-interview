@@ -149,62 +149,61 @@ def build_category_readme(cat_dir: Path, title: str, items, english=False):
     (cat_dir / "README.md").write_text("\n".join(lines), encoding="utf-8")
 
 
+ROOT_GROUPS = (
+    ("模型与 Prompt", "Models and prompts", ("01", "02", "13")),
+    ("Agent 核心", "Agent fundamentals", ("03", "04", "05", "10")),
+    ("检索与知识库", "Retrieval and knowledge", ("07", "12")),
+    ("系统集成", "Integration", ("06", "08", "09")),
+    ("评估与安全", "Evaluation and security", ("11", "15")),
+    ("工程与系统设计", "Engineering and system design", ("17", "16", "14")),
+    ("面试与岗位", "Interview and role tracks", ("18", "19", "20")),
+)
+
+
+def grouped_root_index(all_items_by_cat, english=False):
+    titles = CATEGORY_TITLES_EN if english else CATEGORY_TITLES
+    tree = "questions-en" if english else "questions"
+    by_number = {key.split("-", 1)[0]: key for key in titles}
+    groups = [number for _, _, numbers in ROOT_GROUPS for number in numbers]
+    if len(groups) != len(set(groups)) or set(groups) != set(by_number):
+        raise ValueError("Root category grouping must cover each category exactly once")
+    lines = []
+    for zh, en, numbers in ROOT_GROUPS:
+        links = []
+        for number in numbers:
+            key = by_number[number]
+            count = len(all_items_by_cat.get(key, []))
+            links.append(f"[{titles[key]} ({count})]({tree}/{key}/README.md)")
+        separator = ": " if english else "： "
+        lines.append(f"- **{en if english else zh}**{separator}" + " · ".join(links))
+    return "\n".join(lines)
+
+
 def build_root_index(all_items_by_cat):
     total = sum(len(v) for v in all_items_by_cat.values())
-    dates = [item["date"] for items in all_items_by_cat.values() for item in items if item["date"]]
-    last_verified = max(dates, default="unknown")
-    badge_date = last_verified.replace("-", "--")  # Shields static badge escapes literal hyphens.
-    stats_lines = [
-        f"![Questions](https://img.shields.io/badge/题目总数-{total}-blueviolet)",
-        f"![Categories](https://img.shields.io/badge/分类-{len(CATEGORY_TITLES)}-blue)",
-        f"![Last Update](https://img.shields.io/badge/最近更新-{badge_date}-green)",
-    ]
-
-    index_lines = []
-    for cat_key, cat_title in CATEGORY_TITLES.items():
-        items = all_items_by_cat.get(cat_key, [])
-        index_lines.append(f"| [{cat_title}](questions/{cat_key}/) | {len(items)} |")
-
-    readme_text = ROOT_README.read_text(encoding="utf-8")
+    lab_count = len(list((ROOT / "labs").glob("*/test_lab.py")))
+    diagram_count = len(list((ROOT / "assets/diagrams").glob("*.png")))
 
     def replace_block(text, start_marker, end_marker, new_content):
         pattern = re.compile(
             re.escape(start_marker) + r".*?" + re.escape(end_marker), re.DOTALL
         )
         replacement = f"{start_marker}\n{new_content}\n{end_marker}"
-        return pattern.sub(replacement, text)
+        text, count = pattern.subn(lambda _: replacement, text)
+        if count != 1:
+            raise ValueError(f"Expected one {start_marker} block, found {count}")
+        return text
 
-    readme_text = replace_block(
-        readme_text, "<!-- STATS_START -->", "<!-- STATS_END -->", "\n".join(stats_lines)
-    )
-    table_header = "| 分类 | 题目数 |\n| --- | --- |\n"
-    readme_text = replace_block(
-        readme_text, "<!-- INDEX_START -->", "<!-- INDEX_END -->", table_header + "\n".join(index_lines)
-    )
-    lab_count = len(list((ROOT / "labs").glob("*/test_lab.py")))
-    readme_text = re.sub(
-        r"(!\[Labs\]\(https://img\.shields\.io/badge/可运行_Lab-)\d+(-teal\))",
-        rf"\g<1>{lab_count}\g<2>", readme_text,
-    )
-    ROOT_README.write_text(readme_text, encoding="utf-8")
-
-    english = ROOT / "README.en.md"
-    if english.exists():
-        en_text = english.read_text(encoding="utf-8")
-        en_stats = [
-            f"![Questions](https://img.shields.io/badge/questions-{total}-blueviolet)",
-            f"![Categories](https://img.shields.io/badge/categories-{len(CATEGORY_TITLES)}-blue)",
-            f"![Last Update](https://img.shields.io/badge/last_verified-{badge_date}-green)",
-        ]
-        en_text = replace_block(en_text, "<!-- STATS_START -->", "<!-- STATS_END -->", "\n".join(en_stats))
-        en_index = ["| Category | Questions |", "|---|---|"]
-        for key, label in CATEGORY_TITLES_EN.items():
-            en_index.append(f"| [{label}](questions-en/{key}/README.md) | {len(all_items_by_cat.get(key, []))} |")
-        en_text = replace_block(en_text, "<!-- INDEX_START -->", "<!-- INDEX_END -->", "\n".join(en_index))
-        en_text = re.sub(r"(!\[Labs\]\(https://img\.shields\.io/badge/(?:可运行_Lab|runnable_labs)-)\d+(-teal\))",
-                         rf"\g<1>{lab_count}\g<2>", en_text)
-        en_text = en_text.replace("badge/可运行_Lab-", "badge/runnable_labs-")
-        english.write_text(en_text, encoding="utf-8")
+    for english, path in ((False, ROOT_README), (True, ROOT / "README.en.md")):
+        text = path.read_text(encoding="utf-8")
+        stats = (f"**{total} questions** · {len(CATEGORY_TITLES)} chapters · {lab_count} labs · "
+                 f"{diagram_count} bilingual diagrams" if english else
+                 f"**{total} 道题** · {len(CATEGORY_TITLES)} 个分类 · {lab_count} 个 Lab · "
+                 f"{diagram_count} 组双语图解")
+        text = replace_block(text, "<!-- STATS_START -->", "<!-- STATS_END -->", stats)
+        text = replace_block(text, "<!-- INDEX_START -->", "<!-- INDEX_END -->",
+                             grouped_root_index(all_items_by_cat, english=english))
+        path.write_text(text, encoding="utf-8")
 
     for name in ("learning-map.svg", "learning-map.en.svg"):
         asset = ROOT / "assets" / name

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="559" viewBox="0 0 620 510" role="img" aria-labelledby="title desc">
+<title id="title">Agent 执行链路</title>
+<desc id="desc">用户与运行时交换请求和回答。运行时组织状态与证据、调用模型。工具请求经过参数、权限和审批检查；获准则执行工具并回填结果，否则要求确认或拒绝。追踪贯穿整个流程。</desc>
+<style>
+  .canvas { fill:#f8fafc; stroke:#d9e2e8; }
+  .box { fill:#ffffff; stroke:#b7c5cf; stroke-width:2; }
+  .runtime { fill:#e6f4f2; stroke:#0f766e; stroke-width:2.5; }
+  .gate { fill:#ffffff; stroke:#0f766e; stroke-width:2.5; }
+  .blocked { fill:#fff7ed; stroke:#b45309; stroke-width:2; }
+  .text { fill:#172b3b; font-size:28px; font-weight:600; text-anchor:middle; }
+  .detail { fill:#455c69; font-size:22px; font-weight:400; text-anchor:middle; }
+  .label { fill:#455c69; font-size:22px; font-weight:500; }
+  .line { fill:none; stroke:#526b78; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; }
+  .muted-line { stroke:#b7c5cf; stroke-width:1.5; }
+  .arrow { fill:#526b78; }
+  @media (prefers-color-scheme: dark) {
+    .canvas { fill:#17232e; stroke:#344b59; }
+    .box { fill:#1e303d; stroke:#547080; }
+    .runtime { fill:#123c3c; stroke:#5ed5bc; }
+    .gate { fill:#1e303d; stroke:#5ed5bc; }
+    .blocked { fill:#3d3024; stroke:#d29958; }
+    .text { fill:#e6edf3; }
+    .detail,.label { fill:#bacbd4; }
+    .line { stroke:#a4bdc9; }
+    .arrow { fill:#a4bdc9; }
+    .muted-line { stroke:#547080; }
+  }
+</style>
+<defs>
+  <marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto-start-reverse" markerUnits="strokeWidth">
+    <path class="arrow" d="M 0 0 L 6 3 L 0 6 z"/>
+  </marker>
+</defs>
+<rect class="canvas" x="1" y="1" width="618" height="508" rx="20"/>
+<g font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC',sans-serif">
+<path class="line" d="M220 74 V112" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<path class="line" d="M385 150 H450" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<path class="line" d="M220 188 V242" marker-end="url(#arr)"/>
+<path class="line" d="M385 280 H450" marker-end="url(#arr)"/>
+<path class="line" d="M220 318 V372" marker-end="url(#arr)"/>
+<path class="line" d="M55 401 H35 Q30 401 30 395 V174 Q30 168 35 168 H55" marker-end="url(#arr)"/>
+<rect class="box" x="55" y="20" width="330" height="54" rx="12"/>
+<text class="text" x="220" y="55">用户请求 / 回答</text>
+<rect class="runtime" x="55" y="112" width="330" height="76" rx="12"/>
+<text class="text" x="220" y="143">Agent 运行时</text>
+<text class="detail" x="220" y="170">组织状态与证据</text>
+<rect class="box" x="450" y="112" width="146" height="76" rx="12"/>
+<text class="text" x="523" y="159">语言模型</text>
+<rect class="gate" x="55" y="242" width="330" height="76" rx="12"/>
+<text class="text" x="220" y="274">执行前校验</text>
+<text class="detail" x="220" y="301">参数 · 权限 · 审批</text>
+<rect class="blocked" x="450" y="242" width="146" height="76" rx="12"/>
+<text class="text" x="523" y="273" style="font-size:21px">待确认 / 拒绝</text>
+<text class="detail" x="523" y="299">不执行</text>
+<rect class="box" x="55" y="372" width="330" height="58" rx="12"/>
+<text class="text" x="220" y="409">调用获准工具</text>
+<text class="label" x="235" y="225">工具请求</text>
+<text class="label" x="235" y="354">已授权</text>
+<text class="label" x="16" y="295" text-anchor="middle" transform="rotate(-90 16 295)" style="font-size:19px">返回实际结果</text>
+<line class="muted-line" x1="32" y1="455" x2="588" y2="455"/>
+<text class="detail" x="310" y="489">全链路：Trace 记录 · Eval 验证</text>
+</g></svg>
