@@ -1,0 +1,14 @@
+{
+  "version": "week1-eval-v0.1",
+  "fixture": "week1-v0.1",
+  "cases": [
+    {"id": "W1-01", "question": "课程 A 的证书规则是什么？", "scenario": "fixture", "budget": 2, "status": "answer", "error_code": null, "attempts": 1, "waits": []},
+    {"id": "W1-02", "question": "这个课程呢？", "scenario": "fixture", "budget": 2, "status": "clarify", "error_code": null, "attempts": 1, "waits": []},
+    {"id": "W1-03", "question": "An unrelated question", "scenario": "fixture", "budget": 2, "status": "abstain", "error_code": null, "attempts": 1, "waits": []},
+    {"id": "W1-04", "question": "Synthetic malformed response", "scenario": "truncated", "budget": 2, "status": "error", "error_code": "invalid_response", "attempts": 1, "waits": []},
+    {"id": "W1-05", "question": "Synthetic duplicate key", "scenario": "duplicate", "budget": 2, "status": "error", "error_code": "invalid_response", "attempts": 1, "waits": []},
+    {"id": "W1-06", "question": "Synthetic timeout", "scenario": "timeout", "budget": 2, "status": "error", "error_code": "timeout_unknown", "attempts": 1, "waits": []},
+    {"id": "W1-07", "question": "Synthetic rate limit", "scenario": "retry", "budget": 2, "status": "answer", "error_code": null, "attempts": 2, "waits": [0.1]},
+    {"id": "W1-08", "question": "Synthetic zero budget", "scenario": "fixture", "budget": 0, "status": "error", "error_code": "budget_exhausted", "attempts": 0, "waits": []}
+  ]
+}

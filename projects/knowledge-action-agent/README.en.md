@@ -1,8 +1,8 @@
 # Knowledge & Action Agent
 
-[中文](README.md) · [30 practice units](CURRICULUM.en.md) · [Week-one pilot specification](PILOT.en.md)
+[中文](README.md) · [30 practice units](CURRICULUM.en.md) · [Week-one pilot specification](PILOT.en.md) · [Start building](START.en.md)
 
-**Status: design review; no executable project yet.** Installation commands will be published only when the corresponding implementation and acceptance tests pass. The existing [question bank](../../questions-en/README.md) and [labs](../../labs/README.md) remain available.
+**Status: 11B week-one pilot implemented; D01–D05 available.** [Start from a clean workspace](START.en.md). D06–D30 and final agent functionality remain unimplemented design targets. The existing [question bank](../../questions-en/README.md) and [labs](../../labs/README.md) remain available.
 
 This project grows a local command-line program into an application that retrieves evidence, calls tools, requests approval and survives tested failures. Learners build incrementally in their own workspaces; the interview questions explain and reinforce each task rather than serving as a prerequisite reading list.
 
@@ -80,7 +80,7 @@ AI can assist with diagnosis, hints, review and test design; record the help lev
 
 ## Delivery and graduation gates
 
-Planned implementation layout:
+Project layout (filled in progressively):
 
 ```text
 curriculum/     Daily tasks and graduated hints
@@ -93,7 +93,7 @@ reference/      Separately linked stage-by-stage reference code
 portfolio/      Project description, evidence, review and defense templates
 ```
 
-These directories have not been created; do not advertise missing links or commands. Keep practice and reference code separate. Upgrade through explicit fixture/schema versions rather than forcing learners to restart. Checkers must not edit learners' business code or upload their results.
+Week one provides curriculum, starter, fixtures, tests, reference, checkpoint generation and portfolio; expand evaluation and checkpoints as later stages are implemented, without advertising missing links. Keep practice and reference code separate. Upgrade through explicit fixture/schema versions rather than forcing learners to restart. Checkers must not edit learners' business code or upload their results.
 
 Graduation is more than attending all 30 units:
 
@@ -116,7 +116,7 @@ Offline and live-model integration acceptance are separate. Learners can finish 
 | 11D Weeks 4–5 | Verify authorization, report delivery, durable tasks, API/UI, restart and reconnect end to end |
 | 11E Week 6 | Local deployment, actual evaluation report, defense and replaceable model route; mark live-model or MCP interoperability verified only after real tests |
 
-Each milestone gets a separate PR, CI and review. Record 11B technical acceptance and human pilot acceptance separately; never invent pilot evidence if learners have not been recruited. Keep the existing 126 questions, 69 labs and 55 question-figure pairs intact. After design approval, deliver the five-unit pilot before expanding in bulk; link the root README once the project is runnable.
+Each milestone gets a separate PR, CI and review. Record 11B technical acceptance and human pilot acceptance separately; never invent pilot evidence if learners have not been recruited. Keep the existing 126 questions, 69 labs and 55 question-figure pairs intact. After design approval, deliver the five-unit pilot before expanding in bulk; link the runnable week-one entry from the root README; do not claim later functionality.
 
 Invite consenting volunteer learners of different backgrounds to pilot the course. Track time, help level, failures, delayed variants and AI use. Report only authorized, de-identified summaries with sample size. Do not invent interview frequency, hiring outcomes or learning results. Mark learning outcomes unverified until learners have participated.
 

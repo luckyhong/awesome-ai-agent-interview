@@ -44,3 +44,5 @@ jobs:
           python-version: "3.11"
       - name: Run every lab and test entry point
         run: python scripts/run_labs.py --smoke
+      - name: Verify first-week project from clean learner directories
+        run: python projects/knowledge-action-agent/course.py verify

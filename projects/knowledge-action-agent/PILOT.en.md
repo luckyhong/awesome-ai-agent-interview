@@ -2,7 +2,7 @@
 
 [中文](PILOT.md) · [Project design](README.en.md) · [Curriculum](CURRICULUM.en.md)
 
-**This is an implementation and teaching acceptance contract, not a completed tutorial.** Mark week one ready only after 11B delivers a real starter, hints, tests, reference commits and runnable instructions. Commands below define planned interfaces; they are not yet executable in this repository.
+**This is the implementation and teaching acceptance contract.** See [start week one](START.en.md) for the starter, daily tasks and commands, and [verification](VERIFICATION.en.md) for actual maintainer results. Learners begin with unfinished code; these interfaces are runnable after completing the corresponding units.
 
 ## Weekly goal
 
@@ -16,7 +16,7 @@ Install Python 3.11+ and Git. Be able to enter a directory in the terminal, chec
 
 ## Shared five-day interfaces and boundaries
 
-Planned local commands:
+Local commands after the corresponding unit:
 
 ```text
 python -m academy_agent ask "What is the course A certificate rule?"
@@ -84,7 +84,7 @@ Internally, the model interface receives Question (nonempty string, maximum 500 
 - Independent challenge: a peer supplies one new business input, one failure condition and acceptance criteria when the challenge starts, e.g. a changed input limit and ambiguous query requiring clarification. First 20 minutes without reference or generative AI; then request help if needed and record help level. Without a peer, randomly select an unused data combination and label the result self-assessed; public examples are not blind tests.
 - Evidence: eight baseline cases, all previous regressions, closed-book variant, one-minute explanation and untested surfaces. Repair failures before proceeding; attendance is not a pass.
 
-## Frozen week-one evaluation contract v0.1 (planned)
+## Frozen week-one evaluation contract v0.1
 
 | ID | Input or transport fixture | Expected |
 | --- | --- | --- |

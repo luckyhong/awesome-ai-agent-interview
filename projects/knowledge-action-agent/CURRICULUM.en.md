@@ -2,9 +2,9 @@
 
 [中文](CURRICULUM.md) · [Project design](README.en.md) · [Week-one pilot](PILOT.en.md)
 
-**Design only; exercises are not yet released.** Each unit depends on passing its predecessor (D01 has no in-project dependency). Live-service experiments in D04, D09 and D26 are optional branches; learners may continue after passing offline checks. Finish each weekly checkpoint before proceeding.
+**D01–D05 are implemented; [start week one](START.en.md). D06–D30 remain planned.** Each unit depends on passing its predecessor (D01 has no in-project dependency). Live-service experiments in D04, D09 and D26 are optional branches; learners may continue after passing offline checks. Finish each weekly checkpoint before proceeding.
 
-The table lists planned gates, not passing results. Each includes a normal path and at least one meaningful failure or boundary; later units rerun previous regressions. The question links select one to three closely related questions; existing labs remain optional micro-experiments rather than copies in the project.
+The table lists gates, not evidence that learners have passed; see [actual maintainer verification](VERIFICATION.en.md) for week one. Each includes a normal path and at least one meaningful failure or boundary; later units rerun previous regressions. The question links select one to three closely related questions; existing labs remain optional micro-experiments rather than copies in the project.
 
 ## Week 1 · First run
 
@@ -12,11 +12,11 @@ V0.1 runnable Q&A CLI (no retrieval; answers are not verified evidence); indepen
 
 | Unit | Deliverable | Read | Gate |
 | --- | --- | --- | --- |
-| D01 | Set up CLI and local workspace | [AGT-007](../../questions-en/03-agent-fundamentals/07-what-is-an-agent.md) · [BKE-001](../../questions-en/17-backend-foundations/01-http-and-api-design.md) | Fixed input has an explicit output; empty input and invalid command return distinct states |
-| D02 | Replaceable model interface | [LLM-002](../../questions-en/01-llm-fundamentals/02-sampling-parameters.md) · [PRM-002](../../questions-en/02-prompt-engineering/02-few-shot-vs-zero-shot.md) | Swap fixture model, observe calls; errors cannot produce a fake answer |
-| D03 | Structured response validation | [PRM-003](../../questions-en/02-prompt-engineering/03-structured-output.md) · [LLM-006](../../questions-en/01-llm-fundamentals/06-hallucination.md) | Reject missing fields, unknown kinds, duplicate keys, oversized or truncated output |
-| D04 | Optional live-model adapter and retry budget | [COD-005](../../questions-en/16-coding-challenges/05-llm-api-retry-wrapper.md) · [TOL-004](../../questions-en/05-tool-use-function-calling/04-error-retry-fallback.md) | Offline transport tests make zero network calls; timeout, rate limit and budget exhaustion are explicit |
-| D05 | Initial baseline and independent variant | [EVL-001](../../questions-en/11-evaluation-observability/01-how-to-evaluate-agents.md) · [PRM-006](../../questions-en/02-prompt-engineering/06-prompt-iteration-workflow.md) | All 8 fixed cases pass; implement unseen variant independently and record gaps |
+| [D01](curriculum/D01.en.md) | Set up CLI and local workspace | [AGT-007](../../questions-en/03-agent-fundamentals/07-what-is-an-agent.md) · [BKE-001](../../questions-en/17-backend-foundations/01-http-and-api-design.md) | Fixed input has an explicit output; empty input and invalid command return distinct states |
+| [D02](curriculum/D02.en.md) | Replaceable model interface | [LLM-002](../../questions-en/01-llm-fundamentals/02-sampling-parameters.md) · [PRM-002](../../questions-en/02-prompt-engineering/02-few-shot-vs-zero-shot.md) | Swap fixture model, observe calls; errors cannot produce a fake answer |
+| [D03](curriculum/D03.en.md) | Structured response validation | [PRM-003](../../questions-en/02-prompt-engineering/03-structured-output.md) · [LLM-006](../../questions-en/01-llm-fundamentals/06-hallucination.md) | Reject missing fields, unknown kinds, duplicate keys, oversized or truncated output |
+| [D04](curriculum/D04.en.md) | Optional live-model adapter and retry budget | [COD-005](../../questions-en/16-coding-challenges/05-llm-api-retry-wrapper.md) · [TOL-004](../../questions-en/05-tool-use-function-calling/04-error-retry-fallback.md) | Offline transport tests make zero network calls; timeout, rate limit and budget exhaustion are explicit |
+| [D05](curriculum/D05.en.md) | Initial baseline and independent variant | [EVL-001](../../questions-en/11-evaluation-observability/01-how-to-evaluate-agents.md) · [PRM-006](../../questions-en/02-prompt-engineering/06-prompt-iteration-workflow.md) | All 8 fixed cases pass; implement unseen variant independently and record gaps |
 
 ## Week 2 · Answer from documents
 
