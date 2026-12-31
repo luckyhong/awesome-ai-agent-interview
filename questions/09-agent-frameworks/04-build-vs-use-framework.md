@@ -86,7 +86,7 @@ china_hot:
 - [microsoft/autogen 仓库](https://github.com/microsoft/autogen) — 2026 年归档、不再提供安全修复，框架生命周期风险的实例
 - [LangChain 官方博客：双 1.0 发布](https://www.langchain.com/blog/langchain-langgraph-1dot0) — 旧功能迁入 langchain-classic 的版本变动实例
 - [PyPI：autogen-agentchat](https://pypi.org/project/autogen-agentchat/) — 2026-12-31 查到最新版仍是 0.7.5
-- 证据等级：原则与事件为官方一手；手写还是用框架的判断框架是我自己的。
+- 证据等级：原则与事件为官方一手；手写还是用框架的判断是我自己的。
 
 ## 过关标准（掌握门禁）
 

@@ -35,24 +35,35 @@ china_hot:
 flowchart TD
     subgraph SSE["SSE：一条不关的 HTTP 响应"]
         A1[客户端] -->|POST 提问| B1[服务端]
-        B1 -->|event: delta<br/>data: {...}| A1
+        B1 -->|"event: delta<br/>data: {...}"| A1
         B1 -->|event: done| A1
     end
     subgraph WS["WebSocket：升级后的双向通道"]
         A2[客户端] <-->|帧：文本/二进制<br/>双向随时发| B2[服务端]
     end
+    SSE ~~~ WS
 ```
 
 两者摆在一起看：
 
-| | SSE | WebSocket |
-|---|---|---|
-| 方向 | 单向，服务端 → 客户端 | 双向 |
-| 协议 | 普通 HTTP，响应体是事件流 | HTTP 握手后升级（101），之后是帧协议 |
-| 数据 | 只有 UTF-8 文本 | 文本 + 二进制 |
-| 断线重连 | 浏览器 `EventSource` 自带，带 `Last-Event-ID` | 自己写重连、心跳、续传 |
-| 鉴权 | 普通 HTTP 头、Cookie 照用（`EventSource` 不能加自定义头，见下） | 握手时带，之后连接即身份 |
-| 运维成本 | 网关、CDN、日志按 HTTP 走 | 长连接要管心跳、连接数、发布时排空 |
+- **方向**
+  - SSE：单向，服务端 → 客户端
+  - WebSocket：双向
+- **协议**
+  - SSE：普通 HTTP，响应体是事件流
+  - WebSocket：HTTP 握手后升级（101），之后是帧协议
+- **数据**
+  - SSE：只有 UTF-8 文本
+  - WebSocket：文本 + 二进制
+- **断线重连**
+  - SSE：浏览器 `EventSource` 自带，带 `Last-Event-ID`
+  - WebSocket：自己写重连、心跳、续传
+- **鉴权**
+  - SSE：普通 HTTP 头、Cookie 照用（`EventSource` 不能加自定义头，见下）
+  - WebSocket：握手时带，之后连接即身份
+- **运维成本**
+  - SSE：网关、CDN、日志按 HTTP 走
+  - WebSocket：长连接要管心跳、连接数、发布时排空
 
 **为什么主流模型 API 都用 SSE**：OpenAI 的流式响应文档写明走 SSE（`stream=true`），事件有类型，`response.output_text.delta` 带文本增量，`response.completed` 才算真完成。Anthropic 的 Messages API 同样是 SSE 事件序列。道理不复杂：生成是单向的，没必要为它维护双向通道。
 
