@@ -5,18 +5,18 @@ chapter: 后端地基
 tracks: [agent, 应用]
 difficulty: 3
 evidence_level: official
-verified_at: 2026-12-18
+verified_at: 2026-12-31
 half_life_days: 365
 asked_in_interviews: 0
 ---
 
 # Q2. 鉴权怎么做：Session、JWT、OAuth、API Key 怎么选？
 
-`地基卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-18 核验
+`地基卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-31 核验
 
 ## 30 秒速答
 
-> 先分清两件事：你是谁（认证），你能干什么（授权）。Session 是服务端存状态、客户端拿个编号，撤销容易；JWT 是把信息签名后塞给客户端自己带，服务端不用查库，但发出去就收不回来，只能靠短有效期。OAuth 解决的是「让第三方替用户办事」——用户授权、范围受限、随时可撤。API Key 认的是应用不是人，适合服务对服务。Agent 场景多一层：工具凭证绝不能进提示词，模型只拿引用，执行层再换真凭证。
+> 先分清两件事：你是谁（认证），你能干什么（授权）。Session 是服务端存状态、客户端拿个编号，撤销容易；JWT 是把信息签名后塞给客户端自己带，服务端不用查库，但发出去就收不回来，只能靠短有效期。OAuth 解决的是「让第三方替用户办事」——用户授权、范围受限（scope，授权的范围）、随时可撤。API Key 认的是应用不是人，适合服务对服务。Agent 场景多一层：工具凭证绝不能进提示词，模型只拿引用，执行层再换真凭证。
 
 ## 原理图解
 
@@ -33,7 +33,7 @@ asked_in_interviews: 0
 
 **JWT 不是加密。** 它是三段 base64 拼起来的，中间那段谁都能解开看，签名只保证没被改过。所以别往里塞手机号、身份证这类东西。验签时算法要写死在服务端，不能信 token 头里自报的 `alg`，历史上 `alg: none` 的坑真有人踩。
 
-**OAuth 不是登录协议。** 它解决授权：用户同意让某个应用读他的日历，但不把密码给它。登录（证明你是谁）是 OpenID Connect 在 OAuth 之上补的那层。把这两件事说混，是面试减分项。
+**OAuth 不是登录协议。** 它解决授权：用户同意让某个应用读他的日历，但不把密码给它。登录（证明你是谁）是 OpenID Connect 在 OAuth 之上补的那层，它增加了 ID Token 来表示用户身份。把这两件事说混，是面试减分项。
 
 **access token 短命，refresh token 长命且可撤。** 这是我在客户端最有体感的一条：access token 给几分钟到几小时，泄露了损失有限；refresh token 绑设备、能吊销，用户改密码或被盗号时一刀切断。
 
@@ -42,7 +42,7 @@ asked_in_interviews: 0
 这是这道题真正想考的。模型上下文里出现的东西，都可能被提示词注入套出来。所以：
 
 ```mermaid
-flowchart LR
+flowchart TD
     U[用户授权] --> V[凭证库<br/>加密存储/最小权限]
     M[模型] -->|只看到工具名和参数| E[工具执行层]
     E -->|按用户+工具取短期凭证| V
@@ -74,16 +74,20 @@ flowchart LR
 
 ## 常见踩坑
 
-- 把长期有效的 JWT 当成能随时作废的登录态。不查服务端，就做不到立刻踢下线。
-- 凭证写进提示词，或者打进日志。
-- 工具返回的内容被当成指令。邮箱里一封伪造邮件，就能把模型带走。
-- 用户点了断开连接，后台任务还在用旧 token 读数据。
+下面是准备建议，不是面试统计。
+
+- 把长期有效的 JWT 当成能随时作废的登录态。不查服务端，就做不到立刻踢下线。自测：能不能说出你的方案里，封号后最晚多久生效。
+- 凭证写进提示词，或者打进日志。自测：在日志和提示词里搜一遍 token、key 字样。
+- 工具返回的内容被当成指令。邮箱里一封伪造邮件，就能把模型带走。自测：能不能说出工具返回内容在哪里被当成数据处理。
+- 用户点了断开连接，后台任务还在用旧 token 读数据。自测：断开连接后，能不能说出后台任务下一次运行时会不会检查授权。
 
 ## 证据与来源
 
 - [OWASP JSON Web Token Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_Cheat_Sheet.html) — JWT 用作会话的注意事项、撤销难题的官方说法
 - [RFC 8725 JWT Best Current Practices](https://www.rfc-editor.org/rfc/rfc8725.pdf) — 验签、算法白名单等 JWT 安全底线
 - [OWASP REST Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html) — REST 接口的鉴权与访问控制清单
+- [RFC 6749 OAuth 2.0](https://www.rfc-editor.org/rfc/rfc6749.html) — OAuth 2.0 授权框架，定义第三方应用代表用户访问资源的流程。2026-12-31 打开核对
+- [OpenID Connect Core 1.0](https://openid.net/specs/openid-connect-core-1_0.html) — 在 OAuth 2.0 之上的身份认证层。2026-12-31 打开核对
 - 证据等级说明：JWT 与撤销部分为官方一手；Agent 凭证隔离的做法是我结合工具调用场景的工程判断，标推断
 
 ## 过关标准（掌握门禁）

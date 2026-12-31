@@ -5,14 +5,14 @@ chapter: 后端地基
 tracks: [agent, 应用]
 difficulty: 3
 evidence_level: official
-verified_at: 2026-12-18
+verified_at: 2026-12-31
 half_life_days: 365
 asked_in_interviews: 0
 ---
 
 # Q4. 缓存与 Redis：穿透、击穿、雪崩，LLM 响应能缓存吗？
 
-`地基卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-18 核验
+`地基卷` · `难度` ⭐⭐⭐ · `轨道` Agent/应用 · `证据` 官方一手 · `保质期` 2026-12-31 核验
 
 ## 30 秒速答
 
@@ -22,13 +22,13 @@ asked_in_interviews: 0
 
 客户端我天天写缓存：图片缓存、接口缓存、离线数据。服务端是同一件事，只是量级和代价不同——缓存没挡住的请求，全砸在数据库和模型账单上。
 
-先分清两个词：**过期**是 key 到了 TTL 自己消失，管的是新鲜度；**淘汰**是内存满了 Redis 按策略（LRU、LFU 等）扔掉一部分，管的是容量。纯缓存场景我一般用 `allkeys-lru`，别用默认的 `noeviction`，内存满了直接报错写不进去，线上见过一次就记住了。
+先分清两个词：**过期**是 key 到了 TTL 自己消失，管的是新鲜度；**淘汰**是内存满了 Redis 按策略（LRU、LFU 等）扔掉一部分，管的是容量。Redis 默认的淘汰策略是 `noeviction`，内存到上限后写入会报错。纯缓存场景作者一般改用 `allkeys-lru`（淘汰最近最少使用的键）。
 
 **三个坑，挨个拆**
 
 | 坑 | 怎么发生的 | 解法 |
 |---|---|---|
-| 穿透 | 查不存在的 ID，缓存永远不命中，每次穿到数据库 | 空结果也缓存（短 TTL）；布隆过滤器先挡一层；参数校验 |
+| 穿透 | 查不存在的 ID，缓存永远不命中，每次穿到数据库 | 空结果也缓存（短 TTL）；布隆过滤器（一种省内存的结构，能判断一个值「一定不存在」或「可能存在」）先挡一层；参数校验 |
 | 击穿 | 热点 key 刚过期，成百上千请求同时发现没缓存，一起去重建 | 互斥锁只放一个去重建，其余等或先用旧值；热点数据逻辑过期、后台刷新 |
 | 雪崩 | 大批 key 同一秒过期，或 Redis 挂了，流量全压到数据库 | TTL 加随机抖动打散；多级缓存；限流和降级兜底 |
 
@@ -41,7 +41,7 @@ asked_in_interviews: 0
 **LLM 响应缓存：两种，风险完全不同**
 
 ```mermaid
-flowchart LR
+flowchart TD
     Q[请求] --> K{精确缓存<br/>参数哈希命中?}
     K -->|命中| R1[直接返回<br/>零风险]
     K -->|未命中| S{语义缓存<br/>相似度过阈值?}
@@ -76,16 +76,21 @@ flowchart LR
 
 ## 常见踩坑
 
-- 缓存和数据库的不一致，没有先问能容忍多久。
-- 大量 key 设同一个过期时间。到期那一秒一起回源。
-- 语义缓存不抽查命中结果。错答会在命中率很好看的时候发生。
-- 把模型厂商的前缀缓存，和应用自己缓存完整回答，当成同一件事。
+下面是准备建议，不是面试统计。
+
+- 缓存和数据库的不一致，没有先问能容忍多久。自测：能不能说出你的业务能接受旧数据存在几秒。
+- 大量 key 设同一个过期时间。到期那一秒一起回源。自测：能不能说出过期时间加了多少随机抖动。
+- 语义缓存不抽查命中结果。错答会在命中率很好看的时候发生。自测：能不能说出最近一次抽查了多少条命中、错了几条。
+- 把模型厂商的前缀缓存，和应用自己缓存完整回答，当成同一件事。自测：能不能说出两者分别省掉了什么。
 
 ## 证据与来源
 
 - [Redis 官方文档 — Key expiration](https://redis.io/docs/latest/develop/use/keyspace/) — TTL、过期机制的出处
 - [Redis 官方文档 — EXPIRE 命令](https://redis.io/docs/latest/commands/expire/) — 过期设置与选项
 - [Redis 官方文档 — 配置与缓存用法](https://redis.io/docs/latest/operate/oss_and_stack/management/config/) — maxmemory 与 allkeys-lru 的官方推荐
+- [Redis 官方文档 — Key eviction](https://redis.io/docs/latest/develop/reference/eviction/) — 各淘汰策略的含义；noeviction 下内存到上限后写入报错。2026-12-31 打开核对
+- [Redis 源码 redis.conf](https://github.com/redis/redis/blob/unstable/redis.conf) — 默认 maxmemory-policy 为 noeviction。2026-12-31 打开核对
+- [Redis 官方文档 — Bloom filter](https://redis.io/docs/latest/develop/data-types/probabilistic/bloom-filter/) — 布隆过滤器有误判为存在的可能。2026-12-31 打开核对
 - 证据等级说明：Redis 机制为官方一手；穿透/击穿/雪崩的解法是业界通行做法，语义缓存的规矩是我自己的工程判断，标推断
 
 ## 过关标准（掌握门禁）
