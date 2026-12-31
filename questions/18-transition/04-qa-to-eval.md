@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: TRN-004
 volume: 转型卷
@@ -9,6 +10,7 @@ verified_at: 2026-12-31
 half_life_days: 365
 asked_in_interviews: 0
 ---
+-->
 
 # Q4. 测试转 Eval：这不是转行，是把质量工程搬过来
 

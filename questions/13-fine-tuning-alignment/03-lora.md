@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: FTN-003
 volume: 分轨卷
@@ -9,6 +10,7 @@ verified_at: 2026-12-31
 half_life_days: 180
 asked_in_interviews: 0
 ---
+-->
 
 # Q3. LoRA 是什么原理？为什么能大幅降低微调成本？
 

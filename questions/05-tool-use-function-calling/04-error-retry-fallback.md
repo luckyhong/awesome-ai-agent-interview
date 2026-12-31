@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: TOL-004
 volume: 地基卷
@@ -16,6 +17,7 @@ china_hot:
   checked_at: 2026-12-31
 
 ---
+-->
 
 # Q4. 工具调用失败了，怎么设计重试和降级（fallback）策略？
 

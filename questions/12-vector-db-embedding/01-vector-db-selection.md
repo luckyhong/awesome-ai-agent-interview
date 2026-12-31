@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: VDB-001
 volume: 地基卷
@@ -9,6 +10,7 @@ verified_at: 2026-12-18
 half_life_days: 180
 asked_in_interviews: 0
 ---
+-->
 
 # Q1. 向量数据库怎么选型？
 

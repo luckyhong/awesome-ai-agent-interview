@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: MEM-001
 volume: Foundations
@@ -15,6 +16,7 @@ china_hot:
   checked_at: 2026-12-31
 source: questions/04-agent-memory/01-memory-hierarchy.md
 ---
+-->
 
 # Q1. How is Agent memory usually layered?
 

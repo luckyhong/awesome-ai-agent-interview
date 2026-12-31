@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: LLM-008
 volume: Foundations
@@ -11,6 +12,7 @@ lab: labs/llm-008/lab.py
 asked_in_interviews: 0
 source: questions/01-llm-fundamentals/08-kv-cache.md
 ---
+-->
 
 # Q8. What is the KV Cache, and why does it speed up autoregressive generation?
 

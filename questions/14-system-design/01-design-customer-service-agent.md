@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: SYS-001
 volume: 区分卷
@@ -15,6 +16,7 @@ china_hot:
   checked_at: 2026-12-31
 
 ---
+-->
 
 # Q1. 设计一个企业级客服 Agent 系统，你会怎么考虑？
 

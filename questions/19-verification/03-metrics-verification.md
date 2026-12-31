@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: VER-003
 volume: 验真卷
@@ -9,6 +10,7 @@ verified_at: 2026-12-31
 half_life_days: 365
 asked_in_interviews: 0
 ---
+-->
 
 # Q3. 指标验真：分母、基线、样本量、标注口径怎么备？
 

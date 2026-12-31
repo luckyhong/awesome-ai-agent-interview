@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: VER-001
 volume: 验真卷
@@ -15,6 +16,7 @@ china_hot:
   checked_at: 2026-12-31
 
 ---
+-->
 
 # Q1. 项目深挖追问链：面试官连环问的完整地图
 

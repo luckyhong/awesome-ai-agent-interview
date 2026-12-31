@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: EVL-004
 volume: 区分卷
@@ -9,6 +10,7 @@ verified_at: 2026-12-18
 half_life_days: 180
 asked_in_interviews: 0
 ---
+-->
 
 # Q4. BLEU、ROUGE、Perplexity 这些传统 NLP 评测指标是什么？现在还有用吗？
 

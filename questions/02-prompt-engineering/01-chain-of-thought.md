@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: PRM-001
 volume: 地基卷
@@ -9,6 +10,7 @@ verified_at: 2026-12-31
 half_life_days: 180
 asked_in_interviews: 0
 ---
+-->
 
 # Q1. Chain-of-Thought（思维链）为什么有效？什么场景下用它，什么场景下不需要？
 

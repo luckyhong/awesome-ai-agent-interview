@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: CTX-001
 volume: 区分卷
@@ -9,6 +10,7 @@ verified_at: 2026-12-18
 half_life_days: 180
 asked_in_interviews: 0
 ---
+-->
 
 # Q1. Context Engineering 是什么？和 Prompt Engineering 有什么区别？
 

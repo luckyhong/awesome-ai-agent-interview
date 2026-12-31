@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: TRN-007
 volume: 转型卷
@@ -9,6 +10,7 @@ verified_at: 2026-12-31
 half_life_days: 365
 asked_in_interviews: 0
 ---
+-->
 
 # Q7. 转型叙事怎么讲？三分钟版本的结构是什么？
 

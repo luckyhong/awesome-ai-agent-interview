@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: FRM-006
 volume: 分轨卷
@@ -15,6 +16,7 @@ china_hot:
   checked_at: 2026-12-31
 
 ---
+-->
 
 # Q6. Agent Skills 是什么？和 MCP、一段很长的系统提示有什么区别？
 

@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: RAG-001
 volume: Foundations
@@ -5,7 +6,7 @@ chapter: Retrieval-augmented generation
 tracks: [agent, application]
 difficulty: 2
 evidence_level: official
-verified_at: 2026-12-29
+verified_at: 2026-12-31
 half_life_days: 180
 lab: labs/rag-001/lab.py
 asked_in_interviews: 0
@@ -16,10 +17,11 @@ china_hot:
   checked_at: 2026-12-31
 source: questions/07-rag/01-rag-pipeline-overview.md
 ---
+-->
 
 # Q1. What does the full RAG pipeline look like?
 
-`Foundations` · `Difficulty` ⭐⭐ · `Track` Agent / application · `Evidence` official · `Verified` 2026-12-29
+`Foundations` · `Difficulty` ⭐⭐ · `Track` Agent / application · `Evidence` official · `Verified` 2026-12-31
 
 Chinese original: [questions/07-rag/01-rag-pipeline-overview.md](../../questions/07-rag/01-rag-pipeline-overview.md)
 
@@ -27,84 +29,103 @@ Frequently asked in China: high · Common wording in China: How does the retriev
 
 ## 30-second answer
 
-> RAG (Retrieval-Augmented Generation) has two lines. Offline **index building**: documents → chunking → embedding → store in a vector database. Online **retrieve, then generate**: embed the user question → retrieve related chunks → optional rerank → put those chunks in the prompt → the model answers from them. The point is that the answer can be checked against a source, hallucination goes down, and private knowledge does not have to be fine-tuned into the weights.
+> Retrieval-augmented generation (RAG) finds external evidence before asking a model to answer. Offline, parse and chunk documents, represent them as vectors or build a lexical index. Online, retrieve permitted relevant passages, optionally rerank them, and provide supported evidence to the model. If evidence is missing, abstain or ask for clarification. Evaluate retrieval and answer fidelity separately.
 
 ## Principle
 
-**Offline (build the index):**
+![RAG: indexing, retrieval, evidence checks and answering](../../assets/diagrams/en/rag-001-pipeline.png)
 
-1. **Parse the documents.** Turn PDF, Word, or web pages into plain text. This step is easy to underrate. Parse quality sets the ceiling. If tables or multi-column layout come out wrong, the later steps cannot recover.
-2. **Chunking.** Split long documents into pieces small enough to retrieve. The split strategy changes retrieval precision. See [chunking strategies](../../questions/07-rag/02-chunking-strategies.md).
-3. **Embedding.** An embedding model turns each chunk into a list of numbers. Texts with similar meaning get similar lists.
-4. **Index.** Store the vectors in a vector database and build an ANN (approximate nearest neighbor) index. ANN trades exactness for speed. It does not guarantee the true nearest item every time. See the [vector DB category](../../questions/12-vector-db-embedding/).
+Editable source: [rag-001-pipeline.excalidraw](../../assets/diagrams/en/rag-001-pipeline.excalidraw).
 
-**Online (retrieve, then generate):**
+Imagine a refund policy states that returns are allowed for 30 days after receipt and tags must remain attached. It says nothing about refund fees or a warranty. A search for the refund window and a search for refund fees may both retrieve the same policy, but only the former is supported. **Finding the right document is different from finding enough evidence to answer.**
 
-1. **Query processing.** Optional rewrite or expansion: turn a colloquial question into a form that retrieves better, or split it into sub-queries.
-2. **Retrieve.** Vector search returns the top-K chunks. In practice this is often combined with keyword search (BM25, which scores by whether a word appears and how often) as **hybrid search**, because pure vector search is weak on exact keywords and proper nouns. See [hybrid search](../../questions/07-rag/03-hybrid-search.md).
-3. **Rerank, a second and more careful sort (optional, usually worth it).** A more precise, more expensive model reorders the first-pass hits so the truly relevant chunks come first. See [reranking](../../questions/07-rag/04-reranking.md).
-4. **Generate.** Put the chosen chunks into the prompt, usually with source labels. The model answers from those chunks, and ideally can cite where a claim came from.
+### Offline indexing
 
-**The problem RAG is for.** Weights freeze the knowledge that was in training. They do not cover private data or data that changes. Fine-tuning is expensive and hard to repeat often. RAG keeps knowledge in an external store you can search. The model reasons and summarizes from the material it was given. Updating knowledge means updating the index, not retraining the model.
+| Stage | What it does | Considerations |
+|---|---|---|
+| Parse documents | Extract usable content from PDFs, pages, and tables | Preserve titles, source and version |
+| Chunking | Split by meaning, structure or length | Do not lose qualifying conditions |
+| Represent/index | Encode chunks with embeddings, or index keywords | Match the embedding model's distance metric; keep source text |
+| Update | Add, replace or remove indexed material | Stale policy must not override current policy |
 
-**One counter-intuitive line first.** If the knowledge base is small, do not start with RAG. Anthropic's rule of thumb is: under about 200,000 tokens (about 500 pages), putting the full text in the prompt with caching is simpler and more accurate. RAG is complexity worth paying when the knowledge base does not fit, or changes too often.
+A vector database is not a requirement for RAG. Small collections can be traversed directly or searched lexically; approximate nearest neighbor (ANN) indexes are an option at larger scale. See [vector similarity metrics (Chinese)](../../questions/12-vector-db-embedding/04-similarity-metrics.md).
 
-## Diagram
+### Online answering
 
-The top four steps build the index offline. The bottom four run when a user asks. Step 6, retrieval, reads the index built above.
+1. Understand the query, optionally rewrite or split it, preserving exact identifiers.
+2. Enforce user or tenant access at the retrieval boundary. Use lexical, vector or hybrid search; reranking reorganizes candidates but cannot replace authorization.
+3. Check passage coverage, version and contradictions. If evidence is insufficient, abstain, ask, or escalate.
+4. Generate the answer with specific citations, then validate that cited material supports the claims.
 
-![RAG: offline index and online question answering](../../assets/diagrams/rag-001-pipeline.png)
-
-Source: [rag-001-pipeline.excalidraw](../../assets/diagrams/rag-001-pipeline.excalidraw). The figure text is in Chinese.
+A valid source ID is not proof of support. A document that mentions refunds need not contain a refund fee.
 
 ```mermaid
 flowchart TB
-    subgraph Offline["Offline: build the index"]
-        D[Raw documents] --> P[Parse]
-        P --> C[Chunk]
-        C --> EM[Embed]
-        EM --> VDB[(Vector database)]
-    end
-
-    subgraph Online["Online: retrieve, then generate"]
-        Q[User question] --> QR[Rewrite / expand]
-        QR --> RT[Retrieve top-K]
-        VDB --> RT
-        RT --> RR[Rerank]
-        RR --> CTX[Assemble context]
-        CTX --> LLM[Model answers]
-    end
+    D[Documents and metadata] --> I[Parse chunk index]
+    Q[User query] --> A[Authorization and query handling]
+    I --> S[Retrieve candidates]
+    A --> S
+    S --> R[Optional reranking]
+    R --> E{Evidence covers the question?}
+    E -->|Insufficient| H[Abstain or clarify]
+    E -->|Sufficient| G[Generate cited answer]
+    G --> V[Check support]
 ```
+
+### When can you skip RAG?
+
+Anthropic's 2024 Contextual Retrieval article suggests considering the whole knowledge base in a prompt, optionally cached, when it is under about 200,000 tokens. That rule of thumb assumes the model window can hold the material and the whole input is appropriate; it is not a universal threshold. Account for access controls, cost, recency, long-context performance and evidence coverage. Compare a simple whole-context baseline with retrieval on the same questions.
 
 ## Runnable Lab
 
-`labs/rag-001/lab.py` has no third-party dependencies. Run it locally. `test_lab.py` next to it is the self-check. It does not call a paid API.
+[Principle exercise labs/rag-001](../../labs/rag-001/lab.py) uses three fabricated documents, character-overlap retrieval and template answers. No embeddings or model API.
+
+```bash
+python3 labs/rag-001/lab.py
+cd labs/rag-001 && python3 test_lab.py
+```
+
+The Chinese fixture exposes a failure where an unrelated weather query shares one character with a refund policy:
+
+| Query (translated for readability) | Character-overlap baseline | Explicit evidence gate |
+|---|---|---|
+| Refund window | Refund policy | Refund policy |
+| Tomorrow's weather | Wrongly retrieves refund policy | No supporting evidence found |
+| Refund fee | Wrongly retrieves refund policy | No supporting evidence found |
+
+English variants of supported and unsupported questions also appear in the guarded fixture. The second approach only accepts a small hand-authored set of answerable intents and abstains on unknown wording. It is not a general semantic retriever or a validated superior RAG algorithm. Add answerable paraphrases and unsupported near misses; hold back some questions for testing before tuning your approach.
 
 ## Follow-ups
 
-**L1 (concept):** Can RAG and a long context window replace each other?
-→ Not completely. A long window answers "how much can I stuff in at once". RAG answers "how do I pull the small relevant piece out of a large store". Even a large window makes stuffing the whole knowledge base expensive, and unrelated noise dilutes attention. My habit is to combine them: retrieve a slightly wider candidate set, then let a long-context model pull the useful part out of the larger chunks.
+**L1 (concept):** Can RAG and long context replace each other?
+→ Not entirely. Long context controls how much fits; retrieval selects what to include. Small permitted corpora may be simplest as whole context. Large or frequently updated corpora, and user-specific retrieval, benefit from candidate selection. Compare task results and cost.
 
-**L2 (engineering):** How do you evaluate a RAG system?
-→ Split the eval. Do not mix the two sides. Retrieval: Recall@K and MRR — did the relevant chunk come back, and at what rank. Generation: faithfulness — did the answer stay inside the material, and are the citations right. Mix them, and you cannot tell whether retrieval or generation failed. Anthropic published a reference set of top-20 retrieval failure rates: vector only 5.7%; add Contextual Embeddings, 3.7%; add Contextual BM25, 2.9%; add rerank, 1.9%. Each layer helps. That is the order I use when ranking optimizations. Do not quote 2.9% for "contextual retrieval" alone — that step has not yet added BM25.
+**L2 (engineering):** Search found the correct document, but an important condition was missing. How do you debug?
+→ Inspect parsing, chunk boundaries, candidate coverage, reranking, generation and citation validation. Retrieval can use Recall@K and MRR, plus whether all needed spans were found; generation needs fidelity and correct abstention. Anthropic's published experiment measured top-20 retrieval failure rates of 5.7% for vector baseline, 3.7% for contextual embeddings, 2.9% with contextual BM25, and 1.9% after reranking. These are results under their test conditions, not predictions for your project.
 
-**L3 (verification):** You said RAG reduced hallucination. By how much, and how did you measure it?
-→ You need: how many items in the test set, who labeled them, whether the baseline was the bare model or the previous version, and how hallucination was defined and judged (human spot check, or automatic citation check). If you cannot give the denominator, "reduced hallucination" is a slogan.
+**L2 (engineering):** If authorization leaves no results, should you search the entire corpus and let the model filter it?
+→ No. Do not send unauthorized material to the model. Report insufficient accessible evidence and follow the product clarification or escalation policy. Ranking is not authorization.
+
+**L3 (verification):** How do you prove a reduction in unsupported answers?
+→ Freeze a task set with needed evidence spans, answerability labels and baseline versions. Report source-hit and evidence-completeness on answerable tasks separately from abstention on unanswerable tasks. Check whether citations actually support claims. Include sample sizes, definitions, failure examples and resource use. Label toy data as synthetic rather than production measurements.
 
 ## Common pitfalls
 
-- Using RAG when the knowledge base is small. Under about 200,000 tokens, the full text plus caching is often simpler.
-- Quoting the 3.7% for Contextual Embeddings as 2.9%. The 2.9% also includes Contextual BM25.
-- Evaluating retrieval and generation together, so when something breaks you cannot tell which part failed.
+- Assuming the presence of a hit means the answer is known. Try the refund-fee variant.
+- Mixing retrieval recall and answer correctness, then optimizing the wrong stage.
+- Treating 200,000 tokens as a universal cutoff or a published result as your own improvement.
+- Filtering permissions after unauthorized passages already entered the model's context.
 
 ## Evidence and sources
 
-- [RAG paper (Lewis et al., 2020)](https://arxiv.org/abs/2005.11401) — official: the original RAG proposal
-- [Anthropic — Contextual Retrieval](https://www.anthropic.com/research/contextual-retrieval) — official: the under-200k-token rule of thumb; failure rate 5.7% → 3.7% (Contextual Embeddings) → 2.9% (plus Contextual BM25) → 1.9% (plus rerank)
-- Evidence note: the pipeline and the numbers are from primary sources. Widening the candidate set and handing it to a long-context model is my own engineering tradeoff.
+- [Lewis et al. — Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401): foundational retrieval-assisted generation research.
+- [Anthropic — Contextual Retrieval](https://www.anthropic.com/research/contextual-retrieval): long-context alternative and retrieval experiments under specified conditions.
+- [OpenAI — Retrieval guide](https://developers.openai.com/api/docs/guides/retrieval): reference for indexing, attribute filters and ranking.
+- Refund policies and the gate in this exercise are fabricated examples. Authorization, abstention and metric choices are application-design recommendations.
 
 ## Pass criteria
 
-- [ ] Draw the offline index-building line and the online question-answering line with the book closed
-- [ ] Explain when you should not use RAG
-- [ ] Answer the L3 follow-up with the denominator behind a hallucination or recall number
+- [ ] Draw the offline and online pipeline, marking permission enforcement and evidence checks.
+- [ ] Run the Lab; explain the irrelevant refund hit and design two new failure cases.
+- [ ] Explain the difference between finding a document, covering required evidence and generating a faithful answer.
+- [ ] Compare full-context, lexical and vector/hybrid retrieval with a fair test.

@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: RAG-002
 volume: Foundations
@@ -16,6 +17,7 @@ china_hot:
   checked_at: 2026-12-31
 source: questions/07-rag/02-chunking-strategies.md
 ---
+-->
 
 # Q2. How do you choose a chunking strategy?
 

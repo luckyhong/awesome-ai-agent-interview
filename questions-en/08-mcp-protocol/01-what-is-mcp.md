@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: MCP-001
 volume: Role track
@@ -16,6 +17,7 @@ china_hot:
   checked_at: 2026-12-31
 source: questions/08-mcp-protocol/01-what-is-mcp.md
 ---
+-->
 
 # Q1. What is MCP (Model Context Protocol), and what problem does it solve?
 

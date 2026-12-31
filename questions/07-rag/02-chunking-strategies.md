@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: RAG-002
 volume: 地基卷
@@ -16,6 +17,7 @@ china_hot:
   checked_at: 2026-12-31
 
 ---
+-->
 
 # Q2. Chunking（文档切块）策略怎么选？
 

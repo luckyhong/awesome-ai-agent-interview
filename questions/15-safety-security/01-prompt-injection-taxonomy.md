@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: SEC-001
 volume: 区分卷
@@ -16,6 +17,7 @@ china_hot:
   checked_at: 2026-12-31
 
 ---
+-->
 
 # Q1. Prompt Injection 攻击有哪几种类型？整体防御体系应该怎么搭？
 

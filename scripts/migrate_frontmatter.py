@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """
-给 questions/ 下每道题（不含各分类 README.md）加 YAML frontmatter（v2 训练系统数据模型）。
+给 questions/ 和 questions-en/ 下每道题（不含各分类 README.md）加 YAML frontmatter（v2 训练系统数据模型）。
 
 用法：python3 scripts/migrate_frontmatter.py [--dry-run]
-幂等：已有 frontmatter 的文件跳过，可重复运行。
+幂等：已有隐藏元数据的文件跳过；旧式可见 YAML 原样包进 HTML 注释。
 存量题未逐题核源，evidence_level 诚实标 inference；verified_at 取文件现有 `更新` 日期。
 """
 import re
 import sys
 from pathlib import Path
+from question_metadata import hide_metadata, has_hidden_metadata, parse_frontmatter
 
 ROOT = Path(__file__).resolve().parent.parent
 QUESTIONS_DIR = ROOT / "questions"
@@ -71,20 +72,36 @@ def main():
     for cat_dir in sorted(QUESTIONS_DIR.iterdir()):
         if not cat_dir.is_dir():
             continue
-        if cat_dir.name not in CATEGORIES:
-            unknown.append(cat_dir.name)
-            continue
         for f in sorted(cat_dir.glob("*.md")):
             if f.name == "README.md":
                 continue
             text = f.read_text(encoding="utf-8")
-            if text.startswith("---\n"):
+            if has_hidden_metadata(text):
                 skipped += 1
                 continue
-            fm = build_frontmatter(cat_dir.name, f.name, text)
+            if parse_frontmatter(text) is not None:
+                updated = hide_metadata(text)
+            elif text.startswith(("<!-- question-metadata", "---")):
+                raise ValueError(f"损坏的题目元数据：{f}")
+            elif cat_dir.name in CATEGORIES:
+                updated = hide_metadata(build_frontmatter(cat_dir.name, f.name, text) + text)
+            else:
+                unknown.append(cat_dir.name)
+                continue
             if not dry_run:
-                f.write_text(fm + text, encoding="utf-8")
+                f.write_text(updated, encoding="utf-8")
             migrated += 1
+    for f in sorted((ROOT / "questions-en").glob("*/*.md")):
+        if f.name == "README.md":
+            continue
+        text = f.read_text(encoding="utf-8")
+        if has_hidden_metadata(text):
+            skipped += 1
+            continue
+        updated = hide_metadata(text)
+        if not dry_run:
+            f.write_text(updated, encoding="utf-8")
+        migrated += 1
     verb = "将迁移" if dry_run else "已迁移"
     print(f"{verb} {migrated} 题，跳过（已有 frontmatter）{skipped} 题。")
     if unknown:

@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: TOL-003
 volume: 地基卷
@@ -16,6 +17,7 @@ china_hot:
   checked_at: 2026-12-31
 
 ---
+-->
 
 # Q3. Agent 挂载的工具数量太多，模型选择准确率下降，怎么办？
 

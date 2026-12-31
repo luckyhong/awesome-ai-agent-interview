@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: LLM-007
 volume: 地基卷
@@ -9,6 +10,7 @@ verified_at: 2026-12-18
 half_life_days: 365
 asked_in_interviews: 0
 ---
+-->
 
 # Q7. 模型量化是什么？为什么 INT8/INT4 量化能加速推理、降低显存占用？
 

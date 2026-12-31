@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: MCP-003
 volume: 分轨卷
@@ -15,6 +16,7 @@ china_hot:
   checked_at: 2026-12-31
 
 ---
+-->
 
 # Q3. MCP 和传统的 Function Calling 有什么区别？是替代关系吗？
 

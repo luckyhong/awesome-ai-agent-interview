@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: MEM-001
 volume: 地基卷
@@ -15,6 +16,7 @@ china_hot:
   checked_at: 2026-12-31
 
 ---
+-->
 
 # Q1. Agent 的记忆机制一般怎么分层设计？
 

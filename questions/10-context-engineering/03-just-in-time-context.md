@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: CTX-003
 volume: 区分卷
@@ -10,6 +11,7 @@ half_life_days: 180
 lab: labs/ctx-003/lab.py
 asked_in_interviews: 0
 ---
+-->
 
 # Q3. "提前把所有信息塞进上下文" 和 "按需实时检索" 这两种范式怎么选？
 

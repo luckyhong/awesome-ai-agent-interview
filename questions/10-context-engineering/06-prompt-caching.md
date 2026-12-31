@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: CTX-006
 volume: 区分卷
@@ -16,6 +17,7 @@ china_hot:
   checked_at: 2026-12-31
 
 ---
+-->
 
 # Q6. Prompt Caching（提示词缓存）什么时候真能省钱？
 

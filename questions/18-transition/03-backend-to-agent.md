@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: TRN-003
 volume: 转型卷
@@ -9,6 +10,7 @@ verified_at: 2026-12-31
 half_life_days: 365
 asked_in_interviews: 0
 ---
+-->
 
 # Q3. 后端转 Agent / 平台：老本行怎么变成新优势？
 

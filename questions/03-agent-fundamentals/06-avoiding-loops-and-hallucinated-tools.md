@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: AGT-006
 volume: 地基卷
@@ -15,6 +16,7 @@ china_hot:
   checked_at: 2026-12-31
 
 ---
+-->
 
 # Q6. 怎么避免 Agent 死循环、幻觉调用不存在的工具？
 

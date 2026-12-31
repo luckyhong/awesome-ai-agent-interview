@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: RAG-005
 volume: 地基卷
@@ -9,6 +10,7 @@ verified_at: 2026-12-18
 half_life_days: 180
 asked_in_interviews: 0
 ---
+-->
 
 # Q5. Agentic RAG 和传统 RAG 有什么区别？
 

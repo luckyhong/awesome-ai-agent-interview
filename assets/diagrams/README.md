@@ -12,6 +12,8 @@ pip install pillow
 python3 scripts/render_diagrams.py
 ```
 
+核心样板已有四张英文配图及 Excalidraw 源文件，见 [en/](en/)。原中文图照常保留。可用 `python3 scripts/render_diagrams.py --pilot` 单独生成这八张图。
+
 已配图：
 
 | 题 | 图 |

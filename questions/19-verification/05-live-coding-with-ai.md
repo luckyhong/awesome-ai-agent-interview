@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: VER-005
 volume: 验真卷
@@ -15,6 +16,7 @@ china_hot:
   checked_at: 2026-12-31
 
 ---
+-->
 
 # Q5. 现场允许用 AI 辅助编程时，怎么指挥、怎么查错？
 

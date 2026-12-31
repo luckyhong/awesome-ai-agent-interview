@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: MAS-003
 volume: 分轨卷
@@ -10,6 +11,7 @@ half_life_days: 180
 asked_in_interviews: 0
 lab: labs/mas-003/lab.py
 ---
+-->
 
 # Q3. 多智能体系统常见的失败模式有哪些？
 

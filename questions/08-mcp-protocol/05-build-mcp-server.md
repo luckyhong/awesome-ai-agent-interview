@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: MCP-005
 volume: 分轨卷
@@ -9,6 +10,7 @@ verified_at: 2026-12-29
 half_life_days: 180
 asked_in_interviews: 0
 ---
+-->
 
 # Q5. 怎么开发一个 MCP Server？核心步骤是什么？
 

@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: FTN-004
 volume: 分轨卷
@@ -9,6 +10,7 @@ verified_at: 2026-12-31
 half_life_days: 180
 asked_in_interviews: 0
 ---
+-->
 
 # Q4. 全量微调、LoRA、QLoRA 有什么区别？实际项目里怎么选？
 

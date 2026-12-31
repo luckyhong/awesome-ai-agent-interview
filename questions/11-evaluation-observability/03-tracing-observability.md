@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: EVL-003
 volume: 区分卷
@@ -15,6 +16,7 @@ china_hot:
   checked_at: 2026-12-31
 
 ---
+-->
 
 # Q3. Agent 系统的可观测性（Observability）该怎么搭建？Trace 里应该记录什么？
 

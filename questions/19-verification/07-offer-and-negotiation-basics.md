@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: VER-007
 volume: 验真卷
@@ -9,6 +10,7 @@ verified_at: 2026-12-31
 half_life_days: 365
 asked_in_interviews: 0
 ---
+-->
 
 # Q7. 谈薪和选 offer，底线怎么定、信息怎么收集？
 

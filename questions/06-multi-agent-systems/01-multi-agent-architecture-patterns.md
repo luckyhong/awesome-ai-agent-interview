@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: MAS-001
 volume: 分轨卷
@@ -15,6 +16,7 @@ china_hot:
   checked_at: 2026-12-31
 
 ---
+-->
 
 # Q1. 多智能体协作有哪些常见架构模式？
 

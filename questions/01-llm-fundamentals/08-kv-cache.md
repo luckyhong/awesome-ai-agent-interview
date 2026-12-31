@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: LLM-008
 volume: 地基卷
@@ -10,6 +11,7 @@ half_life_days: 365
 lab: labs/llm-008/lab.py
 asked_in_interviews: 0
 ---
+-->
 
 # Q8. KV Cache 是什么？为什么能加速自回归生成？
 

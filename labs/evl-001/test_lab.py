@@ -19,7 +19,7 @@ def test_required_p():
 
 
 def test_judge():
-    m = judge_agreement(tp=70, fp=25, fn=5, tn=0)
+    m = judge_agreement(tp=70, fp=30, fn=0, tn=0)
     assert m["accuracy"] == 0.70
     assert m["precision"] < 0.75  # 全判通过的 judge 精确率暴露问题
 
@@ -27,6 +27,25 @@ def test_judge():
 def test_ci_gate():
     assert ci_gate([0.81, 0.83, 0.80], 0.82) is True
     assert ci_gate([0.70, 0.72, 0.71], 0.82) is False
+
+
+def test_missing_samples_and_critical_failure():
+    assert ci_gate([], 0.82) is False
+    assert ci_gate([1, 1, 1, 1, 0], 0.8, critical_failures=1) is False
+    assert ci_gate([1, 1, 1, 1, 0], 0.8, critical_failures=0) is True
+
+
+def test_invalid_inputs_and_undefined_metrics():
+    for fn, args in [(pass_at_k, (0.8, 0)), (pass_pow_k, (1.1, 5)),
+                     (judge_agreement, (0, 0, 0, 0)), (ci_gate, ([float("nan")], 0.8))]:
+        try:
+            fn(*args)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("invalid input accepted")
+    assert judge_agreement(0, 0, 1, 1)["precision"] is None
+    assert judge_agreement(0, 1, 0, 1)["recall"] is None
 
 
 if __name__ == "__main__":

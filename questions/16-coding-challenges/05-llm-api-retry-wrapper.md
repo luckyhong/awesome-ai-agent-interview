@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: COD-005
 volume: 地基卷
@@ -10,6 +11,7 @@ half_life_days: 180
 lab: labs/cod-005/lab.py
 asked_in_interviews: 0
 ---
+-->
 
 # Q5. 手写一个带指数退避重试的 LLM API 调用封装
 

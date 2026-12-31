@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: LLM-003
 volume: Foundations
@@ -16,6 +17,7 @@ china_hot:
   checked_at: 2026-12-31
 source: questions/01-llm-fundamentals/03-context-window-and-long-text.md
 ---
+-->
 
 # Q3. What is an LLM context window, and why can't it grow forever?
 

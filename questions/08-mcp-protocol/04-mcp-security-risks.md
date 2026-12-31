@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: MCP-004
 volume: 分轨卷
@@ -9,6 +10,7 @@ verified_at: 2026-12-29
 half_life_days: 180
 asked_in_interviews: 0
 ---
+-->
 
 # Q4. 接入第三方 MCP Server 有哪些安全风险？怎么防范？
 

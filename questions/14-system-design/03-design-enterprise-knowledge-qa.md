@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: SYS-003
 volume: 区分卷
@@ -15,6 +16,7 @@ china_hot:
   checked_at: 2026-12-31
 
 ---
+-->
 
 # Q3. 设计一个企业内部知识库问答系统，你会怎么做？
 

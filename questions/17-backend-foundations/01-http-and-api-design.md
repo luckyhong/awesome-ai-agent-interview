@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: BKE-001
 volume: 地基卷
@@ -10,6 +11,7 @@ half_life_days: 365
 lab: labs/bke-001/lab.py
 asked_in_interviews: 0
 ---
+-->
 
 # Q1. HTTP 与 API 设计：状态码、幂等、版本、错误格式怎么定？
 

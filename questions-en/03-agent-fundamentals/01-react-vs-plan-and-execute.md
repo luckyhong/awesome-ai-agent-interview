@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: AGT-001
 volume: Foundations
@@ -15,6 +16,7 @@ china_hot:
   checked_at: 2026-12-31
 source: questions/03-agent-fundamentals/01-react-vs-plan-and-execute.md
 ---
+-->
 
 # Q1. How do ReAct and Plan-and-Execute differ?
 

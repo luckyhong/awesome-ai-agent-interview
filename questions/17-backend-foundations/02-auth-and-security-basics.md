@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: BKE-002
 volume: 地基卷
@@ -9,6 +10,7 @@ verified_at: 2026-12-31
 half_life_days: 365
 asked_in_interviews: 0
 ---
+-->
 
 # Q2. 鉴权怎么做：Session、JWT、OAuth、API Key 怎么选？
 

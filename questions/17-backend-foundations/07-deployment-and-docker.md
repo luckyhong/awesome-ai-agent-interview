@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: BKE-007
 volume: 地基卷
@@ -9,6 +10,7 @@ verified_at: 2026-12-31
 half_life_days: 365
 asked_in_interviews: 0
 ---
+-->
 
 # Q7. Agent 服务怎么上线？Docker 镜像、环境变量、健康检查各管什么？
 

@@ -13,6 +13,7 @@ from __future__ import annotations
 import json
 import math
 import random
+import argparse
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -20,6 +21,10 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets" / "diagrams"
 FONT_PATH = "/usr/share/fonts/truetype/wqy/wqy-microhei.ttc"
+FONT_INDEX = 0
+if not Path(FONT_PATH).exists():
+    FONT_PATH = "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
+    FONT_INDEX = 2  # Noto Sans CJK SC
 
 INK = "#2b2a28"
 MUTED = "#5c584f"
@@ -56,7 +61,7 @@ X_RIGHT = MARGIN + COL2 + GAP2
 
 
 def font(size: int) -> ImageFont.FreeTypeFont:
-    return ImageFont.truetype(FONT_PATH, size=size, index=0)
+    return ImageFont.truetype(FONT_PATH, size=size, index=FONT_INDEX)
 
 
 NO_LINE_START = set("，。、；：！？,.!?;:）)」』】》%")
@@ -851,6 +856,7 @@ class Board:
             self.img = self.img.crop((0, 0, self.w, crop_h))
             self.h = crop_h
         png = OUT / f"{stem}.png"
+        png.parent.mkdir(parents=True, exist_ok=True)
         src = OUT / f"{stem}.excalidraw"
         self.img.save(png, "PNG")
         payload = {
@@ -966,36 +972,58 @@ def react_vs_plan():
     b.save("agt-001-react-vs-plan")
 
 
-def agent_loop():
-    b = Board(CANVAS_W, CANVAS_MAX_H, 22, "Agent Loop：一个带刹车的 while")
-    y = b.subtitle("模型自己没有记忆。每一圈都把当前状态重新喂进去。") + 6
-    g = b.grid2(y, [
-        ("1 看状态", "用户的话 + 历史 + 上次工具结果", "#eef3fb", BLUE),
-        ("2 模型决定", "直接回答，或者提出要调哪个工具", "#eef3fb", BLUE),
-        ("3 代码执行", "校验参数，真正去跑，模型碰不到副作用", "#eef3fb", BLUE),
-        ("4 写回结果", "Observation 进状态，准备下一圈", "#eef3fb", BLUE),
-    ], gap_y=64, color=BLUE)
-    (x4, y4, w4, h4) = g["boxes"][3]
-    (x1, y1, w1, h1) = g["boxes"][0]
+def localized(lang, zh, en):
+    return en if lang == "en" else zh
 
-    yb = g["bottom"] + 76
-    hb = b.box(MARGIN, yb, CONTENT_W, "5 刹车：三种停法",
-               "模型给出最终答案；步数到上限；下一步是高风险操作，先停下来问人。",
-               fill="#fff4e8", stroke=ACCENT)
-    # 4 写回结果 → 刹车
-    c4 = x4 + w4 / 2
-    b.arrow(c4, y4 + h4, c4, yb, ACCENT)
-    # 回到第 1 步：从刹车顶部左侧出来，沿左边空白上去，从左侧进第 1 个框
-    lx = 12
-    start = MARGIN + 100
-    turn = g["bottom"] + 32
-    b.elbow([(start, yb), (start, turn), (lx, turn), (lx, y1 + h1 / 2), (x1, y1 + h1 / 2)], TEAL)
-    ny = yb + hb + 18
-    nh = b.note(MARGIN + 8, ny, "没停，就回到第 1 步。停了，把结果交给用户。")
 
-    b.box(MARGIN, ny + nh + 22, CONTENT_W, "容易讲错的一句",
-          "这不是更聪明的 if-else。if-else 的分支是你事先写死的；Loop 里「下一步做什么」是模型当场决定的。代码只负责执行、校验和踩刹车。状态一直涨，先给工具结果瘦身，再摘要，最后才把历史卸到外部存储。")
-    b.save("agt-002-agent-loop")
+def pilot_save(board, stem, lang):
+    board.save(f"en/{stem}" if lang == "en" else stem)
+
+
+def agent_loop(lang="zh"):
+    t = lambda zh, en: localized(lang, zh, en)
+    b = Board(CANVAS_W, CANVAS_MAX_H, 22, t("Agent Loop：先检查，再执行", "Agent loop: check before acting"))
+    y = b.subtitle(t("应用掌握执行权；模型决定下一步。", "The model proposes; the application controls execution.")) + 6
+    center = CANVAS_W / 2
+    h1 = b.box(MARGIN, y, CONTENT_W, t("1 读取状态与预算", "1 Read state and budget"),
+               t("任务目标、历史、工具结果。预算耗尽或取消：结束。", "Goal, history, tool results. Exhausted or canceled? Stop."),
+               fill="#eef3fb", stroke=BLUE)
+    y2 = y + h1 + 36
+    b.arrow(center, y+h1, center, y2, BLUE)
+    h2 = b.box(MARGIN, y2, CONTENT_W, t("2 模型提出行动", "2 Model proposes"),
+               t("直接回答，或者提出工具请求。", "Final answer or tool request."), fill="#eef3fb", stroke=BLUE)
+    y3 = y2 + h2 + 64
+    left_title = t("直接回答 → 结束", "Final answer → stop")
+    left_body = t("结束循环；业务结果另核对。", "End the loop; verify actual outcome separately.")
+    right_title = t("3 执行前检查", "3 Check access")
+    right_body = t("验证参数、权限及是否需确认。", "Validate arguments, permission and approval.")
+    h3 = max(b.box_metrics(COL2,left_title,left_body)[0], b.box_metrics(COL2,right_title,right_body)[0])
+    b.box(X_LEFT,y3,COL2,left_title,left_body,fill="#e7f4f1",stroke=TEAL,h=h3)
+    b.box(X_RIGHT,y3,COL2,right_title,right_body,fill="#fff4e8",stroke=ACCENT,h=h3)
+    mid = y2+h2+30
+    lc,rc = X_LEFT+COL2/2, X_RIGHT+COL2/2
+    b.elbow([(center,y2+h2),(center,mid),(lc,mid),(lc,y3)],TEAL)
+    b.elbow([(center,y2+h2),(center,mid+5),(rc,mid+5),(rc,y3)],ACCENT)
+    y4 = y3+h3+42
+    split = y3+h3+20
+    b.elbow([(rc,y3+h3),(rc,split),(lc,split),(lc,y4)],ACCENT)
+    b.arrow(rc,split,rc,y4,TEAL)
+    h4 = b.box(X_RIGHT,y4,COL2,t("4 允许 → 执行", "4 Allowed → execute"),
+               t("应用调用工具，记录返回值或错误。", "Application runs the tool and records result or error."),
+               fill="#e7f4f1",stroke=TEAL)
+    # Denial does not enter the execute box. The label explains the separate path.
+    hleft = b.box(X_LEFT,y4,COL2,t("拒绝 / 等待确认", "Denied / pending"),
+                  t("拒绝可写回错误；等待时保存原请求，暂时退出。", "Denial may feed back an error; pending approval saves the exact request and exits."),
+                  fill="#fff4e8",stroke=ACCENT)
+    y5 = y4+max(h4,hleft)+42
+    b.arrow(rc,y4+h4,rc,y5,TEAL)
+    h5 = b.box(MARGIN,y5,CONTENT_W,t("5 写回状态", "5 Record in state"),
+                t("保留调用 ID、结果与剩余预算；回到第 1 步。", "Keep call IDs, results and budget; return to step 1."),
+                fill="#eef3fb",stroke=BLUE)
+    rx = CANVAS_W-13
+    b.elbow([(MARGIN+CONTENT_W,y5+h5/2),(rx,y5+h5/2),(rx,y+h1/2),(MARGIN+CONTENT_W,y+h1/2)],BLUE)
+    b.note(MARGIN+8,y5+h5+18,t("模型的成功说法不等于真实操作成功。", "A model's claim of success is not the actual outcome."))
+    pilot_save(b,"agt-002-agent-loop",lang)
 
 
 def _loop_back(b, g, label, color, label_color=ACCENT):
@@ -1009,56 +1037,59 @@ def _loop_back(b, g, label, color, label_color=ACCENT):
     return label
 
 
-def function_calling():
-    b = Board(CANVAS_W, CANVAS_MAX_H, 33, "Function Calling：模型只填单，跑腿的是你的代码")
-    y = b.head_bottom + 12
-    g = b.grid2(y, [
-        ("1 你先登记工具", "名字、干什么用、参数 schema。这段说明会进模型上下文。", "#e7f4f1", TEAL),
-        ("2 模型决定调不调", "它输出的是一段结构化请求：调哪个、传什么。还没执行。", "#e7f4f1", TEAL),
-        ("3 你的代码执行", "先校验，再查库或发请求。权限和确认都卡在这里。", "#e7f4f1", TEAL),
-        ("4 结果喂回去", "Observation 进下一轮。模型再决定继续调，还是给用户答案。", "#e7f4f1", TEAL),
-    ], gap_y=64, color=TEAL)
-    _loop_back(b, g, "", TEAL)
-    ny = g["bottom"] + 18
-    nh = b.note(MARGIN + 8, ny, "没结束，就带着结果回到第 2 步")
-
-    b.box(MARGIN, ny + nh + 22, CONTENT_W, "安全边界就这一句",
-          "模型从头到尾没有真的联网、没有真的改数据库。它只是写出「我想调用」。所以 schema 校验、最小权限、高风险操作的人工确认，都必须写在你的代码里。写在提示词里的「请先询问用户」，模型可以不听。一次要调三个工具时：互不依赖的可以并行，有依赖的串行；写操作我默认不并行。")
-    b.save("tol-001-function-calling")
+def function_calling(lang="zh"):
+    t = lambda zh,en: localized(lang,zh,en)
+    b = Board(CANVAS_W,CANVAS_MAX_H,33,t("Function Calling：请求不等于执行","Function calling: a request is not execution"))
+    y = b.subtitle(t("应用控制权限，结果按调用 ID 回传。","The application authorizes actions and correlates call IDs."))+6
+    stages=[
+        (t("1 登记工具","1 Register tools"),t("名称、用途和参数 Schema。","Name, purpose and argument schema."),"#eef3fb",BLUE),
+        (t("2 模型提出请求","2 Model proposes a call"),t("工具名、参数、调用 ID；没有请求则可回答。","Tool name, arguments, call ID; no request may mean a reply."),"#eef3fb",BLUE),
+        (t("3 参数与权限检查","3 Validate and authorize"),t("验证身份、资源、参数。需确认时先暂停。","Check identity, resource and arguments. Pause if approval is needed."),"#fff4e8",ACCENT),
+        (t("4 允许后执行","4 Execute only if allowed"),t("实际查库或调用接口，记录成功、失败及调用 ID。","Call the interface; record success or error and the call ID."),"#e7f4f1",TEAL),
+        (t("5 关联结果","5 Correlate results"),t("把真实结果按原调用 ID 回传；拒绝也记录。","Return the actual result by call ID; include denied calls."),"#eef3fb",BLUE)]
+    g=b.stack(y,stages,gap=38,arrows=True,color=TEAL)
+    b.box(MARGIN,g["bottom"]+28,CONTENT_W,t("Schema 的边界","What schema cannot prove"),
+          t("格式正确不等于参数有业务意义、用户获授权，或真实操作成功。","Valid structure does not prove business correctness, authorization, or successful execution."))
+    pilot_save(b,"tol-001-function-calling",lang)
 
 
-def rag_pipeline():
-    b = Board(CANVAS_W, CANVAS_MAX_H, 44, "RAG 两条线：上面建库，下面答题")
-    y = b.head_bottom + 10
-    b.text(MARGIN + 8, y, "离线：先把资料变成能搜的库", SECTION_SIZE, TEAL)
-    y1 = y + 52
-    g1 = b.grid2(y1, [
-        ("1 解析", "PDF / 网页先变成干净文本。表格解析错了，后面全白做。", "#e7f4f1", TEAL),
-        ("2 切块", "切成能检索的小段。太大搜不准，太小没上下文。", "#e7f4f1", TEAL),
-        ("3 向量化", "每段变成一串数字，意思近的向量也近。", "#e7f4f1", TEAL),
-        ("4 入库", "向量和原文一起存进向量库，建好索引。", "#e7f4f1", TEAL),
-    ], gap_y=56, color=TEAL)
+def rag_pipeline(lang="zh"):
+    t = lambda zh,en: localized(lang,zh,en)
+    b = Board(CANVAS_W,CANVAS_MAX_H,44,t("RAG：先找证据，再回答","RAG: retrieve evidence, then answer"))
+    y=b.head_bottom+12
+    b.text(MARGIN+8,y,t("离线：建立可检索的资料库","Offline: prepare searchable material"),SECTION_SIZE,TEAL)
+    g1=b.grid2(y+52,[
+        (t("1 解析","1 Parse"),t("保留原文、来源与版本。","Keep content, source and version."),"#e7f4f1",TEAL),
+        (t("2 切块","2 Chunk"),t("别切掉答案的限定条件。","Preserve qualifying conditions."),"#e7f4f1",TEAL),
+        (t("3 表示","3 Represent"),t("向量、关键词或两者。","Vectors, keywords or both."),"#e7f4f1",TEAL),
+        (t("4 建索引","4 Index"),t("原文与权限元数据一起管理。","Manage text and access metadata."),"#e7f4f1",TEAL),
+    ],gap_y=62,color=TEAL)
+    y2=g1["bottom"]+70
+    b.text(MARGIN+8,y2,t("在线：问题到答案","Online: question to answer"),SECTION_SIZE,ACCENT)
+    g2=b.grid2(y2+52,[
+        (t("5 查询和权限","5 Query and access"),t("保留精确词；限定可访问范围。","Preserve exact terms; constrain access."),"#fff4e8",ACCENT),
+        (t("6 检索","6 Retrieve"),t("在权限范围内查候选片段。","Search only permitted passages."),"#fff4e8",ACCENT),
+        (t("7 可选重排","7 Optional rerank"),t("调整候选相关性排序。","Reorder candidates by relevance."),"#fff4e8",ACCENT),
+        (t("8 证据检查","8 Check coverage"),t("问题所需信息和限定条件找齐了吗？","Are the required facts and conditions covered?"),"#fff4e8",ACCENT),
+    ],gap_y=62,color=ACCENT)
+    (x4,y4,w4,h4)=g1["boxes"][3]
+    (x6,y6,w6,h6)=g2["boxes"][1]
+    rx=CANVAS_W-13
+    b.elbow([(x4+w4/2,y4+h4),(x4+w4/2,y6-25),(rx,y6-25),(rx,y6+h6/2),(x6+w6,y6+h6/2)],BLUE)
+    y3=g2["bottom"]+56
+    (x8,y8,w8,h8)=g2["boxes"][3]
+    rc=x8+w8/2
+    lc=X_LEFT+COL2/2
+    mid=y3-24
+    b.elbow([(rc,y8+h8),(rc,mid),(lc,mid),(lc,y3)],ACCENT)
+    b.arrow(rc,mid,rc,y3,TEAL)
+    h1=b.box(X_LEFT,y3,COL2,t("不足 → 拒答或追问","Insufficient → abstain"),
+             t("不编造缺失信息。","Do not invent missing facts."),fill="#fff4e8",stroke=ACCENT)
+    h2=b.box(X_RIGHT,y3,COL2,t("足够 → 生成回答","Sufficient → answer"),
+             t("标注来源，核对证据是否支持结论。","Cite evidence and verify support."),fill="#e7f4f1",stroke=TEAL)
+    b.note(MARGIN+8,y3+max(h1,h2)+18,t("找对文档，不一定找齐答案。","Finding the right document does not guarantee a supported answer."))
+    pilot_save(b,"rag-001-pipeline",lang)
 
-    y_label = g1["bottom"] + 64
-    b.text(MARGIN + 8, y_label, "在线：用户问一句，系统走一趟", SECTION_SIZE, ACCENT)
-    y2 = y_label + 52
-    g2 = b.grid2(y2, [
-        ("5 理解问题", "必要时改写口语，或拆成几个子问题。", "#fff4e8", ACCENT),
-        ("6 检索", "向量搜意思，关键词搜专有名词。两路结果再合并。", "#fff4e8", ACCENT),
-        ("7 精排", "初筛可能有几十段，用更贵的模型把最相关的排到前面。", "#fff4e8", ACCENT),
-        ("8 生成", "只把留下的片段塞进提示词，并要求标出处。", "#fff4e8", ACCENT),
-    ], gap_y=56, color=ACCENT)
-    # 4 入库 → 6 检索：从 4 的底部往下，再从右侧回到 6
-    (x4, y4, w4, h4) = g1["boxes"][3]
-    (x6, y6, w6, h6) = g2["boxes"][1]
-    c4 = x4 + w4 / 2
-    rx = CANVAS_W - 14
-    b.elbow([(c4, y4 + h4), (c4, y6 - 28), (rx, y6 - 28), (rx, y6 + h6 / 2), (x6 + w6, y6 + h6 / 2)], BLUE)
-    b.note(MARGIN + 8, g1["bottom"] + 14, "第 6 步从库里取")
-
-    b.box(MARGIN, g2["bottom"] + 28, CONTENT_W, "先问一句：这库真的需要 RAG 吗",
-          "资料不到大约 20 万 token，先考虑整份塞进提示词并做缓存，往往更简单也更准。真上了 RAG，评估要拆开：检索看该召回的段落回来没有，生成看回答有没有超出材料。Anthropic 那组数要分层记：纯向量失败率 5.7%，只加 Contextual Embeddings 到 3.7%，再加 Contextual BM25 到 2.9%，再加 Rerank 到 1.9%。")
-    b.save("rag-001-pipeline")
 
 def mcp_arch():
     b = Board(CANVAS_W, CANVAS_MAX_H, 55, "MCP：Host 里住着 Client，一个 Client 只连一个 Server")
@@ -1191,20 +1222,21 @@ def context_compress():
     b.save("ctx-002-compression")
 
 
-def eval_layers():
-    b = Board(CANVAS_W, CANVAS_MAX_H, 99, "评 Agent，别只问最后一句对不对")
-    y = b.subtitle("多步系统失败了，你得知道死在哪一层。") + 6
-    s = b.stack(y, [
-        ("1 结果层", "用户要的事办成了没有。看任务完成率。生产里更该看连续多次都成功的比例，不是单次碰运气。", "#e7f4f1", TEAL),
-        ("2 过程层", "死在哪一步。工具选对没有、参数填对没有、该找的材料召回没有、步数是不是在空转。", "#eef3fb", BLUE),
-        ("3 效率层", "代价值不值。单次任务花多少 token、P95 要等多久、平均走几步。效果涨了但贵一倍，也要说出来。", "#fff4e8", ACCENT),
-    ], arrows=False)
-    y2 = s["bottom"] + 28
-    h2 = b.box(MARGIN, y2, CONTENT_W, "怎么打分",
-               "有标准答案就用规则：单测、schema、对账。开放式质量才用模型当裁判，而且先拿人工标注校准。人工标注最准，也最贵，用来校准前两种。")
-    b.box(MARGIN, y2 + h2 + 24, CONTENT_W, "面试时补一句",
-          "没有固定测试集，优化就是玄学。测试集里放主路径、上次翻车的例子、以及注入和越权这种对抗题。")
-    b.save("evl-001-three-layers")
+def eval_layers(lang="zh"):
+    t = lambda zh,en: localized(lang,zh,en)
+    b=Board(CANVAS_W,CANVAS_MAX_H,99,t("Agent 评测：结果、过程、效率","Agent evaluation: outcome, process, efficiency"))
+    y=b.subtitle(t("先定义任务成功，再比较版本。","Define actual task success before comparing versions."))+6
+    g=b.stack(y,[
+        (t("1 结果层","1 Outcome"),t("验证环境真实状态与目标，不只看最后一句话。","Verify the environment and goal, not just the final sentence."),"#e7f4f1",TEAL),
+        (t("2 过程层","2 Process"),t("工具、参数、证据、权限；定位哪一步出了问题。","Tools, arguments, evidence, permissions: localize the failure."),"#eef3fb",BLUE),
+        (t("3 效率层","3 Efficiency"),t("每任务成本、步数、P95 延迟。","Cost per task, steps and P95 latency."),"#fff4e8",ACCENT),
+    ],arrows=False)
+    y2=g["bottom"]+24
+    h=b.box(MARGIN,y2,CONTENT_W,t("怎样评分","Choosing graders"),
+            t("客观结果优先代码校验；开放质量用经人工校准的模型裁判，并记录分歧。","Use code for objective outcomes; calibrate model judges with independent human labels."))
+    b.box(MARGIN,y2+h+24,CONTENT_W,t("关键失败拥有否决权","Critical failures have a veto"),
+          t("同一评测集比较版本。平均分达标，也不能放过越权等关键错误。","Compare on the same task set. A high average cannot excuse unauthorized actions."),fill="#fff4e8",stroke=ACCENT)
+    pilot_save(b,"evl-001-three-layers",lang)
 
 
 def injection_path():
@@ -1582,7 +1614,19 @@ def java_go_frameworks():
     b.save("frm-007-java-go-frameworks")
 
 
+def pilot():
+    for lang in ("zh", "en"):
+        for fn in (agent_loop, function_calling, rag_pipeline, eval_layers):
+            fn(lang)
+
+
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--pilot", action="store_true", help="regenerate only the four bilingual core figures")
+    args = parser.parse_args()
+    if args.pilot:
+        pilot()
+        return
     react_vs_plan()
     agent_loop()
     function_calling()
@@ -1616,6 +1660,8 @@ def main():
     intent_routing()
     ai_coding_daily()
     java_go_frameworks()
+    for fn in (agent_loop, function_calling, rag_pipeline, eval_layers):
+        fn("en")
 
 
 if __name__ == "__main__":

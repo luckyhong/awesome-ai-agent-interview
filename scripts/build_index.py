@@ -7,9 +7,9 @@
 用法：python3 scripts/build_index.py
 """
 import re
-from datetime import date
 from pathlib import Path
 from collections import defaultdict
+from question_metadata import parse_frontmatter
 
 ROOT = Path(__file__).resolve().parent.parent
 QUESTIONS_DIR = ROOT / "questions"
@@ -45,47 +45,6 @@ META_RE = re.compile(
 V2_META_RE = re.compile(
     r"`难度`\s*(?P<diff>⭐+)\s*·\s*`轨道`\s*(?P<tracks>.+?)\s*·\s*`证据`\s*(?P<evidence>.+?)\s*·\s*`保质期`\s*(?P<date>[\d-]+)"
 )
-FRONTMATTER_RE = re.compile(r"^---\n(.*?)\n---", re.DOTALL)
-
-
-def _strip_comment(value: str) -> str:
-    value = value.strip()
-    if value.startswith('"') or value.startswith("'"):
-        return value
-    return value.split(" #")[0].strip()
-
-
-def parse_frontmatter(text: str) -> dict:
-    match = FRONTMATTER_RE.match(text)
-    if not match:
-        return {}
-    fm = {}
-    nested_key = None
-    nested = {}
-    for line in match.group(1).splitlines():
-        if nested_key and (line.startswith("  ") or line.startswith("\t")):
-            item = re.match(r"^\s+([\w-]+):\s*(.*)$", line)
-            if item:
-                nested[item.group(1)] = _strip_comment(item.group(2)).strip("\"'")
-            continue
-        if nested_key:
-            fm[nested_key] = nested
-            nested_key = None
-            nested = {}
-        item = re.match(r"^([\w-]+):\s*(.*)$", line)
-        if not item:
-            continue
-        key, raw = item.group(1), item.group(2)
-        if key == "china_hot" and raw.strip() in ("", "|", ">"):
-            nested_key = "china_hot"
-            nested = {}
-            continue
-        fm[key] = _strip_comment(raw)
-    if nested_key:
-        fm[nested_key] = nested
-    return fm
-
-
 def stars(difficulty) -> str:
     try:
         n = int(str(difficulty).strip())
@@ -100,7 +59,7 @@ def parse_question_file(path: Path):
     text = path.read_text(encoding="utf-8")
     title_match = TITLE_RE.search(text)
     title = title_match.group(1).strip() if title_match else path.stem
-    fm = parse_frontmatter(text)
+    fm = parse_frontmatter(text) or {}
     meta_match = META_RE.search(text)
     v2_match = V2_META_RE.search(text)
 
@@ -166,11 +125,13 @@ def build_category_readme(cat_dir: Path, title: str, items):
 
 def build_root_index(all_items_by_cat):
     total = sum(len(v) for v in all_items_by_cat.values())
-    today = date.today().isoformat()
+    dates = [item["date"] for items in all_items_by_cat.values() for item in items if item["date"]]
+    last_verified = max(dates, default="unknown")
+    badge_date = last_verified.replace("-", "--")  # Shields static badge escapes literal hyphens.
     stats_lines = [
         f"![Questions](https://img.shields.io/badge/题目总数-{total}-blueviolet)",
         f"![Categories](https://img.shields.io/badge/分类-{len(CATEGORY_TITLES)}-blue)",
-        f"![Last Update](https://img.shields.io/badge/最近更新-{today}-green)",
+        f"![Last Update](https://img.shields.io/badge/最近更新-{badge_date}-green)",
     ]
 
     index_lines = []
@@ -194,7 +155,33 @@ def build_root_index(all_items_by_cat):
     readme_text = replace_block(
         readme_text, "<!-- INDEX_START -->", "<!-- INDEX_END -->", table_header + "\n".join(index_lines)
     )
+    lab_count = len(list((ROOT / "labs").glob("*/test_lab.py")))
+    readme_text = re.sub(
+        r"(!\[Labs\]\(https://img\.shields\.io/badge/可运行_Lab-)\d+(-teal\))",
+        rf"\g<1>{lab_count}\g<2>", readme_text,
+    )
     ROOT_README.write_text(readme_text, encoding="utf-8")
+
+    english = ROOT / "README.en.md"
+    if english.exists():
+        en_text = english.read_text(encoding="utf-8")
+        en_stats = [
+            f"![Questions](https://img.shields.io/badge/questions-{total}-blueviolet)",
+            f"![Categories](https://img.shields.io/badge/categories-{len(CATEGORY_TITLES)}-blue)",
+            f"![Last Update](https://img.shields.io/badge/last_verified-{badge_date}-green)",
+        ]
+        en_text = replace_block(en_text, "<!-- STATS_START -->", "<!-- STATS_END -->", "\n".join(en_stats))
+        en_text = re.sub(r"(!\[Labs\]\(https://img\.shields\.io/badge/(?:可运行_Lab|runnable_labs)-)\d+(-teal\))",
+                         rf"\g<1>{lab_count}\g<2>", en_text)
+        en_text = en_text.replace("badge/可运行_Lab-", "badge/runnable_labs-")
+        english.write_text(en_text, encoding="utf-8")
+
+    architecture = ROOT / "assets/architecture.svg"
+    if architecture.exists():
+        svg = architecture.read_text(encoding="utf-8")
+        svg = re.sub(r"\d+ 题 · \d+ 分类 · \d+ Lab", f"{total} 题 · {len(CATEGORY_TITLES)} 分类 · {lab_count} Lab", svg)
+        svg = re.sub(r"\d+ 题核心路径", f"{total} 题核心路径", svg)
+        architecture.write_text(svg, encoding="utf-8")
 
 
 def main():

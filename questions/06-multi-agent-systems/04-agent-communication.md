@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: MAS-004
 volume: 分轨卷
@@ -15,6 +16,7 @@ china_hot:
   checked_at: 2026-12-31
 
 ---
+-->
 
 # Q4. 多智能体之间怎么通信？消息传递和共享状态有什么区别？
 

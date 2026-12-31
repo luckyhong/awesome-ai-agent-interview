@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: LLM-001
 volume: Foundations
@@ -10,6 +11,7 @@ half_life_days: 365
 asked_in_interviews: 0
 source: questions/01-llm-fundamentals/01-self-attention-mechanism.md
 ---
+-->
 
 # Q1. How does self-attention in a Transformer work?
 

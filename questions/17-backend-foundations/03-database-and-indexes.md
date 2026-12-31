@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: BKE-003
 volume: 地基卷
@@ -9,6 +10,7 @@ verified_at: 2026-12-31
 half_life_days: 365
 asked_in_interviews: 0
 ---
+-->
 
 # Q3. 数据库与索引：B+ 树、事务、隔离级别，在 Agent 系统里落在哪？
 

@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: COD-002
 volume: 地基卷
@@ -10,6 +11,7 @@ half_life_days: 180
 lab: labs/cod-002/lab.py
 asked_in_interviews: 0
 ---
+-->
 
 # Q2. 手写一个 Function Calling 参数校验器
 

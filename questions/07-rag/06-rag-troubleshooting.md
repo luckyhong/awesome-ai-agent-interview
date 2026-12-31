@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: RAG-006
 volume: 地基卷
@@ -16,6 +17,7 @@ china_hot:
   checked_at: 2026-12-31
 
 ---
+-->
 
 # Q6. RAG 系统效果不好，你会怎么排查定位问题？
 

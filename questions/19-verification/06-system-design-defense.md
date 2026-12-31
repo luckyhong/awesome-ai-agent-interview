@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: VER-006
 volume: 验真卷
@@ -9,6 +10,7 @@ verified_at: 2026-12-31
 half_life_days: 365
 asked_in_interviews: 0
 ---
+-->
 
 # Q6. 系统设计被面试官挑战时，哪些该守、哪些该让？
 

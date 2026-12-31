@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: SEC-005
 volume: 区分卷
@@ -9,6 +10,7 @@ verified_at: 2026-12-18
 half_life_days: 180
 asked_in_interviews: 0
 ---
+-->
 
 # Q5. 用户隐私数据在 LLM 应用里怎么保护？
 

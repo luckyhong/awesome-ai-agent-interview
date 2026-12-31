@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: BKE-008
 volume: 地基卷
@@ -9,6 +10,7 @@ verified_at: 2026-12-31
 half_life_days: 365
 asked_in_interviews: 0
 ---
+-->
 
 # Q8. 可观测性三件套是什么？Agent 的 trace 应该记什么？
 

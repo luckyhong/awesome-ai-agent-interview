@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: TRN-006
 volume: 转型卷
@@ -9,6 +10,7 @@ verified_at: 2026-12-31
 half_life_days: 365
 asked_in_interviews: 0
 ---
+-->
 
 # Q6. 数据 / 算法应用出身，转 Agent 工程师补什么、怎么讲？
 

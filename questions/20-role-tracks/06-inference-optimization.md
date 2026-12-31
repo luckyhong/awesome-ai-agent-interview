@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: PLT-002
 volume: 分轨卷
@@ -9,6 +10,7 @@ verified_at: 2026-12-31
 half_life_days: 180
 asked_in_interviews: 0
 ---
+-->
 
 # Q6. 推理优化：批处理、投机解码、前缀缓存的账怎么算？
 

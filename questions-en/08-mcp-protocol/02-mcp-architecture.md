@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: MCP-002
 volume: Role track
@@ -15,6 +16,7 @@ china_hot:
   checked_at: 2026-12-31
 source: questions/08-mcp-protocol/02-mcp-architecture.md
 ---
+-->
 
 # Q2. What is MCP's architecture? What do Host, Client, and Server each do?
 

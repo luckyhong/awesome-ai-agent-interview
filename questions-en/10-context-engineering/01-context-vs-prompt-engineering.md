@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: CTX-001
 volume: Differentiators
@@ -10,6 +11,7 @@ half_life_days: 180
 asked_in_interviews: 0
 source: questions/10-context-engineering/01-context-vs-prompt-engineering.md
 ---
+-->
 
 # Q1. What is Context Engineering, and how is it different from Prompt Engineering?
 

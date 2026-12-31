@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: PRM-004
 volume: 地基卷
@@ -15,6 +16,7 @@ china_hot:
   checked_at: 2026-12-31
 
 ---
+-->
 
 # Q4. 设计一个 System Prompt 有哪些核心原则？
 

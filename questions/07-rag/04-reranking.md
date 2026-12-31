@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: RAG-004
 volume: 地基卷
@@ -16,6 +17,7 @@ china_hot:
   checked_at: 2026-12-31
 
 ---
+-->
 
 # Q4. Rerank（重排序）在 RAG 里起什么作用？为什么初筛之后还要再排一次？
 

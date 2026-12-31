@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: TOL-002
 volume: 地基卷
@@ -9,6 +10,7 @@ verified_at: 2026-12-30
 half_life_days: 180
 asked_in_interviews: 0
 ---
+-->
 
 # Q2. 怎么设计好用的工具 Schema，避免模型选错工具/填错参数？
 

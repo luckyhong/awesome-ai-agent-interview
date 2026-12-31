@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: SYS-006
 volume: 区分卷
@@ -10,6 +11,7 @@ half_life_days: 180
 lab: labs/sys-006/lab.py
 asked_in_interviews: 0
 ---
+-->
 
 # Q6. 设计一个能操作电脑或浏览器的 Agent，你会先定哪些边界？
 

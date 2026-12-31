@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: MCP-001
 volume: 分轨卷
@@ -16,6 +17,7 @@ china_hot:
   checked_at: 2026-12-31
 
 ---
+-->
 
 # Q1. MCP（Model Context Protocol）是什么？解决了什么问题？
 

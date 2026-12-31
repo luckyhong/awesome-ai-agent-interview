@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: LLM-002
 volume: 地基卷
@@ -10,6 +11,7 @@ half_life_days: 365
 lab: labs/llm-002/lab.py
 asked_in_interviews: 0
 ---
+-->
 
 # Q2. Temperature、Top-p、Top-k 这些采样参数分别是什么，怎么调？
 

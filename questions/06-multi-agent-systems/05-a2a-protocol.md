@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: MAS-005
 volume: 分轨卷
@@ -9,6 +10,7 @@ verified_at: 2026-12-31
 half_life_days: 180
 asked_in_interviews: 0
 ---
+-->
 
 # Q5. A2A（Agent2Agent）协议是什么，解决了什么问题？
 

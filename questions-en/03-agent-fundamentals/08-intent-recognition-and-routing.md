@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: AGT-008
 volume: Foundations
@@ -16,6 +17,7 @@ china_hot:
   checked_at: 2026-12-31
 source: questions/03-agent-fundamentals/08-intent-recognition-and-routing.md
 ---
+-->
 
 # Q7. How do you do intent recognition and routing? What if a request falls outside the preset intents?
 

@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: LLM-004
 volume: Foundations
@@ -11,6 +12,7 @@ lab: labs/llm-004/lab.py
 asked_in_interviews: 0
 source: questions/01-llm-fundamentals/04-tokenization-bpe.md
 ---
+-->
 
 # Q4. How does tokenization work, and why does the same content often use more tokens in Chinese than in English?
 

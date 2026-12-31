@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: BKE-006
 volume: 地基卷
@@ -10,6 +11,7 @@ half_life_days: 365
 lab: labs/bke-006/lab.py
 asked_in_interviews: 0
 ---
+-->
 
 # Q6. 并发与限流怎么做？线程池、令牌桶、熔断分别管什么？
 

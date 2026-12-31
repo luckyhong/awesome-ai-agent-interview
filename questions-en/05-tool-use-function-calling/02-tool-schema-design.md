@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: TOL-002
 volume: Foundations
@@ -10,6 +11,7 @@ half_life_days: 180
 asked_in_interviews: 0
 source: questions/05-tool-use-function-calling/02-tool-schema-design.md
 ---
+-->
 
 # Q2. How do you design a good tool schema, so the model does not pick the wrong tool or fill in wrong arguments?
 

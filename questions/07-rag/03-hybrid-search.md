@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: RAG-003
 volume: 地基卷
@@ -10,6 +11,7 @@ half_life_days: 180
 lab: labs/rag-003/lab.py
 asked_in_interviews: 0
 ---
+-->
 
 # Q3. 为什么很多 RAG 系统要做"混合检索"，只用向量检索不够吗？
 

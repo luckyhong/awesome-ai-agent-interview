@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: CTX-002
 volume: 区分卷
@@ -16,6 +17,7 @@ china_hot:
   checked_at: 2026-12-31
 
 ---
+-->
 
 # Q2. Agent 运行很多步之后，上下文会超限，怎么管理？
 

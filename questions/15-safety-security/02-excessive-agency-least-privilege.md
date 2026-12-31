@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: SEC-002
 volume: 区分卷
@@ -15,6 +16,7 @@ china_hot:
   checked_at: 2026-12-31
 
 ---
+-->
 
 # Q2. Agent 越权执行操作（Excessive Agency）的风险怎么控制？
 

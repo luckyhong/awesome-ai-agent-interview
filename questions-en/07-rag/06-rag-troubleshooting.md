@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: RAG-006
 volume: Foundations
@@ -16,6 +17,7 @@ china_hot:
   checked_at: 2026-12-31
 source: questions/07-rag/06-rag-troubleshooting.md
 ---
+-->
 
 # Q6. Your RAG system performs poorly. How do you find the cause?
 

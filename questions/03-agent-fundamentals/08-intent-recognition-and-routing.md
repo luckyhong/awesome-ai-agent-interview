@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: AGT-008
 volume: 地基卷
@@ -15,6 +16,7 @@ china_hot:
   source: interviews/china-hot/SOURCES.md#s1
   checked_at: 2026-12-31
 ---
+-->
 
 # Q7. 意图识别和路由怎么做？分到预设之外怎么办？
 

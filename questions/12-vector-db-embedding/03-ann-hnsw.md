@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: VDB-003
 volume: 地基卷
@@ -10,6 +11,7 @@ half_life_days: 365
 lab: labs/vdb-003/lab.py
 asked_in_interviews: 0
 ---
+-->
 
 # Q3. 向量检索为什么要用近似最近邻（ANN）算法？HNSW 大致是怎么工作的？
 

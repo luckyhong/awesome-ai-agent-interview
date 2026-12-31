@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: SYS-002
 volume: 区分卷
@@ -15,6 +16,7 @@ china_hot:
   checked_at: 2026-12-31
 
 ---
+-->
 
 # Q2. 设计一个代码 Agent（Coding Agent）系统，核心模块有哪些？
 

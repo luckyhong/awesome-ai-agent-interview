@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: COD-001
 volume: 地基卷
@@ -10,6 +11,7 @@ half_life_days: 180
 lab: labs/cod-001/lab.py
 asked_in_interviews: 0
 ---
+-->
 
 # Q1. 手写一个最简版的 ReAct Agent Loop
 

@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: MEM-003
 volume: 地基卷
@@ -15,6 +16,7 @@ china_hot:
   checked_at: 2026-12-31
 
 ---
+-->
 
 # Q3. 记忆会一直累积增长，怎么做遗忘/压缩？
 

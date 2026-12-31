@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: FRM-001
 volume: 分轨卷
@@ -16,6 +17,7 @@ china_hot:
   checked_at: 2026-12-31
 
 ---
+-->
 
 # Q1. LangGraph 的核心概念是什么？和 LangChain 是什么关系？
 

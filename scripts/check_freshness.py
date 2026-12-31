@@ -9,28 +9,14 @@ verified_at + half_life_days < 今天 → 过期。
 输出过期清单、剩余天数（负数=已过期天数），并预警 30 天内将过期的题目。
 无 frontmatter 或缺字段的题目单独列出（视为问题，同样影响退出码）。
 """
-import re
 import sys
 from datetime import date, timedelta
 from pathlib import Path
+from question_metadata import parse_frontmatter
 
 ROOT = Path(__file__).resolve().parent.parent
 QUESTIONS_DIR = ROOT / "questions"
 WARN_WITHIN_DAYS = 30
-
-
-def parse_frontmatter(text: str) -> dict | None:
-    if not text.startswith("---\n"):
-        return None
-    end = text.find("\n---", 4)
-    if end == -1:
-        return None
-    fm = {}
-    for line in text[4:end].splitlines():
-        m = re.match(r"^([\w-]+):\s*(.*)$", line)
-        if m:
-            fm[m.group(1)] = m.group(2).split(" #")[0].strip()  # 去掉行内注释
-    return fm
 
 
 def main():

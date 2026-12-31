@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: LLM-006
 volume: 地基卷
@@ -15,6 +16,7 @@ china_hot:
   checked_at: 2026-12-31
 
 ---
+-->
 
 # Q6. 大模型的"幻觉"（Hallucination）是怎么产生的？有哪些缓解方法？
 

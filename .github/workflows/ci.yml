@@ -18,8 +18,12 @@ jobs:
       - name: 重新生成索引并检查是否有未提交的变更
         run: |
           python3 scripts/build_index.py
-          git diff --exit-code -- README.md questions/**/README.md || \
+          git diff --exit-code -- README.md README.en.md assets/architecture.svg questions/**/README.md || \
             (echo "::error::索引未刷新，请本地运行 python3 scripts/build_index.py 后提交" && exit 1)
+      - name: 校验旗舰样板的双语映射与图解
+        run: |
+          python3 scripts/check_pilot.py
+          python3 scripts/test_quality_checks.py
       - name: 跑全部 Lab 自检
         run: |
           failed=0

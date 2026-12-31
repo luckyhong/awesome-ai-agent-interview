@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: EVL-002
 volume: 区分卷
@@ -10,6 +11,7 @@ half_life_days: 180
 lab: labs/evl-002/lab.py
 asked_in_interviews: 0
 ---
+-->
 
 # Q2. 用 LLM 当裁判（LLM-as-Judge）评估效果，有哪些坑？
 

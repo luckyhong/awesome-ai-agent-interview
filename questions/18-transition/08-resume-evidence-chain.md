@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: TRN-008
 volume: 转型卷
@@ -9,6 +10,7 @@ verified_at: 2026-12-31
 half_life_days: 365
 asked_in_interviews: 0
 ---
+-->
 
 # Q8. 简历每一行可验真：项目数字怎么备，GitHub 怎么经营？
 

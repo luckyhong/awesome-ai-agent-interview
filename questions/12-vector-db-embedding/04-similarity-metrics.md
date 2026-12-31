@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: VDB-004
 volume: 地基卷
@@ -10,6 +11,7 @@ half_life_days: 365
 lab: labs/vdb-004/lab.py
 asked_in_interviews: 0
 ---
+-->
 
 # Q4. 向量相似度常见的计算方法有哪些？余弦相似度、欧氏距离、点积怎么选？
 

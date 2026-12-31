@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: FTN-001
 volume: 分轨卷
@@ -10,6 +11,7 @@ half_life_days: 180
 lab: labs/ftn-001/lab.py
 asked_in_interviews: 0
 ---
+-->
 
 # Q1. 什么时候该考虑微调，而不是靠 Prompt Engineering 或 RAG？
 

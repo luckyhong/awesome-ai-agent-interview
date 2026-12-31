@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: LLM-004
 volume: 地基卷
@@ -10,6 +11,7 @@ half_life_days: 365
 lab: labs/llm-004/lab.py
 asked_in_interviews: 0
 ---
+-->
 
 # Q4. Tokenization（分词）是怎么做的？为什么同样的内容中文消耗的 token 比英文多？
 

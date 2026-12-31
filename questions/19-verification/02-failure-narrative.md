@@ -1,3 +1,4 @@
+<!-- question-metadata
 ---
 id: VER-002
 volume: 验真卷
@@ -9,6 +10,7 @@ verified_at: 2026-12-31
 half_life_days: 365
 asked_in_interviews: 0
 ---
+-->
 
 # Q2. 失败叙事：翻车故事怎么讲才加分？
 
