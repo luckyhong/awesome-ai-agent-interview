@@ -1,126 +1,103 @@
-<div align="center">
-
 # Awesome AI Agent Interview
 
-**A bilingual guide to building, explaining and testing AI agent systems.**
+An open-source study guide and interview question bank for AI agent engineers. Topics include LLMs, agent architecture, tool use, RAG, evaluation, security and system design.
 
-[中文](README.md) · [Start learning](#learning-path) · [Question index](#question-index) · [Labs](labs/README.md#english) · [Contribute](CONTRIBUTING.en.md)
+[中文](README.md) · [Quick start](#quick-start) · [Learning path](#learning-path) · [Question index](#question-index) · [Contributing](CONTRIBUTING.en.md)
+
+[![CI (main)](https://github.com/luckyhong/awesome-ai-agent-interview/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/luckyhong/awesome-ai-agent-interview/actions/workflows/ci.yml) ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB) [![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE)
 
 <!-- STATS_START -->
-![Questions](https://img.shields.io/badge/questions-126-blueviolet)
-![Categories](https://img.shields.io/badge/categories-20-blue)
-![Last Update](https://img.shields.io/badge/last_verified-2026--12--31-green)
+**126 questions** · 20 chapters · 69 labs · 55 bilingual diagrams
 <!-- STATS_END -->
-![Labs](https://img.shields.io/badge/runnable_labs-69-teal)
-![License](https://img.shields.io/badge/License-MIT-lightgrey)
 
-![Learning map](assets/learning-map.en.svg)
+Each question includes a short answer, explanation, follow-ups, sources and a practice criterion. Selected topics have Python exercises that run without a GPU or model API key.
+
+<a name="how-to-use"></a>
+
+<a name="what-is-in-this-repo"></a>
+
+## Quick start
+
+- **New to agents?** Work through the [five introductory questions](docs/CORE-PILOT.en.md).
+- **Already a developer?** Choose a [path for your background](docs/LEARNING-PATHS.en.md).
+- **Interviewing soon?** Try the [independent coding exercises and mock interviews](docs/INTERVIEW-READINESS.en.md).
+
+To run your first exercise, install Python 3.11 or later:
+
+```bash
+git clone https://github.com/luckyhong/awesome-ai-agent-interview.git
+cd awesome-ai-agent-interview
+python3 scripts/run_labs.py agt-002 --smoke
+```
+
+On Windows, use `py -3` in place of `python3`. This exercise demonstrates an agent that pauses for approval and resumes or handles denial. Predict the outcome, then run the code. [Lab setup and exercises](labs/README.md#english)
+
+## How an agent works
+
+<div align="center">
+
+![Agent runtime: organize state and evidence, call the model, validate and authorize tool requests, and feed the observed tool result back.](assets/agent-runtime.en.svg)
 
 </div>
 
-This is for software developers preparing for AI agent roles, from readers with basic programming experience to experienced engineers filling a specific gap. Each question has a concise answer, mechanism, follow-ups, sources and a practice criterion. Local labs use Python and do not require model credentials.
-
-The goal is understanding and reproducible engineering, not memorizing a company's interview answers or guaranteeing an offer.
-
-## What is in this repo
-
-[Study path](#learning-path) · [Question index](#question-index) · [Role paths](docs/LEARNING-PATHS.en.md) · [Labs](labs/README.md#english)
+The model proposes tool calls; the application controls execution. Retrieved material and tool responses are inputs to verify, not grants of authority. Pause for confirmation when required; do not execute a denied request. [Agent loop](questions-en/03-agent-fundamentals/02-agent-loop-state-machine.md) · [Tool calling](questions-en/05-tool-use-function-calling/01-function-calling-mechanism.md) · [Security boundaries](questions-en/15-safety-security/02-excessive-agency-least-privilege.md)
 
 ## Learning path
 
-**New here?** [Start with the five-question pilot](docs/CORE-PILOT.en.md), then choose a route below. If Python collections and functions are unfamiliar, use the [Lab setup guide](labs/README.md#english) first.
+1. [Models and prompts](docs/MODEL-ENGINEERING.en.md): tokens, sampling, context and structured outputs; quantization and fine-tuning as needed.
+2. [Agent fundamentals and tool use](docs/CORE-MECHANISMS.en.md): decision loops, tool contracts, stopping and error recovery.
+3. [Retrieval and memory](docs/KNOWLEDGE-MEMORY.en.md): search, reranking, citations, state and versioned knowledge.
+4. [Context, evaluation and security](docs/RELIABILITY.en.md): task evaluations, tracing, permissions and failure handling.
+5. [MCP, frameworks and multi-agent systems](docs/INTEGRATION.en.md): protocols, orchestration and integration.
+6. [Backend engineering and system design](docs/SYSTEM-ENGINEERING.en.md): APIs, queues, streaming, durable tasks and architecture trade-offs.
+7. [Interview practice and specialist tracks](docs/INTERVIEW-READINESS.en.md): independent coding, project reviews and mock interviews.
 
-1. **Model foundations** · [Model engineering](docs/MODEL-ENGINEERING.en.md)
-   Explain tokens, sampling, attention, context and structured outputs; study fine-tuning later when needed.
-2. **Agent fundamentals** · [Core architecture and tool use](docs/CORE-MECHANISMS.en.md)
-   Draw a bounded loop, validate tool calls and separate authorization from model proposals.
-3. **Retrieval and memory** · [Knowledge and memory](docs/KNOWLEDGE-MEMORY.en.md)
-   Find authorized evidence, abstain when it is missing, and keep task state recoverable.
-4. **Reliable execution** · [Reliability](docs/RELIABILITY.en.md)
-   Build matched evaluations, trace errors and verify security boundaries.
-5. **Integration** · [Integration](docs/INTEGRATION.en.md)
-   Choose MCP, frameworks or multiple agents based on measured needs.
-6. **Engineering and design** · [System engineering](docs/SYSTEM-ENGINEERING.en.md)
-   Implement APIs, queues, retries, streaming and durable recovery.
-7. **Interview practice** · [Interview readiness](docs/INTERVIEW-READINESS.en.md)
-   Code independently, defend a project and choose a specialist role.
+Adapt the order to your [target role](docs/LEARNING-PATHS.en.md). Study fine-tuning, inference infrastructure and on-device deployment in depth when relevant.
 
-Study by evidence, not by a calendar. The [background-specific paths](docs/LEARNING-PATHS.en.md) cover mobile, frontend, backend, QA, data, SRE and newcomers. Interviewing soon? Pick the relevant role and practice the 45-minute mock instead of reading all 126 answers in one sitting.
+<a name="layout"></a>
 
 ## Question index
 
 <!-- INDEX_START -->
-| Category | Questions |
-|---|---|
-| [LLM fundamentals](questions-en/01-llm-fundamentals/README.md) | 8 |
-| [Prompt engineering](questions-en/02-prompt-engineering/README.md) | 6 |
-| [Agent fundamentals](questions-en/03-agent-fundamentals/README.md) | 7 |
-| [Agent memory](questions-en/04-agent-memory/README.md) | 5 |
-| [Tool use / Function Calling](questions-en/05-tool-use-function-calling/README.md) | 5 |
-| [Multi-agent systems](questions-en/06-multi-agent-systems/README.md) | 5 |
-| [Retrieval-augmented generation](questions-en/07-rag/README.md) | 6 |
-| [MCP](questions-en/08-mcp-protocol/README.md) | 5 |
-| [Agent frameworks](questions-en/09-agent-frameworks/README.md) | 7 |
-| [Context engineering](questions-en/10-context-engineering/README.md) | 6 |
-| [Evaluation and observability](questions-en/11-evaluation-observability/README.md) | 5 |
-| [Vector databases and embeddings](questions-en/12-vector-db-embedding/README.md) | 5 |
-| [Fine-tuning and alignment](questions-en/13-fine-tuning-alignment/README.md) | 5 |
-| [System design](questions-en/14-system-design/README.md) | 6 |
-| [Agent safety and security](questions-en/15-safety-security/README.md) | 6 |
-| [Coding challenges](questions-en/16-coding-challenges/README.md) | 5 |
-| [Backend foundations](questions-en/17-backend-foundations/README.md) | 12 |
-| [Career transition](questions-en/18-transition/README.md) | 8 |
-| [Interview verification](questions-en/19-verification/README.md) | 8 |
-| [Specialist tracks](questions-en/20-role-tracks/README.md) | 6 |
+- **Models and prompts**: [LLM fundamentals (8)](questions-en/01-llm-fundamentals/README.md) · [Prompt engineering (6)](questions-en/02-prompt-engineering/README.md) · [Fine-tuning and alignment (5)](questions-en/13-fine-tuning-alignment/README.md)
+- **Agent fundamentals**: [Agent fundamentals (7)](questions-en/03-agent-fundamentals/README.md) · [Agent memory (5)](questions-en/04-agent-memory/README.md) · [Tool use / Function Calling (5)](questions-en/05-tool-use-function-calling/README.md) · [Context engineering (6)](questions-en/10-context-engineering/README.md)
+- **Retrieval and knowledge**: [Retrieval-augmented generation (6)](questions-en/07-rag/README.md) · [Vector databases and embeddings (5)](questions-en/12-vector-db-embedding/README.md)
+- **Integration**: [Multi-agent systems (5)](questions-en/06-multi-agent-systems/README.md) · [MCP (5)](questions-en/08-mcp-protocol/README.md) · [Agent frameworks (7)](questions-en/09-agent-frameworks/README.md)
+- **Evaluation and security**: [Evaluation and observability (5)](questions-en/11-evaluation-observability/README.md) · [Agent safety and security (6)](questions-en/15-safety-security/README.md)
+- **Engineering and system design**: [Backend foundations (12)](questions-en/17-backend-foundations/README.md) · [Coding challenges (5)](questions-en/16-coding-challenges/README.md) · [System design (6)](questions-en/14-system-design/README.md)
+- **Interview and role tracks**: [Career transition (8)](questions-en/18-transition/README.md) · [Interview verification (8)](questions-en/19-verification/README.md) · [Specialist tracks (6)](questions-en/20-role-tracks/README.md)
 <!-- INDEX_END -->
+
+[Full chapter index](questions-en/README.md) · [中文题库](questions/README.md)
 
 ## How to read a question
 
-1. Answer it in your own words without looking at the solution.
-2. Read the explanation and state one counterexample.
-3. If it has a Lab, predict its result, run it, change an input and explain why the output changed.
-4. Try the follow-ups and pass criteria. If you used AI, record what it did and what you independently verified.
+Try [How do you evaluate an agent?](questions-en/11-evaluation-observability/01-how-to-evaluate-agents.md). Answer without looking at the solution, read the explanation and follow-ups, then predict the Lab output, run it and change a failure condition. Use the practice criteria to check what you can explain and do independently.
 
-Example: [Agent evaluation](questions-en/11-evaluation-observability/01-how-to-evaluate-agents.md).
+<a name="whiteboard-diagrams"></a>
 
-## How to use
+## Diagrams
 
-Clone the repository or download a ZIP. With Python 3.11+ installed, run from the repository root:
+Each question diagram has both language editions and editable source: [Agent loop](assets/diagrams/en/agt-002-agent-loop.png), [Function calling](assets/diagrams/en/tol-001-function-calling.png), [RAG](assets/diagrams/en/rag-001-pipeline.png), and the [complete diagram index](assets/diagrams/README.md#english).
 
-```bash
-python scripts/run_labs.py agt-002 --smoke
-```
+<a name="how-quality-is-kept"></a>
 
-On macOS/Linux use `python3` if `python` is not available. [All labs and setup](labs/README.md#english) · [Independent interview exercises](docs/INTERVIEW-READINESS.en.md).
+## Quality and maintenance
 
-## Whiteboard diagrams
+Questions cite primary specifications, documentation and papers where applicable; editorial judgments are labeled. CI checks bilingual structure, indexes, internal links and local exercises on Linux, macOS and Windows. These exercises are not production benchmarks or live model evaluations.
 
-Every diagram has both languages and an editable source. Start with [Agent loop](assets/diagrams/en/agt-002-agent-loop.png), [Tool calling](assets/diagrams/en/tol-001-function-calling.png), [RAG](assets/diagrams/en/rag-001-pipeline.png), or browse the [figure index](assets/diagrams/README.md#english).
+[Release audit](docs/RELEASE-AUDIT.en.md) · [Quality gate (Chinese)](docs/QUALITY-GATE.md) · [Translation inventory (Chinese)](docs/TRANSLATION.md) · [Changelog (Chinese)](CHANGELOG.md)
 
-## Interview reports
+<a name="interview-reports"></a>
+<a name="contributing"></a>
+<a name="roadmap"></a>
 
-We distinguish real community reports from external research. The intake has no submitted candidate reports yet. Do not infer interview frequency from the question count. [Submit a report](interviews/README.en.md) · [China-specific research (Chinese)](interviews/china-hot/README.md).
+## Interview reports and contributing
 
-## How quality is kept
+[Submit a firsthand interview report](interviews/README.en.md), or [suggest a correction or improve an exercise](CONTRIBUTING.en.md). [Regional interview research (Chinese)](interviews/china-hot/README.md) is tracked separately from community-submitted reports.
 
-- Primary sources and clearly labeled editorial recommendations. Verification dates mark review, not perpetual correctness.
-- Both question editions, indexes, local links and executable Labs are checked; tests do not prove production reliability or hiring outcomes.
-- [Release audit](docs/RELEASE-AUDIT.en.md) · [Translation inventory (Chinese)](docs/TRANSLATION.md) · [Changelog (Chinese)](CHANGELOG.md).
-
-## Layout
-
-`questions` and `questions-en`: lessons; `labs`: executable exercises; `docs`: study paths and evaluation; `assets`: diagrams; `interviews`: evidence intake; `scripts`: checks.
-
-## Roadmap
-
-- [ ] Validate a complete agent with a real, explicitly enabled model and a version-pinned SDK.
-- [ ] Invite readers to repeat unseen tasks and collect actual learning/interview evidence.
-- [ ] Keep sources and regional question research current.
-
-## Contributing
-
-[Report an error, propose a topic, submit a genuine interview report or improve a Lab](CONTRIBUTING.en.md). Keep examples reproducible and do not publish confidential data.
+What's next: an end-to-end project with a real model and pinned SDK, plus feedback from learners and interview candidates.
 
 ## License
 
-[MIT](LICENSE) · [luckyhong](https://github.com/luckyhong)
+[MIT](LICENSE)

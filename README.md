@@ -1,126 +1,101 @@
-<div align="center">
-
 # Awesome AI Agent Interview
 
-**面向 Agent 开发与面试的双语学习路线。理解原理，动手实现，用证据验证。**
+面向 AI Agent 开发岗位的开源学习指南与面试题库，涵盖模型基础、Agent 架构、工具调用、RAG、评估、安全和系统设计。
 
-[English](README.en.md) · [开始学习](#学习路线) · [题库导航](#题库导航) · [Lab 实验](labs/README.md) · [参与贡献](CONTRIBUTING.md)
+[English](README.en.md) · [快速开始](#快速开始) · [学习路线](#学习路线) · [题库导航](#题库导航) · [贡献指南](CONTRIBUTING.md)
+
+[![CI (main)](https://github.com/luckyhong/awesome-ai-agent-interview/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/luckyhong/awesome-ai-agent-interview/actions/workflows/ci.yml) ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB) [![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE)
 
 <!-- STATS_START -->
-![Questions](https://img.shields.io/badge/题目总数-126-blueviolet)
-![Categories](https://img.shields.io/badge/分类-20-blue)
-![Last Update](https://img.shields.io/badge/最近更新-2026--12--31-green)
+**126 道题** · 20 个分类 · 69 个 Lab · 55 组双语图解
 <!-- STATS_END -->
-![Labs](https://img.shields.io/badge/可运行_Lab-69-teal)
-![License](https://img.shields.io/badge/License-MIT-lightgrey)
 
-![Learning map](assets/learning-map.svg)
+每道题包含速答、原理、追问、来源与过关标准。部分题目配有可运行的 Python 实验，无需 GPU 或模型 API Key。
+
+<a name="怎么用"></a>
+
+<a name="这份仓库里有什么"></a>
+
+## 快速开始
+
+- **刚接触 Agent**：从 [五道入门题](docs/CORE-PILOT.md) 开始。
+- **已有开发经验**：按 [技术背景选择路线](docs/LEARNING-PATHS.md)，补齐薄弱环节。
+- **正在准备面试**：直接进入 [独立编码与模拟面试](docs/INTERVIEW-READINESS.md)。
+
+想运行第一个实验？安装 Python 3.11 或以上版本后：
+
+```bash
+git clone https://github.com/luckyhong/awesome-ai-agent-interview.git
+cd awesome-ai-agent-interview
+python3 scripts/run_labs.py agt-002 --smoke
+```
+
+Windows 可将最后一行的 `python3` 换成 `py -3`。这个实验展示请求、授权暂停、拒绝和恢复；先预测结果，再运行代码。[实验环境与完整 Lab 列表](labs/README.md)
+
+## Agent 的基本工作方式
+
+<div align="center">
+
+![Agent 执行链路：运行时组织状态和证据、调用模型，在工具执行前校验参数和权限，并将实际结果回填。](assets/agent-runtime.svg)
 
 </div>
 
-适合略懂编程、想学习 Agent 的读者，也适合有客户端、前端、后端经验、需要补齐某个方向的工程师。每道题有速答、原理、追问、出处与过关标准；本地实验不需要模型密钥。
-
-目标不是背出某家公司的答案，而是能独立实现、解释取舍、验证效果。题库不能保证录用。
-
-## 这份仓库里有什么
-
-[学习路线](#学习路线) · [题库导航](#题库导航) · [按岗位分流](docs/LEARNING-PATHS.md) · [实验](labs/README.md)
+图中模型提出工具请求，应用控制实际执行；检索结果和工具响应是待核验的资料，不能授予权限。授权不明时暂停，拒绝时不执行。[Agent Loop 原理](questions/03-agent-fundamentals/02-agent-loop-state-machine.md) · [工具调用](questions/05-tool-use-function-calling/01-function-calling-mechanism.md) · [安全边界](questions/15-safety-security/02-excessive-agency-least-privilege.md)
 
 ## 学习路线
 
-**第一次来？** 先做 [五道入门样板](docs/CORE-PILOT.md)，再沿主线学习。如果 Python 字典、函数和异常还不熟，先看 [Lab 环境与第一练](labs/README.md)。
+1. [模型基础与 Prompt](docs/MODEL-ENGINEERING.md)：Token、采样、上下文、结构化输出；按需深入量化和微调。
+2. [Agent 核心与工具调用](docs/CORE-MECHANISMS.md)：决策循环、工具契约、停止和错误恢复。
+3. [知识检索与记忆](docs/KNOWLEDGE-MEMORY.md)：检索、重排、引用、状态和知识版本。
+4. [上下文、评估与安全](docs/RELIABILITY.md)：任务评测、Trace、权限与失败处理。
+5. [MCP、框架与多 Agent](docs/INTEGRATION.md)：协议、编排和系统集成。
+6. [后端工程与系统设计](docs/SYSTEM-ENGINEERING.md)：API、队列、流式输出、持久任务与架构取舍。
+7. [面试实战与岗位分轨](docs/INTERVIEW-READINESS.md)：独立编程、项目复盘与模拟面试。
 
-1. **模型地基** · [模型基础、Prompt 与对齐](docs/MODEL-ENGINEERING.md)
-   说清 token、采样、注意力、上下文与结构化输出；微调按需深入。
-2. **Agent 核心** · [核心架构与工具调用](docs/CORE-MECHANISMS.md)
-   画出有界循环、验证调用参数，区分模型建议与执行授权。
-3. **检索与记忆** · [知识获取与记忆](docs/KNOWLEDGE-MEMORY.md)
-   取有权限的证据、缺证据时弃答、让任务状态可恢复。
-4. **可靠执行** · [上下文、评估与安全](docs/RELIABILITY.md)
-   建立同题评测、追踪错误，验证权限与失败边界。
-5. **系统集成** · [MCP、框架与多 Agent](docs/INTEGRATION.md)
-   根据任务和实际收益选协议与框架。
-6. **工程与系统设计** · [系统工程与后端](docs/SYSTEM-ENGINEERING.md)
-   动手做接口、队列、重试、流式输出和持久恢复。
-7. **面试实战** · [独立编码与岗位分轨](docs/INTERVIEW-READINESS.md)
-   闭卷写代码、讲真实项目，针对目标岗位模拟追问。
+可按 [目标岗位](docs/LEARNING-PATHS.md) 调整顺序。微调、推理平台与端侧专题按工作方向深入，不必一次读完所有题。
 
-按掌握程度推进，不赶日期。[不同开发背景的补课路径](docs/LEARNING-PATHS.md) 覆盖移动端、前端、后端、QA、数据、运维与初学者。若下周就面试，优先针对目标岗位完成模拟面试，不建议一口气背完 126 题。
+<a name="项目结构"></a>
 
 ## 题库导航
 
 <!-- INDEX_START -->
-| 分类 | 题目数 |
-| --- | --- |
-| [LLM 基础必备](questions/01-llm-fundamentals/) | 8 |
-| [Prompt 工程](questions/02-prompt-engineering/) | 6 |
-| [Agent 核心架构](questions/03-agent-fundamentals/) | 7 |
-| [Agent 记忆机制](questions/04-agent-memory/) | 5 |
-| [工具调用 / Function Calling](questions/05-tool-use-function-calling/) | 5 |
-| [多智能体协作系统](questions/06-multi-agent-systems/) | 5 |
-| [检索增强生成 RAG](questions/07-rag/) | 6 |
-| [MCP 协议与生态](questions/08-mcp-protocol/) | 5 |
-| [主流 Agent 框架](questions/09-agent-frameworks/) | 7 |
-| [上下文工程 Context Engineering](questions/10-context-engineering/) | 6 |
-| [评估与可观测性](questions/11-evaluation-observability/) | 5 |
-| [向量数据库与 Embedding](questions/12-vector-db-embedding/) | 5 |
-| [微调与对齐](questions/13-fine-tuning-alignment/) | 5 |
-| [开放性系统设计题](questions/14-system-design/) | 6 |
-| [Agent 安全与红队](questions/15-safety-security/) | 6 |
-| [手写代码题](questions/16-coding-challenges/) | 5 |
-| [后端地基](questions/17-backend-foundations/) | 12 |
-| [转型卷](questions/18-transition/) | 8 |
-| [验真卷](questions/19-verification/) | 8 |
-| [分轨卷](questions/20-role-tracks/) | 6 |
+- **模型与 Prompt**： [LLM 基础必备 (8)](questions/01-llm-fundamentals/README.md) · [Prompt 工程 (6)](questions/02-prompt-engineering/README.md) · [微调与对齐 (5)](questions/13-fine-tuning-alignment/README.md)
+- **Agent 核心**： [Agent 核心架构 (7)](questions/03-agent-fundamentals/README.md) · [Agent 记忆机制 (5)](questions/04-agent-memory/README.md) · [工具调用 / Function Calling (5)](questions/05-tool-use-function-calling/README.md) · [上下文工程 Context Engineering (6)](questions/10-context-engineering/README.md)
+- **检索与知识库**： [检索增强生成 RAG (6)](questions/07-rag/README.md) · [向量数据库与 Embedding (5)](questions/12-vector-db-embedding/README.md)
+- **系统集成**： [多智能体协作系统 (5)](questions/06-multi-agent-systems/README.md) · [MCP 协议与生态 (5)](questions/08-mcp-protocol/README.md) · [主流 Agent 框架 (7)](questions/09-agent-frameworks/README.md)
+- **评估与安全**： [评估与可观测性 (5)](questions/11-evaluation-observability/README.md) · [Agent 安全与红队 (6)](questions/15-safety-security/README.md)
+- **工程与系统设计**： [后端地基 (12)](questions/17-backend-foundations/README.md) · [手写代码题 (5)](questions/16-coding-challenges/README.md) · [开放性系统设计题 (6)](questions/14-system-design/README.md)
+- **面试与岗位**： [转型卷 (8)](questions/18-transition/README.md) · [验真卷 (8)](questions/19-verification/README.md) · [分轨卷 (6)](questions/20-role-tracks/README.md)
 <!-- INDEX_END -->
+
+[完整分类索引](questions/README.md) · [英文题库](questions-en/README.md)
 
 ## 一道题怎么读
 
-1. 先不看解析，用自己的话回答。
-2. 看原理，举一个不成立或容易出错的反例。
-3. 有 Lab 就先预测结果，再运行、改变一个输入，解释结果为什么变了。
-4. 合上答案做追问和过关标准；如使用 AI，记录它帮了什么、哪些由自己验证。
-
-例题：[怎么评估一个 Agent](questions/11-evaluation-observability/01-how-to-evaluate-agents.md)。
-
-## 怎么用
-
-克隆仓库或下载 ZIP。安装 Python 3.11+，在仓库根目录运行：
-
-```bash
-python scripts/run_labs.py agt-002 --smoke
-```
-
-macOS / Linux 若没有 `python` 命令，改用 `python3`。[全部 Lab 与环境说明](labs/README.md) · [独立编码和模拟面试](docs/INTERVIEW-READINESS.md)。
+以 [如何评估 Agent](questions/11-evaluation-observability/01-how-to-evaluate-agents.md) 为例：先闭卷回答，再读原理与追问；有 Lab 就预测输出、运行并修改失败条件，最后按过关标准复述。做过题不等于能独立解决问题。
 
 ## 手绘图解
 
-每张题目机制图均有中英文及可编辑源文件。先看 [Agent Loop](assets/diagrams/agt-002-agent-loop.png)、[工具调用](assets/diagrams/tol-001-function-calling.png)、[RAG 链路](assets/diagrams/rag-001-pipeline.png)，或查阅 [完整图解目录](assets/diagrams/README.md)。
+每组题目图解均有中英文版本及可编辑源文件：[Agent Loop](assets/diagrams/agt-002-agent-loop.png)、[Function Calling](assets/diagrams/tol-001-function-calling.png)、[RAG](assets/diagrams/rag-001-pipeline.png)、[完整图解索引](assets/diagrams/README.md)。
 
-## 面经怎么回流
+<a name="质量怎么保证"></a>
 
-真实读者提交面经与外部公开调研分开统计。目前尚没有读者提交的真实面经，不根据题量推算出现频次。[提交真实面经](interviews/README.md) · [国内高频调研](interviews/china-hot/README.md)。
+## 质量与更新
 
-## 质量怎么保证
+题目以可核查的规范、官方文档及论文为依据，作者推断单独标注。CI 检查双语结构、索引、内部链接及 Linux、macOS、Windows 上的本地实验。实验结论不代表真实模型或生产环境的效果。
 
-- 优先引用官方规范、论文和可核对事实；编辑建议标注边界。核验日期是最近复核，不是永久正确的保证。
-- 双语题目、索引、内部链接与本地 Lab 均接受检查；实验通过不等于生产效果或面试通过率。
-- [全库发布级验收](docs/RELEASE-AUDIT.md) · [英译进度](docs/TRANSLATION.md) · [更新日志](CHANGELOG.md)。
+[全库验收报告](docs/RELEASE-AUDIT.md) · [质量规范](docs/QUALITY-GATE.md) · [英译进度](docs/TRANSLATION.md) · [更新日志](CHANGELOG.md)
 
-## 项目结构
+<a name="面经怎么回流"></a>
+<a name="参与贡献"></a>
+<a name="路线图"></a>
 
-`questions` 与 `questions-en`：题目；`labs`：可运行实验；`docs`：完整学习路径与验收；`assets`：图解；`interviews`：面经；`scripts`：校验工具。
+## 面经与贡献
 
-## 路线图
+欢迎 [提交真实面经](interviews/README.md)、[修正题目或补充实验](CONTRIBUTING.md)。[国内高频调研](interviews/china-hot/README.md) 与读者提交的面经分开统计，不将公开转述计作本仓库真实面试记录。
 
-- [ ] 完成真实模型与固定版本 SDK 的端到端独立验证。
-- [ ] 邀请读者闭卷复测新题，收集真实学习与面试证据。
-- [ ] 持续维护来源和国内高频调研。
-
-## 参与贡献
-
-欢迎 [报告错误、提出考点、提交真实面经或完善 Lab](CONTRIBUTING.md)。例子尽量可复现，不发布未经授权的信息。
+尚待补齐：真实模型和固定版本 SDK 的端到端实战项目，以及实际读者的学习与面试反馈。
 
 ## License
 
-[MIT](LICENSE) · [luckyhong](https://github.com/luckyhong)
+[MIT](LICENSE)
