@@ -20,6 +20,15 @@ def test_bad_chunk_args():
     raise AssertionError("overlap 不能大于等于 size")
 
 
+def test_no_relevant_chunk_abstains():
+    assert search("ZXQW", build_index()) == []
+    assert search("", build_index()) == []
+
+
+def test_unseen_chinese_query_not_equal_to_full_sentence():
+    assert "退款" in search("请问退款期限是多少天", build_index(), k=1)[0][0]
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

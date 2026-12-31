@@ -72,3 +72,5 @@ The [tiered integration path](INTEGRATION.en.md) provides distinct starting poin
 Continue with [system design and backend engineering](SYSTEM-ENGINEERING.en.md), including durable tasks, crash recovery and cross-principal checks.
 
 [Tiered model engineering](MODEL-ENGINEERING.en.md) supports application developers and model/platform roles; calculate examples, then validate target models rather than treating fixtures as measurements.
+
+Complete the [interview practice path](INTERVIEW-READINESS.en.md) with background-specific tasks, independent coding, project evidence and a mock rubric.

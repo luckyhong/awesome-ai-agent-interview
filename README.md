@@ -11,7 +11,7 @@
 ![Categories](https://img.shields.io/badge/分类-20-blue)
 ![Last Update](https://img.shields.io/badge/最近更新-2026--12--31-green)
 <!-- STATS_END -->
-![Labs](https://img.shields.io/badge/可运行_Lab-66-teal)
+![Labs](https://img.shields.io/badge/可运行_Lab-69-teal)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey)
 ![Stars](https://img.shields.io/github/stars/luckyhong/awesome-ai-agent-interview?style=flat&color=yellow)
 
@@ -19,7 +19,7 @@
 
 </div>
 
-这是一份中文为主的面试题库，也是一份可以按顺序学的材料。读者里有写了很多年客户端、前端、后端的人，也有刚开始碰大模型的人。所以术语第一次出现时会解释一句。
+这是一份中英双语的面试题库，也是一份可以按顺序学的材料。读者里有写了很多年客户端、前端、后端的人，也有刚开始碰大模型的人。所以术语第一次出现时会解释一句。
 
 **Agent**（智能体）在这里指：模型不只回答问题，还会自己决定下一步要不要查资料、调工具、改计划。  
 **RAG**（检索增强生成）指：先从你的资料库里找出相关段落，再让模型根据这些段落回答。  
@@ -60,7 +60,7 @@
 
 ## 学习路线
 
-首次接触 Agent？建议先完成 [五道核心样板：从决策、工具到检索与评测](docs/CORE-PILOT.md)。每道有独立理解与验收任务，实验不需要付费 API。接下来完成[核心架构与工具调用（12 题、8 个 Lab）](docs/CORE-MECHANISMS.md)，从决策、工具到错误恢复。之后学习 [知识获取与记忆（16 题、11 个 Lab）](docs/KNOWLEDGE-MEMORY.md)。再学习 [上下文、评估与安全（17 题、12 个 Lab）](docs/RELIABILITY.md)。继续学习 [MCP、框架与多 Agent 系统（17 题、8 个专题 Lab + 1 个综合练习）](docs/INTEGRATION.md)，可按基础与出身分流。进入 [系统设计与后端工程（18 题）](docs/SYSTEM-ENGINEERING.md)，通过真实进程退出与持久任务恢复练习。按基础和目标穿插 [模型基础、Prompt 与对齐（19 题）](docs/MODEL-ENGINEERING.md)，提供数值和分层验收练习。完整路线在下面。
+首次接触 Agent？建议先完成 [五道核心样板：从决策、工具到检索与评测](docs/CORE-PILOT.md)。每道有独立理解与验收任务，实验不需要付费 API。接下来完成[核心架构与工具调用（12 题、8 个 Lab）](docs/CORE-MECHANISMS.md)，从决策、工具到错误恢复。之后学习 [知识获取与记忆（16 题、11 个 Lab）](docs/KNOWLEDGE-MEMORY.md)。再学习 [上下文、评估与安全（17 题、12 个 Lab）](docs/RELIABILITY.md)。继续学习 [MCP、框架与多 Agent 系统（17 题、8 个专题 Lab + 1 个综合练习）](docs/INTEGRATION.md)，可按基础与出身分流。进入 [系统设计与后端工程（18 题）](docs/SYSTEM-ENGINEERING.md)，通过真实进程退出与持久任务恢复练习。按基础和目标穿插 [模型基础、Prompt 与对齐（19 题）](docs/MODEL-ENGINEERING.md)，提供数值和分层验收练习。最后通过 [面试实战与分轨（27 题）](docs/INTERVIEW-READINESS.md)，独立写代码、证明项目、模拟面试。完整路线在下面。
 
 按这个顺序走。前一段没讲清楚，先别跳到系统设计。
 
@@ -221,7 +221,7 @@ Lab 不是每题都有。有 Lab 的题，先猜一个结果再跑。
 ```
 awesome-ai-agent-interview/
 ├── questions/          题目，按 20 个分类放
-├── questions-en/       已译成英文的旗舰题
+├── questions-en/       完整英文题库（20 个分类）
 ├── interviews/         面经回流，以及国内高频汇总
 ├── labs/               能跑的小实验
 ├── assets/diagrams/    手绘图：PNG + Excalidraw 源文件
@@ -232,7 +232,7 @@ awesome-ai-agent-interview/
 
 ## 路线图
 
-已经做完的：126 题、66 个 Lab、51 张中文手绘图（其中 50 张已提供英文版）、面经回流入口、国内高频汇总、英文 README 和 99 道题英译。明细在 [CHANGELOG.md](CHANGELOG.md)。
+已经做完的：126 题、69 个 Lab、55 张中文图解（全部提供英文版）、面经回流入口、国内高频汇总、英文 README 和 126 道题完整英译。明细在 [CHANGELOG.md](CHANGELOG.md)。
 
 还没做完的：
 

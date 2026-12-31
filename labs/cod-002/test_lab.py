@@ -21,6 +21,24 @@ def test_enum():
     assert any("取值不合法" in e for e in errors)
 
 
+def test_unknown_schema_fails_closed():
+    try:
+        validate_tool_call({"type":"object","properties":{"a":{"type":"array"}}}, {"a":[]})
+    except ValueError:
+        return
+    raise AssertionError("unsupported type accepted")
+
+
+def test_enum_distinguishes_bool_and_number():
+    schema = {"type":"object","properties":{"a":{"type":"boolean","enum":[1]}}}
+    assert validate_tool_call(schema, {"a":True})
+
+
+def test_non_finite_number_rejected():
+    schema = {"type":"object","properties":{"a":{"type":"number"}}}
+    assert validate_tool_call(schema, {"a":float("inf")})
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

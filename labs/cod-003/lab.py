@@ -7,7 +7,7 @@ import re
 
 
 def tokenize(text):
-    return re.findall(r"[\w\u4e00-\u9fff]+", text.lower())
+    return re.findall(r"[\u4e00-\u9fff]|[^\W\u4e00-\u9fff]+", text.lower())
 
 
 def embed(text):
@@ -54,10 +54,12 @@ def build_index(docs=DOCS):
     return rows
 
 
-def search(query, index, k=2):
+def search(query, index, k=2, min_score=0.1):
+    if type(k) is not int or k < 1 or not 0 < min_score <= 1:
+        raise ValueError("invalid retrieval bounds")
     q = embed(query)
     ranked = sorted(index, key=lambda row: cosine(q, row[1]), reverse=True)
-    return ranked[:k]
+    return [row for row in ranked if cosine(q, row[1]) >= min_score][:k]
 
 
 if __name__ == "__main__":

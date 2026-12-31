@@ -1,6 +1,6 @@
 # 英译进度
 
-原则：先把入口和学习路线译完，题目少译、译准。没译的题继续链到中文原文，不放机翻草稿。
+原则：中英题目使用稳定 ID、同一证据与实验，译文保持独立可读。
 
 核验日期：2026-12-31。
 
@@ -113,14 +113,37 @@
 | FTN-004 全量微调、LoRA、QLoRA 有什么区别？实际项目里怎么选？ | [英文](../questions-en/13-fine-tuning-alignment/04-full-finetune-vs-lora-vs-qlora.md) |
 | FTN-005 微调时的"灾难性遗忘"是什么？怎么缓解？ | [英文](../questions-en/13-fine-tuning-alignment/05-catastrophic-forgetting.md) |
 
-题目：99 / 126。
 
-[核心学习路线](CORE-MECHANISMS.en.md) 已覆盖 Agent 架构和工具调用两章的全部 12 题，并提供两个英文分类入口。第三阶段新增 [知识获取与记忆](KNOWLEDGE-MEMORY.en.md)，完整覆盖 RAG、向量数据库与 Embedding、Memory 三章 16 道题。第四阶段新增 [Agent 工程可靠性](RELIABILITY.en.md)：上下文工程、评估与可观测性、Agent 安全三章 17 题。第五阶段新增 [系统集成](INTEGRATION.en.md)，覆盖 MCP、框架和多智能体三章 17 题。第六阶段新增 [系统设计与后端](SYSTEM-ENGINEERING.en.md)，两章 18 题。第七阶段新增 [模型工程](MODEL-ENGINEERING.en.md)，三章 19 题。合计十六章 99 道题纳入双语校验；50 张图已提供英文版本及可编辑源文件。
+| COD-001 手写最简 ReAct Agent Loop | [英文](../questions-en/16-coding-challenges/01-minimal-react-loop.md) |
+| COD-002 手写 Function Calling 参数校验器 | [英文](../questions-en/16-coding-challenges/02-tool-call-validator.md) |
+| COD-003 手写最简 RAG 检索流程 | [英文](../questions-en/16-coding-challenges/03-minimal-rag-pipeline.md) |
+| COD-004 手写对话历史的预算裁剪逻辑 | [英文](../questions-en/16-coding-challenges/04-conversation-history-trimming.md) |
+| COD-005 手写有界指数退避重试封装 | [英文](../questions-en/16-coding-challenges/05-llm-api-retry-wrapper.md) |
+| TRN-001 iOS / 客户端如何转向 AI 工程？ | [英文](../questions-en/18-transition/01-ios-to-ai.md) |
+| TRN-002 前端如何转向 AI 应用工程？ | [英文](../questions-en/18-transition/02-frontend-to-ai.md) |
+| TRN-003 后端如何转向 Agent / 平台工程？ | [英文](../questions-en/18-transition/03-backend-to-agent.md) |
+| TRN-004 测试如何转向 Agent 评估？ | [英文](../questions-en/18-transition/04-qa-to-eval.md) |
+| TRN-005 运维 / SRE 如何转向 AI 平台？ | [英文](../questions-en/18-transition/05-sre-to-ai-platform.md) |
+| TRN-006 数据 / 算法应用如何转向 Agent 工程？ | [英文](../questions-en/18-transition/06-data-to-agent.md) |
+| TRN-007 如何用三分钟讲清转型过程？ | [英文](../questions-en/18-transition/07-transition-narrative.md) |
+| TRN-008 如何让简历每一条陈述可验真？ | [英文](../questions-en/18-transition/08-resume-evidence-chain.md) |
+| VER-001 如何应对项目深挖追问？ | [英文](../questions-en/19-verification/01-project-deep-dive.md) |
+| VER-002 如何讲清一次真实失败及修复？ | [英文](../questions-en/19-verification/02-failure-narrative.md) |
+| VER-003 指标验真：分母、基线、标注怎么备？ | [英文](../questions-en/19-verification/03-metrics-verification.md) |
+| VER-004 如何做有效的模拟面试？ | [英文](../questions-en/19-verification/04-mock-interview-protocol.md) |
+| VER-005 现场允许用 AI 编程时，怎样使用与验收？ | [英文](../questions-en/19-verification/05-live-coding-with-ai.md) |
+| VER-006 系统设计被挑战时，哪些应坚持、哪些应调整？ | [英文](../questions-en/19-verification/06-system-design-defense.md) |
+| VER-007 谈薪和选 offer，如何比较条件？ | [英文](../questions-en/19-verification/07-offer-and-negotiation-basics.md) |
+| VER-008 日常怎样使用 AI 编程工具？ | [英文](../questions-en/19-verification/08-ai-coding-tools-daily.md) |
+| FDE-001 FDE 需求发现：如何定位客户的真实问题？ | [英文](../questions-en/20-role-tracks/01-fde-discovery.md) |
+| FDE-002 FDE 交付：从 POC 到生产需要什么？ | [英文](../questions-en/20-role-tracks/02-fde-delivery.md) |
+| DEV-001 端侧大模型：内存、速度与电量怎么算？ | [英文](../questions-en/20-role-tracks/03-on-device-llm.md) |
+| DEV-002 端侧隐私：怎样验证数据不出设备？ | [英文](../questions-en/20-role-tracks/04-on-device-privacy.md) |
+| PLT-001 模型网关：路由、配额与成本归因怎么做？ | [英文](../questions-en/20-role-tracks/05-model-gateway.md) |
+| PLT-002 推理优化：批处理、投机解码与前缀缓存怎么选？ | [英文](../questions-en/20-role-tracks/06-inference-optimization.md) |
 
-历史英译修订见 [CHANGELOG.md](../CHANGELOG.md)。本轮以中英章节映射与文件完整性校验；不把机器检查当人工语言评分。
+题目：126 / 126，20 个分类均有英文入口。55 张中文图及 55 张英文图有可编辑源文件。
 
-## 还没译
+第八阶段：[面试实战与分轨](INTERVIEW-READINESS.en.md)，覆盖编码挑战、转型、验真与岗位分轨 27 题，完成全部题目双语结构检查。
 
-其余 27 道题、另外 4 个分类的英文 README、CONTRIBUTING、CHANGELOG、题目里的白板图文字。学习路线第 1 段和第 2 段已经译完，第 3 段的前四题也已译完。尚未英译的步骤，英文 README 直接链到中文原题。
-
-后续完善编码挑战、转型、验真与岗位分轨。
+历史英译修订见 [CHANGELOG.md](../CHANGELOG.md)。文件完整性不等于人工翻译质量评分；CONTRIBUTING、CHANGELOG 与国内专项面经资料仍以中文为主。

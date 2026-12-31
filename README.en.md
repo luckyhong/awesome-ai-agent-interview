@@ -11,7 +11,7 @@
 ![Categories](https://img.shields.io/badge/categories-20-blue)
 ![Last Update](https://img.shields.io/badge/last_verified-2026--12--31-green)
 <!-- STATS_END -->
-![Labs](https://img.shields.io/badge/runnable_labs-66-teal)
+![Labs](https://img.shields.io/badge/runnable_labs-69-teal)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey)
 ![Stars](https://img.shields.io/github/stars/luckyhong/awesome-ai-agent-interview?style=flat&color=yellow)
 
@@ -27,7 +27,7 @@ This is a Chinese-first interview bank, and also a sequence you can study in ord
 
 This repo does not promise you will pass. What it does promise: frequent questions have an answer, follow-ups, and a source. When an answer goes stale, a script can flag it.
 
-The bank is bilingual in progress. This page is the English entry: the full learning path, how to read a question, and 99 questions translated in [questions-en/](questions-en/). Translation progress is in [docs/TRANSLATION.md](docs/TRANSLATION.md).
+The bank is bilingual. All 126 questions and 20 chapter indexes are available in [questions-en/](questions-en/). Translation progress is in [docs/TRANSLATION.md](docs/TRANSLATION.md).
 
 ## Contents
 
@@ -62,7 +62,7 @@ The difference from a "10,000 questions" dump is concrete. The bank is capped ar
 
 ## Learning path
 
-New to agents? Start with the [five-lesson bilingual pilot](docs/CORE-PILOT.en.md), with independent practice and free local exercises. Then study [agent fundamentals and tool use (12 questions, 8 labs)](docs/CORE-MECHANISMS.en.md), including decisions, execution and recovery. Both [Agent fundamentals](questions-en/03-agent-fundamentals/README.md) and [Tool use](questions-en/05-tool-use-function-calling/README.md) have complete English chapter indexes. Next, study [knowledge and memory (16 questions, 11 labs)](docs/KNOWLEDGE-MEMORY.en.md), with complete English chapters in [RAG](questions-en/07-rag/README.md), [embeddings](questions-en/12-vector-db-embedding/README.md) and [memory](questions-en/04-agent-memory/README.md). Continue with [agent reliability (17 questions, 12 labs)](docs/RELIABILITY.en.md): complete English chapters on [context](questions-en/10-context-engineering/README.md), [evaluation](questions-en/11-evaluation-observability/README.md) and [safety](questions-en/15-safety-security/README.md). Next, work through [integration: MCP, frameworks and multi-agent systems](docs/INTEGRATION.en.md) (17 questions, 8 topic labs and one capstone), with paths for different backgrounds. Finish this section with [system design and backend engineering](docs/SYSTEM-ENGINEERING.en.md) (18 questions), including real process-exit and durable task recovery. Study [model fundamentals, prompts and alignment](docs/MODEL-ENGINEERING.en.md) (19 questions) alongside the appropriate stage, with numerical and tiered exercises. The full study route follows.
+New to agents? Start with the [five-lesson bilingual pilot](docs/CORE-PILOT.en.md), with independent practice and free local exercises. Then study [agent fundamentals and tool use (12 questions, 8 labs)](docs/CORE-MECHANISMS.en.md), including decisions, execution and recovery. Both [Agent fundamentals](questions-en/03-agent-fundamentals/README.md) and [Tool use](questions-en/05-tool-use-function-calling/README.md) have complete English chapter indexes. Next, study [knowledge and memory (16 questions, 11 labs)](docs/KNOWLEDGE-MEMORY.en.md), with complete English chapters in [RAG](questions-en/07-rag/README.md), [embeddings](questions-en/12-vector-db-embedding/README.md) and [memory](questions-en/04-agent-memory/README.md). Continue with [agent reliability (17 questions, 12 labs)](docs/RELIABILITY.en.md): complete English chapters on [context](questions-en/10-context-engineering/README.md), [evaluation](questions-en/11-evaluation-observability/README.md) and [safety](questions-en/15-safety-security/README.md). Next, work through [integration: MCP, frameworks and multi-agent systems](docs/INTEGRATION.en.md) (17 questions, 8 topic labs and one capstone), with paths for different backgrounds. Finish this section with [system design and backend engineering](docs/SYSTEM-ENGINEERING.en.md) (18 questions), including real process-exit and durable task recovery. Study [model fundamentals, prompts and alignment](docs/MODEL-ENGINEERING.en.md) (19 questions) alongside the appropriate stage, with numerical and tiered exercises. Complete the [interview practice and specialist tracks](docs/INTERVIEW-READINESS.en.md) (27 questions) with independent coding, project evidence and mock interviews. The full study route follows.
 
 Walk this order. If the previous stage is still fuzzy, do not jump to system design.
 
@@ -70,12 +70,12 @@ Walk this order. If the previous stage is still fuzzy, do not jump to system des
 
 Build the intuition first. Do not rush to memorize framework names.
 
-1. [What an AI Agent is](questions-en/03-agent-fundamentals/07-what-is-an-agent.md) — Chinese original: [07-what-is-an-agent.md](questions/03-agent-fundamentals/07-what-is-an-agent.md)
+1. [What an AI Agent is](questions-en/03-agent-fundamentals/07-what-is-an-agent.md)
 2. [What self-attention is doing](questions-en/01-llm-fundamentals/01-self-attention-mechanism.md)
 3. [How tokens are split](questions-en/01-llm-fundamentals/04-tokenization-bpe.md)
-4. [Why the context window cannot grow forever](questions-en/01-llm-fundamentals/03-context-window-and-long-text.md) — Chinese original: [03-context-window-and-long-text.md](questions-en/01-llm-fundamentals/03-context-window-and-long-text.md)
-5. [Why hallucination happens](questions-en/01-llm-fundamentals/06-hallucination.md) — Chinese original: [06-hallucination.md](questions-en/01-llm-fundamentals/06-hallucination.md)
-6. [How temperature and top-p change the output](questions-en/01-llm-fundamentals/02-sampling-parameters.md) — Chinese original: [02-sampling-parameters.md](questions-en/01-llm-fundamentals/02-sampling-parameters.md)
+4. [Why the context window cannot grow forever](questions-en/01-llm-fundamentals/03-context-window-and-long-text.md)
+5. [Why hallucination happens](questions-en/01-llm-fundamentals/06-hallucination.md)
+6. [How temperature and top-p change the output](questions-en/01-llm-fundamentals/02-sampling-parameters.md)
 
 Goal for this stage: when someone says "context", "hallucination", or "sampling", you know what they mean.
 
@@ -83,13 +83,13 @@ Goal for this stage: when someone says "context", "hallucination", or "sampling"
 
 These are the mechanisms interviewers drill. Several have whiteboard diagrams. Look at the picture before the paragraph.
 
-1. [Agent Loop](questions-en/03-agent-fundamentals/02-agent-loop-state-machine.md) — Chinese original: [02-agent-loop-state-machine.md](questions/03-agent-fundamentals/02-agent-loop-state-machine.md)
-2. [ReAct and Plan-and-Execute](questions-en/03-agent-fundamentals/01-react-vs-plan-and-execute.md) — Chinese original: [01-react-vs-plan-and-execute.md](questions/03-agent-fundamentals/01-react-vs-plan-and-execute.md)
-3. [Function Calling](questions-en/05-tool-use-function-calling/01-function-calling-mechanism.md) — Chinese original: [01-function-calling-mechanism.md](questions/05-tool-use-function-calling/01-function-calling-mechanism.md)
-4. [The full RAG pipeline](questions-en/07-rag/01-rag-pipeline-overview.md) — Chinese original: [01-rag-pipeline-overview.md](questions/07-rag/01-rag-pipeline-overview.md)
-5. [How memory is layered](questions-en/04-agent-memory/01-memory-hierarchy.md) — Chinese original: [01-memory-hierarchy.md](questions/04-agent-memory/01-memory-hierarchy.md)
-6. [What MCP is](questions-en/08-mcp-protocol/01-what-is-mcp.md) — Chinese original: [01-what-is-mcp.md](questions-en/08-mcp-protocol/01-what-is-mcp.md)
-7. [MCP Host, Client, and Server](questions-en/08-mcp-protocol/02-mcp-architecture.md) — Chinese original: [02-mcp-architecture.md](questions-en/08-mcp-protocol/02-mcp-architecture.md)
+1. [Agent Loop](questions-en/03-agent-fundamentals/02-agent-loop-state-machine.md)
+2. [ReAct and Plan-and-Execute](questions-en/03-agent-fundamentals/01-react-vs-plan-and-execute.md)
+3. [Function Calling](questions-en/05-tool-use-function-calling/01-function-calling-mechanism.md)
+4. [The full RAG pipeline](questions-en/07-rag/01-rag-pipeline-overview.md)
+5. [How memory is layered](questions-en/04-agent-memory/01-memory-hierarchy.md)
+6. [What MCP is](questions-en/08-mcp-protocol/01-what-is-mcp.md)
+7. [MCP Host, Client, and Server](questions-en/08-mcp-protocol/02-mcp-architecture.md)
 
 Goal for this stage: you can draw the loop, the retrieval path, and a tool call on a whiteboard.
 
@@ -97,12 +97,12 @@ Goal for this stage: you can draw the loop, the retrieval path, and a tool call 
 
 This is where things break: too many tools, retrieval misses, context that keeps growing, a cache that never hits.
 
-1. [How to write a tool schema](questions-en/05-tool-use-function-calling/02-tool-schema-design.md) — Chinese original: [02-tool-schema-design.md](questions/05-tool-use-function-calling/02-tool-schema-design.md)
-2. [RAG is weak. How do you locate the cause?](questions-en/07-rag/06-rag-troubleshooting.md) — Chinese original: [06-rag-troubleshooting.md](questions/07-rag/06-rag-troubleshooting.md)
-3. [How to manage the context window](questions-en/10-context-engineering/02-context-window-management.md) — Chinese original: [02-context-window-management.md](questions/10-context-engineering/02-context-window-management.md)
-4. [When Prompt Caching actually saves money](questions-en/10-context-engineering/06-prompt-caching.md) — Chinese original: [06-prompt-caching.md](questions/10-context-engineering/06-prompt-caching.md)
+1. [How to write a tool schema](questions-en/05-tool-use-function-calling/02-tool-schema-design.md)
+2. [RAG is weak. How do you locate the cause?](questions-en/07-rag/06-rag-troubleshooting.md)
+3. [How to manage the context window](questions-en/10-context-engineering/02-context-window-management.md)
+4. [When Prompt Caching actually saves money](questions-en/10-context-engineering/06-prompt-caching.md)
 5. [Backend foundations](questions-en/17-backend-foundations/README.md): HTTP, auth, cache, queues, streaming
-6. [Coding questions](questions/16-coding-challenges/): write it yourself, then check the answer
+6. [Coding questions](questions-en/16-coding-challenges/): write it yourself, then check the answer
 
 Labs live in [labs/](labs/). The gap between "I get it" and "it runs" is one interview.
 
@@ -110,26 +110,26 @@ Labs live in [labs/](labs/). The gap between "I get it" and "it runs" is one int
 
 Put the earlier pieces into a system that can go live.
 
-1. [How to evaluate an Agent](questions-en/11-evaluation-observability/01-how-to-evaluate-agents.md) — Chinese original: [01-how-to-evaluate-agents.md](questions/11-evaluation-observability/01-how-to-evaluate-agents.md)
+1. [How to evaluate an Agent](questions-en/11-evaluation-observability/01-how-to-evaluate-agents.md)
 2. [When multi-agent is worth it](questions-en/06-multi-agent-systems/02-when-to-use-multi-agent.md)
-3. [How to defend against prompt injection](questions/15-safety-security/01-prompt-injection-taxonomy.md)
-4. [Where Guardrails sit](questions/15-safety-security/06-guardrails.md)
+3. [How to defend against prompt injection](questions-en/15-safety-security/01-prompt-injection-taxonomy.md)
+4. [Where Guardrails sit](questions-en/15-safety-security/06-guardrails.md)
 5. [Design a customer-service Agent](questions-en/14-system-design/01-design-customer-service-agent.md)
 6. [Design an Agent that can operate a computer](questions-en/14-system-design/06-design-computer-use-agent.md)
 7. [How Agent Skills and MCP split the work](questions-en/09-agent-frameworks/06-agent-skills.md)
 
-Role-track questions are in [questions/20-role-tracks/](questions/20-role-tracks/): FDE, on-device, model gateway, inference. Pick the ones that match the job you are interviewing for.
+Role-track questions are in [questions-en/20-role-tracks/](questions/20-role-tracks/): FDE, on-device, model gateway, inference. Pick the ones that match the job you are interviewing for.
 
 ### 5. Mock interviews
 
 Knowing the concept is not enough. It has to survive follow-ups.
 
-1. [Project deep dive](questions/19-verification/01-project-deep-dive.md)
-2. [How to verify a metric](questions/19-verification/03-metrics-verification.md)
-3. [How to run a mock interview](questions/19-verification/04-mock-interview-protocol.md)
-4. [How you use AI coding tools day to day](questions/19-verification/08-ai-coding-tools-daily.md)
-5. [How to check code when the interview allows AI](questions/19-verification/05-live-coding-with-ai.md)
-6. [How to defend a system design under challenge](questions/19-verification/06-system-design-defense.md)
+1. [Project deep dive](questions-en/19-verification/01-project-deep-dive.md)
+2. [How to verify a metric](questions-en/19-verification/03-metrics-verification.md)
+3. [How to run a mock interview](questions-en/19-verification/04-mock-interview-protocol.md)
+4. [How you use AI coding tools day to day](questions-en/19-verification/08-ai-coding-tools-daily.md)
+5. [How to check code when the interview allows AI](questions-en/19-verification/05-live-coding-with-ai.md)
+6. [How to defend a system design under challenge](questions-en/19-verification/06-system-design-defense.md)
 
 The drill is plain: have someone ask you down the follow-up chain, record it, and listen for where you stall. If you stall at L3, go back and fill in the project numbers. Do not memorize another definition.
 
@@ -143,26 +143,26 @@ The live index is generated into the Chinese [README](README.md#题库导航). C
 |---|---|
 | [LLM fundamentals](questions-en/01-llm-fundamentals/README.md) | 8 |
 | [Prompt engineering](questions-en/02-prompt-engineering/README.md) | 6 |
-| [Agent fundamentals](questions/03-agent-fundamentals/) | 7 |
-| [Agent memory](questions/04-agent-memory/) | 5 |
-| [Tool use / Function Calling](questions/05-tool-use-function-calling/) | 5 |
+| [Agent fundamentals](questions-en/03-agent-fundamentals/) | 7 |
+| [Agent memory](questions-en/04-agent-memory/) | 5 |
+| [Tool use / Function Calling](questions-en/05-tool-use-function-calling/) | 5 |
 | [Multi-agent systems](questions-en/06-multi-agent-systems/README.md) | 5 |
-| [RAG](questions/07-rag/) | 6 |
+| [RAG](questions-en/07-rag/) | 6 |
 | [MCP](questions-en/08-mcp-protocol/README.md) | 5 |
 | [Agent frameworks](questions-en/09-agent-frameworks/README.md) | 7 |
-| [Context engineering](questions/10-context-engineering/) | 6 |
-| [Evaluation and observability](questions/11-evaluation-observability/) | 5 |
-| [Vector DB and embeddings](questions/12-vector-db-embedding/) | 5 |
+| [Context engineering](questions-en/10-context-engineering/) | 6 |
+| [Evaluation and observability](questions-en/11-evaluation-observability/) | 5 |
+| [Vector DB and embeddings](questions-en/12-vector-db-embedding/) | 5 |
 | [Fine-tuning and alignment](questions-en/13-fine-tuning-alignment/README.md) | 5 |
 | [System design](questions-en/14-system-design/README.md) | 6 |
-| [Safety and security](questions/15-safety-security/) | 6 |
-| [Coding challenges](questions/16-coding-challenges/) | 5 |
+| [Safety and security](questions-en/15-safety-security/) | 6 |
+| [Coding challenges](questions-en/16-coding-challenges/) | 5 |
 | [Backend foundations](questions-en/17-backend-foundations/README.md) | 12 |
-| [Transition](questions/18-transition/) | 8 |
-| [Verification](questions/19-verification/) | 8 |
-| [Role tracks](questions/20-role-tracks/) | 6 |
+| [Transition](questions-en/18-transition/) | 8 |
+| [Verification](questions-en/19-verification/) | 8 |
+| [Role tracks](questions-en/20-role-tracks/) | 6 |
 
-Open a category folder to see difficulty and the last verification date. Sixteen categories have complete English chapter indexes; others link to Chinese originals.
+Open a category folder to see difficulty and the last verification date. All twenty categories have English chapter indexes.
 
 ## How to read a question
 
@@ -225,7 +225,7 @@ What public China interview notes have been asking lately is indexed in [intervi
 ```
 awesome-ai-agent-interview/
 ├── questions/          questions, in 20 categories
-├── questions-en/       flagship questions translated into English
+├── questions-en/       complete English question bank
 ├── interviews/         interview-report intake: template and inbox
 ├── labs/               small experiments you can run
 ├── assets/diagrams/    whiteboard figures: PNG + Excalidraw source
@@ -236,7 +236,7 @@ awesome-ai-agent-interview/
 
 ## Roadmap
 
-Already done: 126 questions, 66 Labs, 51 Chinese whiteboard figures (50 with English editions), an interview-report intake, a China hot-question index, the English README, and 99 translations. Details are in [CHANGELOG.md](CHANGELOG.md).
+Already done: 126 questions, 69 Labs, 55 Chinese figures (all with English editions), an interview-report intake, a China hot-question index, the English README, and 126 translations. Details are in [CHANGELOG.md](CHANGELOG.md).
 
 Still open:
 

@@ -70,4 +70,16 @@ python3 scripts/render_diagrams.py
 | FTN-002 RLHF 与 DPO | `ftn-002-preference.png` |
 | FTN-003 LoRA 低秩增量 | `ftn-003-lora.png` |
 
-中文 51 张，英文 50 张；可编辑 Excalidraw 源文件与图片同目录。
+中文 55 张，英文 55 张；可编辑 Excalidraw 源文件与图片同目录。
+
+第八阶段双语图：
+
+| 题目 | 图片与同名可编辑源文件 |
+|---|---|
+| COD-004 | `cod-004-budget.png` |
+| VER-003 | `ver-003-metrics.png` |
+| DEV-001 | `dev-001-memory.png` |
+| PLT-001 | `plt-001-quota.png` |
+| VER-008 | `ver-008-ai-coding-daily.png`（重绘） |
+
+使用 `python3 scripts/render_diagrams.py --stage8` 重新生成。
