@@ -7,16 +7,16 @@
       "id": "el1",
       "type": "text",
       "x": 36,
-      "y": 22,
-      "width": 644,
-      "height": 36,
+      "y": 20,
+      "width": 635,
+      "height": 40,
       "strokeColor": "#2b2a28",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
       "roughness": 0,
       "text": "代码 Agent：靠测试说话，不靠模型自我感觉",
-      "fontSize": 28,
+      "fontSize": 32,
       "fontFamily": 1,
       "textAlign": "left",
       "verticalAlign": "top"
@@ -25,7 +25,7 @@
       "id": "el2",
       "type": "line",
       "x": 52,
-      "y": 131,
+      "y": 113,
       "width": 286,
       "height": -1.9904764315220405,
       "strokeColor": "#1d4e89",
@@ -48,9 +48,9 @@
       "id": "el3",
       "type": "rectangle",
       "x": 50,
-      "y": 130,
+      "y": 112,
       "width": 290,
-      "height": 180,
+      "height": 152,
       "strokeColor": "#1d4e89",
       "backgroundColor": "#eef3fb",
       "fillStyle": "solid",
@@ -63,73 +63,70 @@
     {
       "id": "el4",
       "type": "text",
-      "x": 64,
-      "y": 140,
-      "width": 120,
-      "height": 28,
+      "x": 66,
+      "y": 126,
+      "width": 115,
+      "height": 32,
       "strokeColor": "#1d4e89",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
       "roughness": 0,
       "text": "1 先看仓库",
-      "fontSize": 20,
+      "fontSize": 24,
       "fontFamily": 1,
       "textAlign": "left",
       "verticalAlign": "top"
     },
     {
       "id": "el5",
-      "type": "line",
-      "x": 392,
-      "y": 131,
-      "width": 286,
-      "height": -0.432356156059285,
-      "strokeColor": "#1d4e89",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "roughness": 1,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          286,
-          -0.432356156059285
-        ]
-      ]
-    },
-    {
-      "id": "el6",
-      "type": "rectangle",
-      "x": 390,
-      "y": 130,
-      "width": 290,
-      "height": 180,
-      "strokeColor": "#1d4e89",
-      "backgroundColor": "#eef3fb",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "roughness": 1,
-      "roundness": {
-        "type": 3
-      }
-    },
-    {
-      "id": "el7",
       "type": "text",
-      "x": 404,
-      "y": 140,
-      "width": 100,
+      "x": 66,
+      "y": 164,
+      "width": 200,
       "height": 28,
-      "strokeColor": "#1d4e89",
+      "strokeColor": "#5c584f",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
       "roughness": 0,
-      "text": "2 改代码",
+      "text": "列目录、搜符号、按需",
+      "fontSize": 20,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el6",
+      "type": "text",
+      "x": 66,
+      "y": 192,
+      "width": 200,
+      "height": 28,
+      "strokeColor": "#5c584f",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "读文件。别把整个仓库",
+      "fontSize": 20,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el7",
+      "type": "text",
+      "x": 66,
+      "y": 220,
+      "width": 100,
+      "height": 28,
+      "strokeColor": "#5c584f",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "塞进窗口。",
       "fontSize": 20,
       "fontFamily": 1,
       "textAlign": "left",
@@ -138,10 +135,10 @@
     {
       "id": "el8",
       "type": "line",
-      "x": 732,
-      "y": 131,
+      "x": 392,
+      "y": 113,
       "width": 286,
-      "height": -0.7735465307531797,
+      "height": -0.4323561560592708,
       "strokeColor": "#1d4e89",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
@@ -154,17 +151,17 @@
         ],
         [
           286,
-          -0.7735465307531797
+          -0.4323561560592708
         ]
       ]
     },
     {
       "id": "el9",
       "type": "rectangle",
-      "x": 730,
-      "y": 130,
+      "x": 390,
+      "y": 112,
       "width": 290,
-      "height": 180,
+      "height": 152,
       "strokeColor": "#1d4e89",
       "backgroundColor": "#eef3fb",
       "fillStyle": "solid",
@@ -177,26 +174,191 @@
     {
       "id": "el10",
       "type": "text",
-      "x": 744,
-      "y": 140,
-      "width": 120,
-      "height": 28,
+      "x": 406,
+      "y": 126,
+      "width": 91,
+      "height": 32,
       "strokeColor": "#1d4e89",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
       "roughness": 0,
-      "text": "3 进沙箱跑",
-      "fontSize": 20,
+      "text": "2 改代码",
+      "fontSize": 24,
       "fontFamily": 1,
       "textAlign": "left",
       "verticalAlign": "top"
     },
     {
       "id": "el11",
+      "type": "text",
+      "x": 406,
+      "y": 164,
+      "width": 220,
+      "height": 28,
+      "strokeColor": "#5c584f",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "改动落在工作区。读和改",
+      "fontSize": 20,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el12",
+      "type": "text",
+      "x": 406,
+      "y": 192,
+      "width": 160,
+      "height": 28,
+      "strokeColor": "#5c584f",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "可以自主，推送和",
+      "fontSize": 20,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el13",
+      "type": "text",
+      "x": 406,
+      "y": 220,
+      "width": 100,
+      "height": 28,
+      "strokeColor": "#5c584f",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "部署先停。",
+      "fontSize": 20,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el14",
+      "type": "line",
+      "x": 732,
+      "y": 113,
+      "width": 286,
+      "height": -0.7735465307531655,
+      "strokeColor": "#1d4e89",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          286,
+          -0.7735465307531655
+        ]
+      ]
+    },
+    {
+      "id": "el15",
+      "type": "rectangle",
+      "x": 730,
+      "y": 112,
+      "width": 290,
+      "height": 152,
+      "strokeColor": "#1d4e89",
+      "backgroundColor": "#eef3fb",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "el16",
+      "type": "text",
+      "x": 746,
+      "y": 126,
+      "width": 115,
+      "height": 32,
+      "strokeColor": "#1d4e89",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "3 进沙箱跑",
+      "fontSize": 24,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el17",
+      "type": "text",
+      "x": 746,
+      "y": 164,
+      "width": 220,
+      "height": 28,
+      "strokeColor": "#5c584f",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "编译、跑测试。文件系统",
+      "fontSize": 20,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el18",
+      "type": "text",
+      "x": 746,
+      "y": 192,
+      "width": 160,
+      "height": 28,
+      "strokeColor": "#5c584f",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "只给工作区，网络",
+      "fontSize": 20,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el19",
+      "type": "text",
+      "x": 746,
+      "y": 220,
+      "width": 100,
+      "height": 28,
+      "strokeColor": "#5c584f",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "默认关掉。",
+      "fontSize": 20,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el20",
       "type": "line",
       "x": 1072,
-      "y": 131,
+      "y": 113,
       "width": 286,
       "height": 0.09191116670160682,
       "strokeColor": "#1d4e89",
@@ -216,12 +378,12 @@
       ]
     },
     {
-      "id": "el12",
+      "id": "el21",
       "type": "rectangle",
       "x": 1070,
-      "y": 130,
+      "y": 112,
       "width": 290,
-      "height": 180,
+      "height": 152,
       "strokeColor": "#1d4e89",
       "backgroundColor": "#eef3fb",
       "fillStyle": "solid",
@@ -232,283 +394,222 @@
       }
     },
     {
-      "id": "el13",
+      "id": "el22",
       "type": "text",
-      "x": 1084,
-      "y": 140,
-      "width": 140,
-      "height": 28,
+      "x": 1086,
+      "y": 126,
+      "width": 139,
+      "height": 32,
       "strokeColor": "#1d4e89",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
       "roughness": 0,
       "text": "4 看真实报错",
+      "fontSize": 24,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el23",
+      "type": "text",
+      "x": 1086,
+      "y": 164,
+      "width": 240,
+      "height": 28,
+      "strokeColor": "#5c584f",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "失败就把报错原文送回去，",
       "fontSize": 20,
       "fontFamily": 1,
       "textAlign": "left",
       "verticalAlign": "top"
     },
     {
-      "id": "el14",
-      "type": "line",
-      "x": 340,
-      "y": 220,
-      "width": 50,
-      "height": 0,
-      "strokeColor": "#1d4e89",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "roughness": 1,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          50,
-          0
-        ]
-      ]
-    },
-    {
-      "id": "el15",
-      "type": "arrow",
-      "x": 340,
-      "y": 220,
-      "width": 50,
-      "height": 0,
-      "strokeColor": "#1d4e89",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "roughness": 1,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          50,
-          0
-        ]
-      ]
-    },
-    {
-      "id": "el16",
-      "type": "line",
-      "x": 680,
-      "y": 220,
-      "width": 50,
-      "height": 0,
-      "strokeColor": "#1d4e89",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "roughness": 1,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          50,
-          0
-        ]
-      ]
-    },
-    {
-      "id": "el17",
-      "type": "arrow",
-      "x": 680,
-      "y": 220,
-      "width": 50,
-      "height": 0,
-      "strokeColor": "#1d4e89",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "roughness": 1,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          50,
-          0
-        ]
-      ]
-    },
-    {
-      "id": "el18",
-      "type": "line",
-      "x": 1020,
-      "y": 220,
-      "width": 50,
-      "height": 0,
-      "strokeColor": "#1d4e89",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "roughness": 1,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          50,
-          0
-        ]
-      ]
-    },
-    {
-      "id": "el19",
-      "type": "arrow",
-      "x": 1020,
-      "y": 220,
-      "width": 50,
-      "height": 0,
-      "strokeColor": "#1d4e89",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "roughness": 1,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          50,
-          0
-        ]
-      ]
-    },
-    {
-      "id": "el20",
-      "type": "line",
-      "x": 1215,
-      "y": 310,
-      "width": 0,
-      "height": 60,
-      "strokeColor": "#b45309",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "roughness": 1,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          0,
-          60
-        ]
-      ]
-    },
-    {
-      "id": "el21",
-      "type": "arrow",
-      "x": 1215,
-      "y": 310,
-      "width": 0,
-      "height": 60,
-      "strokeColor": "#b45309",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "roughness": 1,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          0,
-          60
-        ]
-      ]
-    },
-    {
-      "id": "el22",
-      "type": "line",
-      "x": 1215,
-      "y": 370,
-      "width": -680,
-      "height": 0,
-      "strokeColor": "#b45309",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "roughness": 1,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          -680,
-          0
-        ]
-      ]
-    },
-    {
-      "id": "el23",
-      "type": "arrow",
-      "x": 1215,
-      "y": 370,
-      "width": -680,
-      "height": 0,
-      "strokeColor": "#b45309",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "roughness": 1,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          -680,
-          0
-        ]
-      ]
-    },
-    {
       "id": "el24",
-      "type": "line",
-      "x": 535,
-      "y": 370,
-      "width": 0,
-      "height": -60,
-      "strokeColor": "#b45309",
+      "type": "text",
+      "x": 1086,
+      "y": 192,
+      "width": 220,
+      "height": 28,
+      "strokeColor": "#5c584f",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
-      "strokeWidth": 2,
-      "roughness": 1,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          0,
-          -60
-        ]
-      ]
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "让它再改。别让模型自己",
+      "fontSize": 20,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
     },
     {
       "id": "el25",
+      "type": "text",
+      "x": 1086,
+      "y": 220,
+      "width": 100,
+      "height": 28,
+      "strokeColor": "#5c584f",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "宣布成功。",
+      "fontSize": 20,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el26",
+      "type": "line",
+      "x": 340,
+      "y": 188.0,
+      "width": 50,
+      "height": 0.0,
+      "strokeColor": "#1d4e89",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          50,
+          0.0
+        ]
+      ]
+    },
+    {
+      "id": "el27",
       "type": "arrow",
-      "x": 535,
-      "y": 370,
+      "x": 340,
+      "y": 188.0,
+      "width": 50,
+      "height": 0.0,
+      "strokeColor": "#1d4e89",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          50,
+          0.0
+        ]
+      ]
+    },
+    {
+      "id": "el28",
+      "type": "line",
+      "x": 680,
+      "y": 188.0,
+      "width": 50,
+      "height": 0.0,
+      "strokeColor": "#1d4e89",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          50,
+          0.0
+        ]
+      ]
+    },
+    {
+      "id": "el29",
+      "type": "arrow",
+      "x": 680,
+      "y": 188.0,
+      "width": 50,
+      "height": 0.0,
+      "strokeColor": "#1d4e89",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          50,
+          0.0
+        ]
+      ]
+    },
+    {
+      "id": "el30",
+      "type": "line",
+      "x": 1020,
+      "y": 188.0,
+      "width": 50,
+      "height": 0.0,
+      "strokeColor": "#1d4e89",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          50,
+          0.0
+        ]
+      ]
+    },
+    {
+      "id": "el31",
+      "type": "arrow",
+      "x": 1020,
+      "y": 188.0,
+      "width": 50,
+      "height": 0.0,
+      "strokeColor": "#1d4e89",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          50,
+          0.0
+        ]
+      ]
+    },
+    {
+      "id": "el32",
+      "type": "line",
+      "x": 1215,
+      "y": 264,
       "width": 0,
-      "height": -60,
+      "height": 36,
       "strokeColor": "#b45309",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
@@ -521,33 +622,148 @@
         ],
         [
           0,
-          -60
+          36
         ]
       ]
     },
     {
-      "id": "el26",
+      "id": "el33",
+      "type": "arrow",
+      "x": 1215,
+      "y": 264,
+      "width": 0,
+      "height": 36,
+      "strokeColor": "#b45309",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          36
+        ]
+      ]
+    },
+    {
+      "id": "el34",
+      "type": "line",
+      "x": 1215,
+      "y": 300,
+      "width": -680,
+      "height": 0,
+      "strokeColor": "#b45309",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -680,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "el35",
+      "type": "arrow",
+      "x": 1215,
+      "y": 300,
+      "width": -680,
+      "height": 0,
+      "strokeColor": "#b45309",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -680,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "el36",
+      "type": "line",
+      "x": 535,
+      "y": 300,
+      "width": 0,
+      "height": -36,
+      "strokeColor": "#b45309",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -36
+        ]
+      ]
+    },
+    {
+      "id": "el37",
+      "type": "arrow",
+      "x": 535,
+      "y": 300,
+      "width": 0,
+      "height": -36,
+      "strokeColor": "#b45309",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -36
+        ]
+      ]
+    },
+    {
+      "id": "el38",
       "type": "text",
       "x": 560,
-      "y": 380,
-      "width": 224,
-      "height": 24,
+      "y": 310,
+      "width": 229,
+      "height": 27,
       "strokeColor": "#b45309",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
       "roughness": 0,
       "text": "没过，带着报错回到第 2 步",
-      "fontSize": 16,
+      "fontSize": 19,
       "fontFamily": 1,
       "textAlign": "left",
       "verticalAlign": "top"
     },
     {
-      "id": "el27",
+      "id": "el39",
       "type": "line",
       "x": 52,
-      "y": 451,
+      "y": 353,
       "width": 1296,
       "height": -2.107269675761529,
       "strokeColor": "#0f6e62",
@@ -567,12 +783,12 @@
       ]
     },
     {
-      "id": "el28",
+      "id": "el40",
       "type": "rectangle",
       "x": 50,
-      "y": 450,
+      "y": 352,
       "width": 1300,
-      "height": 160,
+      "height": 96,
       "strokeColor": "#0f6e62",
       "backgroundColor": "#e7f4f1",
       "fillStyle": "solid",
@@ -583,30 +799,48 @@
       }
     },
     {
-      "id": "el29",
+      "id": "el41",
       "type": "text",
-      "x": 64,
-      "y": 460,
-      "width": 88,
-      "height": 30,
+      "x": 66,
+      "y": 366,
+      "width": 96,
+      "height": 32,
       "strokeColor": "#0f6e62",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
       "roughness": 0,
       "text": "过了之后",
-      "fontSize": 22,
+      "fontSize": 24,
       "fontFamily": 1,
       "textAlign": "left",
       "verticalAlign": "top"
     },
     {
-      "id": "el30",
+      "id": "el42",
+      "type": "text",
+      "x": 66,
+      "y": 404,
+      "width": 848,
+      "height": 28,
+      "strokeColor": "#5c584f",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "改动收成 diff 或 PR，给人看改了什么。能回滚。静默改工作区、不留记录的，不要进团队流程。",
+      "fontSize": 20,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el43",
       "type": "line",
       "x": 52,
-      "y": 651,
+      "y": 473,
       "width": 1296,
-      "height": 0.13288691565560384,
+      "height": 0.132886915655547,
       "strokeColor": "#b45309",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
@@ -619,17 +853,17 @@
         ],
         [
           1296,
-          0.13288691565560384
+          0.132886915655547
         ]
       ]
     },
     {
-      "id": "el31",
+      "id": "el44",
       "type": "rectangle",
       "x": 50,
-      "y": 650,
+      "y": 472,
       "width": 1300,
-      "height": 180,
+      "height": 96,
       "strokeColor": "#b45309",
       "backgroundColor": "#fff4e8",
       "fillStyle": "solid",
@@ -640,19 +874,37 @@
       }
     },
     {
-      "id": "el32",
+      "id": "el45",
       "type": "text",
-      "x": 64,
-      "y": 660,
-      "width": 44,
-      "height": 30,
+      "x": 66,
+      "y": 486,
+      "width": 48,
+      "height": 32,
       "strokeColor": "#b45309",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
       "roughness": 0,
       "text": "刹车",
-      "fontSize": 22,
+      "fontSize": 24,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el46",
+      "type": "text",
+      "x": 66,
+      "y": 524,
+      "width": 1100,
+      "height": 28,
+      "strokeColor": "#5c584f",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "步数上限。同一个错误反复出现就换办法或上报。改动范围超出任务就停下来问人。没有刹车的循环，常见死法是越改越偏。",
+      "fontSize": 20,
       "fontFamily": 1,
       "textAlign": "left",
       "verticalAlign": "top"
