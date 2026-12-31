@@ -1,0 +1,540 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "awesome-ai-agent-interview",
+  "elements": [
+    {
+      "id": "el1",
+      "type": "text",
+      "x": 32,
+      "y": 18,
+      "width": 771,
+      "height": 48,
+      "strokeColor": "#2b2a28",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "Durable tasks: recover across disconnects",
+      "fontSize": 40,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el2",
+      "type": "text",
+      "x": 32,
+      "y": 74,
+      "width": 437,
+      "height": 38,
+      "strokeColor": "#b45309",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "Local SQLite task-table exercise",
+      "fontSize": 30,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el3",
+      "type": "line",
+      "x": 30,
+      "y": 131,
+      "width": 840,
+      "height": -0.20913606654002592,
+      "strokeColor": "#1d4e89",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          840,
+          -0.20913606654002592
+        ]
+      ]
+    },
+    {
+      "id": "el4",
+      "type": "rectangle",
+      "x": 28,
+      "y": 130,
+      "width": 844,
+      "height": 112,
+      "strokeColor": "#1d4e89",
+      "backgroundColor": "#eef3fb",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "el5",
+      "type": "text",
+      "x": 44,
+      "y": 141,
+      "width": 370,
+      "height": 42,
+      "strokeColor": "#1d4e89",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "API commits atomically",
+      "fontSize": 34,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el6",
+      "type": "text",
+      "x": 44,
+      "y": 191,
+      "width": 664,
+      "height": 38,
+      "strokeColor": "#5c584f",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "Identity and idempotency; task + queued event.",
+      "fontSize": 30,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el7",
+      "type": "line",
+      "x": 450.0,
+      "y": 242,
+      "width": 0.0,
+      "height": 40,
+      "strokeColor": "#2b2a28",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0.0,
+          40
+        ]
+      ]
+    },
+    {
+      "id": "el8",
+      "type": "arrow",
+      "x": 450.0,
+      "y": 242,
+      "width": 0.0,
+      "height": 40,
+      "strokeColor": "#2b2a28",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0.0,
+          40
+        ]
+      ]
+    },
+    {
+      "id": "el9",
+      "type": "line",
+      "x": 30,
+      "y": 283,
+      "width": 840,
+      "height": -1.337013258372508,
+      "strokeColor": "#0f6e62",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          840,
+          -1.337013258372508
+        ]
+      ]
+    },
+    {
+      "id": "el10",
+      "type": "rectangle",
+      "x": 28,
+      "y": 282,
+      "width": 844,
+      "height": 112,
+      "strokeColor": "#0f6e62",
+      "backgroundColor": "#e7f4f1",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "el11",
+      "type": "text",
+      "x": 44,
+      "y": 293,
+      "width": 180,
+      "height": 42,
+      "strokeColor": "#0f6e62",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "Claim lease",
+      "fontSize": 34,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el12",
+      "type": "text",
+      "x": 44,
+      "y": 343,
+      "width": 677,
+      "height": 38,
+      "strokeColor": "#5c584f",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "Running, increment version; reclaim after expiry.",
+      "fontSize": 30,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el13",
+      "type": "line",
+      "x": 450.0,
+      "y": 394,
+      "width": 0.0,
+      "height": 40,
+      "strokeColor": "#2b2a28",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0.0,
+          40
+        ]
+      ]
+    },
+    {
+      "id": "el14",
+      "type": "arrow",
+      "x": 450.0,
+      "y": 394,
+      "width": 0.0,
+      "height": 40,
+      "strokeColor": "#2b2a28",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0.0,
+          40
+        ]
+      ]
+    },
+    {
+      "id": "el15",
+      "type": "line",
+      "x": 30,
+      "y": 435,
+      "width": 840,
+      "height": 0.018677822977110736,
+      "strokeColor": "#b45309",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          840,
+          0.018677822977110736
+        ]
+      ]
+    },
+    {
+      "id": "el16",
+      "type": "rectangle",
+      "x": 28,
+      "y": 434,
+      "width": 844,
+      "height": 151,
+      "strokeColor": "#b45309",
+      "backgroundColor": "#fff4e8",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "el17",
+      "type": "text",
+      "x": 44,
+      "y": 445,
+      "width": 348,
+      "height": 42,
+      "strokeColor": "#b45309",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "Execute and complete",
+      "fontSize": 34,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el18",
+      "type": "text",
+      "x": 44,
+      "y": 495,
+      "width": 592,
+      "height": 38,
+      "strokeColor": "#5c584f",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "Only valid lease commits; receipt and state",
+      "fontSize": 30,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el19",
+      "type": "text",
+      "x": 44,
+      "y": 534,
+      "width": 260,
+      "height": 38,
+      "strokeColor": "#5c584f",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "in one transaction.",
+      "fontSize": 30,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el20",
+      "type": "line",
+      "x": 450.0,
+      "y": 585,
+      "width": 0.0,
+      "height": 40,
+      "strokeColor": "#2b2a28",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0.0,
+          40
+        ]
+      ]
+    },
+    {
+      "id": "el21",
+      "type": "arrow",
+      "x": 450.0,
+      "y": 585,
+      "width": 0.0,
+      "height": 40,
+      "strokeColor": "#2b2a28",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0.0,
+          40
+        ]
+      ]
+    },
+    {
+      "id": "el22",
+      "type": "line",
+      "x": 30,
+      "y": 626,
+      "width": 840,
+      "height": -1.1279788378902822,
+      "strokeColor": "#1d4e89",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          840,
+          -1.1279788378902822
+        ]
+      ]
+    },
+    {
+      "id": "el23",
+      "type": "rectangle",
+      "x": 28,
+      "y": 625,
+      "width": 844,
+      "height": 151,
+      "strokeColor": "#1d4e89",
+      "backgroundColor": "#eef3fb",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "el24",
+      "type": "text",
+      "x": 44,
+      "y": 636,
+      "width": 280,
+      "height": 42,
+      "strokeColor": "#1d4e89",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "Status and events",
+      "fontSize": 34,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el25",
+      "type": "text",
+      "x": 44,
+      "y": 686,
+      "width": 452,
+      "height": 38,
+      "strokeColor": "#5c584f",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "Authorize queries, replay cursor;",
+      "fontSize": 30,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el26",
+      "type": "text",
+      "x": 44,
+      "y": 725,
+      "width": 389,
+      "height": 38,
+      "strokeColor": "#5c584f",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "cancel uncommitted action.",
+      "fontSize": 30,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "el27",
+      "type": "text",
+      "x": 32,
+      "y": 801,
+      "width": 845,
+      "height": 38,
+      "strokeColor": "#b45309",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "text": "Remote effects need separate idempotency or reconciliation.",
+      "fontSize": 30,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top"
+    }
+  ],
+  "appState": {
+    "viewBackgroundColor": "#f6f0e4",
+    "gridSize": null
+  },
+  "files": {}
+}

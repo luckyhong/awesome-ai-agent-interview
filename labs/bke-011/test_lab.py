@@ -37,6 +37,13 @@ def test_estimate():
     assert r["workers"] == 16
 
 
+def test_queue_time_not_worker_occupancy():
+    r=estimate(queue_wait_s=30)
+    assert abs(r["peak_concurrency"]-208.333333)<.01
+    assert abs(r["mean_running"]-138.888889)<.01
+    assert r["workers"]==11
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

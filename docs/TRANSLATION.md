@@ -81,14 +81,33 @@
 | FRM-006 Agent Skills 是什么？和 MCP、一段很长的系统提示有什么区别？ | [英文](../questions-en/09-agent-frameworks/06-agent-skills.md) |
 | FRM-007 Java 和 Go 做 Agent，框架怎么选？ | [英文](../questions-en/09-agent-frameworks/07-java-go-agent-frameworks.md) |
 
-题目：69 / 126。
+| SYS-001 设计一个企业级客服 Agent 系统，你会怎么考虑？ | [英文](../questions-en/14-system-design/01-design-customer-service-agent.md) |
+| SYS-002 设计一个代码 Agent（Coding Agent）系统，核心模块有哪些？ | [英文](../questions-en/14-system-design/02-design-coding-agent.md) |
+| SYS-003 设计一个企业内部知识库问答系统，你会怎么做？ | [英文](../questions-en/14-system-design/03-design-enterprise-knowledge-qa.md) |
+| SYS-004 LLM 应用怎么做成本和延迟优化？ | [英文](../questions-en/14-system-design/04-cost-and-latency-optimization.md) |
+| SYS-005 设计一个高并发的 LLM 服务，需要考虑哪些问题？ | [英文](../questions-en/14-system-design/05-high-concurrency-llm-service.md) |
+| SYS-006 设计一个能操作电脑或浏览器的 Agent，你会先定哪些边界？ | [英文](../questions-en/14-system-design/06-design-computer-use-agent.md) |
+| BKE-001 HTTP 与 API 设计：状态码、幂等、版本、错误格式怎么定？ | [英文](../questions-en/17-backend-foundations/01-http-and-api-design.md) |
+| BKE-002 鉴权怎么做：Session、JWT、OAuth、API Key 怎么选？ | [英文](../questions-en/17-backend-foundations/02-auth-and-security-basics.md) |
+| BKE-003 数据库与索引：B+ 树、事务、隔离级别，在 Agent 系统里落在哪？ | [英文](../questions-en/17-backend-foundations/03-database-and-indexes.md) |
+| BKE-004 缓存与 Redis：穿透、击穿、雪崩，LLM 响应能缓存吗？ | [英文](../questions-en/17-backend-foundations/04-cache-and-redis.md) |
+| BKE-005 Agent 长任务为什么要走消息队列？削峰、重试、死信怎么设计？ | [英文](../questions-en/17-backend-foundations/05-message-queue-and-async.md) |
+| BKE-006 并发与限流怎么做？线程池、令牌桶、熔断分别管什么？ | [英文](../questions-en/17-backend-foundations/06-concurrency-and-rate-limit.md) |
+| BKE-007 Agent 服务怎么上线？Docker 镜像、环境变量、健康检查各管什么？ | [英文](../questions-en/17-backend-foundations/07-deployment-and-docker.md) |
+| BKE-008 可观测性三件套是什么？Agent 的 trace 应该记什么？ | [英文](../questions-en/17-backend-foundations/08-observability-logs-metrics-traces.md) |
+| BKE-009 LLM 流式输出该用 SSE 还是 WebSocket？ | [英文](../questions-en/17-backend-foundations/09-websocket-and-streaming.md) |
+| BKE-010 用户上传的图片和文档，文件该怎么存、怎么传？ | [英文](../questions-en/17-backend-foundations/10-file-and-object-storage.md) |
+| BKE-011 容量和成本怎么估算？一个 Agent 产品要多少机器、花多少钱？ | [英文](../questions-en/17-backend-foundations/11-cost-and-capacity-basics.md) |
+| BKE-012 系统设计实战：设计一个 Agent 任务平台 | [英文](../questions-en/17-backend-foundations/12-backend-system-design-drill.md) |
 
-[核心学习路线](CORE-MECHANISMS.en.md) 已覆盖 Agent 架构和工具调用两章的全部 12 题，并提供两个英文分类入口。第三阶段新增 [知识获取与记忆](KNOWLEDGE-MEMORY.en.md)，完整覆盖 RAG、向量数据库与 Embedding、Memory 三章 16 道题。第四阶段新增 [Agent 工程可靠性](RELIABILITY.en.md)：上下文工程、评估与可观测性、Agent 安全三章 17 题。第五阶段新增 [系统集成](INTEGRATION.en.md)，覆盖 MCP、框架和多智能体三章 17 题。合计十一章 62 道题纳入双语校验；34 张图已提供英文版本及可编辑源文件。
+题目：87 / 126。
+
+[核心学习路线](CORE-MECHANISMS.en.md) 已覆盖 Agent 架构和工具调用两章的全部 12 题，并提供两个英文分类入口。第三阶段新增 [知识获取与记忆](KNOWLEDGE-MEMORY.en.md)，完整覆盖 RAG、向量数据库与 Embedding、Memory 三章 16 道题。第四阶段新增 [Agent 工程可靠性](RELIABILITY.en.md)：上下文工程、评估与可观测性、Agent 安全三章 17 题。第五阶段新增 [系统集成](INTEGRATION.en.md)，覆盖 MCP、框架和多智能体三章 17 题。第六阶段新增 [系统设计与后端](SYSTEM-ENGINEERING.en.md)，两章 18 题。合计十三章 80 道题纳入双语校验；41 张图已提供英文版本及可编辑源文件。
 
 历史英译修订见 [CHANGELOG.md](../CHANGELOG.md)。本轮以中英章节映射与文件完整性校验；不把机器检查当人工语言评分。
 
 ## 还没译
 
-其余 57 道题、另外 9 个分类的英文 README、CONTRIBUTING、CHANGELOG、题目里的白板图文字。学习路线第 1 段和第 2 段已经译完，第 3 段的前四题也已译完。尚未英译的步骤，英文 README 直接链到中文原题。
+其余 39 道题、另外 7 个分类的英文 README、CONTRIBUTING、CHANGELOG、题目里的白板图文字。学习路线第 1 段和第 2 段已经译完，第 3 段的前四题也已译完。尚未英译的步骤，英文 README 直接链到中文原题。
 
-后续优先系统设计与后端地基，再完善模型与提示基础、编码和分轨验真。
+后续完善模型与提示基础、微调对齐、编码挑战和分轨验真。

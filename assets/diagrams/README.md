@@ -58,5 +58,10 @@ python3 scripts/render_diagrams.py
 | AGT-008 意图识别和路由 | `agt-008-intent-routing.png` |
 | VER-008 平时怎么用 AI 写代码 | `ver-008-ai-coding-daily.png` |
 | FRM-007 Java 和 Go 的框架怎么选 | `frm-007-java-go-frameworks.png` |
+| SYS-001 客服分诊与授权 | `sys-001-service-routing.png` |
+| SYS-003 企业知识库 | `sys-003-enterprise-rag.png` |
+| SYS-005 高并发准入 | `sys-005-capacity.png` |
+| BKE-005 事务 Outbox | `bke-005-outbox.png` |
+| BKE-012 持久任务平台 | `bke-012-task-platform.png` |
 
-还值得继续画的：系统设计题里还没配图的架构。
+中文 45 张，英文 41 张；可编辑 Excalidraw 源文件与图片同目录。

@@ -1676,6 +1676,77 @@ def stage5():
             paired_figure(definition, lang)
 
 
+STAGE6 = {
+    'sys-002-coding-sandbox': ('sys-002-coding-sandbox', 960,
+        ('代码 Agent：执行证据闭环', 'Coding agent: execution evidence loop'),
+        ('固定基线，限制真实执行', 'Pin baseline; govern execution'),
+        [
+            (('探索与计划', 'Explore and plan'), ('基线 SHA、目标、权限；按需读文件。', 'Baseline SHA, goal, permissions; read on demand.'), '#eef3fb', BLUE),
+            (('隔离编辑 / 执行', 'Isolated edit / execute'), ('最小改动；受限文件、网络和命令。', 'Scoped changes, restricted files, network and commands.'), '#e7f4f1', TEAL),
+            (('验证与复核', 'Verify and review'), ('真实退出码、回归、diff；失败有界重试。', 'Actual exit codes, regressions and diff; bounded retry.'), '#fff4e8', ACCENT),
+            (('交付', 'Delivery'), ('标记未测；提交和发布按用户批准范围。', 'Identify untested gaps; commit/release within approval.'), '#eef3fb', BLUE),
+        ], True, ('测试通过不等于全部行为已验证。', 'Passing tests do not establish all behavior.')),
+    'sys-003-enterprise-rag': ('sys-003-enterprise-rag', 961,
+        ('企业知识库：写与读分开', 'Enterprise RAG: separate write and read'),
+        ('版本和权限贯穿全链路', 'Version and access throughout'),
+        [
+            (('写：解析与索引', 'Write: parse and index'), ('完整元数据、租户、文档与版本；验证再发布。', 'Metadata, tenant, document and revision; verify then publish.'), '#eef3fb', BLUE),
+            (('读：可信权限检索', 'Read: authorized retrieval'), ('先限定 ACL 范围，再排序已允许证据。', 'Constrain ACL first; rank only authorized evidence.'), '#e7f4f1', TEAL),
+            (('生成与核验', 'Generate and verify'), ('必要证据齐全才回答；引用可追溯。', 'Require complete evidence and traceable citations.'), '#fff4e8', ACCENT),
+            (('撤权／删除', 'Revocation / deletion'), ('先阻断读取，再清索引、缓存，防旧事件复活。', 'Block reads first; clean index/cache; reject stale revival.'), '#eef3fb', BLUE),
+        ], False, ('缓存命中不能绕过当前权限。', 'Cache hits cannot bypass current permissions.')),
+    'sys-005-capacity': ('sys-005-capacity', 962,
+        ('高并发：供给决定准入', 'High concurrency: supply governs admission'),
+        ('假设 20 请求/s；上游仅供 10/s', 'Assume demand 20/s; upstream supply 10/s'),
+        [
+            (('网关', 'Gateway'), ('身份、RPM/TPM、每租户预算和 deadline。', 'Identity, RPM/TPM, tenant budget and deadline.'), '#eef3fb', BLUE),
+            (('有界排队', 'Bounded queue'), ('持续积压 10/s；60 秒增 600，不能无限排。', 'Backlog grows 10/s, 600/min; reject excess.'), '#e7f4f1', TEAL),
+            (('执行池', 'Execution pool'), ('并发与配额共同约束；实际用量对账。', 'Concurrency plus quota; reconcile actual usage.'), '#fff4e8', ACCENT),
+            (('结果与反馈', 'Results and feedback'), ('真实终态、重试预算、P95、每成功任务成本。', 'Actual terminal outcome, retry budget, P95, cost/success.'), '#eef3fb', BLUE),
+        ], True, ('示例算术，不是供应商限制或性能基准。', 'Illustrative arithmetic, not provider limits or benchmark.')),
+    'sys-006-computer-use': ('sys-006-computer-use', 963,
+        ('Computer Use：先授权再执行', 'Computer use: authorize before acting'),
+        ('页面文字属于外部数据', 'Page text is external data'),
+        [
+            (('观察', 'Observe'), ('识别真实页面、资源、内容与版本。', 'Identify actual page, resource, content and revision.'), '#eef3fb', BLUE),
+            (('模型提议', 'Model proposes'), ('点击、输入等动作只是提议。', 'Clicks and typing are proposals only.'), '#e7f4f1', TEAL),
+            (('独立门禁', 'Independent gate'), ('检查环境、身份、参数、具体批准与期限。', 'Check environment, identity, arguments, exact approval, expiry.'), '#fff4e8', ACCENT),
+            (('执行与复核', 'Execute and verify'), ('查真实结果；未知先对账，超预算停止。', 'Inspect actual result; reconcile unknown, stop at budget.'), '#eef3fb', BLUE),
+        ], True, ('网页的确认文字不是人的批准。', 'A page’s confirmation text is not human approval.')),
+    'bke-012-task-platform': ('bke-012-task-platform', 964,
+        ('持久任务：连接断开也可恢复', 'Durable tasks: recover across disconnects'),
+        ('本地 SQLite 任务表实验', 'Local SQLite task-table exercise'),
+        [
+            (('API 原子提交', 'API commits atomically'), ('身份与幂等键；task + queued event。', 'Identity and idempotency; task + queued event.'), '#eef3fb', BLUE),
+            (('领取租约', 'Claim lease'), ('running，版本递增；到期可重领。', 'Running, increment version; reclaim after expiry.'), '#e7f4f1', TEAL),
+            (('执行及完成', 'Execute and complete'), ('有效租约才提交；本地回执与终态同一事务。', 'Only valid lease commits; receipt and state in one transaction.'), '#fff4e8', ACCENT),
+            (('状态与事件', 'Status and events'), ('按身份查询、游标补发；取消阻断未提交的动作。', 'Authorize queries, replay cursor; cancel uncommitted action.'), '#eef3fb', BLUE),
+        ], True, ('远端副作用需独立幂等或对账，不由本地事务保证。', 'Remote effects need separate idempotency or reconciliation.')),
+    'sys-001-service-routing': ('sys-001-service-routing', 965,
+        ('客服：分诊与真实解决', 'Support: route and verify resolution'),
+        ('路由不授予权限', 'Routing does not grant authority'),
+        [
+            (('固定问题 / 政策', 'FAQ / policy'), ('模板或受权检索；证据不足则澄清。', 'Template or authorized retrieval; clarify missing evidence.'), '#eef3fb', BLUE),
+            (('业务操作', 'Business actions'), ('独立身份、范围、具体批准；幂等执行。', 'Independent identity, scope, approval and idempotency.'), '#e7f4f1', TEAL),
+            (('人工接管', 'Human handoff'), ('必要证据、尝试、未知状态；不能盲目重做。', 'Necessary evidence, attempts and unknown state; no blind replay.'), '#fff4e8', ACCENT),
+        ], False, ('按完整会话衡量解决率；关键错误独立门禁。', 'Measure full-session resolution; gate critical errors separately.')),
+    'bke-005-outbox': ('bke-005-outbox', 966,
+        ('Outbox：消除双写遗漏', 'Outbox: prevent dual-write loss'),
+        ('重复投递仍然可能', 'Duplicate delivery remains possible'),
+        [
+            (('1 DB 事务', '1 DB transaction'), ('同一提交创建 task 与待发布事件。', 'Commit task and pending event together.'), '#eef3fb', BLUE),
+            (('2 发布器', '2 Publisher'), ('发送成功后标记；标记丢失会重复发送。', 'Send then mark; lost marker causes duplicate.'), '#e7f4f1', TEAL),
+            (('3 消费者', '3 Consumer'), ('按任务/操作 ID 去重；持久结果后确认。', 'Deduplicate by task/operation ID; ack after durable result.'), '#fff4e8', ACCENT),
+        ], True, ('跨服务副作用不能由本地 outbox 保证恰好一次。', 'Outbox does not make remote effects exactly-once.')),
+}
+
+
+def stage6():
+    for definition in STAGE6.values():
+        for lang in ("zh", "en"):
+            paired_figure(definition, lang)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--pilot", action="store_true", help="regenerate only the four bilingual core figures")
@@ -1683,7 +1754,11 @@ def main():
     parser.add_argument("--stage3", action="store_true", help="regenerate nine bilingual knowledge and memory figures")
     parser.add_argument("--stage4", action="store_true", help="regenerate seven bilingual reliability figures")
     parser.add_argument("--stage5", action="store_true", help="regenerate bilingual integration figures")
+    parser.add_argument("--stage6", action="store_true", help="regenerate bilingual system-design figures")
     args = parser.parse_args()
+    if args.stage6:
+        stage6()
+        return
     if args.stage5:
         stage5()
         return
@@ -1703,8 +1778,6 @@ def main():
     function_calling()
     rag_pipeline()
     eval_layers()
-    coding_sandbox()
-    computer_use_loop()
     kv_cache()
     finetune_or_rag()
     context_window()
@@ -1713,6 +1786,7 @@ def main():
     stage3()
     stage4()
     stage5()
+    stage6()
     for fn in (agent_loop, function_calling, rag_pipeline, eval_layers):
         fn("en")
 

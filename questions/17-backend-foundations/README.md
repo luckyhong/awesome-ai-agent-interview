@@ -1,6 +1,6 @@
 # 后端地基
 
-[← 返回总目录](../../README.md)
+[← 返回总目录](../../README.md) · [English](../../questions-en/17-backend-foundations/README.md)
 
 共 **12** 题。持续更新中——按 [CONTRIBUTING.md](../../CONTRIBUTING.md) 的模板即可新增。
 

@@ -86,11 +86,32 @@ INTEGRATION_CHAPTERS = {
     '09-agent-frameworks/06-agent-skills.md': 'frm-006-skills',
     '09-agent-frameworks/07-java-go-agent-frameworks.md': 'frm-007-java-go-frameworks',
 }
-BILINGUAL = {**PILOT, **CORE_CHAPTERS, **KNOWLEDGE_CHAPTERS, **RELIABILITY_CHAPTERS, **INTEGRATION_CHAPTERS}
+SYSTEM_CHAPTERS = {
+    '14-system-design/01-design-customer-service-agent.md': 'sys-001-service-routing',
+    '14-system-design/02-design-coding-agent.md': 'sys-002-coding-sandbox',
+    '14-system-design/03-design-enterprise-knowledge-qa.md': 'sys-003-enterprise-rag',
+    '14-system-design/04-cost-and-latency-optimization.md': None,
+    '14-system-design/05-high-concurrency-llm-service.md': 'sys-005-capacity',
+    '14-system-design/06-design-computer-use-agent.md': 'sys-006-computer-use',
+    '17-backend-foundations/01-http-and-api-design.md': None,
+    '17-backend-foundations/02-auth-and-security-basics.md': None,
+    '17-backend-foundations/03-database-and-indexes.md': None,
+    '17-backend-foundations/04-cache-and-redis.md': None,
+    '17-backend-foundations/05-message-queue-and-async.md': 'bke-005-outbox',
+    '17-backend-foundations/06-concurrency-and-rate-limit.md': None,
+    '17-backend-foundations/07-deployment-and-docker.md': None,
+    '17-backend-foundations/08-observability-logs-metrics-traces.md': None,
+    '17-backend-foundations/09-websocket-and-streaming.md': None,
+    '17-backend-foundations/10-file-and-object-storage.md': None,
+    '17-backend-foundations/11-cost-and-capacity-basics.md': None,
+    '17-backend-foundations/12-backend-system-design-drill.md': 'bke-012-task-platform',
+}
+BILINGUAL = {**PILOT, **CORE_CHAPTERS, **KNOWLEDGE_CHAPTERS, **RELIABILITY_CHAPTERS, **INTEGRATION_CHAPTERS, **SYSTEM_CHAPTERS}
 CHAPTER_DIRS = ("03-agent-fundamentals", "05-tool-use-function-calling",
                 "04-agent-memory", "07-rag", "12-vector-db-embedding",
                 "10-context-engineering", "11-evaluation-observability", "15-safety-security",
-                "06-multi-agent-systems", "08-mcp-protocol", "09-agent-frameworks")
+                "06-multi-agent-systems", "08-mcp-protocol", "09-agent-frameworks",
+                "14-system-design", "17-backend-foundations")
 
 
 def check_coverage(root):
@@ -165,4 +186,4 @@ if __name__ == "__main__":
     if problems:
         print("\n".join(problems))
         raise SystemExit(1)
-    print(f"Bilingual integrity checks passed ({len(BILINGUAL)} Chinese/English pairs; all eleven chapters fully covered).")
+    print(f"Bilingual integrity checks passed ({len(BILINGUAL)} Chinese/English pairs; all thirteen chapters fully covered).")
