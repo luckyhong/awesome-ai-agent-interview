@@ -1062,93 +1062,112 @@ def rag_pipeline():
 
 def mcp_arch():
     b = Board(CANVAS_W, CANVAS_MAX_H, 55, "MCP：Host 里住着 Client，一个 Client 只连一个 Server")
-    host_x, host_w = 60, 560
-    y = 112
+    # Server 在 Host 右边，和「只连右边的 Server」一致
+    host_x, host_w = MARGIN, 360
+    srv_x = host_x + host_w + 64
+    srv_w = CANVAS_W - MARGIN - srv_x
+    y = b.head_bottom + 12
     title = "Host  用户打开的那个应用"
     body = "IDE、聊天窗口都算。它管界面和权限，决定连哪些外部能力。"
     head_h, _, _ = b.box_metrics(host_w, title, body, BOX_TITLE)
-    client_h, _, _ = b.box_metrics(220, "Client 1", "只连右边的 Server A")
-    gap = 18
-    host_h = head_h + gap + client_h + gap + client_h + PAD_BOTTOM
+    cw = host_w - 32
+    clients = [("Client 1", "只连右边的 Server A"), ("Client 2", "只连右边的 Server B")]
+    servers = [
+        ("Server A  比如 GitHub", "Tools：创建 Issue。Resources：读某个文件。Prompts：预置的模板。", "#e7f4f1", TEAL),
+        ("Server B  比如本地文件夹", "同样三类能力。挂了只影响它自己，别让 Host 等所有 Server 到齐才开口。", "#fff4e8", ACCENT),
+    ]
+    chs = [b.box_metrics(cw, *c)[0] for c in clients]
+    shs = [b.box_metrics(srv_w, t[0], t[1])[0] for t in servers]
+    gap = 28
+
+    # 每对 Client 和 Server 中心对齐，用水平箭头直接相连
+    client_ys, server_ys = [], []
+    first_client_y = y + head_h + 16
+    server_y = max(y, first_client_y - max(0, (shs[0] - chs[0]) / 2))
+    for i in range(2):
+        row_h = max(chs[i], shs[i])
+        client_ys.append(server_y + (row_h - chs[i]) / 2)
+        server_ys.append(server_y + (row_h - shs[i]) / 2)
+        server_y += row_h + gap
+    end_y = server_y - gap
+    host_h = max(end_y, client_ys[-1] + chs[-1] + 16) - y
+
     b.rect(host_x, y, host_w, host_h, fill="#eef3fb", stroke=BLUE)
     b.panel_text(host_x, y, host_w, title, body, stroke=BLUE)
-    c1_y = y + head_h + gap
-    c2_y = c1_y + client_h + gap
-    b.box(100, c1_y, 220, "Client 1", "只连右边的 Server A", fill="#fffaf1", stroke=BLUE)
-    b.box(100, c2_y, 220, "Client 2", "只连右边的 Server B", fill="#fffaf1", stroke=BLUE)
+    for i in range(2):
+        b.box(host_x + 16, client_ys[i], cw, *clients[i], fill="#fffaf1", stroke=BLUE)
+        srv = servers[i]
+        b.box(srv_x, server_ys[i], srv_w, srv[0], srv[1], fill=srv[2], stroke=srv[3])
+        mid = client_ys[i] + chs[i] / 2
+        b.arrow(host_x + 16 + cw, mid, srv_x, mid, srv[3])
 
-    s_h = max(
-        b.box_metrics(500, "Server A  比如 GitHub", "Tools：创建 Issue。Resources：读某个文件。Prompts：预置的模板。")[0],
-        b.box_metrics(500, "Server B  比如本地文件夹", "同样三类能力。挂了只影响它自己，别让 Host 等所有 Server 到齐才开口。")[0],
-    )
-    server_gap = 22
-    servers_h = s_h + server_gap + s_h
-    s1_y = y + max(0, (host_h - servers_h) / 2)
-    s2_y = s1_y + s_h + server_gap
-    b.box(820, s1_y, 500, "Server A  比如 GitHub",
-          "Tools：创建 Issue。Resources：读某个文件。Prompts：预置的模板。",
-          fill="#e7f4f1", stroke=TEAL, h=s_h)
-    b.box(820, s2_y, 500, "Server B  比如本地文件夹",
-          "同样三类能力。挂了只影响它自己，别让 Host 等所有 Server 到齐才开口。",
-          fill="#fff4e8", stroke=ACCENT, h=s_h)
-    b.arrow(320, c1_y + client_h / 2, 820, s1_y + s_h / 2, TEAL)
-    b.arrow(320, c2_y + client_h / 2, 820, s2_y + s_h / 2, ACCENT)
-
-    foot_y = max(y + host_h, s2_y + s_h) + 28
-    b.box(60, foot_y, 1260, "2026-07-28 之后，别再背握手",
+    foot_y = y + host_h + 28
+    b.box(MARGIN, foot_y, CONTENT_W, "2026-07-28 之后，别再背握手",
           "现行规范是无状态的：没有 initialize，没有会话 ID。每个请求自己带上协议版本和客户端能力，能力发现走 server/discover。老教程里的握手是 2025 版。Tools 由模型决定调不调，Resources 由应用决定读不读，Prompts 由用户点不点——这三个「谁驱动」比背名词有用。")
     b.save("mcp-002-architecture")
 
 
 def memory():
     b = Board(CANVAS_W, CANVAS_MAX_H, 66, "记忆三层：模型当场看见的，只是最上面那一层")
-    y = 112
-    h1 = b.box(80, y, 1120, "1 工作记忆  ·  这一次调用真正看见的内容",
+    y = b.head_bottom + 12
+    bw = CONTENT_W - 64   # 右边留给「用时检索回来」的回箭头
+    cx = MARGIN + bw / 2
+    h1 = b.box(MARGIN, y, bw, "1 工作记忆  ·  这一次调用真正看见的内容",
                "系统提示、当前对话、刚返回的工具结果。窗口再大也有限。别的层必须先被捞进这里，才能影响回答。",
                fill="#eef3fb", stroke=BLUE)
-    b.arrow(640, y + h1, 640, y + h1 + 36, TEAL)
-    b.note(668, y + h1 + 8, "装不下就往下沉")
-    y2 = y + h1 + 36
-    h2 = b.box(80, y2, 1120, "2 短期记忆  ·  这一场会话的全部历史",
+    b.arrow(cx, y + h1, cx, y + h1 + 64, TEAL)
+    b.note(cx + 24, y + h1 + 14, "装不下就往下沉")
+    y2 = y + h1 + 64
+    h2 = b.box(MARGIN, y2, bw, "2 短期记忆  ·  这一场会话的全部历史",
                "可能已经比窗口长，所以会被裁剪、摘要，或放到会话存储里。新开一场对话，这层通常就没了。",
                fill="#e7f4f1", stroke=TEAL)
-    b.arrow(640, y2 + h2, 640, y2 + h2 + 36, ACCENT)
-    b.note(668, y2 + h2 + 8, "值得留的才沉淀")
-    y3 = y2 + h2 + 36
-    h3 = b.box(80, y3, 1120, "3 长期记忆  ·  跨会话还在的东西",
+    b.arrow(cx, y2 + h2, cx, y2 + h2 + 64, ACCENT)
+    b.note(cx + 24, y2 + h2 + 14, "值得留的才沉淀")
+    y3 = y2 + h2 + 64
+    h3 = b.box(MARGIN, y3, bw, "3 长期记忆  ·  跨会话还在的东西",
                "用户偏好、反复出现的事实、上次踩过的坑。存在库里，用的时候再检索回来。不是所有短期内容都配写进去。",
                fill="#fff4e8", stroke=ACCENT)
-    b.arrow(1260, y3 + h3 / 2, 1260, y + h1 / 2, BLUE)
-    b.note(1218, y + h1 + 8, "用时检索回来")
-    b.box(80, y3 + h3 + 28, 1240, "面试时补一句就够用",
+    rx = MARGIN + bw + 32
+    b.elbow([(MARGIN + bw, y3 + h3 / 2), (rx, y3 + h3 / 2), (rx, y + h1 / 2), (MARGIN + bw, y + h1 / 2)], BLUE)
+    # 「用时检索回来」竖排写在回箭头右侧
+    label = "用时检索回来"
+    step = NOTE_SIZE + 4
+    ly = (y + h1 / 2 + y3 + h3 / 2) / 2 - len(label) * step / 2
+    for i, ch in enumerate(label):
+        b.text(rx + 8, ly + i * step, ch, NOTE_SIZE, BLUE)
+    b.box(MARGIN, y3 + h3 + 28, CONTENT_W, "面试时补一句就够用",
           "长期记忆现在常再拆三类：语义是事实，情景是经历，程序是做法。产品分数别直接比，答题模型和裁判口径往往不一样。")
     b.save("mem-001-hierarchy")
 
 
 def multi_agent():
     b = Board(CANVAS_W, CANVAS_MAX_H, 77, "多 Agent：先问写操作能不能拆开，再谈要几个角色")
-    y = 108
-    hs = b.box(500, y, 400, "Supervisor 主管", "拆任务、派活、收结果。子 Agent 之间不直接聊。", fill="#eef3fb", stroke=BLUE)
-    y2 = y + hs + 88
+    y = b.head_bottom + 12
+    sw = CONTENT_W
+    sx = (CANVAS_W - sw) / 2
+    hs = b.box(sx, y, sw, "Supervisor 主管", "拆任务、派活、收结果。子 Agent 之间不直接聊。", fill="#eef3fb", stroke=BLUE)
+    y2 = y + hs + 100
+    xs, w3 = _cols3(36)
     h2 = b.row(y2, [
-        (70, 380, "研究员", "只负责查资料，把发现交回主管", "#e7f4f1", TEAL),
-        (510, 380, "写作者", "只负责成文。写操作尽量留在一条线上", "#fff4e8", ACCENT),
-        (950, 380, "校验者", "换一个干净上下文来挑错", "#fffaf1", INK),
+        (xs[0], w3, "研究员", "只负责查资料，把发现交回主管", "#e7f4f1", TEAL),
+        (xs[1], w3, "写作者", "只负责成文。写操作尽量留在一条线上", "#fff4e8", ACCENT),
+        (xs[2], w3, "校验者", "换一个干净上下文来挑错", "#fffaf1", INK),
     ])
-    b.arrow(560, y + hs, 260, y2, TEAL)
-    b.arrow(700, y + hs, 700, y2, ACCENT)
-    b.arrow(840, y + hs, 1140, y2, INK)
-    b.note(300, y + hs + 28, "派活")
-    b.note(710, y + hs + 28, "派活")
-    b.note(1000, y + hs + 28, "派活")
-    b.arrow(260, y2, 540, y + hs, TEAL)
-    b.arrow(700, y2, 700, y + hs, ACCENT)
-    b.arrow(1140, y2, 860, y + hs, INK)
+    centers = [x + w3 / 2 for x in xs]
+    starts = list(centers)
+    colors = [TEAL, ACCENT, INK]
+    # 派活：主管往下发；交回：子角色往上交。每对箭头左右错开
+    for c, st, col in zip(centers, starts, colors):
+        b.arrow(st - 12, y + hs, c - 12, y2, col)
+        b.arrow(c + 12, y2, st + 12, y + hs, col)
+    for i, c in enumerate(centers):
+        lx = c - 32 - b.draw.textlength("派活", font=font(NOTE_SIZE)) if i == 0 else c + 32
+        b.note(lx, y + hs + 32, "派活")
 
     y3 = y2 + h2 + 32
-    h3 = b.box(80, y3, 1240, "另外三种，面试提一句就行",
+    h3 = b.box(MARGIN, y3, CONTENT_W, "另外三种，面试提一句就行",
                "Pipeline：顺序写死，上一个的输出就是下一个的输入。Blackboard：大家盯一块共享状态，谁能做谁上，难调试。辩论：多个角色互相挑刺，成本成倍涨。")
-    b.box(80, y3 + h3 + 24, 1240, "2026 年更要紧的一句",
+    b.box(MARGIN, y3 + h3 + 24, CONTENT_W, "2026 年更要紧的一句",
           "无结构的一群 Agent 一起改同一份东西，很容易各改各的。跑通的形态通常是：多个 Agent 贡献判断，真正落笔的写操作保持单线程。",
           fill="#fff4e8", stroke=ACCENT)
     b.save("mas-001-supervisor")
@@ -1308,22 +1327,18 @@ def guardrail_layers():
 
 def memory_conflict():
     b = Board(CANVAS_W, CANVAS_MAX_H, 176, "记忆写入：先问值不值得记，冲突了就覆盖")
-    y = 112
-    h = b.row(y, [
-        (50, 290, "1 提取", "只记以后还用得上的。偏好、纠正、长期约束。今天天气这种一次性的事不记。", "#eef3fb", BLUE),
-        (390, 290, "2 存储", "城市、会员等级这种明确事实，用能精确查的库。模糊倾向再考虑向量。", "#eef3fb", BLUE),
-        (730, 290, "3 检索", "新会话开始时，只把和眼前问题相关的几条捞回来，别把全部历史塞进去。", "#eef3fb", BLUE),
-        (1070, 290, "4 更新", "用户改口了，新的盖掉旧的。两条相反的偏好同时留着，模型会左右为难。", "#eef3fb", BLUE),
-    ])
-    mid = y + h / 2
-    b.arrow(340, mid, 390, mid, BLUE)
-    b.arrow(680, mid, 730, mid, BLUE)
-    b.arrow(1020, mid, 1070, mid, BLUE)
-    y2 = y + h + 28
-    h2 = b.box(50, y2, 1300, "冲突长什么样",
+    y = b.head_bottom + 12
+    g = b.grid2(y, [
+        ("1 提取", "只记以后还用得上的。偏好、纠正、长期约束。今天天气这种一次性的事不记。", "#eef3fb", BLUE),
+        ("2 存储", "城市、会员等级这种明确事实，用能精确查的库。模糊倾向再考虑向量。", "#eef3fb", BLUE),
+        ("3 检索", "新会话开始时，只把和眼前问题相关的几条捞回来，别把全部历史塞进去。", "#eef3fb", BLUE),
+        ("4 更新", "用户改口了，新的盖掉旧的。两条相反的偏好同时留着，模型会左右为难。", "#eef3fb", BLUE),
+    ], gap_y=60, color=BLUE)
+    y2 = g["bottom"] + 28
+    h2 = b.box(MARGIN, y2, CONTENT_W, "冲突长什么样",
                "库里还写着「吃辣」，用户刚说「我现在不吃辣」。正确做法是覆盖。追加一条新的，下次检索可能两条都回来。",
                fill="#fff4e8", stroke=ACCENT)
-    b.box(50, y2 + h2 + 24, 1300, "别和前几题搅在一起",
+    b.box(MARGIN, y2 + h2 + 24, CONTENT_W, "别和前几题搅在一起",
           "分层、向量还是表格、怎么遗忘，前面几题讲过。这一题只盯个性化：什么值得记，记错了怎么改，用户能不能删。")
     b.save("mem-005-write-conflict")
 
@@ -1402,22 +1417,18 @@ def skills_layers():
 
 def failure_spread():
     b = Board(CANVAS_W, CANVAS_MAX_H, 231, "多 Agent 失败，多半是错的东西被当成事实传下去")
-    y = 112
-    h = b.row(y, [
-        (50, 300, "1 上游出错", "研究员搜到一条过时信息，却写成了确定结论。", "#fff4e8", ACCENT),
-        (390, 300, "2 摘要丢掉细节", "传下去的是三句话，数字和限制条件没了。", "#eef3fb", BLUE),
-        (730, 300, "3 下游接着写", "写作的人没去核对原文，就在错的基础上继续。", "#eef3fb", BLUE),
-        (1070, 280, "4 没人收尾", "两边都以为对方在做，或者互相等，停不下来。", "#fff4e8", ACCENT),
-    ])
-    mid = y + h / 2
-    b.arrow(350, mid, 390, mid, INK)
-    b.arrow(690, mid, 730, mid, INK)
-    b.arrow(1030, mid, 1070, mid, INK)
-    y2 = y + h + 28
-    h2 = b.box(50, y2, 1300, "先防这几手",
+    y = b.head_bottom + 12
+    g = b.grid2(y, [
+        ("1 上游出错", "研究员搜到一条过时信息，却写成了确定结论。", "#fff4e8", ACCENT),
+        ("2 摘要丢掉细节", "传下去的是三句话，数字和限制条件没了。", "#eef3fb", BLUE),
+        ("3 下游接着写", "写作的人没去核对原文，就在错的基础上继续。", "#eef3fb", BLUE),
+        ("4 没人收尾", "两边都以为对方在做，或者互相等，停不下来。", "#fff4e8", ACCENT),
+    ], gap_y=60, color=INK)
+    y2 = g["bottom"] + 28
+    h2 = b.box(MARGIN, y2, CONTENT_W, "先防这几手",
                "关键结论带来源。数字和约束原样传，不要摘要掉。任务写清归谁。协商设轮数上限，到点交给规则或人拍板。",
                fill="#e7f4f1", stroke=TEAL)
-    b.box(50, y2 + h2 + 24, 1300, "别先怪模型笨",
+    b.box(MARGIN, y2 + h2 + 24, CONTENT_W, "别先怪模型笨",
           "很多失败是重复做同一步、不知道何时停、说的和做的对不上。这是工程纪律，不是再换一个更大的模型就能消失。")
     b.save("mas-003-failure-spread")
 
@@ -1437,12 +1448,12 @@ def vector_choice():
 
 def mcp_vs_fc():
     b = Board(CANVAS_W, CANVAS_MAX_H, 253, "Function Calling 和 MCP 不是二选一")
-    y = 112
-    h = b.row(y, [
-        (50, 620, "Function Calling", "模型和你的代码之间的事。模型写出「我想调哪个、传什么」。真正执行的还是你的代码。", "#eef3fb", BLUE),
-        (730, 620, "MCP", "你的应用和外部工具服务之间的约定。工具怎么被发现、怎么描述、怎么调用，大家按同一套来。", "#e7f4f1", TEAL),
-    ])
-    b.box(50, y + h + 28, 1300, "接上之后还是 Function Calling",
+    y = b.head_bottom + 12
+    s = b.stack(y, [
+        ("Function Calling", "模型和你的代码之间的事。模型写出「我想调哪个、传什么」。真正执行的还是你的代码。", "#eef3fb", BLUE),
+        ("MCP", "你的应用和外部工具服务之间的约定。工具怎么被发现、怎么描述、怎么调用，大家按同一套来。", "#e7f4f1", TEAL),
+    ], gap=24, arrows=False)
+    b.box(MARGIN, s["bottom"] + 28, CONTENT_W, "接上之后还是 Function Calling",
           "MCP Server 把工具清单交给应用，应用再把这些工具交给模型。模型仍然只是提出调用，不会因为用了 MCP 就自己去执行。")
     b.save("mcp-003-vs-function-calling")
 
@@ -1473,12 +1484,12 @@ def kv_cache():
 
 def a2a_vs_mcp():
     b = Board(CANVAS_W, CANVAS_MAX_H, 286, "MCP 管怎么接工具。A2A 管怎么把活交给另一个 Agent")
-    y = 112
-    h = b.row(y, [
-        (50, 620, "MCP", "一边是你的应用，一边是工具或数据。应用去发现工具、读资料、调函数。对方通常不是另一个会自己做主的 Agent。", "#eef3fb", BLUE),
-        (730, 620, "A2A", "一边是一个 Agent，一边是另一个 Agent。先看对方的名片，再把一件任务交过去，等结果或进度。对方内部用什么框架，你不用管。", "#e7f4f1", TEAL),
-    ])
-    b.box(50, y + h + 28, 1300, "可以同时用",
+    y = b.head_bottom + 12
+    s = b.stack(y, [
+        ("MCP", "一边是你的应用，一边是工具或数据。应用去发现工具、读资料、调函数。对方通常不是另一个会自己做主的 Agent。", "#eef3fb", BLUE),
+        ("A2A", "一边是一个 Agent，一边是另一个 Agent。先看对方的名片，再把一件任务交过去，等结果或进度。对方内部用什么框架，你不用管。", "#e7f4f1", TEAL),
+    ], gap=24, arrows=False)
+    b.box(MARGIN, s["bottom"] + 28, CONTENT_W, "可以同时用",
           "一个 Agent 里面用 MCP 接数据库和搜索。两个 Agent 之间用 A2A 派活。这是两条边，不是二选一。公开的跨公司生产案例还不多，面试时把这句实话说出来。")
     b.save("mas-005-a2a-vs-mcp")
 
