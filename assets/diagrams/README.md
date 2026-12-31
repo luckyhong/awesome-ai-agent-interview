@@ -12,7 +12,7 @@ pip install pillow
 python3 scripts/render_diagrams.py
 ```
 
-已有 20 张英文配图及 Excalidraw 源文件，见 [en/](en/)。可用 `python3 scripts/render_diagrams.py --pilot` 生成入门四组中英文图，或 `python3 scripts/render_diagrams.py --stage2` 生成核心架构与工具调用七组中英文图，或 `python3 scripts/render_diagrams.py --stage3` 生成知识获取与记忆九组中英文图。
+已有 27 张英文配图及 Excalidraw 源文件，见 [en/](en/)。可用 `python3 scripts/render_diagrams.py --pilot` 生成入门四组中英文图，或 `python3 scripts/render_diagrams.py --stage2` 生成核心架构与工具调用七组中英文图，或 `python3 scripts/render_diagrams.py --stage3` 生成知识获取与记忆九组中英文图，或 `python3 scripts/render_diagrams.py --stage4` 生成可靠性七组中英文图。
 
 已配图：
 
@@ -34,7 +34,9 @@ python3 scripts/render_diagrams.py
 | CTX-006 Prompt Caching 命中条件 | `ctx-006-cache-hit.png` |
 | EVL-001 评测三层指标 | `evl-001-three-layers.png` |
 | SEC-001 Prompt Injection 路径 | `sec-001-injection-path.png` |
-| SEC-006 Guardrails 三层 | `sec-006-guardrails.png` |
+| SEC-002 独立授权 | `sec-002-authority.png` |
+| EVL-003 Trace 计时 | `evl-003-trace.png` |
+| SEC-006 Guardrails 分层 | `sec-006-guardrails.png` |
 | SYS-002 Coding Agent 沙箱 | `sys-002-coding-sandbox.png` |
 | MEM-003 记忆生命周期 | `mem-003-lifecycle.png` |
 | VDB-005 版本发布 | `vdb-005-version-switch.png` |

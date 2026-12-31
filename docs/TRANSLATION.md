@@ -53,15 +53,27 @@
 | MEM-004 多轮历史 | [questions-en/04-agent-memory/04-multi-turn-history-management.md](../questions-en/04-agent-memory/04-multi-turn-history-management.md) |
 | MEM-003 记忆生命周期 | [questions-en/04-agent-memory/03-memory-forgetting-compression.md](../questions-en/04-agent-memory/03-memory-forgetting-compression.md) |
 | MEM-005 个性化记忆 | [questions-en/04-agent-memory/05-user-personalization-memory.md](../questions-en/04-agent-memory/05-user-personalization-memory.md) |
+| CTX-003 按需获取 | [questions-en/10-context-engineering/03-just-in-time-context.md](../questions-en/10-context-engineering/03-just-in-time-context.md) |
+| CTX-005 指令漂移 | [questions-en/10-context-engineering/05-instruction-drift.md](../questions-en/10-context-engineering/05-instruction-drift.md) |
+| CTX-004 上下文注入防护 | [questions-en/10-context-engineering/04-context-level-injection-defense.md](../questions-en/10-context-engineering/04-context-level-injection-defense.md) |
+| EVL-005 RAG 指标 | [questions-en/11-evaluation-observability/05-rag-evaluation.md](../questions-en/11-evaluation-observability/05-rag-evaluation.md) |
+| EVL-004 传统 NLP 指标 | [questions-en/11-evaluation-observability/04-traditional-nlp-metrics.md](../questions-en/11-evaluation-observability/04-traditional-nlp-metrics.md) |
+| EVL-003 可观测性 | [questions-en/11-evaluation-observability/03-tracing-observability.md](../questions-en/11-evaluation-observability/03-tracing-observability.md) |
+| SEC-001 注入分类 | [questions-en/15-safety-security/01-prompt-injection-taxonomy.md](../questions-en/15-safety-security/01-prompt-injection-taxonomy.md) |
+| SEC-002 最小权限 | [questions-en/15-safety-security/02-excessive-agency-least-privilege.md](../questions-en/15-safety-security/02-excessive-agency-least-privilege.md) |
+| SEC-006 护栏 | [questions-en/15-safety-security/06-guardrails.md](../questions-en/15-safety-security/06-guardrails.md) |
+| SEC-003 越狱防御 | [questions-en/15-safety-security/03-jailbreak-defense.md](../questions-en/15-safety-security/03-jailbreak-defense.md) |
+| SEC-005 数据隐私 | [questions-en/15-safety-security/05-data-privacy.md](../questions-en/15-safety-security/05-data-privacy.md) |
+| SEC-004 内容安全与合规 | [questions-en/15-safety-security/04-content-moderation.md](../questions-en/15-safety-security/04-content-moderation.md) |
 
-题目：43 / 126。
+题目：55 / 126。
 
-[核心学习路线](CORE-MECHANISMS.en.md) 已覆盖 Agent 架构和工具调用两章的全部 12 题，并提供两个英文分类入口。第三阶段新增 [知识获取与记忆](KNOWLEDGE-MEMORY.en.md)，完整覆盖 RAG、向量数据库与 Embedding、Memory 三章 16 道题。合计五章 28 道题及 EVL-001 共 29 对纳入双语校验；20 张图已提供英文版本及可编辑源文件。
+[核心学习路线](CORE-MECHANISMS.en.md) 已覆盖 Agent 架构和工具调用两章的全部 12 题，并提供两个英文分类入口。第三阶段新增 [知识获取与记忆](KNOWLEDGE-MEMORY.en.md)，完整覆盖 RAG、向量数据库与 Embedding、Memory 三章 16 道题。第四阶段新增 [Agent 工程可靠性](RELIABILITY.en.md)：上下文工程、评估与可观测性、Agent 安全三章 17 题。合计八章 45 道题纳入双语校验；27 张图已提供英文版本及可编辑源文件。
 
 历史英译修订见 [CHANGELOG.md](../CHANGELOG.md)。本轮以中英章节映射与文件完整性校验；不把机器检查当人工语言评分。
 
 ## 还没译
 
-其余 83 道题、另外 15 个分类的英文 README、CONTRIBUTING、CHANGELOG、题目里的白板图文字。学习路线第 1 段和第 2 段已经译完，第 3 段的前四题也已译完。尚未英译的步骤，英文 README 直接链到中文原题。
+其余 71 道题、另外 12 个分类的英文 README、CONTRIBUTING、CHANGELOG、题目里的白板图文字。学习路线第 1 段和第 2 段已经译完，第 3 段的前四题也已译完。尚未英译的步骤，英文 README 直接链到中文原题。
 
-下一轮建议优先打磨 Context Engineering、评估与可观测性、安全，补齐如何判断 Agent 真正办成事及如何安全上线的知识链。
+下一轮建议优先打磨 MCP、主流 Agent 框架、多智能体协作：先协议与边界，再框架机制及集成系统。

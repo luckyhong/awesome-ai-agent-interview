@@ -85,6 +85,8 @@ china_hot:
             self.assertTrue(any("03-agent-fundamentals" in error for error in check_coverage(root)))
             (root / "questions-en/12-vector-db-embedding/05-index-incremental-update.md").unlink()
             self.assertTrue(any("12-vector-db-embedding" in error for error in check_coverage(root)))
+            (root / "questions-en/15-safety-security/02-excessive-agency-least-privilege.md").unlink()
+            self.assertTrue(any("15-safety-security" in error for error in check_coverage(root)))
 
     def test_pilot_language_consistency(self):
         # Copy the repository's small read-only fixture. In this scratch copy,
