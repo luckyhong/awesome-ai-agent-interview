@@ -35,6 +35,12 @@ Chinese original: [questions/08-mcp-protocol/01-what-is-mcp.md](../../questions/
 
 **Why this matters for Agents.** An Agent's ceiling depends a lot on how many good data sources and tools it can reach. Without a standard, every framework rewrites the same connectors. With MCP, the community can share Server implementations, and any app that follows the protocol can reuse them. The [A2A protocol](../../questions/06-multi-agent-systems/05-a2a-protocol.md) shows up for a similar reason: the industry is moving from private integrations toward standard interop.
 
+## Runnable Lab
+
+`labs/mcp-001/lab.py` has no dependencies. Run it locally. `test_lab.py` next to it is the self-check.
+
+This is a toy, not the MCP protocol. With 3 apps and 2 tools, writing each pair separately takes 6 integrations. A shared contract takes 5. The model only names the tool. The tool side is what actually runs.
+
 ## Follow-ups
 
 **L1 (concept):** How is MCP different from a REST API? Why not just use REST?
