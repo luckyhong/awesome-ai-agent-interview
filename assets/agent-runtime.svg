@@ -51,7 +51,7 @@
 <text class="detail" x="220" y="301">参数 · 权限 · 审批</text>
 <rect class="blocked" x="450" y="242" width="146" height="76" rx="12"/>
 <text class="text" x="523" y="273" style="font-size:21px">待确认 / 拒绝</text>
-<text class="detail" x="523" y="299">不执行</text>
+<text class="detail" x="523" y="299">不调用工具</text>
 <rect class="box" x="55" y="372" width="330" height="58" rx="12"/>
 <text class="text" x="220" y="409">调用获准工具</text>
 <text class="label" x="235" y="225">工具请求</text>

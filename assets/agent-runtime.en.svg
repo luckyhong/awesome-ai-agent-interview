@@ -51,7 +51,7 @@
 <text class="detail" x="220" y="301">Args · access · approval</text>
 <rect class="blocked" x="450" y="242" width="146" height="76" rx="12"/>
 <text class="text" x="523" y="273" style="font-size:21px">Ask / deny</text>
-<text class="detail" x="523" y="299">No effect</text>
+<text class="detail" x="523" y="299">No tool call</text>
 <rect class="box" x="55" y="372" width="330" height="58" rx="12"/>
 <text class="text" x="220" y="409">Execute tool</text>
 <text class="label" x="235" y="225">Tool request</text>

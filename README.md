@@ -14,6 +14,8 @@
 
 <a name="怎么用"></a>
 
+<a name="这份仓库里有什么"></a>
+
 ## 快速开始
 
 - **刚接触 Agent**：从 [五道入门题](docs/CORE-PILOT.md) 开始。
@@ -32,7 +34,11 @@ Windows 可将最后一行的 `python3` 换成 `py -3`。这个实验展示请�
 
 ## Agent 的基本工作方式
 
+<div align="center">
+
 ![Agent 执行链路：运行时组织状态和证据、调用模型，在工具执行前校验参数和权限，并将实际结果回填。](assets/agent-runtime.svg)
+
+</div>
 
 图中模型提出工具请求，应用控制实际执行；检索结果和工具响应是待核验的资料，不能授予权限。授权不明时暂停，拒绝时不执行。[Agent Loop 原理](questions/03-agent-fundamentals/02-agent-loop-state-machine.md) · [工具调用](questions/05-tool-use-function-calling/01-function-calling-mechanism.md) · [安全边界](questions/15-safety-security/02-excessive-agency-least-privilege.md)
 
@@ -47,6 +53,8 @@ Windows 可将最后一行的 `python3` 换成 `py -3`。这个实验展示请�
 7. [面试实战与岗位分轨](docs/INTERVIEW-READINESS.md)：独立编程、项目复盘与模拟面试。
 
 可按 [目标岗位](docs/LEARNING-PATHS.md) 调整顺序。微调、推理平台与端侧专题按工作方向深入，不必一次读完所有题。
+
+<a name="项目结构"></a>
 
 ## 题库导航
 
@@ -70,11 +78,17 @@ Windows 可将最后一行的 `python3` 换成 `py -3`。这个实验展示请�
 
 每组题目图解均有中英文版本及可编辑源文件：[Agent Loop](assets/diagrams/agt-002-agent-loop.png)、[Function Calling](assets/diagrams/tol-001-function-calling.png)、[RAG](assets/diagrams/rag-001-pipeline.png)、[完整图解索引](assets/diagrams/README.md)。
 
+<a name="质量怎么保证"></a>
+
 ## 质量与更新
 
 题目以可核查的规范、官方文档及论文为依据，作者推断单独标注。CI 检查双语结构、索引、内部链接及 Linux、macOS、Windows 上的本地实验。实验结论不代表真实模型或生产环境的效果。
 
 [全库验收报告](docs/RELEASE-AUDIT.md) · [质量规范](docs/QUALITY-GATE.md) · [英译进度](docs/TRANSLATION.md) · [更新日志](CHANGELOG.md)
+
+<a name="面经怎么回流"></a>
+<a name="参与贡献"></a>
+<a name="路线图"></a>
 
 ## 面经与贡献
 

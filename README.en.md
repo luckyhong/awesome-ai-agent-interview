@@ -14,6 +14,8 @@ Each question includes a short answer, explanation, follow-ups, sources and a pr
 
 <a name="how-to-use"></a>
 
+<a name="what-is-in-this-repo"></a>
+
 ## Quick start
 
 - **New to agents?** Work through the [five introductory questions](docs/CORE-PILOT.en.md).
@@ -32,7 +34,11 @@ On Windows, use `py -3` in place of `python3`. This exercise demonstrates an age
 
 ## How an agent works
 
+<div align="center">
+
 ![Agent runtime: organize state and evidence, call the model, validate and authorize tool requests, and feed the observed tool result back.](assets/agent-runtime.en.svg)
+
+</div>
 
 The model proposes tool calls; the application controls execution. Retrieved material and tool responses are inputs to verify, not grants of authority. Pause for confirmation when required; do not execute a denied request. [Agent loop](questions-en/03-agent-fundamentals/02-agent-loop-state-machine.md) · [Tool calling](questions-en/05-tool-use-function-calling/01-function-calling-mechanism.md) · [Security boundaries](questions-en/15-safety-security/02-excessive-agency-least-privilege.md)
 
@@ -47,6 +53,8 @@ The model proposes tool calls; the application controls execution. Retrieved mat
 7. [Interview practice and specialist tracks](docs/INTERVIEW-READINESS.en.md): independent coding, project reviews and mock interviews.
 
 Adapt the order to your [target role](docs/LEARNING-PATHS.en.md). Study fine-tuning, inference infrastructure and on-device deployment in depth when relevant.
+
+<a name="layout"></a>
 
 ## Question index
 
@@ -66,15 +74,23 @@ Adapt the order to your [target role](docs/LEARNING-PATHS.en.md). Study fine-tun
 
 Try [How do you evaluate an agent?](questions-en/11-evaluation-observability/01-how-to-evaluate-agents.md). Answer without looking at the solution, read the explanation and follow-ups, then predict the Lab output, run it and change a failure condition. Use the practice criteria to check what you can explain and do independently.
 
+<a name="whiteboard-diagrams"></a>
+
 ## Diagrams
 
 Each question diagram has both language editions and editable source: [Agent loop](assets/diagrams/en/agt-002-agent-loop.png), [Function calling](assets/diagrams/en/tol-001-function-calling.png), [RAG](assets/diagrams/en/rag-001-pipeline.png), and the [complete diagram index](assets/diagrams/README.md#english).
+
+<a name="how-quality-is-kept"></a>
 
 ## Quality and maintenance
 
 Questions cite primary specifications, documentation and papers where applicable; editorial judgments are labeled. CI checks bilingual structure, indexes, internal links and local exercises on Linux, macOS and Windows. These exercises are not production benchmarks or live model evaluations.
 
 [Release audit](docs/RELEASE-AUDIT.en.md) · [Quality gate (Chinese)](docs/QUALITY-GATE.md) · [Translation inventory (Chinese)](docs/TRANSLATION.md) · [Changelog (Chinese)](CHANGELOG.md)
+
+<a name="interview-reports"></a>
+<a name="contributing"></a>
+<a name="roadmap"></a>
 
 ## Interview reports and contributing
 
