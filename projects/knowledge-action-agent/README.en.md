@@ -23,21 +23,13 @@ Recurring scenario: course A certificate rule v2 requires six completed lessons 
 
 ## Target architecture and boundaries
 
-```mermaid
-flowchart TD
-    U[CLI / Web] --> A[Application API and identity]
-    A --> R[Task runtime]
-    R <--> M[Replaceable model]
-    R --> Q[Evidence retrieval]
-    Q --> D[(Versioned documents)]
-    R --> G[Arguments, resource authorization and approval]
-    G -->|Allow| T[Business tools]
-    G -->|Deny or wait| R
-    T --> S[(SQLite business state and receipts)]
-    T --> R
-    R <--> P[(Tasks, events and checkpoints)]
-    R --> E[Trace and evaluation]
-```
+<div align="center">
+
+![Planned target architecture: trusted entry, runtime, model, evidence, authorization and approval, tools, durable state and evaluation](diagrams/target-architecture.en.svg)
+
+</div>
+
+This is the **target architecture** for later units, not the current implementation. Blue lines highlight feedback, permitted execution or returned evidence; red marks refusal or waiting for approval. See [D01–D05](START.en.md) for what is implemented.
 
 - Weeks 1–3 retain a standard-library CLI and replaceable model interface; fixed model responses are teaching fixtures. From D06, retrieve only public teaching documents or synthetic material explicitly visible to a trusted fixture identity. Early tools use fictional data only and do not expose network services. A fixture identity is not production authentication. Optional real-model integration begins on D04; credentials are not required for the offline path.
 - Validate document parsing, chunking, lexical retrieval and vector retrieval separately. Real embedding comparison on D09 is optional; fixed vector examples are not real embeddings.
