@@ -123,8 +123,9 @@ Lab 在 [labs/](labs/)。看懂和跑通之间，隔着一场面试。
 1. [项目深挖](questions/19-verification/01-project-deep-dive.md)
 2. [指标怎么验真](questions/19-verification/03-metrics-verification.md)
 3. [模拟面试怎么练](questions/19-verification/04-mock-interview-protocol.md)
-4. [现场能用 AI 写代码时怎么查错](questions/19-verification/05-live-coding-with-ai.md)
-5. [系统设计被挑战时怎么守](questions/19-verification/06-system-design-defense.md)
+4. [平时怎么用 AI 编程工具](questions/19-verification/08-ai-coding-tools-daily.md)
+5. [现场能用 AI 写代码时怎么查错](questions/19-verification/05-live-coding-with-ai.md)
+6. [系统设计被挑战时怎么守](questions/19-verification/06-system-design-defense.md)
 
 练法很土：找人按追问链问你，录音，听自己卡在哪。卡在 L3 的，回去补项目数字，别再背定义。
 
@@ -229,7 +230,7 @@ awesome-ai-agent-interview/
 
 ## 路线图
 
-已经做完的：126 题、41 个 Lab、30 张手绘图、面经回流入口、国内高频汇总、英文 README 和 16 道旗舰题英译。明细在 [CHANGELOG.md](CHANGELOG.md)。
+已经做完的：126 题、41 个 Lab、33 张手绘图、面经回流入口、国内高频汇总、英文 README 和 16 道旗舰题英译。明细在 [CHANGELOG.md](CHANGELOG.md)。
 
 还没做完的：
 

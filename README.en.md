@@ -125,8 +125,9 @@ Knowing the concept is not enough. It has to survive follow-ups.
 1. [Project deep dive](questions/19-verification/01-project-deep-dive.md)
 2. [How to verify a metric](questions/19-verification/03-metrics-verification.md)
 3. [How to run a mock interview](questions/19-verification/04-mock-interview-protocol.md)
-4. [How to check code when the interview allows AI](questions/19-verification/05-live-coding-with-ai.md)
-5. [How to defend a system design under challenge](questions/19-verification/06-system-design-defense.md)
+4. [How you use AI coding tools day to day](questions/19-verification/08-ai-coding-tools-daily.md)
+5. [How to check code when the interview allows AI](questions/19-verification/05-live-coding-with-ai.md)
+6. [How to defend a system design under challenge](questions/19-verification/06-system-design-defense.md)
 
 The drill is plain: have someone ask you down the follow-up chain, record it, and listen for where you stall. If you stall at L3, go back and fill in the project numbers. Do not memorize another definition.
 
@@ -233,7 +234,7 @@ awesome-ai-agent-interview/
 
 ## Roadmap
 
-Already done: 126 questions, 41 Labs, 30 whiteboard figures, an interview-report intake, a China hot-question index, the English README, and 16 flagship translations. Details are in [CHANGELOG.md](CHANGELOG.md).
+Already done: 126 questions, 41 Labs, 33 whiteboard figures, an interview-report intake, a China hot-question index, the English README, and 16 flagship translations. Details are in [CHANGELOG.md](CHANGELOG.md).
 
 Still open:
 
