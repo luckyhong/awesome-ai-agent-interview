@@ -2,7 +2,7 @@
 
 [中文](CURRICULUM.md) · [Project design](README.en.md) · [Week-one pilot](PILOT.en.md)
 
-**D01–D10 are implemented: [week one](START.en.md), [week two](WEEK2.en.md). D11–D30 remain planned.** Each unit depends on passing its predecessor (D01 has no in-project dependency). Live-service experiments in D04, D09 and D26 are optional branches; learners may continue after passing offline checks. Finish each weekly checkpoint before proceeding.
+**D01–D15 are implemented: [week one](START.en.md), [week two](WEEK2.en.md), [week three](WEEK3.en.md). D16–D30 remain planned.** Each unit depends on passing its predecessor (D01 has no in-project dependency). Live-service experiments in D04, D09 and D26 are optional branches; learners may continue after passing offline checks. Finish each weekly checkpoint before proceeding.
 
 The table lists gates, not evidence that learners have passed; see [actual maintainer verification](VERIFICATION.en.md) for week one. Each includes a normal path and at least one meaningful failure or boundary; later units rerun previous regressions. The question links select one to three closely related questions; existing labs remain optional micro-experiments rather than copies in the project.
 
@@ -36,11 +36,11 @@ V0.3 bounded read-only agent; D15 unfamiliar tool failure.
 
 | Unit | Deliverable | Read | Gate |
 | --- | --- | --- | --- |
-| D11 | Read-only tool contracts | [TOL-001](../../questions-en/05-tool-use-function-calling/01-function-calling-mechanism.md) · [TOL-002](../../questions-en/05-tool-use-function-calling/02-tool-schema-design.md) | Validate inputs in app; unknown tool, bad type and forbidden resource make no business call |
-| D12 | Intent routing and identity check before execution | [AGT-008](../../questions-en/03-agent-fundamentals/08-intent-recognition-and-routing.md) · [COD-002](../../questions-en/16-coding-challenges/02-tool-call-validator.md) · [SEC-002](../../questions-en/15-safety-security/02-excessive-agency-least-privilege.md) | Clarify ambiguity; model cannot change principal through args; read-only fixtures |
-| D13 | Bounded agent loop | [AGT-002](../../questions-en/03-agent-fundamentals/02-agent-loop-state-machine.md) · [COD-001](../../questions-en/16-coding-challenges/01-minimal-react-loop.md) | Iterate and return real observations; unknown tools, exhaustion and no progress stop explicitly |
-| D14 | Context, history and trimming | [CTX-002](../../questions-en/10-context-engineering/02-context-window-management.md) · [MEM-004](../../questions-en/04-agent-memory/04-multi-turn-history-management.md) · [COD-004](../../questions-en/16-coding-challenges/04-conversation-history-trimming.md) | Keep complete call/result groups and access constraints; reject insufficient budget instead of unsafe trimming |
-| D15 | Execution errors, termination and independent challenge | [AGT-006](../../questions-en/03-agent-fundamentals/06-avoiding-loops-and-hallucinated-tools.md) · [TOL-004](../../questions-en/05-tool-use-function-calling/04-error-retry-fallback.md) | Distinguish exceptions, stalls and legitimate repeated reads; never claim false success |
+| [D11](curriculum/D11.en.md) | Read-only tool contracts | [TOL-001](../../questions-en/05-tool-use-function-calling/01-function-calling-mechanism.md) · [TOL-002](../../questions-en/05-tool-use-function-calling/02-tool-schema-design.md) | Validate inputs in app; unknown tool, bad type and forbidden resource make no business call |
+| [D12](curriculum/D12.en.md) | Intent routing and identity check before execution | [AGT-008](../../questions-en/03-agent-fundamentals/08-intent-recognition-and-routing.md) · [COD-002](../../questions-en/16-coding-challenges/02-tool-call-validator.md) · [SEC-002](../../questions-en/15-safety-security/02-excessive-agency-least-privilege.md) | Clarify ambiguity; model cannot change principal through args; read-only fixtures |
+| [D13](curriculum/D13.en.md) | Bounded agent loop | [AGT-002](../../questions-en/03-agent-fundamentals/02-agent-loop-state-machine.md) · [COD-001](../../questions-en/16-coding-challenges/01-minimal-react-loop.md) | Iterate and return real observations; unknown tools, exhaustion and no progress stop explicitly |
+| [D14](curriculum/D14.en.md) | Context, history and trimming | [CTX-002](../../questions-en/10-context-engineering/02-context-window-management.md) · [MEM-004](../../questions-en/04-agent-memory/04-multi-turn-history-management.md) · [COD-004](../../questions-en/16-coding-challenges/04-conversation-history-trimming.md) | Keep complete call/result groups and access constraints; reject insufficient budget instead of unsafe trimming |
+| [D15](curriculum/D15.en.md) | Execution errors, termination and independent challenge | [AGT-006](../../questions-en/03-agent-fundamentals/06-avoiding-loops-and-hallucinated-tools.md) · [TOL-004](../../questions-en/05-tool-use-function-calling/04-error-retry-fallback.md) | Distinguish exceptions, stalls and legitimate repeated reads; never claim false success |
 
 ## Week 4 · Reliable authorized actions
 

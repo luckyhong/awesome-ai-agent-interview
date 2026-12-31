@@ -320,6 +320,86 @@ def chunk_window():
     return s
 
 
+def week_three():
+    s=Sketch("week-three",755,("第三周：只读 Agent 执行循环","Week three: read-only agent loop"),
+        ("先由应用分流意图并确定可信教学身份及课程。规则查询走 D10 引用；不支持或歧义直接退出。资格任务在上下文预算内调用脚本 planner，提出 tool call 或 finish。工具先校验名称、参数、范围和调用预算，再执行只读 handler 并记录真实观察；失败、连续三次同观察或预算耗尽退出。只有 finish 才由应用根据 ledger 求资格，证据不足则弃答。无真实模型调用。",
+         "The app routes intent and establishes fixture identity/course. Policy lookup uses D10; unsupported or ambiguous requests exit. Eligibility invokes a scripted planner within context/model budgets; it proposes a tool call or finish. Validate name, args, scope and tool budget before a read-only handler; record actual observations. Failure, three consecutive identical observations or budget exhaustion stop. On finish the application computes eligibility from the ledger or abstains without evidence. No real model call."))
+    s.label(310,30,29,"D15 · 有界只读 Agent","D15 · Bounded read-only agent","blue",-.6,560)
+    s.box(61,58,286,58)
+    s.label(204,84,28,"意图 + 可信任务范围","Intent + trusted scope",maxw=271)
+    s.label(204,107,21,"固定身份 · 单一课程","Fixture identity · one course","note",.4,267)
+    s.arrow([(347,86),(400,86)])
+    s.label(497,76,23,"规则 / 澄清 / 弃答","Policy / clarify / abstain","note",.2,203)
+    s.label(497,106,22,"不进入循环","No loop","note",-.2,198)
+    s.arrow([(204,117),(204,152)],"accent")
+    s.box(61,153,286,68,"accent")
+    s.label(204,180,28,"上下文 + 模型预算","Context + model budget","blue",-.5,270)
+    s.label(204,207,22,"脚本 planner · 提议","Scripted planner · propose","note",.3,266)
+    s.arrow([(347,185),(399,185)],"accent")
+    s.label(375,170,20,"finish","finish","blue",-.2,82)
+    s.box(401,158,203,104,"accent")
+    s.label(502,186,26,"应用计算资格","App computes eligibility","blue",-.5,185)
+    s.label(502,211,20,"依据真实观察账本","Use observed ledger","note",.4,187)
+    s.label(502,240,21,"缺证据：弃答","Missing: abstain","red",.1,187)
+    s.arrow([(204,222),(204,269)])
+    s.label(244,251,21,"call","call","note",0,72)
+    s.box(61,270,286,70,"accent")
+    s.label(204,297,28,"执行前校验","Validate before execute","blue",-.5,268)
+    s.label(204,326,21,"名称 · 参数 · 范围 · 预算","Name · args · scope · budget","note",.4,270)
+    s.arrow([(347,305),(400,305)],"stop")
+    s.label(495,301,23,"非法 / 耗尽","Rejected / exhausted","red",-.4,200)
+    s.label(495,330,22,"零额外工具调用","No additional tool call","red",.2,197)
+    s.arrow([(204,341),(204,391)],"accent")
+    s.box(61,392,286,63)
+    s.label(204,419,29,"真实只读工具","Actual read-only handlers",maxw=270)
+    s.label(204,444,21,"get_rule / get_progress","get_rule / get_progress","note",.4,266)
+    s.arrow([(204,455),(204,502)],"accent")
+    s.box(61,503,286,79,"accent")
+    s.label(204,531,28,"保存真实观察","Record actual observation","blue",-.5,268)
+    s.label(204,557,22,"调用 + 结果，完整一组","Call + result as one group","note",.4,268)
+    s.arrow([(347,535),(401,535)],"stop")
+    s.box(402,506,200,99,"stop")
+    s.label(502,533,24,"错误 / 无进展","Error / no progress","red",-.4,186)
+    s.label(502,557,20,"三次连续相同观察","3 identical groups in a row","note",.4,186)
+    s.label(502,585,22,"停止，不假报成功","Stop; no fake success","red",0,186)
+    s.arrow([(204,583),(204,624),(30,624),(30,188),(61,188)],"accent")
+    s.label(115,613,23,"继续下一步","Next decision","blue",-.3,155)
+    s.path("M61 665 Q310 659 560 665","echo")
+    s.label(310,700,25,"模型提出动作，应用拥有事实与权限","Model proposes; app owns facts and authority","ink",-.4,560)
+    s.label(310,736,22,"本地 fixture · 无真实模型或写入","Local fixture · no live model or writes","note",.3,560)
+    return s
+
+
+def context_groups():
+    s=Sketch("d14-context-groups",500,("D14：上下文裁剪保留完整观察","D14: trim context, keep complete observations"),
+        ("应用账本保留 G1、G2、G3，每组含工具调用与真实结果。模型视图始终包含固定身份、课程、权限约束；预算紧张时从最老的完整组开始删除，保留连续后缀 G2、G3。若最后一个组装不下则拒绝下一次模型调用。裁剪视图不删账本。预算为字符数，不是 token。",
+         "The application ledger retains G1, G2, G3; each contains a tool call and observed result. The model view always includes identity, course and authority constraints. If over budget, remove oldest complete groups, retaining a contiguous suffix G2, G3. If even the latest group cannot fit, refuse the next model call. Trimming the view never erases the ledger. Budget uses characters, not tokens."))
+    s.label(310,34,29,"应用账本 · 全部观察保留","Application ledger · all retained","blue",-.4,560)
+    for i,x in enumerate((33,220,407),1):
+        s.box(x,61,180,112)
+        s.label(x+90,88,23,f"G{i}",f"G{i}","blue",-.3,160)
+        s.label(x+90,117,24,"工具调用","Tool call",maxw=163)
+        s.path(f"M{x+12} 126 Q{x+90} 123 {x+168} 126","echo")
+        s.label(x+90,154,24,"实际结果","Observed result",maxw=166)
+    s.arrow([(310,174),(310,218)],"accent")
+    s.label(427,202,22,"复制，非删除账本","Copy; don't erase ledger","note",.4,226)
+    s.box(31,219,558,65,"accent")
+    s.label(310,246,28,"固定：身份 · 课程 · 权限约束","Pinned: identity · course · constraints","blue",-.4,530)
+    s.label(310,271,20,"始终保留，先检查预算","Always retain; check budget first","note",.4,525)
+    s.box(33,307,180,90,"stop",True)
+    s.label(123,334,23,"丢弃 G1","Drop G1","red",-.3,166)
+    s.label(123,368,21,"整组，不拆","Whole group","red",.3,166)
+    for i,x in enumerate((220,407),2):
+        s.box(x,307,180,90,"accent")
+        s.label(x+90,333,23,f"G{i}",f"G{i}","blue",-.3,165)
+        s.label(x+90,360,23,"调用 + 结果","Call + result",maxw=166)
+        s.label(x+90,384,20,"完整保留","Retained intact","note",.4,166)
+    s.path("M220 415 L220 428 Q405 431 587 428 L587 415","accent")
+    s.label(405,454,24,"模型视图：连续后缀","Model view: contiguous suffix","blue",-.5,363)
+    s.label(310,485,22,"末组装不下：拒绝下次模型调用","Latest group cannot fit: refuse next call","red",.3,570)
+    return s
+
+
 def render(sketch, index, font_path):
     face = TTFont(font_path)
     glyphs = face.getGlyphSet()
@@ -368,7 +448,7 @@ def render(sketch, index, font_path):
 if __name__ == "__main__":
     if len(sys.argv) != 3:
         raise SystemExit(__doc__)
-    for sketch in (target(),week_one(),validation(),retry(),week_two(),chunk_window()):
+    for sketch in (target(),week_one(),validation(),retry(),week_two(),chunk_window(),week_three(),context_groups()):
         for i,font_path in enumerate(sys.argv[1:]):
             dest=OUT/(sketch.name+(".en.svg" if i else ".svg"))
             dest.write_text(render(sketch,i,font_path),encoding="utf-8")

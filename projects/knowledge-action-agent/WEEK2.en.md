@@ -51,3 +51,5 @@ python check.py D10
 `search` shows candidates before task-specific intent scoping; `answer` only handles one course's certificate rule and quotes a complete current paragraph. Retrieval scores are not factual confidence, and another student's progress cannot establish eligibility.
 
 Bring one retrieval failure, a before/after comparison and your own sketch of the pipeline to the weekly review. The [verification record](VERIFICATION-W2.en.md) reports maintainer execution, not independent learner outcomes.
+
+After D10 passes, continue in the same workspace to [week three: read-only Agent loop](WEEK3.en.md).

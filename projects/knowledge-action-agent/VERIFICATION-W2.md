@@ -2,6 +2,8 @@
 
 [English](VERIFICATION-W2.en.md) · [第二周入口](WEEK2.md) · [第一周记录](VERIFICATION.md)
 
+这是 11C 的历史验收记录；最新阶段见 [第三周验收](VERIFICATION-W3.md)。
+
 日期：2027-01-01。基线为 #36 合并提交 `9397d76f6e03300657870939d2cd7fb3c052b7c5`。以下是在 Linux / Python 3.12.16 实际运行的结果，三系统远端验收以对应 PR CI 为准，不是学员试学证据。
 
 | 验收面 | 实际结果 |

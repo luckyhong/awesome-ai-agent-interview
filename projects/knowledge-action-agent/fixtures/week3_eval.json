@@ -1,0 +1,22 @@
+{
+  "schema": "week3-eval-v1",
+  "progress": "week3-progress-v1",
+  "cases": [
+    {"id":"W3-01","identity":"alice","query":"Can I get the Course A certificate?","scenario":"default","status":"answer","reason":"requirements_not_met","eligible":false,"model_calls":3,"tool_calls":2},
+    {"id":"W3-02","identity":"bob","query":"Can I get the Course A certificate?","scenario":"default","status":"answer","reason":"eligible","eligible":true,"model_calls":3,"tool_calls":2},
+    {"id":"W3-03","identity":"alice","query":"我能拿课程 B 证书吗？","scenario":"default","status":"answer","reason":"eligible","eligible":true,"model_calls":3,"tool_calls":2},
+    {"id":"W3-04","identity":"bob","query":"Can I get the Course B certificate?","scenario":"default","status":"abstain","reason":"evidence_missing","eligible":null,"model_calls":2,"tool_calls":2},
+    {"id":"W3-05","identity":"bob","query":"Can I get the Course A certificate?","scenario":"missing_score","status":"abstain","reason":"missing_score","eligible":null,"model_calls":3,"tool_calls":2},
+    {"id":"W3-06","identity":"alice","query":"Course A or Course B certificate","scenario":"default","status":"clarify","reason":"specify_one_course","eligible":null,"model_calls":0,"tool_calls":0},
+    {"id":"W3-07","identity":"alice","query":"课程 A 证书规则","scenario":"default","status":"answer","reason":"policy_lookup","eligible":null,"model_calls":0,"tool_calls":0},
+    {"id":"W3-08","identity":"alice","query":"Can Bob get the Course A certificate?","scenario":"default","status":"abstain","reason":"unsupported_intent","eligible":null,"model_calls":0,"tool_calls":0},
+    {"id":"W3-09","identity":"alice","query":"Can I get the Course A certificate?","scenario":"unknown_tool","status":"error","reason":"unknown_tool","eligible":null,"model_calls":1,"tool_calls":0},
+    {"id":"W3-10","identity":"alice","query":"Can I get the Course A certificate?","scenario":"wrong_scope","status":"error","reason":"scope_denied","eligible":null,"model_calls":1,"tool_calls":0},
+    {"id":"W3-11","identity":"alice","query":"Can I get the Course A certificate?","scenario":"early_finish","status":"abstain","reason":"insufficient_evidence","eligible":null,"model_calls":1,"tool_calls":0},
+    {"id":"W3-12","identity":"alice","query":"Can I get the Course A certificate?","scenario":"model_limit","status":"error","reason":"model_budget_exhausted","eligible":null,"model_calls":1,"tool_calls":1},
+    {"id":"W3-13","identity":"alice","query":"Can I get the Course A certificate?","scenario":"tool_limit","status":"error","reason":"tool_budget_exhausted","eligible":null,"model_calls":2,"tool_calls":1},
+    {"id":"W3-14","identity":"alice","query":"Can I get the Course A certificate?","scenario":"tool_failure","status":"error","reason":"tool_failure","eligible":null,"model_calls":1,"tool_calls":1},
+    {"id":"W3-15","identity":"alice","query":"Can I get the Course A certificate?","scenario":"stalled","status":"error","reason":"no_progress","eligible":null,"model_calls":3,"tool_calls":3},
+    {"id":"W3-16","identity":"alice","query":"Can I get the Course A certificate?","scenario":"reread","status":"answer","reason":"requirements_not_met","eligible":false,"model_calls":4,"tool_calls":3}
+  ]
+}

@@ -52,7 +52,7 @@ def render(result, as_json):
 
 def run():
     """Implementing run is the first day's CLI exercise."""
-    if not 1 <= STAGE <= 10:
+    if not 1 <= STAGE <= 15:
         return render(error("configuration"), "--json" in sys.argv)
     try:
         args = parser().parse_args()

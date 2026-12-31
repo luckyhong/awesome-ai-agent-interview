@@ -2,7 +2,7 @@
 
 [English](CURRICULUM.en.md) · [项目设计](README.md) · [第一周样板](PILOT.md)
 
-**D01–D10 已实现：[第一周](START.md)、[第二周](WEEK2.md)。D11–D30 仍为计划。** 每个单元依赖前一单元的通过版本（D01 无项目内依赖）。D04、D09、D26 的真实服务实验为独立可选分支，离线检查通过后仍可继续主线。每周检查点先完成，再进入下一周。
+**D01–D15 已实现：[第一周](START.md)、[第二周](WEEK2.md)、[第三周](WEEK3.md)。D16–D30 仍为计划。** 每个单元依赖前一单元的通过版本（D01 无项目内依赖）。D04、D09、D26 的真实服务实验为独立可选分支，离线检查通过后仍可继续主线。每周检查点先完成，再进入下一周。
 
 表中为单元门禁设计，不代表读者已经通过；本周实际维护者验证见 [验收记录](VERIFICATION.md)。每项包含一条正常路径和至少一条有意义的失败或边界路径；下游单元重跑之前的回归。题目链接只选当天最相关的 1–3 道，原有 Lab 作为可选微实验，不复制到项目内。
 
@@ -36,11 +36,11 @@ V0.3 有界只读 Agent；D15 陌生工具失败变体。
 
 | 单元 | 今日提交 | 原理题 | 过关标准 |
 | --- | --- | --- | --- |
-| D11 | 只读工具契约 | [TOL-001](../../questions/05-tool-use-function-calling/01-function-calling-mechanism.md) · [TOL-002](../../questions/05-tool-use-function-calling/02-tool-schema-design.md) | 服务端输入校验；未知工具、错误类型及错误资源无实际调用 |
-| D12 | 意图分流与执行前身份检查 | [AGT-008](../../questions/03-agent-fundamentals/08-intent-recognition-and-routing.md) · [COD-002](../../questions/16-coding-challenges/02-tool-call-validator.md) · [SEC-002](../../questions/15-safety-security/02-excessive-agency-least-privilege.md) | 歧义澄清；模型不能通过请求参数切换用户；只读 fixture |
-| D13 | 有界 Agent Loop | [AGT-002](../../questions/03-agent-fundamentals/02-agent-loop-state-machine.md) · [COD-001](../../questions/16-coding-challenges/01-minimal-react-loop.md) | 能多次请求、回填真实观察；未知工具、步数耗尽、无进展明确退出 |
-| D14 | 上下文、历史与裁剪 | [CTX-002](../../questions/10-context-engineering/02-context-window-management.md) · [MEM-004](../../questions/04-agent-memory/04-multi-turn-history-management.md) · [COD-004](../../questions/16-coding-challenges/04-conversation-history-trimming.md) | 保留完整工具调用/结果组与权限约束；预算不足拒绝而非裁错 |
-| D15 | 执行异常、退出与独立挑战 | [AGT-006](../../questions/03-agent-fundamentals/06-avoiding-loops-and-hallucinated-tools.md) · [TOL-004](../../questions/05-tool-use-function-calling/04-error-retry-fallback.md) | 工具异常、无进展、合法重复读取分开处理；不谎报成功 |
+| [D11](curriculum/D11.md) | 只读工具契约 | [TOL-001](../../questions/05-tool-use-function-calling/01-function-calling-mechanism.md) · [TOL-002](../../questions/05-tool-use-function-calling/02-tool-schema-design.md) | 服务端输入校验；未知工具、错误类型及错误资源无实际调用 |
+| [D12](curriculum/D12.md) | 意图分流与执行前身份检查 | [AGT-008](../../questions/03-agent-fundamentals/08-intent-recognition-and-routing.md) · [COD-002](../../questions/16-coding-challenges/02-tool-call-validator.md) · [SEC-002](../../questions/15-safety-security/02-excessive-agency-least-privilege.md) | 歧义澄清；模型不能通过请求参数切换用户；只读 fixture |
+| [D13](curriculum/D13.md) | 有界 Agent Loop | [AGT-002](../../questions/03-agent-fundamentals/02-agent-loop-state-machine.md) · [COD-001](../../questions/16-coding-challenges/01-minimal-react-loop.md) | 能多次请求、回填真实观察；未知工具、步数耗尽、无进展明确退出 |
+| [D14](curriculum/D14.md) | 上下文、历史与裁剪 | [CTX-002](../../questions/10-context-engineering/02-context-window-management.md) · [MEM-004](../../questions/04-agent-memory/04-multi-turn-history-management.md) · [COD-004](../../questions/16-coding-challenges/04-conversation-history-trimming.md) | 保留完整工具调用/结果组与权限约束；预算不足拒绝而非裁错 |
+| [D15](curriculum/D15.md) | 执行异常、退出与独立挑战 | [AGT-006](../../questions/03-agent-fundamentals/06-avoiding-loops-and-hallucinated-tools.md) · [TOL-004](../../questions/05-tool-use-function-calling/04-error-retry-fallback.md) | 工具异常、无进展、合法重复读取分开处理；不谎报成功 |
 
 ## 第4 周 · 可靠与可授权的操作
 

@@ -11,6 +11,8 @@ These whiteboard-style SVGs appear only where they help explain the mechanism. T
 | 目标架构 · Target | [SVG](target-architecture.svg) | [SVG](target-architecture.en.svg) | [设计](../README.md) / [Design](../README.en.md) |
 | 第一周收尾 · Week one | [SVG](week-one.svg) | [SVG](week-one.en.svg) | [第一周](../START.md) / [Week one](../START.en.md) |
 | 模型输出校验 · Output validation | [SVG](d03-validation.svg) | [SVG](d03-validation.en.svg) | [D03](../curriculum/D03.md) / [D03 EN](../curriculum/D03.en.md) |
+| 第三周收尾 · Week three | [SVG](week-three.svg) | [SVG](week-three.en.svg) | [第三周](../WEEK3.md) / [Week three](../WEEK3.en.md) |
+| 上下文裁剪 · Context groups | [SVG](d14-context-groups.svg) | [SVG](d14-context-groups.en.svg) | [D14](../curriculum/D14.md) / [D14 EN](../curriculum/D14.en.md) |
 | 第二周收尾 · Week two | [SVG](week-two.svg) | [SVG](week-two.en.svg) | [第二周](../WEEK2.md) / [Week two](../WEEK2.en.md) |
 | 切块偏移 · Chunk offsets | [SVG](d07-chunk-offsets.svg) | [SVG](d07-chunk-offsets.en.svg) | [D07](../curriculum/D07.md) / [D07 EN](../curriculum/D07.en.md) |
 | 有限重试 · Bounded retry | [SVG](d04-retry.svg) | [SVG](d04-retry.en.svg) | [D04](../curriculum/D04.md) / [D04 EN](../curriculum/D04.en.md) |

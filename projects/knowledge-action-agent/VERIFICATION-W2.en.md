@@ -2,6 +2,8 @@
 
 [中文](VERIFICATION-W2.md) · [Week two](WEEK2.en.md) · [Week-one record](VERIFICATION.en.md)
 
+This is the historical 11C record. See [week-three verification](VERIFICATION-W3.en.md).
+
 Date: 2027-01-01. Base: #36 merge commit `9397d76f6e03300657870939d2cd7fb3c052b7c5`. These are observed Linux / Python 3.12.16 results. The corresponding PR CI records remote three-platform acceptance; neither is evidence of human learner outcomes.
 
 | Gate | Observed outcome |
