@@ -96,7 +96,8 @@ flowchart TD
 ## 证据与来源
 
 - [Google SRE Workbook — Non-Abstract Large System Design](https://sre.google/workbook/non-abstract-design/) — 官方一手：把设计落到具体的资源估算，并结合容量规划、隔离和优雅降级。原来引用的是手册目录页，这里换成具体章节。2026-12-31 打开核对
-- [Wikipedia：Little's law](https://en.wikipedia.org/wiki/Little%27s_law) — Little 定律：系统中的平均数量等于到达率乘以平均停留时间。这是百科条目，不是原始论文。2026-12-31 打开核对
+- Little, John D. C. (1961). A Proof for the Queuing Formula: L = λW. Operations Research 9(3): 383–387. [DOI: 10.1287/opre.9.3.383](https://doi.org/10.1287/opre.9.3.383) — 原始论文：证明系统中的平均数量等于到达率乘以平均停留时间
+- [Wikipedia：Little's law](https://en.wikipedia.org/wiki/Little%27s_law) — 百科条目，用于辅助理解 Little 定律；原始出处以上面的论文为准。2026-12-31 打开核对
 - 证据等级说明：Little 定律是排队论的经典结论（并发 = 到达率 × 停留时长）；本页的估算流程、峰值系数和示例单价是我的工程推断，单价请换成你实际用的模型核对
 
 ## 过关标准（掌握门禁）
