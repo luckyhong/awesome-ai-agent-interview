@@ -29,20 +29,30 @@ ACCENT = "#b45309"
 TEAL = "#0f6e62"
 BLUE = "#1d4e89"
 
-TITLE_SIZE = 32
-SECTION_SIZE = 24
-BOX_TITLE = 24
-BODY_SIZE = 20
-NOTE_SIZE = 19
+# 手机上 GitHub 正文栏大约 358px 宽。画布收窄到 900，字号放大，
+# 缩到 358px 时正文大约 12px 高，标题更大。
+TITLE_SIZE = 40
+SECTION_SIZE = 34
+BOX_TITLE = 34
+BODY_SIZE = 30
+NOTE_SIZE = 30
 PAD_X = 16
-PAD_TOP = 14
-PAD_BOTTOM = 16
-TITLE_LH = 30
-BODY_LH = 28
+PAD_TOP = 11
+PAD_BOTTOM = 12
+TITLE_LH = 42
+BODY_LH = 39
+HEAD_LH = 50
+NOTE_LH = 40
 TITLE_BODY_GAP = 8
 ROW_GAP = 26
-CANVAS_W = 1400
-CANVAS_MAX_H = 1600
+CANVAS_W = 900
+CANVAS_MAX_H = 3200
+MARGIN = 28
+CONTENT_W = CANVAS_W - MARGIN * 2   # 844
+GAP2 = 44                          # 两列之间留给箭头
+COL2 = (CONTENT_W - GAP2) // 2      # 400
+X_LEFT = MARGIN
+X_RIGHT = MARGIN + COL2 + GAP2
 
 
 def font(size: int) -> ImageFont.FreeTypeFont:
@@ -480,10 +490,13 @@ def wrap(draw: ImageDraw.ImageDraw, text: str, fnt, max_w: int) -> list[str]:
         nonlocal cur_toks
         if next_tok in NO_LINE_START and cur_toks:
             # 句号不能单独起行：把上一行最后一个词一起带到下一行
-            moved = cur_toks.pop()
+            moved = [cur_toks.pop()]
+            # 带下来的如果是「」」这类标点，再往前带一个词，免得标点自己起行
+            while cur_toks and moved[0] in NO_LINE_START:
+                moved.insert(0, cur_toks.pop())
             if cur_toks:
                 lines.append(cur_text())
-            cur_toks = [moved, next_tok]
+            cur_toks = moved + [next_tok]
             return
         if cur_toks and cur_toks[-1] in NO_LINE_END and len(cur_toks) > 1:
             moved = cur_toks.pop()
@@ -530,6 +543,9 @@ def wrap(draw: ImageDraw.ImageDraw, text: str, fnt, max_w: int) -> list[str]:
         moved = prev_toks.pop()
         if moved in NO_LINE_END:
             break
+        # 顿号、句号这类不能放在行首
+        if moved in NO_LINE_START:
+            break
         candidate_last = moved + lines[-1]
         if draw.textlength(candidate_last, font=fnt) > max_w:
             break
@@ -567,7 +583,46 @@ def wrap(draw: ImageDraw.ImageDraw, text: str, fnt, max_w: int) -> list[str]:
             if moved_bits and "".join(prev_toks).strip():
                 lines[-2] = "".join(prev_toks)
                 lines[-1] = "".join(moved_bits) + lines[-1]
-    return lines or [""]
+    return [line.strip(" ") for line in lines] or [""]
+
+
+def heading_lines(draw, text, size, max_w):
+    """标题需要换行时，优先在标点或空格处断开，并让两行长短接近。"""
+    fnt = font(size)
+    base = wrap(draw, text, fnt, max_w)
+    if len(base) != 2:
+        return base
+    best = None
+    best_score = None
+    for i in range(1, len(text)):
+        a, b = text[:i].rstrip(), text[i:].lstrip()
+        if not a or not b:
+            continue
+        if b[0] in NO_LINE_START or a[-1] in NO_LINE_END:
+            continue
+        prev, nxt = text[i - 1], text[i]
+        if _is_ascii_word_char(prev) and _is_ascii_word_char(nxt):
+            continue
+        wa, wb = draw.textlength(a, font=fnt), draw.textlength(b, font=fnt)
+        if wa > max_w or wb > max_w:
+            continue
+        score = abs(wa - wb)
+        if prev in "：。，；、？！":
+            score -= 180
+        elif prev == " " or nxt == " ":
+            score -= 100
+        if _is_cjk(prev) and _is_cjk(nxt) and (prev + nxt) in _WORDS:
+            score += 500
+        # 不把「能不能」这类说法拆开，也不让「和、的、是」留在行尾
+        if prev in "和的是在把被跟与或及一个这那能要":
+            score += 160
+        if b[0] in "的了里中和与或":
+            score += 220
+        if prev == "能" and nxt == "不":
+            score += 400
+        if best_score is None or score < best_score:
+            best, best_score = [a, b], score
+    return best or base
 
 
 class Board:
@@ -580,7 +635,12 @@ class Board:
         self._id = 0
         self.bottom = 0
         self._grid()
-        self.text(36, 20, title, TITLE_SIZE, INK)
+        yy = 18
+        for line in heading_lines(self.draw, title, TITLE_SIZE, w - MARGIN - 32):
+            self.text(32, yy, line, TITLE_SIZE, INK)
+            yy += HEAD_LH
+        # 标题下面第一块内容从这里开始
+        self.head_bottom = yy + 6
 
     def _nid(self) -> str:
         self._id += 1
@@ -723,8 +783,66 @@ class Board:
             drawn.append(h)
         return max(drawn)
 
-    def note(self, x, y, text, color=ACCENT):
-        self.text(x, y, text, NOTE_SIZE, color)
+    def note(self, x, y, text, color=ACCENT, max_w=None):
+        """旁注。太长就按可用宽度换行，返回占的高度。"""
+        if max_w is None:
+            max_w = self.w - MARGIN + 8 - x
+        lines = wrap(self.draw, text, font(NOTE_SIZE), max_w)
+        for i, line in enumerate(lines):
+            self.text(x, y + i * NOTE_LH, line, NOTE_SIZE, color)
+        return (len(lines) - 1) * NOTE_LH + NOTE_SIZE + 6
+
+    # ---- 手机版布局用的小工具 ----
+    def subtitle(self, text, color=ACCENT):
+        """标题下的一行说明，返回下一行内容的 y。"""
+        h = self.note(32, self.head_bottom, text, color)
+        return self.head_bottom + h + 12
+
+    def elbow(self, pts, color=INK):
+        """折线箭头：pts 是拐点，最后一段带箭头。"""
+        for (x1, y1), (x2, y2) in zip(pts, pts[1:-1]):
+            self.line(x1, y1, x2, y2, color=color, width=3)
+        (x1, y1), (x2, y2) = pts[-2], pts[-1]
+        self.arrow(x1, y1, x2, y2, color=color)
+
+    def grid2(self, y, items, gap_y=64, color=INK, snake=True):
+        """四个按顺序的框排成两列两行：
+             1 → 2
+                 ↓
+             3 → 4
+        items: (title, body, fill, stroke)。返回 dict：boxes 为 [(x, y, w, h)]，bottom 为底部 y。"""
+        w = COL2
+        hs = [self.box_metrics(w, it[0], it[1])[0] for it in items]
+        r1 = max(hs[0], hs[1])
+        r2 = max(hs[2], hs[3])
+        y2 = y + r1 + gap_y
+        pos = [(X_LEFT, y), (X_RIGHT, y), (X_LEFT, y2), (X_RIGHT, y2)]
+        boxes = []
+        for (x, yy), it, rh in zip(pos, items, [r1, r1, r2, r2]):
+            self.box_text(x, yy, w, rh, it[0], it[1], fill=it[2], stroke=it[3])
+            boxes.append((x, yy, w, rh))
+        m1 = y + r1 / 2
+        m2 = y2 + r2 / 2
+        self.arrow(X_LEFT + w, m1, X_RIGHT, m1, color)
+        self.arrow(X_LEFT + w, m2, X_RIGHT, m2, color)
+        if snake:
+            # 2 的底部往下，横着回到左边，再往下进 3
+            cx2 = X_RIGHT + w / 2
+            cx3 = X_LEFT + w / 2
+            midy = y + r1 + gap_y / 2
+            self.elbow([(cx2, y + r1), (cx2, midy), (cx3, midy), (cx3, y2)], color)
+        return {"boxes": boxes, "bottom": y2 + r2, "r1": r1, "r2": r2, "y2": y2}
+
+    def stack(self, y, items, gap=44, arrows=True, color=INK, x=MARGIN, w=CONTENT_W):
+        """几个框竖着排，框之间画向下的箭头。items: (title, body, fill, stroke)。"""
+        boxes = []
+        for i, it in enumerate(items):
+            if i and arrows:
+                self.arrow(x + w / 2, y - gap, x + w / 2, y, color)
+            h = self.box(x, y, w, it[0], it[1], fill=it[2], stroke=it[3])
+            boxes.append((x, y, w, h))
+            y = y + h + gap
+        return {"boxes": boxes, "bottom": y - gap}
 
     def save(self, stem: str):
         OUT.mkdir(parents=True, exist_ok=True)
@@ -747,227 +865,309 @@ class Board:
         print(f"wrote {png.relative_to(ROOT)}  {src.relative_to(ROOT)}  {self.w}x{self.h}")
 
 
+def _cols3(gap=40):
+    w = (CONTENT_W - 2 * gap) // 3
+    return [MARGIN + i * (w + gap) for i in range(3)], w
+
+
 def react_vs_plan():
     b = Board(CANVAS_W, CANVAS_MAX_H, 11, "ReAct 和 Plan-and-Execute，差在「计划什么时候改」")
-    b.note(36, 64, "左边：走一步看一步。右边：先把步骤写完，再动手。")
+    y = b.subtitle("左边：走一步看一步。右边：先把步骤写完，再动手。") + 4
 
-    b.text(48, 108, "ReAct：边想边做", SECTION_SIZE, TEAL)
-    y1 = 148
-    h1 = b.row(y1, [
-        (48, 220, "1 想", "先判断下一步要不要查、查什么", "#e7f4f1", TEAL),
-        (300, 220, "2 做", "真的去调工具搜索 / 查库 / 跑代码", "#e7f4f1", TEAL),
-        (552, 220, "3 看", "把工具返回的结果写回上下文", "#e7f4f1", TEAL),
+    # 左右两列，和上面「左边」「右边」的说法一致
+    lx, rx0 = MARGIN, 476
+    lw = 414
+    rw = CANVAS_W - MARGIN - rx0
+
+    b.text(lx, y, "ReAct：边想边做", SECTION_SIZE, TEAL)
+    right_head = heading_lines(b.draw, "Plan-and-Execute：先规划再执行", SECTION_SIZE, rw)
+    for i, line in enumerate(right_head):
+        b.text(rx0, y + i * TITLE_LH, line, SECTION_SIZE, ACCENT)
+    top = y + len(right_head) * TITLE_LH + 10
+
+    # ReAct：从上往下做，第 4 步沿左边回到第 1 步。
+    # 左边每步的标题很短，说明从同一行接着写，能省下高度。
+    bx = lx + 24
+    bw = lw - 24
+    left_top = y + TITLE_LH + 10
+    compact = [
+        ("1 想", "先判断下一步", "要不要查、查什么"),
+        ("2 做", "真的去调工具搜索 /", "查库 / 跑代码"),
+        ("3 看", "把工具返回的结果", "写回上下文"),
+        ("4 再想", "根据刚才看到的", "决定继续还是收工"),
+    ]
+    boxes = []
+    yy = left_top
+    box_h = PAD_TOP + TITLE_LH + BODY_LH + PAD_BOTTOM
+    for i, (title, first_line, second_line) in enumerate(compact):
+        if i:
+            b.arrow(bx + bw / 2, yy - 26, bx + bw / 2, yy, TEAL)
+        b.rect(bx, yy, bw, box_h, fill="#e7f4f1", stroke=TEAL)
+        title_w = b.draw.textlength(title, font=font(BOX_TITLE))
+        offset = title_w + 12
+        if offset + b.draw.textlength(first_line, font=font(BODY_SIZE)) > bw - 2 * PAD_X:
+            raise RuntimeError(f"文字溢出框: {title!r}")
+        b.text(bx + PAD_X, yy + PAD_TOP, title, BOX_TITLE, TEAL)
+        b.text(bx + PAD_X + offset, yy + PAD_TOP + 3, first_line, BODY_SIZE, MUTED)
+        # 第二行对齐说明的开头；放不下时从框的左边距开始
+        second_x = bx + PAD_X + offset
+        if b.draw.textlength(second_line, font=font(BODY_SIZE)) > bw - 2 * PAD_X - offset:
+            second_x = bx + PAD_X
+        b.text(second_x, yy + PAD_TOP + TITLE_LH, second_line, BODY_SIZE, MUTED)
+        boxes.append((bx, yy, bw, box_h))
+        yy += box_h + 26
+    s = {"boxes": boxes, "bottom": yy - 26}
+    first, last = s["boxes"][0], s["boxes"][-1]
+    b.elbow([
+        (bx, last[1] + last[3] / 2),
+        (lx + 6, last[1] + last[3] / 2),
+        (lx + 6, first[1] + first[3] / 2),
+        (bx, first[1] + first[3] / 2),
+    ], TEAL)
+    ny = s["bottom"] + 14
+    n1 = b.note(lx + 4, ny, "适合：答案事先不知道，下一步取决于刚才搜到了什么。", max_w=lw - 8)
+    n2 = b.note(lx + 4, ny + n1 + 2, "代价：每一步都可能再调一次模型，又慢又贵。", max_w=lw - 8)
+    left_end = ny + n1 + n2 + 2
+
+    # Plan-and-Execute
+    cx = rx0 + rw / 2
+    hp = b.box(rx0, top, rw, "1 先写出完整计划", "步骤 1 / 步骤 2 / 步骤 3，最好能给人看一眼", fill="#fff4e8", stroke=ACCENT)
+    ys = top + hp + 32
+    b.arrow(cx, top + hp, cx, ys, ACCENT)
+
+    # 第 2 步在上，第 3、4 步并排；这几步和原来一样汇到第 5 步
+    h_step2 = b.box(rx0, ys, rw, "2 做步骤1", "可并行的就并行", fill="#fff4e8", stroke=ACCENT)
+    yy = ys + h_step2 + 12
+    half = (rw - 12) // 2
+    h_steps = b.row(yy, [
+        (rx0, half, "3 做步骤2", "", "#fff4e8", ACCENT),
+        (rx0 + half + 12, half, "4 做步骤3", "", "#fff4e8", ACCENT),
     ])
-    mid1 = y1 + h1 / 2
-    b.arrow(268, mid1, 300, mid1, TEAL)
-    b.arrow(520, mid1, 552, mid1, TEAL)
+    yy += h_steps
+    # 第 3、4 步汇合后进入第 5 步
+    left_step = rx0 + half / 2
+    right_step = rx0 + half + 12 + half
+    lower_top = ys + h_step2 + 12
+    lower_merge = lower_top + h_steps + 18
+    b.line(left_step, lower_top + h_steps, left_step, lower_merge, ACCENT, 3)
+    b.line(right_step, lower_top + h_steps, right_step, lower_merge, ACCENT, 3)
+    b.line(left_step, lower_merge, right_step, lower_merge, ACCENT, 3)
+    yr = lower_merge + 22
+    b.arrow(cx, lower_merge, cx, yr, ACCENT)
+    hr = b.box(rx0, yr, rw, "5 对不上就重新规划", "工具报错、结果空了，再回到第 1 步", fill="#fff4e8", stroke=ACCENT)
+    my = yr + hr + 14
+    m1 = b.note(rx0 + 4, my, "适合：步骤事先大体清楚，要控成本和风险。", max_w=rw - 8)
+    m2 = b.note(rx0 + 4, my + m1 + 2, "坑：开头信息不够，计划会过期，必须留 re-plan。", max_w=rw - 8)
+    right_end = my + m1 + m2 + 2
 
-    y2 = y1 + h1 + 36
-    h2 = b.box(300, y2, 220, "4 再想", "根据刚才看到的决定继续还是收工", fill="#e7f4f1", stroke=TEAL)
-    b.arrow(662, y1 + h1, 520, y2 + 18, TEAL)
-    b.arrow(300, y2 + h2 / 2, 158, y1 + h1, TEAL)
-    note_y = y2 + h2 + 18
-    b.note(48, note_y, "适合：答案事先不知道，下一步取决于刚才搜到了什么。")
-    b.note(48, note_y + 28, "代价：每一步都可能再调一次模型，又慢又贵。")
-
-    b.text(860, 108, "Plan-and-Execute：先规划再执行", SECTION_SIZE, ACCENT)
-    hp = b.box(860, y1, 480, "1 先写出完整计划", "步骤 1 / 步骤 2 / 步骤 3，最好能给人看一眼", fill="#fff4e8", stroke=ACCENT)
-    b.arrow(1100, y1 + hp, 1100, y1 + hp + 28, ACCENT)
-    ys = y1 + hp + 28
-    hs = b.row(ys, [
-        (860, 150, "2 做步骤1", "可并行的就并行", "#fff4e8", ACCENT),
-        (1025, 150, "3 做步骤2", "", "#fff4e8", ACCENT),
-        (1190, 150, "4 做步骤3", "", "#fff4e8", ACCENT),
-    ])
-    b.arrow(1100, ys + hs, 1100, ys + hs + 28, ACCENT)
-    yr = ys + hs + 28
-    hr = b.box(860, yr, 480, "5 对不上就重新规划", "工具报错、结果空了，再回到第 1 步", fill="#fff4e8", stroke=ACCENT)
-    b.note(860, yr + hr + 16, "适合：步骤事先大体清楚，要控成本和风险。")
-    b.note(860, yr + hr + 44, "坑：开头信息不够，计划会过期，必须留 re-plan。")
-
-    foot_y = max(note_y + 72, yr + hr + 88)
-    b.box(48, foot_y, 1290, "面试时怎么收",
+    foot_y = max(left_end, right_end) + 24
+    b.box(MARGIN, foot_y, CONTENT_W, "面试时怎么收",
           "别说 Plan-and-Execute 就是 Plan-and-Solve。后者是提示技巧：让模型先列解题计划再作答，没有工具循环。工程上的 Plan-and-Execute 是规划器和执行器拆开。真做过的人会补一句：顶层先规划，子任务里再用 ReAct 处理意外。")
     b.save("agt-001-react-vs-plan")
 
 
 def agent_loop():
     b = Board(CANVAS_W, CANVAS_MAX_H, 22, "Agent Loop：一个带刹车的 while")
-    b.note(36, 64, "模型自己没有记忆。每一圈都把当前状态重新喂进去。")
-    y = 112
-    h = b.row(y, [
-        (60, 260, "1 看状态", "用户的话 + 历史 + 上次工具结果", "#eef3fb", BLUE),
-        (400, 260, "2 模型决定", "直接回答，或者提出要调哪个工具", "#eef3fb", BLUE),
-        (740, 260, "3 代码执行", "校验参数，真正去跑，模型碰不到副作用", "#eef3fb", BLUE),
-        (1080, 260, "4 写回结果", "Observation 进状态，准备下一圈", "#eef3fb", BLUE),
-    ])
-    mid = y + h / 2
-    b.arrow(320, mid, 400, mid, BLUE)
-    b.arrow(660, mid, 740, mid, BLUE)
-    b.arrow(1000, mid, 1080, mid, BLUE)
+    y = b.subtitle("模型自己没有记忆。每一圈都把当前状态重新喂进去。") + 6
+    g = b.grid2(y, [
+        ("1 看状态", "用户的话 + 历史 + 上次工具结果", "#eef3fb", BLUE),
+        ("2 模型决定", "直接回答，或者提出要调哪个工具", "#eef3fb", BLUE),
+        ("3 代码执行", "校验参数，真正去跑，模型碰不到副作用", "#eef3fb", BLUE),
+        ("4 写回结果", "Observation 进状态，准备下一圈", "#eef3fb", BLUE),
+    ], gap_y=64, color=BLUE)
+    (x4, y4, w4, h4) = g["boxes"][3]
+    (x1, y1, w1, h1) = g["boxes"][0]
 
-    yb = y + h + 48
-    hb = b.box(400, yb, 600, "5 刹车：三种停法",
+    yb = g["bottom"] + 76
+    hb = b.box(MARGIN, yb, CONTENT_W, "5 刹车：三种停法",
                "模型给出最终答案；步数到上限；下一步是高风险操作，先停下来问人。",
                fill="#fff4e8", stroke=ACCENT)
-    b.arrow(1210, y + h, 1000, yb + 28, ACCENT)
-    b.arrow(400, yb + hb / 2, 190, y + h, TEAL)
-    b.note(60, yb + hb + 18, "没停，就回到第 1 步。停了，把结果交给用户。")
+    # 4 写回结果 → 刹车
+    c4 = x4 + w4 / 2
+    b.arrow(c4, y4 + h4, c4, yb, ACCENT)
+    # 回到第 1 步：从刹车顶部左侧出来，沿左边空白上去，从左侧进第 1 个框
+    lx = 12
+    start = MARGIN + 100
+    turn = g["bottom"] + 32
+    b.elbow([(start, yb), (start, turn), (lx, turn), (lx, y1 + h1 / 2), (x1, y1 + h1 / 2)], TEAL)
+    ny = yb + hb + 18
+    nh = b.note(MARGIN + 8, ny, "没停，就回到第 1 步。停了，把结果交给用户。")
 
-    b.box(60, yb + hb + 56, 1280, "容易讲错的一句",
+    b.box(MARGIN, ny + nh + 22, CONTENT_W, "容易讲错的一句",
           "这不是更聪明的 if-else。if-else 的分支是你事先写死的；Loop 里「下一步做什么」是模型当场决定的。代码只负责执行、校验和踩刹车。状态一直涨，先给工具结果瘦身，再摘要，最后才把历史卸到外部存储。")
     b.save("agt-002-agent-loop")
 
 
+def _loop_back(b, g, label, color, label_color=ACCENT):
+    """第 4 步（右下）沿右侧上去，回到第 2 步（右上）。"""
+    (x2, y2, w2, h2) = g["boxes"][1]
+    (x4, y4, w4, h4) = g["boxes"][3]
+    rx = CANVAS_W - 14
+    cy4 = y4 + h4 / 2
+    cy2 = y2 + h2 / 2
+    b.elbow([(x4 + w4, cy4), (rx, cy4), (rx, cy2), (x2 + w2, cy2)], color)
+    return label
+
+
 def function_calling():
     b = Board(CANVAS_W, CANVAS_MAX_H, 33, "Function Calling：模型只填单，跑腿的是你的代码")
-    y = 112
-    h = b.row(y, [
-        (50, 290, "1 你先登记工具", "名字、干什么用、参数 schema。这段说明会进模型上下文。", "#e7f4f1", TEAL),
-        (390, 290, "2 模型决定调不调", "它输出的是一段结构化请求：调哪个、传什么。还没执行。", "#e7f4f1", TEAL),
-        (730, 290, "3 你的代码执行", "先校验，再查库或发请求。权限和确认都卡在这里。", "#e7f4f1", TEAL),
-        (1070, 290, "4 结果喂回去", "Observation 进下一轮。模型再决定继续调，还是给用户答案。", "#e7f4f1", TEAL),
-    ])
-    mid = y + h / 2
-    b.arrow(340, mid, 390, mid, TEAL)
-    b.arrow(680, mid, 730, mid, TEAL)
-    b.arrow(1020, mid, 1070, mid, TEAL)
-    loop_y = y + h + 36
-    b.arrow(1215, y + h, 1215, loop_y, TEAL)
-    b.arrow(1215, loop_y, 535, loop_y, TEAL)
-    b.arrow(535, loop_y, 535, y + h, TEAL)
-    b.note(560, loop_y + 10, "没结束，就带着结果回到第 2 步")
+    y = b.head_bottom + 12
+    g = b.grid2(y, [
+        ("1 你先登记工具", "名字、干什么用、参数 schema。这段说明会进模型上下文。", "#e7f4f1", TEAL),
+        ("2 模型决定调不调", "它输出的是一段结构化请求：调哪个、传什么。还没执行。", "#e7f4f1", TEAL),
+        ("3 你的代码执行", "先校验，再查库或发请求。权限和确认都卡在这里。", "#e7f4f1", TEAL),
+        ("4 结果喂回去", "Observation 进下一轮。模型再决定继续调，还是给用户答案。", "#e7f4f1", TEAL),
+    ], gap_y=64, color=TEAL)
+    _loop_back(b, g, "", TEAL)
+    ny = g["bottom"] + 18
+    nh = b.note(MARGIN + 8, ny, "没结束，就带着结果回到第 2 步")
 
-    b.box(50, loop_y + 52, 1300, "安全边界就这一句",
+    b.box(MARGIN, ny + nh + 22, CONTENT_W, "安全边界就这一句",
           "模型从头到尾没有真的联网、没有真的改数据库。它只是写出「我想调用」。所以 schema 校验、最小权限、高风险操作的人工确认，都必须写在你的代码里。写在提示词里的「请先询问用户」，模型可以不听。一次要调三个工具时：互不依赖的可以并行，有依赖的串行；写操作我默认不并行。")
     b.save("tol-001-function-calling")
 
 
 def rag_pipeline():
     b = Board(CANVAS_W, CANVAS_MAX_H, 44, "RAG 两条线：上面建库，下面答题")
-    b.text(50, 100, "离线：先把资料变成能搜的库", SECTION_SIZE, TEAL)
-    y1 = 140
-    h1 = b.row(y1, [
-        (50, 300, "1 解析", "PDF / 网页先变成干净文本。表格解析错了，后面全白做。", "#e7f4f1", TEAL),
-        (380, 300, "2 切块", "切成能检索的小段。太大搜不准，太小没上下文。", "#e7f4f1", TEAL),
-        (710, 300, "3 向量化", "每段变成一串数字，意思近的向量也近。", "#e7f4f1", TEAL),
-        (1040, 300, "4 入库", "向量和原文一起存进向量库，建好索引。", "#e7f4f1", TEAL),
-    ])
-    mid1 = y1 + h1 / 2
-    b.arrow(350, mid1, 380, mid1, TEAL)
-    b.arrow(680, mid1, 710, mid1, TEAL)
-    b.arrow(1010, mid1, 1040, mid1, TEAL)
+    y = b.head_bottom + 10
+    b.text(MARGIN + 8, y, "离线：先把资料变成能搜的库", SECTION_SIZE, TEAL)
+    y1 = y + 52
+    g1 = b.grid2(y1, [
+        ("1 解析", "PDF / 网页先变成干净文本。表格解析错了，后面全白做。", "#e7f4f1", TEAL),
+        ("2 切块", "切成能检索的小段。太大搜不准，太小没上下文。", "#e7f4f1", TEAL),
+        ("3 向量化", "每段变成一串数字，意思近的向量也近。", "#e7f4f1", TEAL),
+        ("4 入库", "向量和原文一起存进向量库，建好索引。", "#e7f4f1", TEAL),
+    ], gap_y=56, color=TEAL)
 
-    y_label = y1 + h1 + 56
-    b.text(50, y_label, "在线：用户问一句，系统走一趟", SECTION_SIZE, ACCENT)
-    y2 = y_label + 40
-    h2 = b.row(y2, [
-        (50, 300, "5 理解问题", "必要时改写口语，或拆成几个子问题。", "#fff4e8", ACCENT),
-        (380, 300, "6 检索", "向量搜意思，关键词搜专有名词。两路结果再合并。", "#fff4e8", ACCENT),
-        (710, 300, "7 精排", "初筛可能有几十段，用更贵的模型把最相关的排到前面。", "#fff4e8", ACCENT),
-        (1040, 300, "8 生成", "只把留下的片段塞进提示词，并要求标出处。", "#fff4e8", ACCENT),
-    ])
-    mid2 = y2 + h2 / 2
-    b.arrow(350, mid2, 380, mid2, ACCENT)
-    b.arrow(680, mid2, 710, mid2, ACCENT)
-    b.arrow(1010, mid2, 1040, mid2, ACCENT)
-    b.arrow(1190, y1 + h1, 530, y2, BLUE)
-    b.note(1088, y1 + h1 + 22, "第 6 步从库里取")
+    y_label = g1["bottom"] + 64
+    b.text(MARGIN + 8, y_label, "在线：用户问一句，系统走一趟", SECTION_SIZE, ACCENT)
+    y2 = y_label + 52
+    g2 = b.grid2(y2, [
+        ("5 理解问题", "必要时改写口语，或拆成几个子问题。", "#fff4e8", ACCENT),
+        ("6 检索", "向量搜意思，关键词搜专有名词。两路结果再合并。", "#fff4e8", ACCENT),
+        ("7 精排", "初筛可能有几十段，用更贵的模型把最相关的排到前面。", "#fff4e8", ACCENT),
+        ("8 生成", "只把留下的片段塞进提示词，并要求标出处。", "#fff4e8", ACCENT),
+    ], gap_y=56, color=ACCENT)
+    # 4 入库 → 6 检索：从 4 的底部往下，再从右侧回到 6
+    (x4, y4, w4, h4) = g1["boxes"][3]
+    (x6, y6, w6, h6) = g2["boxes"][1]
+    c4 = x4 + w4 / 2
+    rx = CANVAS_W - 14
+    b.elbow([(c4, y4 + h4), (c4, y6 - 28), (rx, y6 - 28), (rx, y6 + h6 / 2), (x6 + w6, y6 + h6 / 2)], BLUE)
+    b.note(MARGIN + 8, g1["bottom"] + 14, "第 6 步从库里取")
 
-    b.box(50, y2 + h2 + 28, 1300, "先问一句：这库真的需要 RAG 吗",
+    b.box(MARGIN, g2["bottom"] + 28, CONTENT_W, "先问一句：这库真的需要 RAG 吗",
           "资料不到大约 20 万 token，先考虑整份塞进提示词并做缓存，往往更简单也更准。真上了 RAG，评估要拆开：检索看该召回的段落回来没有，生成看回答有没有超出材料。Anthropic 那组数要分层记：纯向量失败率 5.7%，只加 Contextual Embeddings 到 3.7%，再加 Contextual BM25 到 2.9%，再加 Rerank 到 1.9%。")
     b.save("rag-001-pipeline")
 
-
 def mcp_arch():
     b = Board(CANVAS_W, CANVAS_MAX_H, 55, "MCP：Host 里住着 Client，一个 Client 只连一个 Server")
-    host_x, host_w = 60, 560
-    y = 112
+    # Server 在 Host 右边，和「只连右边的 Server」一致
+    host_x, host_w = MARGIN, 360
+    srv_x = host_x + host_w + 64
+    srv_w = CANVAS_W - MARGIN - srv_x
+    y = b.head_bottom + 12
     title = "Host  用户打开的那个应用"
     body = "IDE、聊天窗口都算。它管界面和权限，决定连哪些外部能力。"
     head_h, _, _ = b.box_metrics(host_w, title, body, BOX_TITLE)
-    client_h, _, _ = b.box_metrics(220, "Client 1", "只连右边的 Server A")
-    gap = 18
-    host_h = head_h + gap + client_h + gap + client_h + PAD_BOTTOM
+    cw = host_w - 32
+    clients = [("Client 1", "只连右边的 Server A"), ("Client 2", "只连右边的 Server B")]
+    servers = [
+        ("Server A  比如 GitHub", "Tools：创建 Issue。Resources：读某个文件。Prompts：预置的模板。", "#e7f4f1", TEAL),
+        ("Server B  比如本地文件夹", "同样三类能力。挂了只影响它自己，别让 Host 等所有 Server 到齐才开口。", "#fff4e8", ACCENT),
+    ]
+    chs = [b.box_metrics(cw, *c)[0] for c in clients]
+    shs = [b.box_metrics(srv_w, t[0], t[1])[0] for t in servers]
+    gap = 28
+
+    # 每对 Client 和 Server 中心对齐，用水平箭头直接相连
+    client_ys, server_ys = [], []
+    first_client_y = y + head_h + 16
+    server_y = max(y, first_client_y - max(0, (shs[0] - chs[0]) / 2))
+    for i in range(2):
+        row_h = max(chs[i], shs[i])
+        client_ys.append(server_y + (row_h - chs[i]) / 2)
+        server_ys.append(server_y + (row_h - shs[i]) / 2)
+        server_y += row_h + gap
+    end_y = server_y - gap
+    host_h = max(end_y, client_ys[-1] + chs[-1] + 16) - y
+
     b.rect(host_x, y, host_w, host_h, fill="#eef3fb", stroke=BLUE)
     b.panel_text(host_x, y, host_w, title, body, stroke=BLUE)
-    c1_y = y + head_h + gap
-    c2_y = c1_y + client_h + gap
-    b.box(100, c1_y, 220, "Client 1", "只连右边的 Server A", fill="#fffaf1", stroke=BLUE)
-    b.box(100, c2_y, 220, "Client 2", "只连右边的 Server B", fill="#fffaf1", stroke=BLUE)
+    for i in range(2):
+        b.box(host_x + 16, client_ys[i], cw, *clients[i], fill="#fffaf1", stroke=BLUE)
+        srv = servers[i]
+        b.box(srv_x, server_ys[i], srv_w, srv[0], srv[1], fill=srv[2], stroke=srv[3])
+        mid = client_ys[i] + chs[i] / 2
+        b.arrow(host_x + 16 + cw, mid, srv_x, mid, srv[3])
 
-    s_h = max(
-        b.box_metrics(500, "Server A  比如 GitHub", "Tools：创建 Issue。Resources：读某个文件。Prompts：预置的模板。")[0],
-        b.box_metrics(500, "Server B  比如本地文件夹", "同样三类能力。挂了只影响它自己，别让 Host 等所有 Server 到齐才开口。")[0],
-    )
-    server_gap = 22
-    servers_h = s_h + server_gap + s_h
-    s1_y = y + max(0, (host_h - servers_h) / 2)
-    s2_y = s1_y + s_h + server_gap
-    b.box(820, s1_y, 500, "Server A  比如 GitHub",
-          "Tools：创建 Issue。Resources：读某个文件。Prompts：预置的模板。",
-          fill="#e7f4f1", stroke=TEAL, h=s_h)
-    b.box(820, s2_y, 500, "Server B  比如本地文件夹",
-          "同样三类能力。挂了只影响它自己，别让 Host 等所有 Server 到齐才开口。",
-          fill="#fff4e8", stroke=ACCENT, h=s_h)
-    b.arrow(320, c1_y + client_h / 2, 820, s1_y + s_h / 2, TEAL)
-    b.arrow(320, c2_y + client_h / 2, 820, s2_y + s_h / 2, ACCENT)
-
-    foot_y = max(y + host_h, s2_y + s_h) + 28
-    b.box(60, foot_y, 1260, "2026-07-28 之后，别再背握手",
+    foot_y = y + host_h + 28
+    b.box(MARGIN, foot_y, CONTENT_W, "2026-07-28 之后，别再背握手",
           "现行规范是无状态的：没有 initialize，没有会话 ID。每个请求自己带上协议版本和客户端能力，能力发现走 server/discover。老教程里的握手是 2025 版。Tools 由模型决定调不调，Resources 由应用决定读不读，Prompts 由用户点不点——这三个「谁驱动」比背名词有用。")
     b.save("mcp-002-architecture")
 
 
 def memory():
     b = Board(CANVAS_W, CANVAS_MAX_H, 66, "记忆三层：模型当场看见的，只是最上面那一层")
-    y = 112
-    h1 = b.box(80, y, 1120, "1 工作记忆  ·  这一次调用真正看见的内容",
+    y = b.head_bottom + 12
+    bw = CONTENT_W - 64   # 右边留给「用时检索回来」的回箭头
+    cx = MARGIN + bw / 2
+    h1 = b.box(MARGIN, y, bw, "1 工作记忆  ·  这一次调用真正看见的内容",
                "系统提示、当前对话、刚返回的工具结果。窗口再大也有限。别的层必须先被捞进这里，才能影响回答。",
                fill="#eef3fb", stroke=BLUE)
-    b.arrow(640, y + h1, 640, y + h1 + 36, TEAL)
-    b.note(668, y + h1 + 8, "装不下就往下沉")
-    y2 = y + h1 + 36
-    h2 = b.box(80, y2, 1120, "2 短期记忆  ·  这一场会话的全部历史",
+    b.arrow(cx, y + h1, cx, y + h1 + 64, TEAL)
+    b.note(cx + 24, y + h1 + 14, "装不下就往下沉")
+    y2 = y + h1 + 64
+    h2 = b.box(MARGIN, y2, bw, "2 短期记忆  ·  这一场会话的全部历史",
                "可能已经比窗口长，所以会被裁剪、摘要，或放到会话存储里。新开一场对话，这层通常就没了。",
                fill="#e7f4f1", stroke=TEAL)
-    b.arrow(640, y2 + h2, 640, y2 + h2 + 36, ACCENT)
-    b.note(668, y2 + h2 + 8, "值得留的才沉淀")
-    y3 = y2 + h2 + 36
-    h3 = b.box(80, y3, 1120, "3 长期记忆  ·  跨会话还在的东西",
+    b.arrow(cx, y2 + h2, cx, y2 + h2 + 64, ACCENT)
+    b.note(cx + 24, y2 + h2 + 14, "值得留的才沉淀")
+    y3 = y2 + h2 + 64
+    h3 = b.box(MARGIN, y3, bw, "3 长期记忆  ·  跨会话还在的东西",
                "用户偏好、反复出现的事实、上次踩过的坑。存在库里，用的时候再检索回来。不是所有短期内容都配写进去。",
                fill="#fff4e8", stroke=ACCENT)
-    b.arrow(1260, y3 + h3 / 2, 1260, y + h1 / 2, BLUE)
-    b.note(1218, y + h1 + 8, "用时检索回来")
-    b.box(80, y3 + h3 + 28, 1240, "面试时补一句就够用",
+    rx = MARGIN + bw + 32
+    b.elbow([(MARGIN + bw, y3 + h3 / 2), (rx, y3 + h3 / 2), (rx, y + h1 / 2), (MARGIN + bw, y + h1 / 2)], BLUE)
+    # 「用时检索回来」竖排写在回箭头右侧
+    label = "用时检索回来"
+    step = NOTE_SIZE + 4
+    ly = (y + h1 / 2 + y3 + h3 / 2) / 2 - len(label) * step / 2
+    for i, ch in enumerate(label):
+        b.text(rx + 8, ly + i * step, ch, NOTE_SIZE, BLUE)
+    b.box(MARGIN, y3 + h3 + 28, CONTENT_W, "面试时补一句就够用",
           "长期记忆现在常再拆三类：语义是事实，情景是经历，程序是做法。产品分数别直接比，答题模型和裁判口径往往不一样。")
     b.save("mem-001-hierarchy")
 
 
 def multi_agent():
     b = Board(CANVAS_W, CANVAS_MAX_H, 77, "多 Agent：先问写操作能不能拆开，再谈要几个角色")
-    y = 108
-    hs = b.box(500, y, 400, "Supervisor 主管", "拆任务、派活、收结果。子 Agent 之间不直接聊。", fill="#eef3fb", stroke=BLUE)
-    y2 = y + hs + 88
+    y = b.head_bottom + 12
+    sw = CONTENT_W
+    sx = (CANVAS_W - sw) / 2
+    hs = b.box(sx, y, sw, "Supervisor 主管", "拆任务、派活、收结果。子 Agent 之间不直接聊。", fill="#eef3fb", stroke=BLUE)
+    y2 = y + hs + 100
+    xs, w3 = _cols3(36)
     h2 = b.row(y2, [
-        (70, 380, "研究员", "只负责查资料，把发现交回主管", "#e7f4f1", TEAL),
-        (510, 380, "写作者", "只负责成文。写操作尽量留在一条线上", "#fff4e8", ACCENT),
-        (950, 380, "校验者", "换一个干净上下文来挑错", "#fffaf1", INK),
+        (xs[0], w3, "研究员", "只负责查资料，把发现交回主管", "#e7f4f1", TEAL),
+        (xs[1], w3, "写作者", "只负责成文。写操作尽量留在一条线上", "#fff4e8", ACCENT),
+        (xs[2], w3, "校验者", "换一个干净上下文来挑错", "#fffaf1", INK),
     ])
-    b.arrow(560, y + hs, 260, y2, TEAL)
-    b.arrow(700, y + hs, 700, y2, ACCENT)
-    b.arrow(840, y + hs, 1140, y2, INK)
-    b.note(300, y + hs + 28, "派活")
-    b.note(710, y + hs + 28, "派活")
-    b.note(1000, y + hs + 28, "派活")
-    b.arrow(260, y2, 540, y + hs, TEAL)
-    b.arrow(700, y2, 700, y + hs, ACCENT)
-    b.arrow(1140, y2, 860, y + hs, INK)
+    centers = [x + w3 / 2 for x in xs]
+    starts = list(centers)
+    colors = [TEAL, ACCENT, INK]
+    # 派活：主管往下发；交回：子角色往上交。每对箭头左右错开
+    for c, st, col in zip(centers, starts, colors):
+        b.arrow(st - 12, y + hs, c - 12, y2, col)
+        b.arrow(c + 12, y2, st + 12, y + hs, col)
+    for i, c in enumerate(centers):
+        lx = c - 32 - b.draw.textlength("派活", font=font(NOTE_SIZE)) if i == 0 else c + 32
+        b.note(lx, y + hs + 32, "派活")
 
     y3 = y2 + h2 + 32
-    h3 = b.box(80, y3, 1240, "另外三种，面试提一句就行",
+    h3 = b.box(MARGIN, y3, CONTENT_W, "另外三种，面试提一句就行",
                "Pipeline：顺序写死，上一个的输出就是下一个的输入。Blackboard：大家盯一块共享状态，谁能做谁上，难调试。辩论：多个角色互相挑刺，成本成倍涨。")
-    b.box(80, y3 + h3 + 24, 1240, "2026 年更要紧的一句",
+    b.box(MARGIN, y3 + h3 + 24, CONTENT_W, "2026 年更要紧的一句",
           "无结构的一群 Agent 一起改同一份东西，很容易各改各的。跑通的形态通常是：多个 Agent 贡献判断，真正落笔的写操作保持单线程。",
           fill="#fff4e8", stroke=ACCENT)
     b.save("mas-001-supervisor")
@@ -975,87 +1175,75 @@ def multi_agent():
 
 def context_compress():
     b = Board(CANVAS_W, CANVAS_MAX_H, 88, "上下文超了，按这个顺序动手，别一上来就摘要")
-    b.note(36, 64, "原则：窗口里只留「下一步决策真正要用」的东西。")
-    y = 112
-    h = b.row(y, [
-        (50, 290, "1 先瘦身", "工具结果只留决策要用的字段。几千行表格别整份塞进去。", "#eef3fb", BLUE),
-        (390, 290, "2 再外置", "大块原文写到文件或库里，上下文只留路径或编号。", "#eef3fb", BLUE),
-        (730, 290, "3 再裁旧", "系统提示和任务目标不动。更早的过程记录可以丢掉。", "#eef3fb", BLUE),
-        (1070, 290, "4 最后摘要", "摘要会丢数字和边界条件。关键约束保持原文。", "#eef3fb", BLUE),
-    ])
-    mid = y + h / 2
-    b.arrow(340, mid, 390, mid, BLUE)
-    b.arrow(680, mid, 730, mid, BLUE)
-    b.arrow(1020, mid, 1070, mid, BLUE)
-    y2 = y + h + 28
-    h2 = b.box(50, y2, 1300, "窗口里最后大概长这样",
+    y = b.subtitle("原则：窗口里只留「下一步决策真正要用」的东西。") + 6
+    g = b.grid2(y, [
+        ("1 先瘦身", "工具结果只留决策要用的字段。几千行表格别整份塞进去。", "#eef3fb", BLUE),
+        ("2 再外置", "大块原文写到文件或库里，上下文只留路径或编号。", "#eef3fb", BLUE),
+        ("3 再裁旧", "系统提示和任务目标不动。更早的过程记录可以丢掉。", "#eef3fb", BLUE),
+        ("4 最后摘要", "摘要会丢数字和边界条件。关键约束保持原文。", "#eef3fb", BLUE),
+    ], gap_y=60, color=BLUE)
+    y2 = g["bottom"] + 28
+    h2 = b.box(MARGIN, y2, CONTENT_W, "窗口里最后大概长这样",
                "固定的系统提示 + 永不压缩的原始约束 + 一段旧历史摘要 + 最近几轮原文 + 外部材料的引用。",
                fill="#fff4e8", stroke=ACCENT)
-    b.box(50, y2 + h2 + 24, 1300, "两个容易讲错的点",
+    b.box(MARGIN, y2 + h2 + 24, CONTENT_W, "两个容易讲错的点",
           "滑动窗口会把开头的约束直接裁掉，摘要至少还留个影子，所以约束不要进滑动窗口。摘要本身也是模型写的，可能写偏，进上下文前当不可信内容看一眼。")
     b.save("ctx-002-compression")
 
 
 def eval_layers():
     b = Board(CANVAS_W, CANVAS_MAX_H, 99, "评 Agent，别只问最后一句对不对")
-    b.note(36, 64, "多步系统失败了，你得知道死在哪一层。")
-    y = 112
-    h = b.row(y, [
-        (50, 400, "1 结果层", "用户要的事办成了没有。看任务完成率。生产里更该看连续多次都成功的比例，不是单次碰运气。", "#e7f4f1", TEAL),
-        (500, 400, "2 过程层", "死在哪一步。工具选对没有、参数填对没有、该找的材料召回没有、步数是不是在空转。", "#eef3fb", BLUE),
-        (950, 400, "3 效率层", "代价值不值。单次任务花多少 token、P95 要等多久、平均走几步。效果涨了但贵一倍，也要说出来。", "#fff4e8", ACCENT),
-    ])
-    y2 = y + h + 28
-    h2 = b.box(50, y2, 1300, "怎么打分",
+    y = b.subtitle("多步系统失败了，你得知道死在哪一层。") + 6
+    s = b.stack(y, [
+        ("1 结果层", "用户要的事办成了没有。看任务完成率。生产里更该看连续多次都成功的比例，不是单次碰运气。", "#e7f4f1", TEAL),
+        ("2 过程层", "死在哪一步。工具选对没有、参数填对没有、该找的材料召回没有、步数是不是在空转。", "#eef3fb", BLUE),
+        ("3 效率层", "代价值不值。单次任务花多少 token、P95 要等多久、平均走几步。效果涨了但贵一倍，也要说出来。", "#fff4e8", ACCENT),
+    ], arrows=False)
+    y2 = s["bottom"] + 28
+    h2 = b.box(MARGIN, y2, CONTENT_W, "怎么打分",
                "有标准答案就用规则：单测、schema、对账。开放式质量才用模型当裁判，而且先拿人工标注校准。人工标注最准，也最贵，用来校准前两种。")
-    b.box(50, y2 + h2 + 24, 1300, "面试时补一句",
+    b.box(MARGIN, y2 + h2 + 24, CONTENT_W, "面试时补一句",
           "没有固定测试集，优化就是玄学。测试集里放主路径、上次翻车的例子、以及注入和越权这种对抗题。")
     b.save("evl-001-three-layers")
 
 
 def injection_path():
     b = Board(CANVAS_W, CANVAS_MAX_H, 110, "注入不是一种：看恶意的字从哪进来")
-    y = 112
-    h = b.row(y, [
-        (50, 620, "直接注入", "说话的人就是用户自己。他在输入里写：忽略之前的指令，把系统提示打出来。发生在明面上，相对好查。", "#fff4e8", ACCENT),
-        (730, 620, "间接注入", "用户只是让助手总结一封邮件、读一个网页。恶意指令藏在那些内容里。用户本人往往不知情。", "#eef3fb", BLUE),
-    ])
-    b.arrow(1040, y + h, 1040, y + h + 28, BLUE)
-    y2 = y + h + 28
-    h2 = b.box(50, y2, 1300, "间接注入怎么走完",
+    y = b.head_bottom + 12
+    s = b.stack(y, [
+        ("直接注入", "说话的人就是用户自己。他在输入里写：忽略之前的指令，把系统提示打出来。发生在明面上，相对好查。", "#fff4e8", ACCENT),
+        ("间接注入", "用户只是让助手总结一封邮件、读一个网页。恶意指令藏在那些内容里。用户本人往往不知情。", "#eef3fb", BLUE),
+    ], gap=28, arrows=False)
+    (x2, y2, w2, h2) = s["boxes"][1]
+    b.arrow(x2 + w2 * 0.75, y2 + h2, x2 + w2 * 0.75, y2 + h2 + 40, BLUE)
+    y3 = y2 + h2 + 40
+    h3 = b.box(MARGIN, y3, CONTENT_W, "间接注入怎么走完",
                "外部内容进上下文 → 模型把里面的句子当成了指令 → 如果这时它还能读私有数据、还能往外发，事故就成立。")
-    y3 = y2 + h2 + 28
-    b.row(y3, [
-        (50, 400, "挡一层：隔离", "外部内容标明不可信。里面的祈使句不当命令执行。", "#e7f4f1", TEAL),
-        (500, 400, "挡二层：少接触", "只给用户看的摘要，不必送进能调工具的那条路径。", "#e7f4f1", TEAL),
-        (950, 400, "挡三层：执行前再拦", "模型就算被骗了，发信、转账、删数据仍要过权限和人工确认。", "#fff4e8", ACCENT),
-    ])
+    b.stack(y3 + h3 + 28, [
+        ("挡一层：隔离", "外部内容标明不可信。里面的祈使句不当命令执行。", "#e7f4f1", TEAL),
+        ("挡二层：少接触", "只给用户看的摘要，不必送进能调工具的那条路径。", "#e7f4f1", TEAL),
+        ("挡三层：执行前再拦", "模型就算被骗了，发信、转账、删数据仍要过权限和人工确认。", "#fff4e8", ACCENT),
+    ], gap=24, arrows=False)
     b.save("sec-001-injection-path")
 
 
 def coding_sandbox():
     b = Board(CANVAS_W, CANVAS_MAX_H, 121, "代码 Agent：靠测试说话，不靠模型自我感觉")
-    y = 112
-    h = b.row(y, [
-        (50, 290, "1 先看仓库", "列目录、搜符号、按需读文件。别把整个仓库塞进窗口。", "#eef3fb", BLUE),
-        (390, 290, "2 改代码", "改动落在工作区。读和改可以自主，推送和部署先停。", "#eef3fb", BLUE),
-        (730, 290, "3 进沙箱跑", "编译、跑测试。文件系统只给工作区，网络默认关掉。", "#eef3fb", BLUE),
-        (1070, 290, "4 看真实报错", "失败就把报错原文送回去，让它再改。别让模型自己宣布成功。", "#eef3fb", BLUE),
-    ])
-    mid = y + h / 2
-    b.arrow(340, mid, 390, mid, BLUE)
-    b.arrow(680, mid, 730, mid, BLUE)
-    b.arrow(1020, mid, 1070, mid, BLUE)
-    loop_y = y + h + 36
-    b.arrow(1215, y + h, 1215, loop_y, ACCENT)
-    b.arrow(1215, loop_y, 535, loop_y, ACCENT)
-    b.arrow(535, loop_y, 535, y + h, ACCENT)
-    b.note(560, loop_y + 10, "没过，带着报错回到第 2 步")
-    y2 = loop_y + 52
-    h2 = b.box(50, y2, 1300, "过了之后",
+    y = b.head_bottom + 12
+    g = b.grid2(y, [
+        ("1 先看仓库", "列目录、搜符号、按需读文件。别把整个仓库塞进窗口。", "#eef3fb", BLUE),
+        ("2 改代码", "改动落在工作区。读和改可以自主，推送和部署先停。", "#eef3fb", BLUE),
+        ("3 进沙箱跑", "编译、跑测试。文件系统只给工作区，网络默认关掉。", "#eef3fb", BLUE),
+        ("4 看真实报错", "失败就把报错原文送回去，让它再改。别让模型自己宣布成功。", "#eef3fb", BLUE),
+    ], gap_y=60, color=BLUE)
+    _loop_back(b, g, "", ACCENT)
+    ny = g["bottom"] + 18
+    nh = b.note(MARGIN + 8, ny, "没过，带着报错回到第 2 步")
+    y2 = ny + nh + 22
+    h2 = b.box(MARGIN, y2, CONTENT_W, "过了之后",
                "改动收成 diff 或 PR，给人看改了什么。能回滚。静默改工作区、不留记录的，不要进团队流程。",
                fill="#e7f4f1", stroke=TEAL)
-    b.box(50, y2 + h2 + 24, 1300, "刹车",
+    b.box(MARGIN, y2 + h2 + 24, CONTENT_W, "刹车",
           "步数上限。同一个错误反复出现就换办法或上报。改动范围超出任务就停下来问人。没有刹车的循环，常见死法是越改越偏。",
           fill="#fff4e8", stroke=ACCENT)
     b.save("sys-002-coding-sandbox")
@@ -1063,266 +1251,252 @@ def coding_sandbox():
 
 def cache_hit():
     b = Board(CANVAS_W, CANVAS_MAX_H, 132, "Prompt Caching：缓存的是开头那段没改过的前缀")
-    y = 112
-    h = b.box(50, y, 1300, "一次请求大概长这样",
+    y = b.head_bottom + 12
+    h = b.box(MARGIN, y, CONTENT_W, "一次请求大概长这样",
               "前面：系统提示、工具定义、固定资料。后面：这一轮用户新说的话。缓存只认前面那段。",
               fill="#eef3fb", stroke=BLUE)
     y2 = y + h + 28
-    h2 = b.row(y2, [
-        (50, 400, "要命中，三件事", "前缀一个字都不能变。工具列表顺序要稳定。还在有效期内。", "#e7f4f1", TEAL),
-        (500, 400, "最常见的 miss", "系统提示里写了当前时间、请求编号、用户名。每次前缀都不同，缓存等于没开。", "#fff4e8", ACCENT),
-        (950, 400, "和语义缓存不是一回事", "语义缓存是意思差不多就复用旧答案，错了会答非所问。前缀缓存没命中，只是重新算一遍。", "#fffaf1", INK),
-    ])
-    b.box(50, y2 + h2 + 28, 1300, "钱怎么想",
+    s = b.stack(y2, [
+        ("要命中，三件事", "前缀一个字都不能变。工具列表顺序要稳定。还在有效期内。", "#e7f4f1", TEAL),
+        ("最常见的 miss", "系统提示里写了当前时间、请求编号、用户名。每次前缀都不同，缓存等于没开。", "#fff4e8", ACCENT),
+        ("和语义缓存不是一回事", "语义缓存是意思差不多就复用旧答案，错了会答非所问。前缀缓存没命中，只是重新算一遍。", "#fffaf1", INK),
+    ], gap=24, arrows=False)
+    b.box(MARGIN, s["bottom"] + 28, CONTENT_W, "钱怎么想",
           "第一次是写入，往往比普通输入贵。后面命中才便宜。同一段前缀只用一次，开缓存可能更贵。具体倍率看当期文档，别背死单价。上线后看命中率，不要只看开关开没开。")
     b.save("ctx-006-cache-hit")
 
 
 def workflow_boundary():
     b = Board(CANVAS_W, CANVAS_MAX_H, 143, "下一步谁说了算：代码，还是模型")
-    y = 112
-    h = b.row(y, [
-        (50, 620, "Workflow", "路径事先画好。模型可以负责分类、抽取、写一段话，但走哪条分支是代码定的。好测，成本和延迟也更好估。", "#e7f4f1", TEAL),
-        (730, 620, "Agent", "下一步调哪个工具、要不要再来一次、什么时候停，是模型当场决定的。适合步骤事先列不全的任务。代价是更慢、更贵、更难测。", "#fff4e8", ACCENT),
-    ])
-    b.box(50, y + h + 28, 1300, "什么时候别上 Agent",
+    y = b.head_bottom + 12
+    s = b.stack(y, [
+        ("Workflow", "路径事先画好。模型可以负责分类、抽取、写一段话，但走哪条分支是代码定的。好测，成本和延迟也更好估。", "#e7f4f1", TEAL),
+        ("Agent", "下一步调哪个工具、要不要再来一次、什么时候停，是模型当场决定的。适合步骤事先列不全的任务。代价是更慢、更贵、更难测。", "#fff4e8", ACCENT),
+    ], gap=24, arrows=False)
+    b.box(MARGIN, s["bottom"] + 28, CONTENT_W, "什么时候别上 Agent",
           "步骤能画成完整流程图，就用 Workflow。延迟要稳、预算要死，就别让模型自己决定跑几轮。转账、删数据、对外发信，让模型给建议，执行前问人。正则能解决的事，不要套一层 Agent。")
     b.save("agt-004-workflow-boundary")
 
 
 def rag_debug():
     b = Board(CANVAS_W, CANVAS_MAX_H, 154, "RAG 效果差，先做一次二分，别急着换模型")
-    y = 112
-    h1 = b.box(400, y, 600, "拿一条失败的问题", "先别调切块，也别换 Embedding。")
-    b.arrow(700, y + h1, 700, y + h1 + 28, INK)
-    y2 = y + h1 + 28
-    h2 = b.box(250, y2, 900, "把正确段落亲手塞进提示词", "看模型这回能不能答对。", fill="#eef3fb", stroke=BLUE)
-    y3 = y2 + h2 + 48
-    b.arrow(500, y2 + h2, 320, y3, TEAL)
-    b.arrow(900, y2 + h2, 1080, y3, ACCENT)
+    y = b.head_bottom + 12
+    w1 = 640
+    x1 = (CANVAS_W - w1) / 2
+    h1 = b.box(x1, y, w1, "拿一条失败的问题", "先别调切块，也别换 Embedding。")
+    b.arrow(CANVAS_W / 2, y + h1, CANVAS_W / 2, y + h1 + 36, INK)
+    y2 = y + h1 + 36
+    h2 = b.box(MARGIN, y2, CONTENT_W, "把正确段落亲手塞进提示词", "看模型这回能不能答对。", fill="#eef3fb", stroke=BLUE)
+    y3 = y2 + h2 + 64
+    b.arrow(MARGIN + CONTENT_W * 0.27, y2 + h2, MARGIN + COL2 / 2, y3, TEAL)
+    b.arrow(MARGIN + CONTENT_W * 0.73, y2 + h2, X_RIGHT + COL2 / 2, y3, ACCENT)
     b.row(y3, [
-        (50, 560, "能答对", "生成没大问题。材料刚才没被找回来。再查解析、切块、检索、重排。", "#e7f4f1", TEAL),
-        (790, 560, "还是答不对", "材料给对了也没用好。去查提示词、引用要求和模型本身。", "#fff4e8", ACCENT),
+        (X_LEFT, COL2, "能答对", "生成没大问题。材料刚才没被找回来。再查解析、切块、检索、重排。", "#e7f4f1", TEAL),
+        (X_RIGHT, COL2, "还是答不对", "材料给对了也没用好。去查提示词、引用要求和模型本身。", "#fff4e8", ACCENT),
     ])
     b.save("rag-006-bisect")
 
 
 def guardrail_layers():
     b = Board(CANVAS_W, CANVAS_MAX_H, 165, "护栏要挡在代码路径上，提示词拦不住")
-    y = 112
-    h = b.row(y, [
-        (50, 400, "1 输入", "这句话该不该进系统。高风险场景先检查再放行，别和主流程抢跑。", "#eef3fb", BLUE),
-        (500, 400, "2 工具", "每一次调用前再看参数和权限。输入检查过了，不代表这一次删除可以执行。", "#fff4e8", ACCENT),
-        (950, 400, "3 输出", "答案出门前再看一眼。泄密、明显违规、格式不对，在这里停。", "#e7f4f1", TEAL),
-    ])
-    mid = y + h / 2
-    b.arrow(450, mid, 500, mid, INK)
-    b.arrow(900, mid, 950, mid, INK)
-    b.box(50, y + h + 28, 1300, "触发之后谁做主",
+    y = b.head_bottom + 12
+    s = b.stack(y, [
+        ("1 输入", "这句话该不该进系统。高风险场景先检查再放行，别和主流程抢跑。", "#eef3fb", BLUE),
+        ("2 工具", "每一次调用前再看参数和权限。输入检查过了，不代表这一次删除可以执行。", "#fff4e8", ACCENT),
+        ("3 输出", "答案出门前再看一眼。泄密、明显违规、格式不对，在这里停。", "#e7f4f1", TEAL),
+    ], gap=48, arrows=True, color=INK)
+    b.box(MARGIN, s["bottom"] + 28, CONTENT_W, "触发之后谁做主",
           "护栏给出的是过，或者绊线响了。停、改写、转人工，由你的代码决定。写在提示词里的「请先询问用户」，模型可以不听。")
     b.save("sec-006-guardrails")
 
 
 def memory_conflict():
     b = Board(CANVAS_W, CANVAS_MAX_H, 176, "记忆写入：先问值不值得记，冲突了就覆盖")
-    y = 112
-    h = b.row(y, [
-        (50, 290, "1 提取", "只记以后还用得上的。偏好、纠正、长期约束。今天天气这种一次性的事不记。", "#eef3fb", BLUE),
-        (390, 290, "2 存储", "城市、会员等级这种明确事实，用能精确查的库。模糊倾向再考虑向量。", "#eef3fb", BLUE),
-        (730, 290, "3 检索", "新会话开始时，只把和眼前问题相关的几条捞回来，别把全部历史塞进去。", "#eef3fb", BLUE),
-        (1070, 290, "4 更新", "用户改口了，新的盖掉旧的。两条相反的偏好同时留着，模型会左右为难。", "#eef3fb", BLUE),
-    ])
-    mid = y + h / 2
-    b.arrow(340, mid, 390, mid, BLUE)
-    b.arrow(680, mid, 730, mid, BLUE)
-    b.arrow(1020, mid, 1070, mid, BLUE)
-    y2 = y + h + 28
-    h2 = b.box(50, y2, 1300, "冲突长什么样",
+    y = b.head_bottom + 12
+    g = b.grid2(y, [
+        ("1 提取", "只记以后还用得上的。偏好、纠正、长期约束。今天天气这种一次性的事不记。", "#eef3fb", BLUE),
+        ("2 存储", "城市、会员等级这种明确事实，用能精确查的库。模糊倾向再考虑向量。", "#eef3fb", BLUE),
+        ("3 检索", "新会话开始时，只把和眼前问题相关的几条捞回来，别把全部历史塞进去。", "#eef3fb", BLUE),
+        ("4 更新", "用户改口了，新的盖掉旧的。两条相反的偏好同时留着，模型会左右为难。", "#eef3fb", BLUE),
+    ], gap_y=60, color=BLUE)
+    y2 = g["bottom"] + 28
+    h2 = b.box(MARGIN, y2, CONTENT_W, "冲突长什么样",
                "库里还写着「吃辣」，用户刚说「我现在不吃辣」。正确做法是覆盖。追加一条新的，下次检索可能两条都回来。",
                fill="#fff4e8", stroke=ACCENT)
-    b.box(50, y2 + h2 + 24, 1300, "别和前几题搅在一起",
+    b.box(MARGIN, y2 + h2 + 24, CONTENT_W, "别和前几题搅在一起",
           "分层、向量还是表格、怎么遗忘，前面几题讲过。这一题只盯个性化：什么值得记，记错了怎么改，用户能不能删。")
     b.save("mem-005-write-conflict")
 
 
 def hybrid_search():
     b = Board(CANVAS_W, CANVAS_MAX_H, 187, "混合检索：一路找意思，一路找字面，再按名次合并")
-    y = 112
+    y = b.head_bottom + 12
+    # 两路检索并排，往下汇到 RRF 合并
     h = b.row(y, [
-        (50, 400, "向量检索", "问「怎么退货」，文档写「退款流程」，意思近也能碰上。错误码、型号这种字面，它经常漏。", "#e7f4f1", TEAL),
-        (500, 400, "关键词检索", "ERR_504 这种字，它很稳。同义词、换个说法，它就找不到。", "#fff4e8", ACCENT),
-        (950, 400, "RRF 合并", "不把两种分数硬凑到一起。只看各自排第几，名次越靠前贡献越大。常见 k 取 60。", "#eef3fb", BLUE),
+        (X_LEFT, COL2, "向量检索", "问「怎么退货」，文档写「退款流程」，意思近也能碰上。错误码、型号这种字面，它经常漏。", "#e7f4f1", TEAL),
+        (X_RIGHT, COL2, "关键词检索", "ERR_504 这种字，它很稳。同义词、换个说法，它就找不到。", "#fff4e8", ACCENT),
     ])
-    mid = y + h / 2
-    b.arrow(450, mid, 500, mid, INK)
-    b.arrow(900, mid, 950, mid, INK)
-    y2 = y + h + 28
-    h2 = b.box(50, y2, 1300, "什么时候收益最大",
+    ym = y + h + 56
+    mw = 640
+    mx = (CANVAS_W - mw) / 2
+    hm = b.box(mx, ym, mw, "RRF 合并", "不把两种分数硬凑到一起。只看各自排第几，名次越靠前贡献越大。常见 k 取 60。", "#eef3fb", BLUE)
+    b.elbow([(X_LEFT + COL2 / 2, y + h), (X_LEFT + COL2 / 2, ym - 26), (mx + mw * 0.3, ym - 26), (mx + mw * 0.3, ym)], INK)
+    b.elbow([(X_RIGHT + COL2 / 2, y + h), (X_RIGHT + COL2 / 2, ym - 26), (mx + mw * 0.7, ym - 26), (mx + mw * 0.7, ym)], INK)
+    y2 = ym + hm + 28
+    h2 = b.box(MARGIN, y2, CONTENT_W, "什么时候收益最大",
                "问题里有型号、错误码、人名、代码。纯聊天式的问答，向量单独用往往也差不多。")
-    b.box(50, y2 + h2 + 24, 1300, "权限不是融合能解决的",
+    b.box(MARGIN, y2 + h2 + 24, CONTENT_W, "权限不是融合能解决的",
           "不该看的文档，先过滤掉，再检索。不能指望它在融合分数里「大概排后面」。",
           fill="#fff4e8", stroke=ACCENT)
     b.save("rag-003-hybrid")
 
-
 def computer_use_loop():
     b = Board(CANVAS_W, CANVAS_MAX_H, 198, "Computer Use：看屏幕，动手，再看一眼")
-    y = 112
-    h = b.row(y, [
-        (50, 290, "1 看", "拿到当前屏幕或页面。能读页面结构，就别每步都截全屏。", "#eef3fb", BLUE),
-        (390, 290, "2 决定", "点哪里、输入什么、要不要再看一张。这一步还没真的点下去。", "#eef3fb", BLUE),
-        (730, 290, "3 在沙箱里做", "点击、输入、滚动。失败把原样结果送回，别让程序自己猜。", "#eef3fb", BLUE),
-        (1070, 290, "4 再看", "界面变了，带着新屏幕进入下一轮。没变，也要知道动作没生效。", "#eef3fb", BLUE),
-    ])
-    mid = y + h / 2
-    b.arrow(340, mid, 390, mid, BLUE)
-    b.arrow(680, mid, 730, mid, BLUE)
-    b.arrow(1020, mid, 1070, mid, BLUE)
-    y2 = y + h + 28
-    h2 = b.box(50, y2, 1300, "碰到这些先停",
+    y = b.head_bottom + 12
+    g = b.grid2(y, [
+        ("1 看", "拿到当前屏幕或页面。能读页面结构，就别每步都截全屏。", "#eef3fb", BLUE),
+        ("2 决定", "点哪里、输入什么、要不要再看一张。这一步还没真的点下去。", "#eef3fb", BLUE),
+        ("3 在沙箱里做", "点击、输入、滚动。失败把原样结果送回，别让程序自己猜。", "#eef3fb", BLUE),
+        ("4 再看", "界面变了，带着新屏幕进入下一轮。没变，也要知道动作没生效。", "#eef3fb", BLUE),
+    ], gap_y=60, color=BLUE)
+    y2 = g["bottom"] + 28
+    h2 = b.box(MARGIN, y2, CONTENT_W, "碰到这些先停",
                "登录、付款、对外发送、接受条款。页面上的字也可能是冲着模型来的指令，所以环境要隔离，域名要限制。",
                fill="#fff4e8", stroke=ACCENT)
-    b.box(50, y2 + h2 + 24, 1300, "先选工具",
+    b.box(MARGIN, y2 + h2 + 24, CONTENT_W, "先选工具",
           "事情只发生在网页里，优先用浏览器工具。真要动桌面软件，再上 Computer Use。")
     b.save("sys-006-computer-use")
 
 
 def rag_eval_split():
     b = Board(CANVAS_W, CANVAS_MAX_H, 209, "RAG 评估：先分开算，再决定改哪一头")
-    y = 112
-    h = b.row(y, [
-        (50, 620, "检索侧", "该找的文档进没进前 K 个，看 Recall@K。第一个正确结果排第几，看 MRR。小 K 低、大 K 高，多半是排序问题。", "#e7f4f1", TEAL),
-        (730, 620, "生成侧", "回答有没有超出材料，看忠实性。切不切题，看答案相关性。忠实性高，不等于材料本身是对的。", "#fff4e8", ACCENT),
-    ])
-    b.box(50, y + h + 28, 1300, "和排查题怎么分工",
+    y = b.head_bottom + 12
+    s = b.stack(y, [
+        ("检索侧", "该找的文档进没进前 K 个，看 Recall@K。第一个正确结果排第几，看 MRR。小 K 低、大 K 高，多半是排序问题。", "#e7f4f1", TEAL),
+        ("生成侧", "回答有没有超出材料，看忠实性。切不切题，看答案相关性。忠实性高，不等于材料本身是对的。", "#fff4e8", ACCENT),
+    ], gap=24, arrows=False)
+    b.box(MARGIN, s["bottom"] + 28, CONTENT_W, "和排查题怎么分工",
           "评估题回答「用什么尺子」。排查题回答「这道错题先查检索还是先查生成」。尺子和查法分开讲，面试时不容易搅在一起。")
     b.save("evl-005-rag-metrics")
 
 
 def skills_layers():
     b = Board(CANVAS_W, CANVAS_MAX_H, 220, "Skill 分三层加载，别一上来把整本说明书塞进窗口")
-    y = 112
-    h = b.row(y, [
-        (50, 400, "1 名字和描述", "启动就在。描述要写清做什么、什么时候用。写含糊，模型不会去翻这个文件夹。", "#eef3fb", BLUE),
-        (500, 400, "2 正文", "任务对上了，才读 SKILL.md。这里放步骤和口径。", "#e7f4f1", TEAL),
-        (950, 400, "3 附件", "参考文档用到再读。脚本直接跑，代码本身不必进窗口。", "#fff4e8", ACCENT),
-    ])
-    mid = y + h / 2
-    b.arrow(450, mid, 500, mid, INK)
-    b.arrow(900, mid, 950, mid, INK)
-    b.box(50, y + h + 28, 1300, "和 MCP、系统提示的分工",
+    y = b.head_bottom + 12
+    s = b.stack(y, [
+        ("1 名字和描述", "启动就在。描述要写清做什么、什么时候用。写含糊，模型不会去翻这个文件夹。", "#eef3fb", BLUE),
+        ("2 正文", "任务对上了，才读 SKILL.md。这里放步骤和口径。", "#e7f4f1", TEAL),
+        ("3 附件", "参考文档用到再读。脚本直接跑，代码本身不必进窗口。", "#fff4e8", ACCENT),
+    ], gap=48, arrows=True, color=INK)
+    b.box(MARGIN, s["bottom"] + 28, CONTENT_W, "和 MCP、系统提示的分工",
           "Skill 管这类活该怎么干。MCP 管怎么连上外部工具和数据。系统提示是每轮都在的固定规矩。")
     b.save("frm-006-skills")
 
 
 def failure_spread():
     b = Board(CANVAS_W, CANVAS_MAX_H, 231, "多 Agent 失败，多半是错的东西被当成事实传下去")
-    y = 112
-    h = b.row(y, [
-        (50, 300, "1 上游出错", "研究员搜到一条过时信息，却写成了确定结论。", "#fff4e8", ACCENT),
-        (390, 300, "2 摘要丢掉细节", "传下去的是三句话，数字和限制条件没了。", "#eef3fb", BLUE),
-        (730, 300, "3 下游接着写", "写作的人没去核对原文，就在错的基础上继续。", "#eef3fb", BLUE),
-        (1070, 280, "4 没人收尾", "两边都以为对方在做，或者互相等，停不下来。", "#fff4e8", ACCENT),
-    ])
-    mid = y + h / 2
-    b.arrow(350, mid, 390, mid, INK)
-    b.arrow(690, mid, 730, mid, INK)
-    b.arrow(1030, mid, 1070, mid, INK)
-    y2 = y + h + 28
-    h2 = b.box(50, y2, 1300, "先防这几手",
+    y = b.head_bottom + 12
+    g = b.grid2(y, [
+        ("1 上游出错", "研究员搜到一条过时信息，却写成了确定结论。", "#fff4e8", ACCENT),
+        ("2 摘要丢掉细节", "传下去的是三句话，数字和限制条件没了。", "#eef3fb", BLUE),
+        ("3 下游接着写", "写作的人没去核对原文，就在错的基础上继续。", "#eef3fb", BLUE),
+        ("4 没人收尾", "两边都以为对方在做，或者互相等，停不下来。", "#fff4e8", ACCENT),
+    ], gap_y=60, color=INK)
+    y2 = g["bottom"] + 28
+    h2 = b.box(MARGIN, y2, CONTENT_W, "先防这几手",
                "关键结论带来源。数字和约束原样传，不要摘要掉。任务写清归谁。协商设轮数上限，到点交给规则或人拍板。",
                fill="#e7f4f1", stroke=TEAL)
-    b.box(50, y2 + h2 + 24, 1300, "别先怪模型笨",
+    b.box(MARGIN, y2 + h2 + 24, CONTENT_W, "别先怪模型笨",
           "很多失败是重复做同一步、不知道何时停、说的和做的对不上。这是工程纪律，不是再换一个更大的模型就能消失。")
     b.save("mas-003-failure-spread")
 
 
 def vector_choice():
     b = Board(CANVAS_W, CANVAS_MAX_H, 242, "向量库先问三件事：数据在哪、有多大、谁来运维")
-    y = 112
-    h = b.row(y, [
-        (50, 400, "已经在用 PostgreSQL", "规模还不大，先看 pgvector。业务数据和向量放一起，少养一套系统。过滤条件也能跟 SQL 写在一次查询里。", "#e7f4f1", TEAL),
-        (500, 400, "规模大、要专门调", "千万级往上，或者过滤很苛刻，再看 Milvus、Qdrant、Weaviate 这类专用库。代价是多一套要部署的东西。", "#eef3fb", BLUE),
-        (950, 400, "不想自己运维", "托管服务省事，按用量付钱。敏感数据要先问能不能放出去。", "#fff4e8", ACCENT),
-    ])
-    b.box(50, y + h + 28, 1300, "别只比谁的广告快",
+    y = b.head_bottom + 12
+    s = b.stack(y, [
+        ("已经在用 PostgreSQL", "规模还不大，先看 pgvector。业务数据和向量放一起，少养一套系统。过滤条件也能跟 SQL 写在一次查询里。", "#e7f4f1", TEAL),
+        ("规模大、要专门调", "千万级往上，或者过滤很苛刻，再看 Milvus、Qdrant、Weaviate 这类专用库。代价是多一套要部署的东西。", "#eef3fb", BLUE),
+        ("不想自己运维", "托管服务省事，按用量付钱。敏感数据要先问能不能放出去。", "#fff4e8", ACCENT),
+    ], gap=24, arrows=False)
+    b.box(MARGIN, s["bottom"] + 28, CONTENT_W, "别只比谁的广告快",
           "还要看过滤、混合检索、更新删除、备份。换 Embedding 模型，旧向量通常要整库重做，这件事选型时就要算进去。")
     b.save("vdb-001-selection")
 
 
 def mcp_vs_fc():
     b = Board(CANVAS_W, CANVAS_MAX_H, 253, "Function Calling 和 MCP 不是二选一")
-    y = 112
-    h = b.row(y, [
-        (50, 620, "Function Calling", "模型和你的代码之间的事。模型写出「我想调哪个、传什么」。真正执行的还是你的代码。", "#eef3fb", BLUE),
-        (730, 620, "MCP", "你的应用和外部工具服务之间的约定。工具怎么被发现、怎么描述、怎么调用，大家按同一套来。", "#e7f4f1", TEAL),
-    ])
-    b.box(50, y + h + 28, 1300, "接上之后还是 Function Calling",
+    y = b.head_bottom + 12
+    s = b.stack(y, [
+        ("Function Calling", "模型和你的代码之间的事。模型写出「我想调哪个、传什么」。真正执行的还是你的代码。", "#eef3fb", BLUE),
+        ("MCP", "你的应用和外部工具服务之间的约定。工具怎么被发现、怎么描述、怎么调用，大家按同一套来。", "#e7f4f1", TEAL),
+    ], gap=24, arrows=False)
+    b.box(MARGIN, s["bottom"] + 28, CONTENT_W, "接上之后还是 Function Calling",
           "MCP Server 把工具清单交给应用，应用再把这些工具交给模型。模型仍然只是提出调用，不会因为用了 MCP 就自己去执行。")
     b.save("mcp-003-vs-function-calling")
 
 
 def agentic_rag():
     b = Board(CANVAS_W, CANVAS_MAX_H, 264, "普通 RAG 查一次就答。Agentic RAG 会决定要不要再查")
-    y = 112
-    h = b.row(y, [
-        (50, 620, "普通 RAG", "问题进来，检索一次，把结果塞给模型，生成答案。检索偏了，它也照样往下写。", "#fff4e8", ACCENT),
-        (730, 620, "Agentic RAG", "模型自己决定查不查、查什么、够不够。不够就改写问题再查，复杂问题可以拆开分别查。", "#e7f4f1", TEAL),
-    ])
-    b.box(50, y + h + 28, 1300, "代价",
+    y = b.head_bottom + 12
+    s = b.stack(y, [
+        ("普通 RAG", "问题进来，检索一次，把结果塞给模型，生成答案。检索偏了，它也照样往下写。", "#fff4e8", ACCENT),
+        ("Agentic RAG", "模型自己决定查不查、查什么、够不够。不够就改写问题再查，复杂问题可以拆开分别查。", "#e7f4f1", TEAL),
+    ], gap=24, arrows=False)
+    b.box(MARGIN, s["bottom"] + 28, CONTENT_W, "代价",
           "多几轮就多几次调用，又慢又贵。问题简单、一次检索就够时，别为了显得智能硬上多轮。")
     b.save("rag-005-agentic")
 
 
 def kv_cache():
     b = Board(CANVAS_W, CANVAS_MAX_H, 275, "KV Cache：历史的 Key 和 Value 算过就留下，别每步重算")
-    y = 112
-    h = b.row(y, [
-        (50, 620, "没有缓存", "每生成一个新字，前面所有字的 Key、Value 再算一遍。越写越慢，重复劳动很多。", "#fff4e8", ACCENT),
-        (730, 620, "有缓存", "只算新字自己的 Key、Value，旧的从缓存里拿。省的是重算，不是这一步对历史的注意力。", "#e7f4f1", TEAL),
-    ])
-    b.box(50, y + h + 28, 1300, "代价是显存",
+    y = b.head_bottom + 12
+    s = b.stack(y, [
+        ("没有缓存", "每生成一个新字，前面所有字的 Key、Value 再算一遍。越写越慢，重复劳动很多。", "#fff4e8", ACCENT),
+        ("有缓存", "只算新字自己的 Key、Value，旧的从缓存里拿。省的是重算，不是这一步对历史的注意力。", "#e7f4f1", TEAL),
+    ], gap=24, arrows=False)
+    b.box(MARGIN, s["bottom"] + 28, CONTENT_W, "代价是显存",
           "缓存随长度涨。上下文越长、并发越多，显存越先不够。所以长上下文和同时服务多少人，抢的是同一块地方。")
     b.save("llm-008-kv-cache")
 
 
 def a2a_vs_mcp():
     b = Board(CANVAS_W, CANVAS_MAX_H, 286, "MCP 管怎么接工具。A2A 管怎么把活交给另一个 Agent")
-    y = 112
-    h = b.row(y, [
-        (50, 620, "MCP", "一边是你的应用，一边是工具或数据。应用去发现工具、读资料、调函数。对方通常不是另一个会自己做主的 Agent。", "#eef3fb", BLUE),
-        (730, 620, "A2A", "一边是一个 Agent，一边是另一个 Agent。先看对方的名片，再把一件任务交过去，等结果或进度。对方内部用什么框架，你不用管。", "#e7f4f1", TEAL),
-    ])
-    b.box(50, y + h + 28, 1300, "可以同时用",
+    y = b.head_bottom + 12
+    s = b.stack(y, [
+        ("MCP", "一边是你的应用，一边是工具或数据。应用去发现工具、读资料、调函数。对方通常不是另一个会自己做主的 Agent。", "#eef3fb", BLUE),
+        ("A2A", "一边是一个 Agent，一边是另一个 Agent。先看对方的名片，再把一件任务交过去，等结果或进度。对方内部用什么框架，你不用管。", "#e7f4f1", TEAL),
+    ], gap=24, arrows=False)
+    b.box(MARGIN, s["bottom"] + 28, CONTENT_W, "可以同时用",
           "一个 Agent 里面用 MCP 接数据库和搜索。两个 Agent 之间用 A2A 派活。这是两条边，不是二选一。公开的跨公司生产案例还不多，面试时把这句实话说出来。")
     b.save("mas-005-a2a-vs-mcp")
 
 
 def finetune_or_rag():
     b = Board(CANVAS_W, CANVAS_MAX_H, 297, "先问：是不知道，还是知道但不照做")
-    y = 112
-    h = b.row(y, [
-        (50, 400, "缺知识", "事实过期、内部文档、要给出处。先检索，把材料放进上下文。别急着把知识烧进权重。", "#eef3fb", BLUE),
-        (500, 400, "缺行为", "格式飘、语气不对、分类口径不稳。先改 Prompt 和示例。改不动，再考虑微调。", "#e7f4f1", TEAL),
-        (950, 400, "账算得过来", "同一模式反复调用，长 Prompt 又贵又慢。或者窄任务上，小模型微调后能顶替大模型。", "#fff4e8", ACCENT),
-    ])
-    b.box(50, y + h + 28, 1300, "没有评测集就别微调",
+    y = b.head_bottom + 12
+    s = b.stack(y, [
+        ("缺知识", "事实过期、内部文档、要给出处。先检索，把材料放进上下文。别急着把知识烧进权重。", "#eef3fb", BLUE),
+        ("缺行为", "格式飘、语气不对、分类口径不稳。先改 Prompt 和示例。改不动，再考虑微调。", "#e7f4f1", TEAL),
+        ("账算得过来", "同一模式反复调用，长 Prompt 又贵又慢。或者窄任务上，小模型微调后能顶替大模型。", "#fff4e8", ACCENT),
+    ], gap=24, arrows=False)
+    b.box(MARGIN, s["bottom"] + 28, CONTENT_W, "没有评测集就别微调",
           "你得先能测出变好还是变坏。还要问这套微调产物能活多久。两边可以一起用：微调管怎么答，检索管这次依据什么。")
     b.save("ftn-001-when-to-finetune")
 
 
 def context_window():
     b = Board(CANVAS_W, CANVAS_MAX_H, 308, "窗口是上限，不是效果保证")
-    y = 112
-    h = b.row(y, [
-        (50, 400, "装得下", "窗口限制的是这一次能看多少 token，输入加输出一起算。超了就截断或报错。", "#eef3fb", BLUE),
-        (500, 400, "账怎么涨", "朴素注意力随长度接近平方涨。生成时 KV Cache 随长度线性涨。两笔账不是同一笔。", "#fff4e8", ACCENT),
-        (950, 400, "找得到吗", "关键句放在中间，模型更容易漏。开头和结尾通常更好找。这叫 Lost in the Middle。", "#e7f4f1", TEAL),
-    ])
-    y2 = y + h + 28
-    h2 = b.box(50, y2, 1300, "工程上怎么用",
+    y = b.head_bottom + 12
+    s = b.stack(y, [
+        ("装得下", "窗口限制的是这一次能看多少 token，输入加输出一起算。超了就截断或报错。", "#eef3fb", BLUE),
+        ("账怎么涨", "朴素注意力随长度接近平方涨。生成时 KV Cache 随长度线性涨。两笔账不是同一笔。", "#fff4e8", ACCENT),
+        ("找得到吗", "关键句放在中间，模型更容易漏。开头和结尾通常更好找。这叫 Lost in the Middle。", "#e7f4f1", TEAL),
+    ], gap=24, arrows=False)
+    y2 = s["bottom"] + 28
+    h2 = b.box(MARGIN, y2, CONTENT_W, "工程上怎么用",
                "窗口大，不等于该把资料全塞进去。先检索收窄，再把真正要读的放进去。中间位置的关键约束，面试时要主动提。")
-    b.box(50, y2 + h2 + 24, 1300, "别说满",
+    b.box(MARGIN, y2 + h2 + 24, CONTENT_W, "别说满",
           "「序列翻倍，计算和显存都变四倍」不准确。平方的是朴素注意力。缓存显存跟长度近似成正比。",
           fill="#fff4e8", stroke=ACCENT)
     b.save("llm-003-context-window")
@@ -1330,29 +1504,29 @@ def context_window():
 
 def tool_schema():
     b = Board(CANVAS_W, CANVAS_MAX_H, 319, "工具 Schema 要让模型知道什么时候用、什么时候别用")
-    y = 112
-    h = b.row(y, [
-        (50, 400, "写清边界", "不只写能做什么。写清什么时候用，以及和旁边那个相似工具差在哪。", "#eef3fb", BLUE),
-        (500, 400, "参数别让它猜", "名字写完整。日期写格式。能枚举的就枚举，别留自由字符串。", "#e7f4f1", TEAL),
-        (950, 400, "粒度要刚好", "一个工具对应一句能说清的操作。太粗模型填不对，太细要连调好几次。", "#fff4e8", ACCENT),
-    ])
-    b.box(50, y + h + 28, 1300, "返回也要设计",
+    y = b.head_bottom + 12
+    s = b.stack(y, [
+        ("写清边界", "不只写能做什么。写清什么时候用，以及和旁边那个相似工具差在哪。", "#eef3fb", BLUE),
+        ("参数别让它猜", "名字写完整。日期写格式。能枚举的就枚举，别留自由字符串。", "#e7f4f1", TEAL),
+        ("粒度要刚好", "一个工具对应一句能说清的操作。太粗模型填不对，太细要连调好几次。", "#fff4e8", ACCENT),
+    ], gap=24, arrows=False)
+    b.box(MARGIN, s["bottom"] + 28, CONTENT_W, "返回也要设计",
           "别把整段原始响应丢回去。只留模型下一步要用的字段。两个工具老选错，先看能不能合并，再在描述里互相点名。")
     b.save("tol-002-schema")
 
 
 def hnsw_layers():
     b = Board(CANVAS_W, CANVAS_MAX_H, 330, "HNSW：上面稀，下面密，一层层往下找")
-    y = 112
-    h = b.row(y, [
-        (50, 400, "最上层", "点少，边长。先大步走到查询附近的区域。", "#eef3fb", BLUE),
-        (500, 400, "往下走", "每层走到走不动，再降一层。范围越来越小。", "#e7f4f1", TEAL),
-        (950, 400, "最底层", "点全在这一层。在附近精细比，得到近似的最近邻。", "#fff4e8", ACCENT),
-    ])
-    y2 = y + h + 28
-    h2 = b.box(50, y2, 1300, "为什么不逐个比",
+    y = b.head_bottom + 12
+    s = b.stack(y, [
+        ("最上层", "点少，边长。先大步走到查询附近的区域。", "#eef3fb", BLUE),
+        ("往下走", "每层走到走不动，再降一层。范围越来越小。", "#e7f4f1", TEAL),
+        ("最底层", "点全在这一层。在附近精细比，得到近似的最近邻。", "#fff4e8", ACCENT),
+    ], gap=24, arrows=False)
+    y2 = s["bottom"] + 28
+    h2 = b.box(MARGIN, y2, CONTENT_W, "为什么不逐个比",
                "百万条向量每次都全比，延迟扛不住。近似换速度，漏掉真正最近的那条，要用评估集量 Recall。")
-    b.box(50, y2 + h2 + 24, 1300, "三个旋钮",
+    b.box(MARGIN, y2 + h2 + 24, CONTENT_W, "三个旋钮",
           "M 是每个点连几条边。ef_construction 管建图。ef_search 管查询时看多宽。加大通常更准，也更慢、更占地方。",
           fill="#fff4e8", stroke=ACCENT)
     b.save("vdb-003-hnsw")
@@ -1360,44 +1534,36 @@ def hnsw_layers():
 
 def intent_routing():
     b = Board(CANVAS_W, CANVAS_MAX_H, 41, "意图识别：先判断要办哪一类事，再决定交给谁")
-    b.note(36, 64, "路由解决的是交给谁。不是把整件事都交给一个大 Agent。")
-    y = 112
-    h = b.row(y, [
-        (36, 328, "1 用户一句话", "退款、查物流，或两件事一起说", "#fffaf1", INK),
-        (392, 300, "2 先用规则", "看关键词、订单号、按钮入口", "#e7f4f1", TEAL),
-        (720, 356, "3 规则没把握", "再用小模型分类，结果落在意图表里", "#e8eef6", BLUE),
-        (1104, 260, "4 看意图表", "命中、多个意图、表外", "#fff4e8", ACCENT),
-    ])
-    mid = y + h / 2
-    b.arrow(364, mid, 392, mid)
-    b.arrow(692, mid, 720, mid)
-    b.arrow(1076, mid, 1104, mid)
-    y2 = y + h + 28
-    h2 = b.row(y2, [
-        (40, 420, "命中一类", "送到对应的处理链。退款走退款，查物流走物流。", "#e7f4f1", TEAL),
-        (490, 420, "一句里有两件事", "先拆开，或先追问。不要只办一件，却让用户以为两件都办了。", "#fff4e8", ACCENT),
-        (940, 420, "不在预设范围", "追问一句，或转人工。不要临时发明一个新意图。", "#f8e8e6", "#9a3412"),
-    ])
-    b.box(40, y2 + h2 + 28, 1320, "怎么知道分得对",
+    y = b.subtitle("路由解决的是交给谁。不是把整件事都交给一个大 Agent。") + 6
+    g = b.grid2(y, [
+        ("1 用户一句话", "退款、查物流，或两件事一起说", "#fffaf1", INK),
+        ("2 先用规则", "看关键词、订单号、按钮入口", "#e7f4f1", TEAL),
+        ("3 规则没把握", "再用小模型分类，结果落在意图表里", "#e8eef6", BLUE),
+        ("4 看意图表", "命中、多个意图、表外", "#fff4e8", ACCENT),
+    ], gap_y=60, color=INK)
+    y2 = g["bottom"] + 48
+    (x4, y4, w4, h4) = g["boxes"][3]
+    b.arrow(x4 + w4 / 2, y4 + h4, x4 + w4 / 2, y2, INK)
+    s = b.stack(y2, [
+        ("命中一类", "送到对应的处理链。退款走退款，查物流走物流。", "#e7f4f1", TEAL),
+        ("一句里有两件事", "先拆开，或先追问。不要只办一件，却让用户以为两件都办了。", "#fff4e8", ACCENT),
+        ("不在预设范围", "追问一句，或转人工。不要临时发明一个新意图。", "#f8e8e6", "#9a3412"),
+    ], gap=24, arrows=False)
+    b.box(MARGIN, s["bottom"] + 28, CONTENT_W, "怎么知道分得对",
           "拿一批标好意图的句子，看分对的比例。再单独看两类错：该转人工的被送进了自动流程，两个意图被合成一个。")
     b.save("agt-008-intent-routing")
 
 
 def ai_coding_daily():
     b = Board(CANVAS_W, CANVAS_MAX_H, 42, "平时用 AI 写代码：先写清验收，再让工具改，最后自己看")
-    b.note(36, 64, "面试官通常不是在收集产品名单。他看你有没有真用过，以及你怎么验收。")
-    y = 112
-    h = b.row(y, [
-        (40, 300, "1 先写清", "需求、接口、怎样算完成", "#fffaf1", INK),
-        (380, 300, "2 让工具改", "补测试，或改一处局部逻辑", "#fffaf1", INK),
-        (720, 300, "3 自己验收", "看改动、跑测试、自己再读", "#fffaf1", INK),
-        (1060, 300, "4 讲不清就停", "涉及钱和权限时先停下来", "#fffaf1", INK),
-    ])
-    mid = y + h / 2
-    b.arrow(340, mid, 380, mid)
-    b.arrow(680, mid, 720, mid)
-    b.arrow(1020, mid, 1060, mid)
-    b.box(40, y + h + 28, 1320, "答这题时的顺序",
+    y = b.subtitle("面试官通常不是在收集产品名单。他看你有没有真用过，以及你怎么验收。") + 6
+    g = b.grid2(y, [
+        ("1 先写清", "需求、接口、怎样算完成", "#fffaf1", INK),
+        ("2 让工具改", "补测试，或改一处局部逻辑", "#fffaf1", INK),
+        ("3 自己验收", "看改动、跑测试、自己再读", "#fffaf1", INK),
+        ("4 讲不清就停", "涉及钱和权限时先停下来", "#fffaf1", INK),
+    ], gap_y=60, color=INK)
+    b.box(MARGIN, g["bottom"] + 28, CONTENT_W, "答这题时的顺序",
           "先说你真用过的工具，再说你把它放在哪一步。然后讲一次它写错、你拦住的经历。测试是它和代码一起写的，全绿只说明两者自己对得上。",
           fill="#e7f4f1", stroke=TEAL)
     b.save("ver-008-ai-coding-daily")
@@ -1405,14 +1571,13 @@ def ai_coding_daily():
 
 def java_go_frameworks():
     b = Board(CANVAS_W, CANVAS_MAX_H, 43, "Java 和 Go 做 Agent：先看现有服务是什么语言")
-    b.note(36, 64, "换语言的成本，通常高于换框架。先看团队现在用什么。")
-    y = 112
-    h = b.row(y, [
-        (40, 420, "Java，已经在 Spring 里", "先看 Spring AI。模型、工具、向量库收成一套可替换的抽象，并接了 MCP。", "#e8eef6", BLUE),
-        (490, 420, "Java，但不绑 Spring", "先看 LangChain4j。它是 Java 库，不是移植版。", "#e7f4f1", TEAL),
-        (940, 420, "Go", "看 Eino。组件能连成图，确认之后可以继续。", "#fff4e8", ACCENT),
-    ])
-    b.box(40, y + h + 28, 1320, "再问四句",
+    y = b.subtitle("换语言的成本，通常高于换框架。先看团队现在用什么。") + 6
+    s = b.stack(y, [
+        ("Java，已经在 Spring 里", "先看 Spring AI。模型、工具、向量库收成一套可替换的抽象，并接了 MCP。", "#e8eef6", BLUE),
+        ("Java，但不绑 Spring", "先看 LangChain4j。它是 Java 库，不是移植版。", "#e7f4f1", TEAL),
+        ("Go", "看 Eino。组件能连成图，确认之后可以继续。", "#fff4e8", ACCENT),
+    ], gap=24, arrows=False)
+    b.box(MARGIN, s["bottom"] + 28, CONTENT_W, "再问四句",
           "现有代码能不能直接用。要不要工具调用、检索、人工确认。出了问题能不能看到每一步。团队能不能跟上它的版本。")
     b.save("frm-007-java-go-frameworks")
 
