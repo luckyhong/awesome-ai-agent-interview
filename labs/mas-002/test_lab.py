@@ -1,16 +1,18 @@
-"""Lab 自检。python3 test_lab.py"""
-from lab import run_parallel_conflict, run_parallel_independent, run_serial
-
-
-def test_independent_split_uses_fewer_steps():
-    assert run_serial()["steps"] == 2
-    assert run_parallel_independent()["steps"] == 1
-    assert run_parallel_independent()["notes"] == run_serial()["notes"]
-
-
-def test_shared_write_loses_the_first_update():
-    assert run_parallel_conflict() == "上海"
-
+from lab import times, conflicting, merge
+def test_critical_path():
+    assert times([2,3],1,0) == (6,4)
+def test_break_even():
+    assert times([2,3],1,2) == (6,6)
+def test_lost_update():
+    assert conflicting() == ["progress"]
+def test_disjoint_merge():
+    assert merge([("catalog","A"),("progress","B")]) == {"catalog":"A","progress":"B"}
+def test_duplicate_owner():
+    try:
+        merge([("catalog","A"),("catalog","B")])
+    except ValueError:
+        return
+    raise AssertionError("duplicate accepted")
 
 if __name__ == "__main__":
     for name, fn in list(globals().items()):

@@ -67,10 +67,30 @@ RELIABILITY_CHAPTERS = {
     "15-safety-security/05-data-privacy.md": None,
     "15-safety-security/06-guardrails.md": "sec-006-guardrails",
 }
-BILINGUAL = {**PILOT, **CORE_CHAPTERS, **KNOWLEDGE_CHAPTERS, **RELIABILITY_CHAPTERS}
+INTEGRATION_CHAPTERS = {
+    '08-mcp-protocol/01-what-is-mcp.md': None,
+    '08-mcp-protocol/02-mcp-architecture.md': 'mcp-002-architecture',
+    '08-mcp-protocol/03-mcp-vs-function-calling.md': 'mcp-003-vs-function-calling',
+    '08-mcp-protocol/04-mcp-security-risks.md': None,
+    '08-mcp-protocol/05-build-mcp-server.md': None,
+    '06-multi-agent-systems/01-multi-agent-architecture-patterns.md': 'mas-001-supervisor',
+    '06-multi-agent-systems/02-when-to-use-multi-agent.md': None,
+    '06-multi-agent-systems/03-common-failure-modes.md': 'mas-003-failure-spread',
+    '06-multi-agent-systems/04-agent-communication.md': None,
+    '06-multi-agent-systems/05-a2a-protocol.md': 'mas-005-a2a-vs-mcp',
+    '09-agent-frameworks/01-langgraph-core-concepts.md': None,
+    '09-agent-frameworks/02-framework-comparison.md': None,
+    '09-agent-frameworks/03-openai-agents-sdk.md': None,
+    '09-agent-frameworks/04-build-vs-use-framework.md': None,
+    '09-agent-frameworks/05-langchain-vs-llamaindex.md': None,
+    '09-agent-frameworks/06-agent-skills.md': 'frm-006-skills',
+    '09-agent-frameworks/07-java-go-agent-frameworks.md': 'frm-007-java-go-frameworks',
+}
+BILINGUAL = {**PILOT, **CORE_CHAPTERS, **KNOWLEDGE_CHAPTERS, **RELIABILITY_CHAPTERS, **INTEGRATION_CHAPTERS}
 CHAPTER_DIRS = ("03-agent-fundamentals", "05-tool-use-function-calling",
                 "04-agent-memory", "07-rag", "12-vector-db-embedding",
-                "10-context-engineering", "11-evaluation-observability", "15-safety-security")
+                "10-context-engineering", "11-evaluation-observability", "15-safety-security",
+                "06-multi-agent-systems", "08-mcp-protocol", "09-agent-frameworks")
 
 
 def check_coverage(root):
@@ -145,4 +165,4 @@ if __name__ == "__main__":
     if problems:
         print("\n".join(problems))
         raise SystemExit(1)
-    print(f"Bilingual integrity checks passed ({len(BILINGUAL)} Chinese/English pairs; all eight core chapters fully covered).")
+    print(f"Bilingual integrity checks passed ({len(BILINGUAL)} Chinese/English pairs; all eleven chapters fully covered).")

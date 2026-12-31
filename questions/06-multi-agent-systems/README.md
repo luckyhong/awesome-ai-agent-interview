@@ -1,6 +1,6 @@
 # 多智能体协作系统
 
-[← 返回总目录](../../README.md)
+[← 返回总目录](../../README.md) · [English](../../questions-en/06-multi-agent-systems/README.md)
 
 共 **5** 题。持续更新中——按 [CONTRIBUTING.md](../../CONTRIBUTING.md) 的模板即可新增。
 

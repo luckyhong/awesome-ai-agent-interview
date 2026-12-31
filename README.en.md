@@ -11,7 +11,7 @@
 ![Categories](https://img.shields.io/badge/categories-20-blue)
 ![Last Update](https://img.shields.io/badge/last_verified-2026--12--31-green)
 <!-- STATS_END -->
-![Labs](https://img.shields.io/badge/runnable_labs-54-teal)
+![Labs](https://img.shields.io/badge/runnable_labs-58-teal)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey)
 ![Stars](https://img.shields.io/github/stars/luckyhong/awesome-ai-agent-interview?style=flat&color=yellow)
 
@@ -27,7 +27,7 @@ This is a Chinese-first interview bank, and also a sequence you can study in ord
 
 This repo does not promise you will pass. What it does promise: frequent questions have an answer, follow-ups, and a source. When an answer goes stale, a script can flag it.
 
-The question text is still mostly Chinese. This page is the English entry: the full learning path, how to read a question, and 55 questions translated in [questions-en/](questions-en/). Translation progress is in [docs/TRANSLATION.md](docs/TRANSLATION.md).
+The bank is bilingual in progress. This page is the English entry: the full learning path, how to read a question, and 69 questions translated in [questions-en/](questions-en/). Translation progress is in [docs/TRANSLATION.md](docs/TRANSLATION.md).
 
 ## Contents
 
@@ -62,7 +62,7 @@ The difference from a "10,000 questions" dump is concrete. The bank is capped ar
 
 ## Learning path
 
-New to agents? Start with the [five-lesson bilingual pilot](docs/CORE-PILOT.en.md), with independent practice and free local exercises. Then study [agent fundamentals and tool use (12 questions, 8 labs)](docs/CORE-MECHANISMS.en.md), including decisions, execution and recovery. Both [Agent fundamentals](questions-en/03-agent-fundamentals/README.md) and [Tool use](questions-en/05-tool-use-function-calling/README.md) have complete English chapter indexes. Next, study [knowledge and memory (16 questions, 11 labs)](docs/KNOWLEDGE-MEMORY.en.md), with complete English chapters in [RAG](questions-en/07-rag/README.md), [embeddings](questions-en/12-vector-db-embedding/README.md) and [memory](questions-en/04-agent-memory/README.md). Continue with [agent reliability (17 questions, 12 labs)](docs/RELIABILITY.en.md): complete English chapters on [context](questions-en/10-context-engineering/README.md), [evaluation](questions-en/11-evaluation-observability/README.md) and [safety](questions-en/15-safety-security/README.md). The full study route follows.
+New to agents? Start with the [five-lesson bilingual pilot](docs/CORE-PILOT.en.md), with independent practice and free local exercises. Then study [agent fundamentals and tool use (12 questions, 8 labs)](docs/CORE-MECHANISMS.en.md), including decisions, execution and recovery. Both [Agent fundamentals](questions-en/03-agent-fundamentals/README.md) and [Tool use](questions-en/05-tool-use-function-calling/README.md) have complete English chapter indexes. Next, study [knowledge and memory (16 questions, 11 labs)](docs/KNOWLEDGE-MEMORY.en.md), with complete English chapters in [RAG](questions-en/07-rag/README.md), [embeddings](questions-en/12-vector-db-embedding/README.md) and [memory](questions-en/04-agent-memory/README.md). Continue with [agent reliability (17 questions, 12 labs)](docs/RELIABILITY.en.md): complete English chapters on [context](questions-en/10-context-engineering/README.md), [evaluation](questions-en/11-evaluation-observability/README.md) and [safety](questions-en/15-safety-security/README.md). Next, work through [integration: MCP, frameworks and multi-agent systems](docs/INTEGRATION.en.md) (17 questions, 8 topic labs and one capstone), with paths for different backgrounds. The full study route follows.
 
 Walk this order. If the previous stage is still fuzzy, do not jump to system design.
 
@@ -88,8 +88,8 @@ These are the mechanisms interviewers drill. Several have whiteboard diagrams. L
 3. [Function Calling](questions-en/05-tool-use-function-calling/01-function-calling-mechanism.md) — Chinese original: [01-function-calling-mechanism.md](questions/05-tool-use-function-calling/01-function-calling-mechanism.md)
 4. [The full RAG pipeline](questions-en/07-rag/01-rag-pipeline-overview.md) — Chinese original: [01-rag-pipeline-overview.md](questions/07-rag/01-rag-pipeline-overview.md)
 5. [How memory is layered](questions-en/04-agent-memory/01-memory-hierarchy.md) — Chinese original: [01-memory-hierarchy.md](questions/04-agent-memory/01-memory-hierarchy.md)
-6. [What MCP is](questions-en/08-mcp-protocol/01-what-is-mcp.md) — Chinese original: [01-what-is-mcp.md](questions/08-mcp-protocol/01-what-is-mcp.md)
-7. [MCP Host, Client, and Server](questions-en/08-mcp-protocol/02-mcp-architecture.md) — Chinese original: [02-mcp-architecture.md](questions/08-mcp-protocol/02-mcp-architecture.md)
+6. [What MCP is](questions-en/08-mcp-protocol/01-what-is-mcp.md) — Chinese original: [01-what-is-mcp.md](questions-en/08-mcp-protocol/01-what-is-mcp.md)
+7. [MCP Host, Client, and Server](questions-en/08-mcp-protocol/02-mcp-architecture.md) — Chinese original: [02-mcp-architecture.md](questions-en/08-mcp-protocol/02-mcp-architecture.md)
 
 Goal for this stage: you can draw the loop, the retrieval path, and a tool call on a whiteboard.
 
@@ -111,12 +111,12 @@ Labs live in [labs/](labs/). The gap between "I get it" and "it runs" is one int
 Put the earlier pieces into a system that can go live.
 
 1. [How to evaluate an Agent](questions-en/11-evaluation-observability/01-how-to-evaluate-agents.md) — Chinese original: [01-how-to-evaluate-agents.md](questions/11-evaluation-observability/01-how-to-evaluate-agents.md)
-2. [When multi-agent is worth it](questions/06-multi-agent-systems/02-when-to-use-multi-agent.md)
+2. [When multi-agent is worth it](questions-en/06-multi-agent-systems/02-when-to-use-multi-agent.md)
 3. [How to defend against prompt injection](questions/15-safety-security/01-prompt-injection-taxonomy.md)
 4. [Where Guardrails sit](questions/15-safety-security/06-guardrails.md)
 5. [Design a customer-service Agent](questions/14-system-design/01-design-customer-service-agent.md)
 6. [Design an Agent that can operate a computer](questions/14-system-design/06-design-computer-use-agent.md)
-7. [How Agent Skills and MCP split the work](questions/09-agent-frameworks/06-agent-skills.md)
+7. [How Agent Skills and MCP split the work](questions-en/09-agent-frameworks/06-agent-skills.md)
 
 Role-track questions are in [questions/20-role-tracks/](questions/20-role-tracks/): FDE, on-device, model gateway, inference. Pick the ones that match the job you are interviewing for.
 
@@ -146,10 +146,10 @@ The live index is generated into the Chinese [README](README.md#题库导航). C
 | [Agent fundamentals](questions/03-agent-fundamentals/) | 7 |
 | [Agent memory](questions/04-agent-memory/) | 5 |
 | [Tool use / Function Calling](questions/05-tool-use-function-calling/) | 5 |
-| [Multi-agent systems](questions/06-multi-agent-systems/) | 5 |
+| [Multi-agent systems](questions-en/06-multi-agent-systems/README.md) | 5 |
 | [RAG](questions/07-rag/) | 6 |
-| [MCP](questions/08-mcp-protocol/) | 5 |
-| [Agent frameworks](questions/09-agent-frameworks/) | 7 |
+| [MCP](questions-en/08-mcp-protocol/README.md) | 5 |
+| [Agent frameworks](questions-en/09-agent-frameworks/README.md) | 7 |
 | [Context engineering](questions/10-context-engineering/) | 6 |
 | [Evaluation and observability](questions/11-evaluation-observability/) | 5 |
 | [Vector DB and embeddings](questions/12-vector-db-embedding/) | 5 |
@@ -162,7 +162,7 @@ The live index is generated into the Chinese [README](README.md#题库导航). C
 | [Verification](questions/19-verification/) | 8 |
 | [Role tracks](questions/20-role-tracks/) | 6 |
 
-Open a category folder to see difficulty and the last verification date. Those tables are still in Chinese.
+Open a category folder to see difficulty and the last verification date. Eleven categories have complete English chapter indexes; others link to Chinese originals.
 
 ## How to read a question
 
@@ -236,7 +236,7 @@ awesome-ai-agent-interview/
 
 ## Roadmap
 
-Already done: 126 questions, 54 Labs, 40 Chinese whiteboard figures (27 with English editions), an interview-report intake, a China hot-question index, the English README, and 55 translations. Details are in [CHANGELOG.md](CHANGELOG.md).
+Already done: 126 questions, 58 Labs, 40 Chinese whiteboard figures (34 with English editions), an interview-report intake, a China hot-question index, the English README, and 69 translations. Details are in [CHANGELOG.md](CHANGELOG.md).
 
 Still open:
 

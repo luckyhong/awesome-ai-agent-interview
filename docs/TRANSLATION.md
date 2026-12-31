@@ -66,14 +66,29 @@
 | SEC-005 数据隐私 | [questions-en/15-safety-security/05-data-privacy.md](../questions-en/15-safety-security/05-data-privacy.md) |
 | SEC-004 内容安全与合规 | [questions-en/15-safety-security/04-content-moderation.md](../questions-en/15-safety-security/04-content-moderation.md) |
 
-题目：55 / 126。
+| MCP-004 接入第三方 MCP Server 有哪些安全风险？怎么防范？ | [英文](../questions-en/08-mcp-protocol/04-mcp-security-risks.md) |
+| MCP-005 怎么开发一个 MCP Server？核心步骤是什么？ | [英文](../questions-en/08-mcp-protocol/05-build-mcp-server.md) |
+| MAS-001 多智能体协作有哪些常见架构模式？ | [英文](../questions-en/06-multi-agent-systems/01-multi-agent-architecture-patterns.md) |
+| MAS-002 什么时候该用多智能体系统，而不是单个 Agent + 多个工具？ | [英文](../questions-en/06-multi-agent-systems/02-when-to-use-multi-agent.md) |
+| MAS-003 多智能体系统常见的失败模式有哪些？ | [英文](../questions-en/06-multi-agent-systems/03-common-failure-modes.md) |
+| MAS-004 多智能体之间怎么通信？消息传递和共享状态有什么区别？ | [英文](../questions-en/06-multi-agent-systems/04-agent-communication.md) |
+| MAS-005 A2A（Agent2Agent）协议是什么，解决了什么问题？ | [英文](../questions-en/06-multi-agent-systems/05-a2a-protocol.md) |
+| FRM-001 LangGraph 的核心概念是什么？和 LangChain 是什么关系？ | [英文](../questions-en/09-agent-frameworks/01-langgraph-core-concepts.md) |
+| FRM-002 LangGraph / AutoGen / CrewAI 这些主流 Agent 框架该怎么选？ | [英文](../questions-en/09-agent-frameworks/02-framework-comparison.md) |
+| FRM-003 OpenAI Agents SDK 有什么特点，和其他框架比核心差异在哪？ | [英文](../questions-en/09-agent-frameworks/03-openai-agents-sdk.md) |
+| FRM-004 什么情况下应该自己写 Agent Loop，而不是直接用现成框架？ | [英文](../questions-en/09-agent-frameworks/04-build-vs-use-framework.md) |
+| FRM-005 LangChain 和 LlamaIndex 有什么区别？做 RAG 应该选哪个？ | [英文](../questions-en/09-agent-frameworks/05-langchain-vs-llamaindex.md) |
+| FRM-006 Agent Skills 是什么？和 MCP、一段很长的系统提示有什么区别？ | [英文](../questions-en/09-agent-frameworks/06-agent-skills.md) |
+| FRM-007 Java 和 Go 做 Agent，框架怎么选？ | [英文](../questions-en/09-agent-frameworks/07-java-go-agent-frameworks.md) |
 
-[核心学习路线](CORE-MECHANISMS.en.md) 已覆盖 Agent 架构和工具调用两章的全部 12 题，并提供两个英文分类入口。第三阶段新增 [知识获取与记忆](KNOWLEDGE-MEMORY.en.md)，完整覆盖 RAG、向量数据库与 Embedding、Memory 三章 16 道题。第四阶段新增 [Agent 工程可靠性](RELIABILITY.en.md)：上下文工程、评估与可观测性、Agent 安全三章 17 题。合计八章 45 道题纳入双语校验；27 张图已提供英文版本及可编辑源文件。
+题目：69 / 126。
+
+[核心学习路线](CORE-MECHANISMS.en.md) 已覆盖 Agent 架构和工具调用两章的全部 12 题，并提供两个英文分类入口。第三阶段新增 [知识获取与记忆](KNOWLEDGE-MEMORY.en.md)，完整覆盖 RAG、向量数据库与 Embedding、Memory 三章 16 道题。第四阶段新增 [Agent 工程可靠性](RELIABILITY.en.md)：上下文工程、评估与可观测性、Agent 安全三章 17 题。第五阶段新增 [系统集成](INTEGRATION.en.md)，覆盖 MCP、框架和多智能体三章 17 题。合计十一章 62 道题纳入双语校验；34 张图已提供英文版本及可编辑源文件。
 
 历史英译修订见 [CHANGELOG.md](../CHANGELOG.md)。本轮以中英章节映射与文件完整性校验；不把机器检查当人工语言评分。
 
 ## 还没译
 
-其余 71 道题、另外 12 个分类的英文 README、CONTRIBUTING、CHANGELOG、题目里的白板图文字。学习路线第 1 段和第 2 段已经译完，第 3 段的前四题也已译完。尚未英译的步骤，英文 README 直接链到中文原题。
+其余 57 道题、另外 9 个分类的英文 README、CONTRIBUTING、CHANGELOG、题目里的白板图文字。学习路线第 1 段和第 2 段已经译完，第 3 段的前四题也已译完。尚未英译的步骤，英文 README 直接链到中文原题。
 
-下一轮建议优先打磨 MCP、主流 Agent 框架、多智能体协作：先协议与边界，再框架机制及集成系统。
+后续优先系统设计与后端地基，再完善模型与提示基础、编码和分轨验真。

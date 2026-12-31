@@ -1,6 +1,6 @@
 # 质量体检 · 2026-12-30
 
-> 历史审查及后续复核记录。现行首批旗舰题的门禁与学习路径见 [CORE-PILOT.md](CORE-PILOT.md)，核心架构与工具调用的后续修订见 [CORE-MECHANISMS.md](CORE-MECHANISMS.md)。知识获取与记忆后续修订见 [KNOWLEDGE-MEMORY.md](KNOWLEDGE-MEMORY.md)。可靠性后续修订见 [RELIABILITY.md](RELIABILITY.md)。全库自评分数未因修订自动上调。
+> 历史审查及后续复核记录。现行首批旗舰题的门禁与学习路径见 [CORE-PILOT.md](CORE-PILOT.md)，核心架构与工具调用的后续修订见 [CORE-MECHANISMS.md](CORE-MECHANISMS.md)。知识获取与记忆后续修订见 [KNOWLEDGE-MEMORY.md](KNOWLEDGE-MEMORY.md)。可靠性后续修订见 [RELIABILITY.md](RELIABILITY.md)。协议、框架与多智能体后续修订见 [INTEGRATION.md](INTEGRATION.md)。全库自评分数未因修订自动上调。
 
 这份报告按面试官的标准看全库，不按作者的标准。范围是 `main` 上 `61ead53` 的 123 道题。旧版 2026-12-29 的通读记录已被替换；里面列过的硬伤，这次抽查没有再看到原文。
 

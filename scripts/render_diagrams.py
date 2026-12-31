@@ -1605,13 +1605,88 @@ def stage4():
             stage4_figure(key, lang)
 
 
+STAGE5 = {
+    'mcp-002-architecture': ('mcp-002-architecture', 850,
+        ('MCP：应用掌握执行', 'MCP: application owns execution'),
+        ('新版请求模型：2026-07-28', 'Current request model: 2026-07-28'),
+        [
+            (('Host / 模型', 'Host / model'), ('模型提议；应用校验身份、权限和参数。', 'Model proposes; application validates identity, scope and input.'), '#eef3fb', BLUE),
+            (('Client A / B', 'Client A / B'), ('分别关联 Server，隔离工具名、凭据与版本。', 'Separate server identities, names, credentials and versions.'), '#e7f4f1', TEAL),
+            (('Server A / B', 'Server A / B'), ('目录或进度服务实际执行；结果返回 Host。', 'Catalog or progress service executes; result returns to host.'), '#fff4e8', ACCENT),
+        ], True, ('可选 server/discover；旧版 initialize 不混用。', 'Optional server/discover; do not mix legacy initialize.')),
+    'mcp-003-vs-function-calling': ('mcp-003-vs-function-calling', 851,
+        ('同一次工具调用，两层接口', 'One tool call, two interface layers'),
+        ('模型能力与服务协议不是替代关系', 'Model capability and service protocol are complementary'),
+        [
+            (('模型接口', 'Model interface'), ('Function Calling：结构化名称和参数。', 'Function calling: structured name and arguments.'), '#eef3fb', BLUE),
+            (('应用门禁', 'Application gate'), ('核验权限、业务参数、工具来源；选择执行路径。', 'Check authority, business inputs and source; route execution.'), '#e7f4f1', TEAL),
+            (('执行路径', 'Execution path'), ('本地函数，或 MCP Client → Server。', 'Local function, or MCP client → server.'), '#fff4e8', ACCENT),
+            (('回传结果', 'Return result'), ('按调用 ID 关联，独立核验真实状态。', 'Correlate by call ID; verify actual outcome.'), '#eef3fb', BLUE),
+        ], True, ('Skill 提供方法，不提供额外权限。', 'Skills supply procedures, not extra authority.')),
+    'mas-001-supervisor': ('mas-001-supervisor', 852,
+        ('多 Agent：先定控制权', 'Multi-agent design: choose control ownership'),
+        ('同一任务可采用不同模式', 'One task, different patterns'),
+        [
+            (('固定流水线', 'Fixed pipeline'), ('应用决定顺序和退出。', 'Application owns sequence and termination.'), '#eef3fb', BLUE),
+            (('主管与专员', 'Supervisor and workers'), ('主管分派、核对和汇总；专员交付产物。', 'Manager delegates, verifies and joins worker artifacts.'), '#e7f4f1', TEAL),
+            (('Handoff', 'Handoff'), ('专员接管对话；明确返回和终止。', 'Specialist takes over conversation; define return and stop.'), '#fff4e8', ACCENT),
+            (('并行查询', 'Parallel lookup'), ('独立查询可并行，合并必须有规则。', 'Independent lookups can run concurrently; define merge.'), '#eef3fb', BLUE),
+        ], False, ('只需并发工具时，不必增加 Agent。', 'Concurrent tools alone do not require extra agents.')),
+    'mas-003-failure-spread': ('mas-003-failure-spread', 853,
+        ('多 Agent：阻止错误传递', 'Multi-agent failures: stop propagation'),
+        ('虚构课程政策案例', 'Fictional course-policy case'),
+        [
+            (('研究 → 旧证据', 'Research → stale evidence'), ('旧版本不能直接视为事实。', 'An obsolete version is not authoritative.'), '#eef3fb', BLUE),
+            (('交接 → 丢约束', 'Handoff → lost constraints'), ('缺少预算或身份，不能默认为允许。', 'Missing budget or identity must not imply permission.'), '#e7f4f1', TEAL),
+            (('独立门禁', 'Independent gate'), ('核对可信版本、完整性和授权；失败即阻断。', 'Verify trusted version, completeness and authority; block failure.'), '#fff4e8', ACCENT),
+            (('主管汇总', 'Manager aggregates'), ('必要产物完整，再决定结果。', 'Require complete artifacts before declaring success.'), '#eef3fb', BLUE),
+        ], True, ('一致意见不是正确性；用独立证据验证。', 'Agreement is not correctness; verify independent evidence.')),
+    'mas-005-a2a-vs-mcp': ('mas-005-a2a-vs-mcp', 854,
+        ('A2A 与 MCP：任务和能力', 'A2A and MCP: tasks and capabilities'),
+        ('以 A2A v1.0.1 概念为例', 'A2A v1.0.1 concepts'),
+        [
+            (('A2A Client', 'A2A client'), ('验证服务、Card 与身份后发送 Message。', 'Verify service, card and identity; send message.'), '#eef3fb', BLUE),
+            (('远端 Agent', 'Remote agent'), ('直接返回 Message，或建立 Task。', 'Return a message directly, or create a task.'), '#e7f4f1', TEAL),
+            (('Task / Artifact', 'Task / artifact'), ('跟踪状态，必要时补输入；核验产物。', 'Track status, provide requested inputs and verify artifacts.'), '#fff4e8', ACCENT),
+            (('MCP 可在内部使用', 'MCP may be used internally'), ('远端 Agent 通过工具查询课程资源。', 'Remote agent uses tools to retrieve course resources.'), '#eef3fb', BLUE),
+        ], True, ('取消和超时不等于副作用已撤销。', 'Cancellation or timeout does not undo an effect.')),
+    'frm-006-skills': ('frm-006-skills', 855,
+        ('Skills：按需组织方法', 'Skills: load procedures on demand'),
+        ('方法、接口和权限分开', 'Separate procedure, interface and authority'),
+        [
+            (('发现', 'Discovery'), ('加载名称与描述；识别候选任务。', 'Load names and descriptions; identify candidates.'), '#eef3fb', BLUE),
+            (('激活', 'Activation'), ('选中后读取 SKILL.md；仍遵循应用权限。', 'Read SKILL.md after selection; preserve application permissions.'), '#e7f4f1', TEAL),
+            (('按需引用', 'On-demand references'), ('需要时读取资料或审查脚本，避免全量注入。', 'Read references or review scripts only when needed.'), '#fff4e8', ACCENT),
+        ], True, ('MCP 提供能力；Skill 提供方法；应用授权。', 'MCP supplies capability, skill supplies method, application authorizes.')),
+    'frm-007-java-go-frameworks': ('frm-007-java-go-frameworks', 856,
+        ('框架选型：从现有栈出发', 'Framework selection: start with your stack'),
+        ('候选并非唯一解', 'Candidates are not exclusive choices'),
+        [
+            (('Java / Spring', 'Java / Spring'), ('评估 Spring AI，验证现有认证和检索。', 'Evaluate Spring AI with existing auth and retrieval.'), '#eef3fb', BLUE),
+            (('Java 非 Spring', 'Other Java'), ('评估 LangChain4j，验证类型与工具接口。', 'Evaluate LangChain4j for types and tool contracts.'), '#e7f4f1', TEAL),
+            (('Go', 'Go'), ('评估 Eino 或 SDK，验证取消与并发。', 'Evaluate Eino or direct SDK, test cancellation and concurrency.'), '#fff4e8', ACCENT),
+            (('跨语言', 'Cross-language'), ('统一业务契约、任务 ID、权限和期限。', 'Share business contracts, task IDs, permissions and deadlines.'), '#eef3fb', BLUE),
+        ], False, ('先验收，再决定迁移；不是语言排名。', 'Verify first, then decide migration; no language ranking.')),
+}
+
+
+def stage5():
+    for definition in STAGE5.values():
+        for lang in ("zh", "en"):
+            paired_figure(definition, lang)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--pilot", action="store_true", help="regenerate only the four bilingual core figures")
     parser.add_argument("--stage2", action="store_true", help="regenerate the seven bilingual core-mechanism figures")
     parser.add_argument("--stage3", action="store_true", help="regenerate nine bilingual knowledge and memory figures")
     parser.add_argument("--stage4", action="store_true", help="regenerate seven bilingual reliability figures")
+    parser.add_argument("--stage5", action="store_true", help="regenerate bilingual integration figures")
     args = parser.parse_args()
+    if args.stage5:
+        stage5()
+        return
     if args.stage4:
         stage4()
         return
@@ -1627,23 +1702,17 @@ def main():
     agent_loop()
     function_calling()
     rag_pipeline()
-    mcp_arch()
-    multi_agent()
     eval_layers()
     coding_sandbox()
     computer_use_loop()
-    skills_layers()
-    failure_spread()
-    mcp_vs_fc()
     kv_cache()
-    a2a_vs_mcp()
     finetune_or_rag()
     context_window()
     ai_coding_daily()
-    java_go_frameworks()
     stage2()
     stage3()
     stage4()
+    stage5()
     for fn in (agent_loop, function_calling, rag_pipeline, eval_layers):
         fn("en")
 
