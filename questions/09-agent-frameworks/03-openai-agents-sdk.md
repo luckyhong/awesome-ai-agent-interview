@@ -33,7 +33,9 @@ asked_in_interviews: 0
 
 **设计哲学上的差异**：相比 LangGraph 提供通用的图编排能力（节点可以是任意逻辑，图结构可以表达几乎任何控制流），OpenAI Agents SDK 的抽象更收敛、更贴合"多个专职 Agent 互相协作处理对话式任务"这个具体场景，好处是新手上手更快、心智负担更小（不需要理解图、边、状态合并这些相对底层的概念），代价是遇到标准抽象覆盖不了的定制需求时，扩展空间不如通用图框架大。
 
-**Handoff vs Supervisor 模式的差异**：Handoff 更像"接力棒交接"——一个 Agent 完成自己该做的判断后，把后续对话完整交给另一个 Agent，交接之后原 Agent 基本不再参与；Supervisor 模式（详见 [06-multi-agent-systems/01](../06-multi-agent-systems/01-multi-agent-architecture-patterns.md)）里中心节点持续协调、每个子 Agent 完成后结果要回传给 Supervisor 决定下一步。Handoff 适合"分诊后完全转交给专家处理"这类线性交接场景，Supervisor 适合需要持续统筹多个子任务、汇总多方结果的场景。
+**Handoff vs Supervisor 模式的差异**：Handoff 更像"接力棒交接"——一个 Agent 完成自己该做的判断后，把后续对话完整交给另一个 Agent，交接之后原 Agent 基本不再参与；Supervisor 模式（详见 [06-multi-agent-systems/01](../06-multi-agent-systems/01-multi-agent-architecture-patterns.md)）里中心节点持续协调、每个子 Agent 完成后结果要回传给 Supervisor 决定下一步。
+
+Handoff 适合"分诊后完全转交给专家处理"这类线性交接场景，Supervisor 适合需要持续统筹多个子任务、汇总多方结果的场景。
 
 ## 追问链
 
