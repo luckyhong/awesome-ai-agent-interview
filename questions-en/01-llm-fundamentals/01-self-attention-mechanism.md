@@ -23,6 +23,8 @@ Chinese original: [questions/01-llm-fundamentals/01-self-attention-mechanism.md]
 
 ## Principle
 
+Three words first. A token is a piece of text the model reads and writes. It may be a word, a character, or half a word. The next lesson explains how text is split. Softmax turns a list of scores into weights that add up to 1. An RNN is an older model that reads text one step at a time.
+
 **Query, Key, and Value.** For each token, the model learns three vectors. The Query asks what this token needs. The Key says what this token can offer, so others can match against it. The Value is the content that gets pulled in if the match is strong. To build a token's new representation, the model dots its Query with the Key of every token, including itself. Softmax turns those dots into weights that add up to 1. The weighted sum of the Values is the new representation. In plain terms, each token absorbs information from the rest of the sequence, in proportion to how relevant each piece is.
 
 **Why it is called self-attention.** Query, Key, and Value all come from the same sequence. Cross-attention is different: the Query comes from one sequence, and the Key and Value come from another. In translation, the decoder attends to the encoder output.

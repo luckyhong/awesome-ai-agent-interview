@@ -7,6 +7,7 @@ difficulty: 2
 evidence_level: official
 verified_at: 2026-12-29
 half_life_days: 180
+lab: labs/mcp-001/lab.py
 asked_in_interviews: 0
 ---
 
@@ -31,6 +32,12 @@ asked_in_interviews: 0
 - **Prompts**：预定义的、可复用的 Prompt 模板
 
 **为什么这在 Agent 生态里很重要**：Agent 的能力上限很大程度取决于它能接入多少高质量的数据源和工具。没有标准协议时，每个 Agent 框架/应用都要重新造轮子对接常见数据源；有了 MCP，社区可以共建一个数据源/工具的生态（各种 MCP Server 开源实现），任何遵循协议的 Agent 应用直接复用，这也是本项目提到的 [A2A 协议](../06-multi-agent-systems/05-a2a-protocol.md)出现的类似动机——行业正从"各家私有集成"走向"标准化互操作"。
+
+## 可运行 Lab
+
+`labs/mcp-001/lab.py` 零依赖，本地直接跑。旁边的 `test_lab.py` 是自检。
+
+这是玩具，不是 MCP 协议。3 个应用、2 个工具时，各写各的要 6 次对接，按共同约定是 5 次。模型只提出调用哪个工具，真正执行的是工具那边。
 
 ## 追问链
 

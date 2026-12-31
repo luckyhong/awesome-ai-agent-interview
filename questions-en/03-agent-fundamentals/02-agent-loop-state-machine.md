@@ -25,7 +25,7 @@ Chinese original: [questions/03-agent-fundamentals/02-agent-loop-state-machine.m
 
 The figure has five steps. Follow those five. Do not memorize a separate list of "four components".
 
-1. **Read the state.** Usually a message list (system prompt + conversation + tool records). It can also be a structured object; in LangGraph that is an explicit State. State is the Agent's only memory. The model does not remember the last turn. You feed the state back in every time.
+1. **Read the state.** Usually a message list: the system prompt, the fixed instruction placed before the conversation, plus the conversation and the tool records. It can also be a structured object; in LangGraph that is an explicit State. State is the Agent's only memory. The model does not remember the last turn. You feed the state back in every time.
 2. **The model decides.** Give the model the current state. It either writes a natural-language answer, or asks for one or more tool calls.
 3. **Your code runs it.** The model does not execute the tool. Your code queries the database, sends HTTP, or runs code, and gets an Observation.
 4. **Write the result back.** Put the Observation into state, ready for the next turn.

@@ -18,6 +18,8 @@ These are full translations of flagship questions. The Chinese files remain the 
 | LLM-002 | [Temperature, top-p, and top-k](01-llm-fundamentals/02-sampling-parameters.md) | [原文](../questions/01-llm-fundamentals/02-sampling-parameters.md) |
 | LLM-001 | [How self-attention works](01-llm-fundamentals/01-self-attention-mechanism.md) | [原文](../questions/01-llm-fundamentals/01-self-attention-mechanism.md) |
 | LLM-004 | [How tokens are split](01-llm-fundamentals/04-tokenization-bpe.md) | [原文](../questions/01-llm-fundamentals/04-tokenization-bpe.md) |
+| RAG-002 | [How to choose a chunking strategy](07-rag/02-chunking-strategies.md) | [原文](../questions/07-rag/02-chunking-strategies.md) |
+| RAG-003 | [Why hybrid search](07-rag/03-hybrid-search.md) | [原文](../questions/07-rag/03-hybrid-search.md) |
 
 Progress and what is still untranslated: [docs/TRANSLATION.md](../docs/TRANSLATION.md).
 
