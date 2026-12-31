@@ -20,6 +20,8 @@ asked_in_interviews: 0
 
 ## 原理图解
 
+**一句话**：OpenAI Agents SDK 用少数几个贴近 Agent 场景的抽象来组织多 Agent 协作，核心是 Agent、Handoff、Guardrails 和 Session。
+
 **核心抽象**：
 
 - **Agent**：一个 Agent 实例封装了模型选择、指令（instructions，相当于 System Prompt）、可用工具列表——是最基本的单元
@@ -29,13 +31,13 @@ asked_in_interviews: 0
 - **Sandbox Agent / Realtime**：前者在隔离工作区（本地、Docker 或托管环境）里跑文件和命令类的长任务，后者是低延迟语音。核心原语没变，周围的生产件在补齐
 - **Tracing**：默认开启，模型调用、工具调用、handoff、guardrail 都记到 OpenAI 的 Traces 面板。注意数据会出到 OpenAI，敏感场景记得关掉敏感数据记录
 
-**一个容易被忽略的现状**：这 SDK 到 2026 年底还是 0.x 版本。2026-12-31 再查 PyPI，Python 包 `openai-agents` 最新仍是 0.30.0（12 月 24 日发布）。官方的发版说明写明：版本号是 0.Y.Z，Y 增加时可能包含对公开接口的破坏性变更。所以生产里必须锁版本。TypeScript 版 `@openai/agents` 独立发版。默认走 Responses API，接其他厂商模型要靠 LiteLLM 之类的适配层，官方标注是尽力而为的 beta——说"不锁定厂商"之前先想清楚这一层。
-
-**设计哲学上的差异**：相比 LangGraph 提供通用的图编排能力（节点可以是任意逻辑，图结构可以表达几乎任何控制流），OpenAI Agents SDK 的抽象更收敛、更贴合"多个专职 Agent 互相协作处理对话式任务"这个具体场景，好处是新手上手更快、心智负担更小（不需要理解图、边、状态合并这些相对底层的概念），代价是遇到标准抽象覆盖不了的定制需求时，扩展空间不如通用图框架大。
-
-**Handoff vs Supervisor 模式的差异**：Handoff 更像"接力棒交接"——一个 Agent 完成自己该做的判断后，把后续对话完整交给另一个 Agent，交接之后原 Agent 基本不再参与；Supervisor 模式（详见 [06-multi-agent-systems/01](../06-multi-agent-systems/01-multi-agent-architecture-patterns.md)）里中心节点持续协调、每个子 Agent 完成后结果要回传给 Supervisor 决定下一步。
+**Handoff 和 Supervisor 差在哪**：Handoff 更像"接力棒交接"——一个 Agent 完成自己该做的判断后，把后续对话完整交给另一个 Agent，交接之后原 Agent 基本不再参与；Supervisor 模式（详见 [06-multi-agent-systems/01](../06-multi-agent-systems/01-multi-agent-architecture-patterns.md)）里中心节点持续协调、每个子 Agent 完成后结果要回传给 Supervisor 决定下一步。
 
 Handoff 适合"分诊后完全转交给专家处理"这类线性交接场景，Supervisor 适合需要持续统筹多个子任务、汇总多方结果的场景。
+
+**和 LangGraph 的取舍**：LangGraph 提供通用的图编排能力，节点可以是任意逻辑，图结构可以表达几乎任何控制流。OpenAI Agents SDK 的抽象更收敛、更贴合"多个专职 Agent 互相协作处理对话式任务"这个具体场景，好处是新手上手更快、心智负担更小（不需要理解图、边、状态合并这些相对底层的概念），代价是遇到标准抽象覆盖不了的定制需求时，扩展空间不如通用图框架大。
+
+**一个容易被忽略的现状**：这 SDK 到 2026 年底还是 0.x 版本。2026-12-31 再查 PyPI，Python 包 `openai-agents` 最新仍是 0.30.0（12 月 24 日发布）。官方的发版说明写明：版本号是 0.Y.Z，Y 增加时可能包含对公开接口的破坏性变更。所以生产里必须锁版本。TypeScript 版 `@openai/agents` 独立发版。默认走 Responses API，接其他厂商模型要靠 LiteLLM 之类的适配层，官方标注是尽力而为的 beta——说"不锁定厂商"之前先想清楚这一层。
 
 ## 追问链
 

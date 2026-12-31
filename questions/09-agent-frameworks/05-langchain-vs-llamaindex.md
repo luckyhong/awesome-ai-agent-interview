@@ -20,6 +20,8 @@ asked_in_interviews: 0
 
 ## 原理图解
 
+**一句话**：两者的重心不同。LlamaIndex 擅长把文档接进来、建索引、检索，适合文档密集、检索策略是难点的应用；LangChain 1.0 之后是跑在 LangGraph 上的 agent 框架，适合 RAG 只是其中一环的综合型 Agent 应用。
+
 **LangChain 的定位（1.0 后）**：2025 年 10 月 1.0 发布后，它收窄成一个 agent 框架。核心 API `create_agent` 跑在 LangGraph 运行时上，middleware 管护栏、摘要、人工审批；旧的链、retrievers 等挪到 `langchain-classic` 包继续维护。生态和集成数量还是它的长处，需要接某个数据源或工具，大概率有现成组件。但要注意：老教程里那种"LangChain 做 RAG"的写法，很多已经是 classic 包里的东西了，面试时提 RAG，最好说清你用的是哪一层。
 
 **LlamaIndex 的定位**：从名字就能看出侧重——**索引（Index）**，核心关注"怎么把各种形态的数据高效地接入 LLM 并检索出来"。在 RAG 链路的各个环节上提供了更多现成的高级能力：
@@ -42,7 +44,7 @@ asked_in_interviews: 0
 1. **纯 RAG 场景、检索策略是核心难点** → LlamaIndex 通常更省事
 2. **综合型应用**（RAG 只是其中一环，还需要工具调用、多步 Agent 决策、复杂的控制流） → LangChain `create_agent` 起步、复杂了下沉 LangGraph，整体更完整
 3. **团队已有的技术栈和熟悉度** → 这个因素在实际项目里往往比框架的理论优劣更影响落地效率
-4. **两者混用也很常见**：用 LlamaIndex 管检索层（发挥它在索引/检索上的优势），把检索封装成一个工具，交给 LangGraph 做上层的 Agent 编排——这在实际项目里是相当常见的组合
+4. **两者混用也很常见**：用 LlamaIndex 管检索层（发挥它在索引/检索上的优势），把检索封装成一个工具，交给 LangGraph 做上层的 Agent 编排
 
 **别忽略"不用框架"这个选项**：如果 RAG 需求很简单（一个向量库 + 基础的相似度检索 + 拼进 Prompt），直接用向量数据库的官方 SDK + 几十行代码就能实现，引入一整套框架反而增加了学习成本和依赖负担。框架的价值在于处理复杂场景下的通用问题，简单场景不一定需要为此买单（这和 [04-build-vs-use-framework.md](04-build-vs-use-framework.md) 里讨论的判断逻辑是一致的）。
 
