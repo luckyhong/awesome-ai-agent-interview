@@ -4,6 +4,8 @@
 
 Date: 2026-12-31. Baseline: 11A merge commit `f9812467cbd5d6619604043c50561c59d39ff9ef`.
 
+This is the historical 11B verification record. See [week-two verification](VERIFICATION-W2.en.md) for the later implementation.
+
 ## Actual maintainer checks
 
 Ran maintainer acceptance from a clean Linux / Python 3.12.16 checkout. No model credentials or paid external calls. These are observations, not learner success rates.
@@ -52,7 +54,7 @@ Unknown real usage remains null; simulated results do not supply real token coun
 ## Unverified items and next phase
 
 - Actual models, regional connectivity, provider rate limits and billing, human completion time and delayed learning outcomes are unverified. The optional adapter uses local mock HTTP tests only, not live compatibility or effectiveness claims.
-- D06–D30 RAG, tools, authorization, persistence, deployment and eight E2E contracts remain unimplemented.
+- At the 11B checkpoint, D06–D30 RAG, tools, authorization, persistence, deployment and eight E2E contracts were unimplemented.
 - The human-learning feedback gate defined in 11A remains pending. Readers from different backgrounds are welcome to attempt the course independently and submit de-identified failures or learning obstacles; do not submit secrets, personal assessment data or inferred interview records.
 
 Proceed to the D06–D10 retrieval and knowledge-base pilot after the week-one learning flow and three-platform CI are stable.

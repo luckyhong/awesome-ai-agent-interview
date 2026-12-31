@@ -252,6 +252,74 @@ def retry():
     return s
 
 
+def week_two():
+    s=Sketch("week-two",660,("第二周：从文档到证据","Week two: documents to evidence"),
+      ("版本化合成资料先校验，按可信固定身份和当前版本筛选。搜索命令对可见片段作词法或固定向量排序；回答命令先限于单课程公开规则，再进行词法检索，仅引用完整原文，否则澄清或弃答。评测独立执行。没有生成模型调用。",
+       "Validate versioned synthetic documents and filter by trusted fixture identity and active version. Search ranks visible chunks lexically or with fixed vectors; answer scopes to a single course's public policy before lexical retrieval, quoting only a complete original passage. Otherwise clarify or abstain. Evaluation is separate; no generative model call."))
+    s.label(310,34,29,"D10 · 第二周收尾","D10 · Week-two checkpoint","blue",-.6,555)
+    s.box(147,59,326,58)
+    s.label(310,85,28,"版本化文档","Versioned documents",maxw=306)
+    s.label(310,107,21,"合成资料 · 严格解析","Synthetic · validate","note",.4,306)
+    s.arrow([(310,118),(310,146)])
+    s.box(147,147,326,65,"accent")
+    s.label(310,175,28,"先过滤 · 再检索","Filter before retrieval","blue",-.5,307)
+    s.label(310,200,22,"当前版本 + 教学身份","Active version + fixture identity","note",.4,308)
+    s.arrow([(473,178),(528,178)],"stop")
+    s.label(552,158,20,"过期 / 不可见","Stale / invisible","red",0,128)
+    s.label(552,204,21,"不排名","Not ranked","red",.4,125)
+    s.arrow([(240,212),(240,237),(153,237),(153,245)])
+    s.arrow([(380,212),(380,237),(467,237),(467,245)],"accent")
+    s.label(153,260,23,"search：对照实验","search: comparison","note",-.4,266)
+    s.label(467,260,23,"answer：规则查询","answer: rule lookup","blue",.4,267)
+    s.box(22,274,262,66)
+    s.label(153,301,28,"切块 · 词法或固定向量","Chunks · lexical or vectors",maxw=244)
+    s.label(153,326,22,"同一可见候选集","Same eligible corpus","note",.4,246)
+    s.box(336,274,262,66,"accent")
+    s.label(467,301,28,"限定单课程公开规则","Scope one public policy","blue",-.6,243)
+    s.label(467,326,21,"无 / 多课程：澄清","No / multiple: clarify","note",.4,244)
+    s.arrow([(153,341),(153,382)])
+    s.arrow([(467,341),(467,382)],"accent")
+    s.box(22,383,262,62)
+    s.label(153,409,28,"排序 · top-k","Rank · top-k",maxw=247)
+    s.label(153,433,22,"候选不等于答案","Candidates ≠ answer","note",.4,248)
+    s.box(336,383,262,62,"accent")
+    s.label(467,410,28,"词法查找完整段落","Lexical · full passage","blue",-.5,246)
+    s.label(467,433,21,"引用原文及偏移","Quote + source offsets","note",.4,246)
+    s.arrow([(467,446),(467,478)],"accent")
+    s.label(467,504,26,"完整：引用；缺失：弃答","Complete: quote / else abstain","blue",-.4,286)
+    s.underline(337,594,518)
+    s.path("M28 550 Q310 546 596 550","echo")
+    s.label(310,580,26,"独立 evaluate：Recall@k + 回答门禁","Separate evaluate: Recall@k + answer gates","ink",-.4,570)
+    s.label(310,625,23,"无真实 Embedding · 无生成模型调用","No real embeddings · no generation call","note",.4,570)
+    return s
+
+
+def chunk_window():
+    s=Sketch("d07-chunk-offsets",450,("D07：字符窗口与引用偏移","D07: character windows and citation offsets"),
+      ("原文九个 Unicode 字符，零基偏移 0 到 9。size=4、overlap=1 时，窗口是 [0,4)、[3,7)、[6,9)。块 ID 包含文档版本、段落索引、起止字符位置；从原文按同样的切片重建。不是字节或 token 偏移。",
+       "A nine-character source has zero-based offsets 0 through 9. Size four and overlap one produce [0,4), [3,7), [6,9). Chunk ID includes document version, paragraph and character range; reconstruct by slicing the original. Offsets are not bytes or tokens."))
+    s.label(310,34,29,"段落 0 · 9 个字符","Paragraph 0 · 9 characters","blue",-.5,550)
+    chars_zh=["甲","乙","丙","a","b","c","丁","戊","己"]
+    chars_en=["A","B","C","D","E","F","G","H","I"]
+    for i in range(10):
+        x=40+60*i
+        s.label(x,82,23,str(i),str(i),"note",0,42)
+        if i<9:
+            s.box(x,92,59,45)
+            s.label(x+30,123,25,chars_zh[i],chars_en[i],maxw=45)
+    for x1,x2,y,zh,en in ((40,280,176,"[0, 4) · 第一块","[0, 4) · First"),
+                          (220,460,256,"[3, 7) · 第二块","[3, 7) · Second"),
+                          (400,580,336,"[6, 9) · 第三块","[6, 9) · Third")):
+        s.path(f"M{x1} {y-13} L{x1} {y} Q{(x1+x2)/2} {y+4} {x2} {y} L{x2} {y-13}","accent")
+        s.label((x1+x2)/2,y+31,25,zh,en,"blue",-.5,245)
+    s.path("M220 139 L220 245 M280 139 L280 163 M400 139 L400 324 M460 139 L460 244","echo",True)
+    s.label(490,181,23,"重叠 1 字符","Overlap 1 character","note",.4,210)
+    s.arrow([(425,187),(265,187)],"pen",True)
+    s.label(310,403,25,"引用 = 文档版本 + 段落 + [start, end)","Citation = version + paragraph + [start, end)","ink",-.4,563)
+    s.label(310,434,20,"字符偏移，不是字节或 token","Character offsets, not bytes or tokens","note",.3,555)
+    return s
+
+
 def render(sketch, index, font_path):
     face = TTFont(font_path)
     glyphs = face.getGlyphSet()
@@ -300,7 +368,7 @@ def render(sketch, index, font_path):
 if __name__ == "__main__":
     if len(sys.argv) != 3:
         raise SystemExit(__doc__)
-    for sketch in (target(),week_one(),validation(),retry()):
+    for sketch in (target(),week_one(),validation(),retry(),week_two(),chunk_window()):
         for i,font_path in enumerate(sys.argv[1:]):
             dest=OUT/(sketch.name+(".en.svg" if i else ".svg"))
             dest.write_text(render(sketch,i,font_path),encoding="utf-8")

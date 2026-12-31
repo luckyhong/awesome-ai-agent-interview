@@ -21,7 +21,7 @@
 - **刚接触 Agent**：从 [五道入门题](docs/CORE-PILOT.md) 开始。
 - **已有开发经验**：按 [技术背景选择路线](docs/LEARNING-PATHS.md)，补齐薄弱环节。
 - **正在准备面试**：直接进入 [独立编码与模拟面试](docs/INTERVIEW-READINESS.md)。
-- **想从零搭建项目**：开始 [第一周实战](projects/knowledge-action-agent/START.md)（D01–D05 已可运行，后续单元开发中）。
+- **想从零搭建项目**：开始 [第一周实战](projects/knowledge-action-agent/START.md)，继续 [第二周实战](projects/knowledge-action-agent/WEEK2.md)（D01–D10 已可运行）。
 
 想运行第一个实验？安装 Python 3.11 或以上版本后：
 

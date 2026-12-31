@@ -10,6 +10,11 @@ Do not upload this file by default. No keys or personal details.
 | D03 | week1-v0.1 | | | | | |
 | D04 | week1-v0.1 | | | | | |
 | D05 | week1-v0.1 | | | | | |
+| D06 | week2-v0.2 | | | | | |
+| D07 | week2-v0.2 | | | | | |
+| D08 | week2-v0.2 | | | | | |
+| D09 | fixed-vectors-v1 | | | | | |
+| D10 | week2-eval-v1 | | | | | |
 
 Help: independent / hint / review / solution viewed.
 帮助层级：独立 / 提示 / 审阅 / 看过解答。

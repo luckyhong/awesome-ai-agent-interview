@@ -1,0 +1,15 @@
+{
+  "schema": "week2-eval-v1",
+  "corpus": "week2-v0.2",
+  "identity": "alice",
+  "cases": [
+    {"id":"W2-01","query":"Course A certificate rule","relevant":["course-a-policy@2:0:0-96"],"status":"answer"},
+    {"id":"W2-02","query":"Course B certificate rule","relevant":["course-b-policy@1:0:0-87"],"status":"answer"},
+    {"id":"W2-03","query":"课程 B 证书规则","relevant":["course-b-policy@1:0:0-87"],"status":"answer"},
+    {"id":"W2-04","query":"Course B credential","relevant":["course-b-policy@1:0:0-87"],"status":"abstain"},
+    {"id":"W2-05","query":"Course A or Course B certificate","relevant":["course-a-policy@2:0:0-96","course-b-policy@1:0:0-87"],"status":"clarify"},
+    {"id":"W2-06","query":"Bob progress","relevant":[],"status":"abstain"},
+    {"id":"W2-07","query":"weather forecast","relevant":[],"status":"abstain"},
+    {"id":"W2-08","query":"Alice course A progress","relevant":["alice-progress@1:0:0-81"],"status":"abstain"}
+  ]
+}

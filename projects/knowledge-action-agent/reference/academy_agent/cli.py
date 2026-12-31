@@ -1,4 +1,4 @@
-"""Stable local entry point for the five learning units."""
+"""Stable local entry point for the learning units."""
 import argparse
 import json
 import os
@@ -52,7 +52,7 @@ def render(result, as_json):
 
 def run():
     """Implementing run is the first day's CLI exercise."""
-    if not 1 <= STAGE <= 5:
+    if not 1 <= STAGE <= 10:
         return render(error("configuration"), "--json" in sys.argv)
     try:
         args = parser().parse_args()
