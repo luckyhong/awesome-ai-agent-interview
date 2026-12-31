@@ -4,6 +4,15 @@
 
 **当前可学 D01–D05。** 本周构建本地 CLI，模拟响应可完全离线运行；D04 提供可选的模型 REST 接口。它还没有 RAG、业务工具或持久化状态，不能称作已完成的端到端 Agent。
 
+
+<div align="center">
+
+![D05 第一周收尾架构：CLI、应用校验、固定模型或可选 REST、严格解析及未核验结果](diagrams/week-one.svg)
+
+</div>
+
+这张图是 D05 完成时的实际范围。D01 仅回显，之后逐步加入模型接口、校验和预算。D05 的评测是单独的离线命令，不会在每次问答时自动运行。
+
 ## Day 0：准备环境
 
 只需要 [Python 3.11 或更高版本](https://www.python.org/downloads/)；建议安装 [Git](https://git-scm.com/) 记录自己的改动。无需 GPU、模型密钥、付费 IDE、Docker 或额外 Python 依赖。

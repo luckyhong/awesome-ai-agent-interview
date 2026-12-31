@@ -1,0 +1,307 @@
+#!/usr/bin/env python3
+"""Editable bilingual whiteboard diagrams for the Knowledge & Action Agent.
+
+Requires fonttools, LXGW WenKai Regular 1.531 and Caveat Regular (SIL OFL 1.1).
+See the fonts listed in render_readme_diagram.py.
+Usage: python scripts/render_course_diagrams.py /path/to/WenKai.ttf /path/to/Caveat.ttf
+
+All node geometry, pen strokes and label text are defined here. SVG lettering is
+outlined so a reader needs neither the fonts nor Mermaid.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from html import escape
+from math import hypot
+from pathlib import Path
+import sys
+from fontTools.pens.svgPathPen import SVGPathPen
+from fontTools.ttLib import TTFont
+from render_readme_diagram import STYLE
+
+OUT = Path(__file__).resolve().parents[1] / "projects" / "knowledge-action-agent" / "diagrams"
+
+
+@dataclass
+class Sketch:
+    name: str
+    height: int
+    title: tuple[str, str]
+    description: tuple[str, str]
+    strokes: list[str] = field(default_factory=list)
+    labels: list[tuple] = field(default_factory=list)
+
+    def path(self, data, color="pen", dashed=False):
+        dash = ' stroke-dasharray="8 6"' if dashed else ""
+        self.strokes.append(f'<path class="{color}" d="{data}"{dash}/>')
+
+    def box(self, x, y, w, h, color="pen", dashed=False):
+        # Slightly uneven whiteboard borders; text never depends on box fill.
+        a, b = x + w, y + h
+        self.path(f"M{x} {y+1} Q{x+w/2:.1f} {y-3} {a-2} {y+1} "
+                  f"L{a} {b-2} Q{x+w/2:.1f} {b+2} {x+1} {b} Z", color, dashed)
+        if not dashed:
+            self.path(f"M{x+4} {y+4} Q{x+w/2:.1f} {y+1} {a-6} {y+4}", "echo")
+
+    def arrow(self, points, color="pen", dashed=False, start=False, end=True):
+        data = f"M{points[0][0]} {points[0][1]}"
+        for (x0,y0),(x,y) in zip(points, points[1:]):
+            # Shallow quadratic wobble on long straight segments.
+            dx,dy=x-x0,y-y0
+            length=hypot(dx,dy)
+            if length == 0:
+                continue
+            wobble=min(2.2,length/16)
+            mx,my=(x+x0)/2-dy/length*wobble,(y+y0)/2+dx/length*wobble
+            data+=f" Q{mx:.1f} {my:.1f} {x} {y}"
+        self.path(data,color,dashed)
+        for p,q in ([ (points[-2],points[-1]) ] if end else []) + ([(points[1],points[0])] if start else []):
+            dx,dy=q[0]-p[0],q[1]-p[1]
+            length=hypot(dx,dy)
+            if not length:
+                continue
+            u,v=dx/length,dy/length
+            bx,by=q[0]-10*u,q[1]-10*v
+            self.path(f"M{bx-6*v:.1f} {by+6*u:.1f} L{q[0]} {q[1]} {bx+6*v:.1f} {by-6*u:.1f}",color)
+
+    def label(self,x,y,size,zh,en,color="ink",angle=0,maxw=None):
+        self.labels.append((x,y,size,color,angle,zh,en,maxw))
+
+    def underline(self,x1,x2,y,color="accent"):
+        self.path(f"M{x1} {y} Q{(x1+x2)/2:.1f} {y-3} {x2} {y-1}",color)
+
+
+def target():
+    s=Sketch("target-architecture",665,("最终目标架构（设计稿）","Target architecture (planned)"),
+        ("用户通过 CLI 或 Web/API 获取可信身份；运行时组织任务和状态，连接模型、任务事件及检查点，查询有版本的证据，执行前独立校验权限及审批。拒绝或暂停不调用工具，实际业务结果回填；SQLite 保存业务状态及回执，Trace 和 Eval 贯穿流程。本图为未来设计，并非全部已实现。",
+         "The CLI/Web enters through an API and trusted identity. The runtime uses model, durable task state, checkpoint and versioned evidence. The application checks authorization and approval before business tools. Denial or pause does not execute; observed results return, and SQLite stores business state and receipts. Trace and evaluation span the workflow. This is a target, not completed implementation."))
+    s.label(310,30,28,"目标架构 · 尚未完整实现","Target architecture · planned","blue",-.7,560)
+    s.label(310,68,28,"用户 · CLI / Web","User · CLI / Web","ink",-.6,350)
+    s.arrow([(310,73),(310,101)],start=True)
+    s.box(165,101,290,58)
+    s.label(310,128,28,"API 与可信身份","API + trusted identity",maxw=265)
+    s.label(310,150,21,"应用建立身份","App establishes identity","note",.4,260)
+    s.arrow([(310,160),(310,188)],start=True)
+    s.box(164,189,292,66,"accent")
+    s.label(310,216,30,"Agent 运行时","Agent runtime","blue",-.7,280)
+    s.label(310,242,23,"任务 · 决策 · 状态","Task · decisions · state","note",.5,275)
+    s.box(14,190,112,63)
+    s.label(70,219,26,"语言模型","Model",maxw=105)
+    s.label(70,242,20,"提出建议","Proposes","note",0,104)
+    s.arrow([(126,212),(164,212)],start=True)
+    s.box(492,190,114,63)
+    s.label(549,216,23,"任务 / 事件","Tasks / events",maxw=108)
+    s.label(549,240,21,"检查点","Checkpoint","note",.4,104)
+    s.arrow([(456,212),(492,212)],start=True)
+    # Evidence request and return, distinct from the tool branch.
+    s.arrow([(195,255),(195,278),(134,278),(134,314)])
+    s.arrow([(228,314),(228,255)],"accent")
+    s.box(42,315,211,62)
+    s.label(148,344,30,"证据检索","Retrieval",maxw=197)
+    s.label(148,367,22,"按权限筛选","Filter by access","note",.4,200)
+    s.arrow([(134,377),(134,428)])
+    s.arrow([(164,428),(164,377)],"accent")
+    s.box(42,430,211,56)
+    s.label(148,456,29,"版本化文档","Versioned docs",maxw=197)
+    s.label(148,477,22,"引用可定位","Citable passages","note",0,197)
+    # Tool request and authorization.
+    s.arrow([(391,255),(391,278),(440,278),(440,314)])
+    s.box(342,315,228,62,"accent")
+    s.label(456,343,29,"执行前检查","Tool gate","blue",-.7,210)
+    s.label(456,367,22,"参数 · 权限 · 审批","Args · access · approval","note",0,216)
+    s.arrow([(415,378),(415,429)],"accent")
+    s.label(371,405,20,"允许","Allow","blue",-.5,68)
+    s.arrow([(527,377),(558,389)],"stop")
+    s.label(557,413,24,"暂停 / 拒绝","Pause / deny","red",-.9,118)
+    s.label(557,438,21,"无工具调用","No call","red",.5,118)
+    s.box(337,430,155,57)
+    s.label(414,457,27,"业务工具","Business tools",maxw=145)
+    s.label(414,479,21,"实际执行","Execute","note",.4,145)
+    s.arrow([(337,458),(303,458),(303,255)],"accent")
+    s.label(289,359,22,"实际结果","Observed result","blue",-90,180)
+    s.arrow([(419,488),(419,530)])
+    s.box(320,532,198,56)
+    s.label(419,557,27,"SQLite","SQLite",maxw=188)
+    s.label(419,580,22,"业务状态及回执","State + receipt","note",.5,185)
+    s.path("M53 616 Q310 613 574 616","echo")
+    s.label(310,645,25,"贯穿：Trace 与 Eval","Across the run: Trace + Eval","note",-.7,540)
+    return s
+
+
+def week_one():
+    s=Sketch("week-one",585,("第一周实际架构","Week-one implemented architecture"),
+        ("D01–D05 的命令行输入由应用验证，模型接口选择本地副本或明确启用的 REST 适配器；只选择一个。原始响应回到应用，严格校验以后组装未核验结果。评测以固定夹具运行，真实模型未由维护者调用。尚无检索、工具或持久化。",
+         "D01–D05 CLI input is validated by the application. The model interface chooses one implementation: offline fixture or explicitly enabled REST adapter. Raw responses return for strict validation and an unverified application Result. Evaluation uses frozen fixtures; no maintainer live model call. Retrieval, tools and persistence are not present yet."))
+    s.label(310,35,29,"D05 · 第一周收尾架构","D05 · Week-one architecture","blue",-.6,560)
+    s.box(55,66,318,55)
+    s.label(214,101,29,"CLI 输入 / 输出","CLI input / output",maxw=300)
+    s.arrow([(214,122),(214,151)],start=True)
+    s.box(55,152,318,75,"accent")
+    s.label(214,180,30,"应用 · service.ask","App · service.ask","blue",-.8,305)
+    s.label(214,210,24,"验证输入 · 限制调用次数","Validate input · bound attempts","note",.4,298)
+    s.box(432,151,173,75)
+    s.label(518,182,29,"模型接口","Model interface",maxw=165)
+    s.label(518,211,23,"选择其一","Choose one","note",0,164)
+    s.arrow([(373,178),(432,178)])
+    s.arrow([(432,201),(373,201)],"accent")
+    s.arrow([(475,226),(475,268)])
+    s.box(429,269,177,62)
+    s.label(518,297,29,"固定响应","Fixture",maxw=166)
+    s.label(518,320,23,"默认离线","Offline default","note",.4,164)
+    s.arrow([(566,226),(566,244),(611,244),(611,344),(566,344),(566,358)],"pen",True)
+    s.box(429,358,177,65,"pen",True)
+    s.label(518,387,27,"REST 适配器","REST adapter",maxw=165)
+    s.label(518,412,21,"显式开启 · 未实测","Opt-in · untested","note",.4,166)
+    s.arrow([(214,228),(214,278)],"accent")
+    s.label(279,263,24,"原始响应","Raw reply","blue",.6,114)
+    s.box(55,279,318,74)
+    s.label(214,309,30,"严格解析","Strict parser",maxw=295)
+    s.label(214,337,22,"kind / text","kind / text","note",.6,280)
+    s.arrow([(214,354),(214,404)])
+    s.box(55,405,318,72,"accent")
+    s.label(214,435,30,"应用 Result","Application Result","blue",-.7,300)
+    s.label(214,463,24,"verified = false","verified = false","note",.3,298)
+    s.path("M43 155 Q34 156 36 183 L36 441 Q33 474 43 476","echo")
+    s.label(24,317,21,"D05 独立评测","D05 separate eval","note",-90,216)
+    s.path("M57 521 Q309 517 565 520","echo")
+    s.label(310,555,25,"尚无：RAG / 工具 / 持久化","Not yet: RAG / tools / persistence","note",-.5,560)
+    return s
+
+
+def validation():
+    s=Sketch("d03-validation",555,("D03：严格解析","D03: strict output validation"),
+        ("原始响应首先检查 UTF-8 字节长度，再进行严格 JSON 解析（拒绝重复键和非有限数），再核验仅 kind/text、枚举和字符串长度。任何一步失败返回固定 invalid_response，不显示原始错误内容。通过也只得到 verified=false 的应用结果。",
+         "Check raw UTF-8 byte size, strict JSON parsing (reject duplicate keys and nonfinite constants), then exact kind/text schema, enum and text bounds. Any failure yields a fixed invalid_response without raw upstream content. Passing still results in verified=false."))
+    s.label(219,35,31,"模型原始响应","Raw model output","ink",-.7,360)
+    s.arrow([(219,43),(219,72)])
+    s.box(54,73,328,65)
+    s.label(218,100,28,"① 字节上限","1. Byte limit",maxw=310)
+    s.label(218,126,24,"UTF-8 ≤ 4096 字节","UTF-8 ≤ 4096 bytes","note",.4,312)
+    s.arrow([(218,139),(218,183)])
+    s.box(54,184,328,70)
+    s.label(218,212,28,"② 严格 JSON 解析","2. Strict JSON parse",maxw=312)
+    s.label(218,241,22,"拒绝重复键 / 非有限数","No duplicate keys / nonfinite values","note",.4,312)
+    s.arrow([(218,255),(218,300)])
+    s.box(54,301,328,77,"accent")
+    s.label(218,329,28,"③ 校验 kind / text","3. Validate kind / text","blue",-.5,316)
+    s.label(218,358,23,"字段 · 类型 · 长度","Fields · type · length","note",.3,310)
+    for y in (105,218,337):
+        s.arrow([(382,y),(443,y)],"stop")
+    s.path("M443 105 Q446 225 443 337","stop")
+    s.arrow([(443,337),(497,337)],"stop")
+    s.label(511,272,24,"任一失败","Any failure","red",-.8,141)
+    s.label(524,370,24,"固定错误","Fixed error","red",-.4,140)
+    s.label(524,394,21,"invalid_response","invalid_response","red",0,165)
+    s.label(524,421,22,"不回显原文","No raw output","note",.6,160)
+    s.underline(467,582,433,"stop")
+    s.arrow([(218,379),(218,432)],"accent")
+    s.label(275,413,22,"合格","Valid","blue",.2,75)
+    s.box(54,433,328,72)
+    s.label(218,463,29,"应用 Result","Application Result",maxw=310)
+    s.label(218,493,24,"verified = false","verified = false","blue",.4,310)
+    s.label(310,538,25,"结构合法 ≠ 事实正确","Valid shape ≠ verified fact","note",-.4,556)
+    return s
+
+
+def retry():
+    s=Sketch("d04-retry",655,("D04：有限重试","D04: bounded retry"),
+        ("请求前检查尝试预算。预算为零不调用。每次 transport 观察成功响应或失败。仅对明确限流拒绝、有效 0–2 秒等待且还有预算的情形重试；其他情况停止并返回错误。提交状态未知的超时不自动重试，成功原始响应仍需校验。上限两次；图示为模拟预算 2，live 默认 1 次，不承诺费用。",
+         "Check attempts budget before calling; zero means no call. Observe raw success or a transport failure. Retry only a confirmed rejected rate limit with valid 0–2 second delay and remaining budget. Other failures stop with an error. Unknown submission timeout is not retried. A successful raw response still needs validation. The mock example has budget 2; the live default is one attempt. At most two attempts; no cost guarantee."))
+    s.label(310,30,28,"模拟示例 · 预算 2 次","Mock example · attempt budget 2","blue",-.5,550)
+    s.box(57,63,302,64,"accent")
+    s.label(208,90,28,"还有尝试预算？","Attempt budget left?","blue",-.6,281)
+    s.label(208,116,22,"0–2 次","0–2 attempts","note",.5,278)
+    s.arrow([(359,94),(428,94)],"stop")
+    s.label(400,79,21,"0","Zero","red",0,60)
+    s.label(521,94,25,"不调用","No call","red",-.6,156)
+    s.label(521,120,22,"budget_exhausted","budget_exhausted","red",0,173)
+    s.arrow([(208,127),(208,167)],"accent")
+    s.box(57,168,302,65)
+    s.label(208,196,28,"一次 transport","One transport call",maxw=285)
+    s.label(208,221,22,"记录尝试次数","Count the attempt","note",.4,280)
+    s.arrow([(359,201),(428,201)],"accent")
+    s.label(400,183,21,"成功","Success","blue",0,75)
+    s.label(521,205,25,"原始响应","Raw reply","blue",-.4,165)
+    s.label(521,231,22,"交给校验","Validate next","note",.4,165)
+    s.arrow([(208,233),(208,276)])
+    s.label(252,260,22,"失败","Failure","note",0,80)
+    s.box(57,277,302,69)
+    s.label(208,305,28,"明确限流拒绝？","Confirmed rate limit?",maxw=284)
+    s.label(208,333,22,"可信错误分类","Trusted error category","note",.4,280)
+    s.arrow([(359,311),(428,311)],"stop")
+    s.label(393,295,21,"否","No","red",0,64)
+    s.label(520,307,26,"停止 · 不重试","Stop · no retry","red",-.5,174)
+    s.label(520,336,21,"超时未知 / 其他错误","Unknown timeout / other","note",.6,180)
+    s.arrow([(208,346),(208,393)],"accent")
+    s.label(244,376,22,"是","Yes","blue",0,60)
+    s.box(57,394,302,72)
+    s.label(208,422,28,"预算与等待均合规？","Budget + wait valid?",maxw=285)
+    s.label(208,452,24,"Retry-After 0–2 秒","Retry-After: 0–2 s","note",.5,280)
+    s.arrow([(359,430),(428,430)],"stop")
+    s.label(392,415,21,"否","No","red",0,64)
+    s.label(520,430,26,"停止 · 返回错误","Stop · error","red",-.6,170)
+    s.label(520,456,21,"不可重试 / 耗尽","Not retryable / exhausted","note",.5,180)
+    s.arrow([(208,466),(208,516)],"accent")
+    s.label(244,496,22,"是","Yes","blue",0,60)
+    s.box(57,517,302,61,"accent")
+    s.label(208,544,29,"等待 · 再尝试一次","Wait · retry once","blue",-.6,282)
+    s.label(208,568,21,"测试注入 wait 函数","Inject wait in tests","note",.5,280)
+    s.arrow([(57,548),(30,548),(30,201),(57,201)],"accent")
+    s.path("M61 610 Q310 606 574 610","echo")
+    s.label(310,640,25,"尝试次数上限 ≠ 最终费用保证","Attempt cap ≠ bill guarantee","note",-.5,555)
+    return s
+
+
+def render(sketch, index, font_path):
+    face = TTFont(font_path)
+    glyphs = face.getGlyphSet()
+    cmap = face.getBestCmap()
+    units = face["head"].unitsPerEm
+    defs, rows = {}, []
+    for x, y, size, color, angle, zh, en, maxw in sketch.labels:
+        label = (zh,en)[index]
+        names = [cmap[ord(c)] for c in label]
+        widths = [glyphs[n].width for n in names]
+        scale = (size * (1.24 if index else 1))/units
+        if maxw is not None:
+            scale = min(scale, maxw/max(1,sum(widths)))
+        # Both source label and path outlines are retained. Fit labels within
+        # the allotted width; preview actual glyph bounds before publication.
+        offset = -sum(widths)/2
+        uses=[]
+        for char,name,width in zip(label,names,widths):
+            if not char.isspace():
+                gid=f"g{face.getGlyphID(name)}"
+                if gid not in defs:
+                    pen=SVGPathPen(glyphs,ntos=lambda n:f"{n:.0f}")
+                    glyphs[name].draw(pen)
+                    defs[gid]=pen.getCommands()
+                uses.append(f'<use href="#{gid}" xlink:href="#{gid}" x="{offset:.1f}"/>')
+            offset+=width
+        rows.append(f'<g class="{color}" aria-label="{escape(label)}" transform="translate({x} {y}) rotate({angle}) scale({scale:.6f} {-scale:.6f})"><title>{escape(label)}</title>{"".join(uses)}</g>')
+    glyph_defs="\n".join(f'<path id="{gid}" d="{data}"/>' for gid,data in defs.items())
+    label_groups="\n".join(rows)
+    strokes="\n".join(sketch.strokes)
+    height=round(sketch.height*680/620)
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="680" height="{height}" viewBox="0 0 620 {sketch.height}" role="img" aria-labelledby="title desc">
+<title id="title">{escape(sketch.title[index])}</title>
+<desc id="desc">{escape(sketch.description[index])}</desc>
+<!-- Editable source: scripts/render_course_diagrams.py. Lettering: {"Caveat" if index else "LXGW WenKai"}, SIL OFL 1.1. -->
+<style>{STYLE}</style>
+<defs>
+{glyph_defs}
+</defs>
+{strokes}
+{label_groups}
+</svg>
+'''
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 3:
+        raise SystemExit(__doc__)
+    for sketch in (target(),week_one(),validation(),retry()):
+        for i,font_path in enumerate(sys.argv[1:]):
+            dest=OUT/(sketch.name+(".en.svg" if i else ".svg"))
+            dest.write_text(render(sketch,i,font_path),encoding="utf-8")
+            print(dest.name)

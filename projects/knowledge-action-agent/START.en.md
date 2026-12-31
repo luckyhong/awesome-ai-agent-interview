@@ -4,6 +4,15 @@
 
 **D01–D05 are available now.** Build a local CLI with entirely offline fixtures. D04 offers an optional live model REST adapter. No RAG, business tools or persistent state yet; this is not the completed end-to-end agent.
 
+
+<div align="center">
+
+![D05 week-one architecture: CLI, application checks, fixture or optional REST model, strict parsing and unverified result](diagrams/week-one.en.svg)
+
+</div>
+
+This is the scope at the end of D05. D01 only echoes; later units add model interfaces, validation and budgets. D05 evaluation is a separate offline command, not something that runs on every question.
+
 ## Day 0: prepare the environment
 
 You only need [Python 3.11 or newer](https://www.python.org/downloads/); [Git](https://git-scm.com/) is recommended for tracking your own work. No GPU, model key, paid IDE, Docker or extra Python dependency is needed.
