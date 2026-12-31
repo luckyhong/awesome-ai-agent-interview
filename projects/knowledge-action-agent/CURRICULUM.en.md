@@ -2,7 +2,7 @@
 
 [中文](CURRICULUM.md) · [Project design](README.en.md) · [Week-one pilot](PILOT.en.md)
 
-**D01–D05 are implemented; [start week one](START.en.md). D06–D30 remain planned.** Each unit depends on passing its predecessor (D01 has no in-project dependency). Live-service experiments in D04, D09 and D26 are optional branches; learners may continue after passing offline checks. Finish each weekly checkpoint before proceeding.
+**D01–D10 are implemented: [week one](START.en.md), [week two](WEEK2.en.md). D11–D30 remain planned.** Each unit depends on passing its predecessor (D01 has no in-project dependency). Live-service experiments in D04, D09 and D26 are optional branches; learners may continue after passing offline checks. Finish each weekly checkpoint before proceeding.
 
 The table lists gates, not evidence that learners have passed; see [actual maintainer verification](VERIFICATION.en.md) for week one. Each includes a normal path and at least one meaningful failure or boundary; later units rerun previous regressions. The question links select one to three closely related questions; existing labs remain optional micro-experiments rather than copies in the project.
 
@@ -24,11 +24,11 @@ V0.2 versioned knowledge base, citations and abstention; D10 comparison and unfa
 
 | Unit | Deliverable | Read | Gate |
 | --- | --- | --- | --- |
-| D06 | Document parsing, ownership and versions | [RAG-001](../../questions-en/07-rag/01-rag-pipeline-overview.md) · [VDB-005](../../questions-en/12-vector-db-embedding/05-index-incremental-update.md) | Preserve ID, version, passage and visibility; reject invalid documents |
-| D07 | Chunking and citation offsets | [RAG-002](../../questions-en/07-rag/02-chunking-strategies.md) · [LLM-003](../../questions-en/01-llm-fundamentals/03-context-window-and-long-text.md) | Check boundaries, empty input and offsets; locate original passage |
-| D08 | Lexical retrieval and ranking | [COD-003](../../questions-en/16-coding-challenges/03-minimal-rag-pipeline.md) · [VDB-004](../../questions-en/12-vector-db-embedding/04-similarity-metrics.md) | Exact terms hit, irrelevant input abstains, ties are stable; filter by visibility before ranking |
-| D09 | Retrieval variant and embedding comparison | [VDB-002](../../questions-en/12-vector-db-embedding/02-embedding-model-selection.md) · [RAG-003](../../questions-en/07-rag/03-hybrid-search.md) | Reproduce lexical and fixed-vector comparisons; real embedding run requires data revision and model ID |
-| D10 | Citations, abstention and retrieval evaluation | [RAG-006](../../questions-en/07-rag/06-rag-troubleshooting.md) · [EVL-005](../../questions-en/11-evaluation-observability/05-rag-evaluation.md) | Compare Recall@k on matching cases; no invention when evidence is missing or stale |
+| [D06](curriculum/D06.en.md) | Document parsing, ownership and versions | [RAG-001](../../questions-en/07-rag/01-rag-pipeline-overview.md) · [VDB-005](../../questions-en/12-vector-db-embedding/05-index-incremental-update.md) | Preserve ID, version, passage and visibility; reject invalid documents |
+| [D07](curriculum/D07.en.md) | Chunking and citation offsets | [RAG-002](../../questions-en/07-rag/02-chunking-strategies.md) · [LLM-003](../../questions-en/01-llm-fundamentals/03-context-window-and-long-text.md) | Check boundaries, empty input and offsets; locate original passage |
+| [D08](curriculum/D08.en.md) | Lexical retrieval and ranking | [COD-003](../../questions-en/16-coding-challenges/03-minimal-rag-pipeline.md) · [VDB-004](../../questions-en/12-vector-db-embedding/04-similarity-metrics.md) | Exact terms hit, irrelevant input abstains, ties are stable; filter by visibility before ranking |
+| [D09](curriculum/D09.en.md) | Retrieval variant and embedding comparison | [VDB-002](../../questions-en/12-vector-db-embedding/02-embedding-model-selection.md) · [RAG-003](../../questions-en/07-rag/03-hybrid-search.md) | Reproduce lexical and fixed-vector comparisons; real embedding run requires data revision and model ID |
+| [D10](curriculum/D10.en.md) | Citations, abstention and retrieval evaluation | [RAG-006](../../questions-en/07-rag/06-rag-troubleshooting.md) · [EVL-005](../../questions-en/11-evaluation-observability/05-rag-evaluation.md) | Compare Recall@k on matching cases; no invention when evidence is missing or stale |
 
 ## Week 3 · From answers to actions
 

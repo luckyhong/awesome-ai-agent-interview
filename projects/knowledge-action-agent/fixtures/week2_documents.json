@@ -1,0 +1,11 @@
+{
+  "schema": "week2-v0.2",
+  "documents": [
+    {"doc_id":"course-a-policy","version":1,"active":false,"visibility":"public","paragraphs":["课程 A 证书：完成 4 节且考试达到 70 分。 Course A certificate: complete 4 lessons and score at least 70."]},
+    {"doc_id":"course-a-policy","version":2,"active":true,"visibility":"public","paragraphs":["课程 A 证书规则：完成 6 节且考试达到 80 分。 Course A certificate rule: complete 6 lessons and score at least 80."]},
+    {"doc_id":"course-b-policy","version":1,"active":true,"visibility":"public","paragraphs":["课程 B 证书规则：完成 3 节，无需考试。 Course B certificate rule: complete 3 lessons; no exam required."]},
+    {"doc_id":"alice-progress","version":1,"active":true,"visibility":"alice","paragraphs":["Alice 课程 A 进度：4/6 节，考试 85 分。 Alice course A progress: 4/6 lessons, exam score 85."]},
+    {"doc_id":"bob-progress","version":1,"active":true,"visibility":"bob","paragraphs":["Bob 课程 A 进度：6/6 节，考试 80 分。 Bob course A progress: 6/6 lessons, exam score 80."]},
+    {"doc_id":"help","version":1,"active":true,"visibility":"public","paragraphs":["更换头像请打开账户设置。 Change your profile picture in account settings."]}
+  ]
+}

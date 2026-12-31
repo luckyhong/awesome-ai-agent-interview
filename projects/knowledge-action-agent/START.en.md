@@ -99,3 +99,5 @@ Use the same command for each D01–D05 reference checkpoint: substitute the des
 Each day, recall without notes, read the linked questions, implement, test, and record one important failure and fix. Open the first hint before the next one; a reference is not your own work. Use AI to explain, diagnose or review; try the weekly independent challenge without AI first, then record help level.
 
 See [week-one verification](VERIFICATION.en.md). No human learner pilot and no paid API call have been conducted by maintainers. De-identified feedback is welcome, but never submit credentials or personal learning records.
+
+When D05 passes, continue to [week two: retrieval and evidence](WEEK2.en.md) in your own workspace.

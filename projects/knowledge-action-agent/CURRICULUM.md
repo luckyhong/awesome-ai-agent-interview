@@ -2,7 +2,7 @@
 
 [English](CURRICULUM.en.md) · [项目设计](README.md) · [第一周样板](PILOT.md)
 
-**D01–D05 已实现，读者可从 [第一周](START.md) 开始。D06–D30 仍为计划。** 每个单元依赖前一单元的通过版本（D01 无项目内依赖）。D04、D09、D26 的真实服务实验为独立可选分支，离线检查通过后仍可继续主线。每周检查点先完成，再进入下一周。
+**D01–D10 已实现：[第一周](START.md)、[第二周](WEEK2.md)。D11–D30 仍为计划。** 每个单元依赖前一单元的通过版本（D01 无项目内依赖）。D04、D09、D26 的真实服务实验为独立可选分支，离线检查通过后仍可继续主线。每周检查点先完成，再进入下一周。
 
 表中为单元门禁设计，不代表读者已经通过；本周实际维护者验证见 [验收记录](VERIFICATION.md)。每项包含一条正常路径和至少一条有意义的失败或边界路径；下游单元重跑之前的回归。题目链接只选当天最相关的 1–3 道，原有 Lab 作为可选微实验，不复制到项目内。
 
@@ -24,11 +24,11 @@ V0.2 版本化知识库、引用与弃答；D10 对照和陌生查询。
 
 | 单元 | 今日提交 | 原理题 | 过关标准 |
 | --- | --- | --- | --- |
-| D06 | 文档解析、身份与版本元数据 | [RAG-001](../../questions/07-rag/01-rag-pipeline-overview.md) · [VDB-005](../../questions/12-vector-db-embedding/05-index-incremental-update.md) | 文档 ID、版本、段落和可见性完整；不索引无效文档 |
-| D07 | 切块和引用定位 | [RAG-002](../../questions/07-rag/02-chunking-strategies.md) · [LLM-003](../../questions/01-llm-fundamentals/03-context-window-and-long-text.md) | 验证边界、空文档及偏移；引用能定位原文 |
-| D08 | 词法检索和排序 | [COD-003](../../questions/16-coding-challenges/03-minimal-rag-pipeline.md) · [VDB-004](../../questions/12-vector-db-embedding/04-similarity-metrics.md) | 精确词命中、无关弃答、并列排序稳定；按权限过滤再排名 |
-| D09 | 检索变体、Embedding 对照 | [VDB-002](../../questions/12-vector-db-embedding/02-embedding-model-selection.md) · [RAG-003](../../questions/07-rag/03-hybrid-search.md) | 可复现词法及固定向量对照；真实 Embedding 有数据版本和模型 ID 才标实测 |
-| D10 | 引用与拒答、检索评测 | [RAG-006](../../questions/07-rag/06-rag-troubleshooting.md) · [EVL-005](../../questions/11-evaluation-observability/05-rag-evaluation.md) | 相同案例比较 Recall@k；证据缺失或过期时不编造 |
+| [D06](curriculum/D06.md) | 文档解析、身份与版本元数据 | [RAG-001](../../questions/07-rag/01-rag-pipeline-overview.md) · [VDB-005](../../questions/12-vector-db-embedding/05-index-incremental-update.md) | 文档 ID、版本、段落和可见性完整；不索引无效文档 |
+| [D07](curriculum/D07.md) | 切块和引用定位 | [RAG-002](../../questions/07-rag/02-chunking-strategies.md) · [LLM-003](../../questions/01-llm-fundamentals/03-context-window-and-long-text.md) | 验证边界、空文档及偏移；引用能定位原文 |
+| [D08](curriculum/D08.md) | 词法检索和排序 | [COD-003](../../questions/16-coding-challenges/03-minimal-rag-pipeline.md) · [VDB-004](../../questions/12-vector-db-embedding/04-similarity-metrics.md) | 精确词命中、无关弃答、并列排序稳定；按权限过滤再排名 |
+| [D09](curriculum/D09.md) | 检索变体、Embedding 对照 | [VDB-002](../../questions/12-vector-db-embedding/02-embedding-model-selection.md) · [RAG-003](../../questions/07-rag/03-hybrid-search.md) | 可复现词法及固定向量对照；真实 Embedding 有数据版本和模型 ID 才标实测 |
+| [D10](curriculum/D10.md) | 引用与拒答、检索评测 | [RAG-006](../../questions/07-rag/06-rag-troubleshooting.md) · [EVL-005](../../questions/11-evaluation-observability/05-rag-evaluation.md) | 相同案例比较 Recall@k；证据缺失或过期时不编造 |
 
 ## 第3 周 · 从回答到执行
 

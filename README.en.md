@@ -21,7 +21,7 @@ Each question includes a short answer, explanation, follow-ups, sources and a pr
 - **New to agents?** Work through the [five introductory questions](docs/CORE-PILOT.en.md).
 - **Already a developer?** Choose a [path for your background](docs/LEARNING-PATHS.en.md).
 - **Interviewing soon?** Try the [independent coding exercises and mock interviews](docs/INTERVIEW-READINESS.en.md).
-- **Build from scratch?** Start [week-one practice](projects/knowledge-action-agent/START.en.md) (D01–D05 are runnable; later units in progress).
+- **Build from scratch?** Start [week-one practice](projects/knowledge-action-agent/START.en.md), then [week two](projects/knowledge-action-agent/WEEK2.en.md) (D01–D10 runnable).
 
 To run your first exercise, install Python 3.11 or later:
 

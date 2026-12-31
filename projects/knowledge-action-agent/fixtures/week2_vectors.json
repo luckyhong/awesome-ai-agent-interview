@@ -1,0 +1,96 @@
+{
+  "schema": "fixed-vectors-v1",
+  "corpus": "week2-v0.2",
+  "chunks": {
+    "course-a-policy@2:0:0-96": {
+      "vector": [
+        1,
+        0,
+        0
+      ],
+      "text_sha256": "209dbfa9118cbb425641c06511553a4c2a368642f506cf4de0c9df8c72d35855"
+    },
+    "course-b-policy@1:0:0-87": {
+      "vector": [
+        0,
+        1,
+        0
+      ],
+      "text_sha256": "113c626cfcba2e64798e0b5a54c259180db1d42bccd07e018133807cb0ceb002"
+    },
+    "alice-progress@1:0:0-81": {
+      "vector": [
+        0,
+        0,
+        1
+      ],
+      "text_sha256": "3c28cff0a180254cb1d4c24650d2ee436dfaa70183924698d3cf193f09245167"
+    },
+    "bob-progress@1:0:0-77": {
+      "vector": [
+        0,
+        0,
+        1
+      ],
+      "text_sha256": "1e572ae4c9562a4bee641c5f4b9ef939f8a3058050632df0f3c13e884816a4cf"
+    },
+    "course-a-policy@1:0:0-89": {
+      "vector": [
+        1,
+        0,
+        0
+      ],
+      "text_sha256": "fcd242256c4e266ab8e1fc725808df0f82537b188d590ee38c8d0a4d80d68b40"
+    },
+    "help@1:0:0-61": {
+      "vector": [
+        -1,
+        -1,
+        0
+      ],
+      "text_sha256": "0a2ea7b03772ad2c959451d5aab91fc0d6541f931f5c011d438840392f38cb71"
+    }
+  },
+  "queries": {
+    "Course A certificate rule": [
+      1,
+      0,
+      0
+    ],
+    "Course B certificate rule": [
+      0,
+      1,
+      0
+    ],
+    "课程 B 证书规则": [
+      0,
+      1,
+      0
+    ],
+    "Course B credential": [
+      0,
+      1,
+      0
+    ],
+    "Course A or Course B certificate": [
+      1,
+      1,
+      0
+    ],
+    "Bob progress": [
+      0,
+      0,
+      1
+    ],
+    "weather forecast": [
+      -1,
+      0,
+      0
+    ],
+    "Alice course A progress": [
+      0,
+      0,
+      1
+    ]
+  }
+}
