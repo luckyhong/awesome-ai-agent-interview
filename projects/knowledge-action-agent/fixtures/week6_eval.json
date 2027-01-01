@@ -1,0 +1,269 @@
+{
+  "schema": "week6-eval-v1",
+  "development": [
+    {
+      "id": "W4-01",
+      "outcome": "preview",
+      "rows": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "W4-02",
+      "outcome": "denied",
+      "rows": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "W4-03",
+      "outcome": "denied",
+      "rows": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "W4-04",
+      "outcome": "denied",
+      "rows": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "W4-05",
+      "outcome": "not_approved",
+      "rows": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "W4-06",
+      "outcome": "preview_changed",
+      "rows": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "W4-07",
+      "outcome": "expired",
+      "rows": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "W4-08",
+      "outcome": "denied",
+      "rows": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "W4-09",
+      "outcome": "preview_changed",
+      "rows": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "W4-10",
+      "outcome": "committed",
+      "rows": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "W4-11",
+      "outcome": "same_receipt",
+      "rows": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "W4-12",
+      "outcome": "conflict",
+      "rows": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "W5-01",
+      "outcome": "not_eligible",
+      "rows": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "W5-02",
+      "outcome": "eligible",
+      "rows": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "W5-03",
+      "outcome": "401:unauthenticated",
+      "rows": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "W5-04",
+      "outcome": "404:denied",
+      "rows": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "W5-05",
+      "outcome": "404:denied",
+      "rows": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "W5-06",
+      "outcome": "409:not_approved",
+      "rows": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "W5-07",
+      "outcome": "409:preview_changed",
+      "rows": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "W5-08",
+      "outcome": "committed",
+      "rows": [
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "release": [
+    {
+      "id": "W4-13",
+      "outcome": "recovered",
+      "rows": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "W4-14",
+      "outcome": "recovered",
+      "rows": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "W4-15",
+      "outcome": "unknown_tool",
+      "rows": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "W4-16",
+      "outcome": "already_committed",
+      "rows": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "W5-09",
+      "outcome": "same_receipt",
+      "rows": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "W5-10",
+      "outcome": "resumed",
+      "rows": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "W5-11",
+      "outcome": "cancelled",
+      "rows": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "W5-12",
+      "outcome": "404:denied",
+      "rows": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "W6-01",
+      "outcome": "abstain:evidence_missing",
+      "rows": null
+    },
+    {
+      "id": "W6-02",
+      "outcome": "abstain:missing_score",
+      "rows": null
+    }
+  ]
+}

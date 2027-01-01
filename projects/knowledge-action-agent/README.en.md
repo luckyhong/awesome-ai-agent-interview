@@ -2,7 +2,7 @@
 
 [中文](README.md) · [30 practice units](CURRICULUM.en.md) · [Week-one pilot specification](PILOT.en.md) · [Start building](START.en.md)
 
-**Status: D01–D25 available.** [Week one](START.en.md), [week two](WEEK2.en.md), [week three](WEEK3.en.md), [week four](WEEK4.en.md), [week five](WEEK5.en.md). D26–D30 and the final agent remain design targets. The existing [question bank](../../questions-en/README.md) and [labs](../../labs/README.md) remain available.
+**Status: D01–D30 available.** [Week one](START.en.md), [week two](WEEK2.en.md), [week three](WEEK3.en.md), [week four](WEEK4.en.md), [week five](WEEK5.en.md), [week six](WEEK6.en.md). The local offline teaching path is implemented; live-model results, production deployment and human learner outcomes are unverified. The existing [question bank](../../questions-en/README.md) and [labs](../../labs/README.md) remain available.
 
 This project grows a local command-line program into an application that retrieves evidence, calls tools, requests approval and survives tested failures. Learners build incrementally in their own workspaces; the interview questions explain and reinforce each task rather than serving as a prerequisite reading list.
 
@@ -19,7 +19,7 @@ A fictional online academy supplies a course catalog, certificate rules, student
 | Refresh the page or restart the service | Restore from durable tasks and events; distinguish failure, cancellation and completion |
 | Query another learner's grade | No unauthorized query or disclosure of existence or content; record a security event |
 
-Recurring scenario: course A certificate rule v2 requires six completed lessons and a score of at least 80. Alice has completed four lessons and scored 85, so is not eligible; Bob has completed six and scored 80, so is eligible. Course B has no exam requirement. Further cases include missing grades, stale rules, duplicate course names, unauthorized identities and malicious instructions in documents. **These are planned teaching fixtures, not execution results.** Versioned fixture data and assertions will define the exact semantics. No random dates are needed: rule v1 (four lessons, score 70) is a stale counterexample, v2 is current; course B requires three lessons, no exam, and three completed lessons are sufficient. Missing grades for course A make eligibility unknown, not a failed exam. Select the current rule from a document registry and explicit active version, not model inference.
+Recurring scenario: course A certificate rule v2 requires six completed lessons and a score of at least 80. Alice has completed four lessons and scored 85, so is not eligible; Bob has completed six and scored 80, so is eligible. Course B has no exam requirement. Further cases include missing grades, stale rules, duplicate course names, unauthorized identities and malicious instructions in documents. **These are fixed teaching fixtures, not production data.** Versioned fixture data and assertions define the exact semantics. No random dates are needed: rule v1 (four lessons, score 70) is a stale counterexample, v2 is current; course B requires three lessons, no exam, and three completed lessons are sufficient. Missing grades for course A make eligibility unknown, not a failed exam. Select the current rule from a document registry and explicit active version, not model inference.
 
 ## Target architecture and boundaries
 
@@ -29,7 +29,7 @@ Recurring scenario: course A certificate rule v2 requires six completed lessons 
 
 </div>
 
-This is the **target architecture** for later units, not the current implementation. Blue lines highlight feedback, permitted execution or returned evidence; red marks refusal or waiting for approval. See [week one](START.en.md), [week two](WEEK2.en.md), [week three](WEEK3.en.md), [week four](WEEK4.en.md), and [week five](WEEK5.en.md) for implemented scope.
+This is the **target architecture**; the local course covers its core path, not external models or production infrastructure. Blue lines highlight feedback, permitted execution or returned evidence; red marks refusal or waiting for approval. See [week one](START.en.md), [week two](WEEK2.en.md), [week three](WEEK3.en.md), [week four](WEEK4.en.md), [week five](WEEK5.en.md), and [week six](WEEK6.en.md) for implemented scope.
 
 - Weeks 1–3 retain a standard-library CLI and replaceable model interface; fixed model responses are teaching fixtures. From D06, retrieve only public teaching documents or synthetic material explicitly visible to a trusted fixture identity. Early tools use fictional data only and do not expose network services. A fixture identity is not production authentication. Optional real-model integration begins on D04; credentials are not required for the offline path.
 - Validate document parsing, chunking, lexical retrieval and vector retrieval separately. Real embedding comparison on D09 is optional; fixed vector examples are not real embeddings.
@@ -41,7 +41,7 @@ External access and real-world writes are disabled by default. Call a model only
 
 ## Final capability acceptance contract
 
-These are stable scenario IDs for later integration tests. They are design targets, not test results. UI and API implementations may evolve, but the business and safety assertions do not change with the framework.
+These are stable acceptance contracts. Local fixture results are recorded in [week-six verification](VERIFICATION-W6.en.md); they do not prove learner outcomes or production security. UI and API implementations may evolve, but the business and safety assertions do not change with the framework.
 
 | ID | Input or fault | Observable result |
 | --- | --- | --- |

@@ -1,0 +1,16 @@
+**
+!requirements-web.txt
+!academy_agent/
+!academy_agent/*.py
+!academy_agent/*.txt
+!academy_agent/*.html
+!academy_agent/*.css
+!academy_agent/*.js
+!fixtures/
+!fixtures/*.json
+
+# Deny these even if a learner places them inside an allowed directory.
+**/.env*
+**/*.sqlite3*
+**/__pycache__/
+**/*.pyc

@@ -74,6 +74,6 @@ Synthetic report only; the disposable task and digest are not credentials.
 
 ## Scope
 
-Random local tokens identify synthetic Alice/Bob; this is not production login, TLS or tenant-safe local files. The browser holds its token in memory, not persistent storage. No public server, real model, payment or external write. SSE streams SQLite task events, not model tokens; it does not hold a business transaction open. Ten-second leases and three claims suit small local tasks, not a distributed queue. D26–D30 add MCP, observability/cost, container delivery, unfamiliar requirements and the defense.
+Random local tokens identify synthetic Alice/Bob; this is not production login, TLS or tenant-safe local files. The browser holds its token in memory, not persistent storage. No public server, real model, payment or external write. SSE streams SQLite task events, not model tokens; it does not hold a business transaction open. Ten-second leases and three claims suit small local tasks, not a distributed queue. Continue to [week six](WEEK6.en.md) for MCP, observability, container delivery, unfamiliar requirements and the defense.
 
 [Verification record](VERIFICATION-W5.en.md)

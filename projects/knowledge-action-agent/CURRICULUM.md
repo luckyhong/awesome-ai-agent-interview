@@ -2,7 +2,7 @@
 
 [English](CURRICULUM.en.md) · [项目设计](README.md) · [第一周样板](PILOT.md)
 
-**D01–D25 已实现：[第一周](START.md)、[第二周](WEEK2.md)、[第三周](WEEK3.md)、[第四周](WEEK4.md)、[第五周](WEEK5.md)。D26–D30 仍为计划。** 每个单元依赖前一单元的通过版本（D01 无项目内依赖）。D04、D09、D26 的真实服务实验为独立可选分支，离线检查通过后仍可继续主线。每周检查点先完成，再进入下一周。
+**D01–D30 已实现：[第一周](START.md)、[第二周](WEEK2.md)、[第三周](WEEK3.md)、[第四周](WEEK4.md)、[第五周](WEEK5.md)、[第六周](WEEK6.md)。** 每个单元依赖前一单元的通过版本（D01 无项目内依赖）。D04、D09、D27 的真实模型实验与 D26 的本地 MCP 实验为独立可选分支，离线检查通过后仍可继续主线。每周检查点先完成，再进入下一周。
 
 表中为单元门禁设计，不代表读者已经通过；本周实际维护者验证见 [验收记录](VERIFICATION.md)。每项包含一条正常路径和至少一条有意义的失败或边界路径；下游单元重跑之前的回归。题目链接只选当天最相关的 1–3 道，原有 Lab 作为可选微实验，不复制到项目内。
 
@@ -72,11 +72,11 @@ V1 教学用途的本地可交付项目；D29 迁移与 D30 答辩，不承诺�
 
 | 单元 | 今日提交 | 原理题 | 过关标准 |
 | --- | --- | --- | --- |
-| D26 | 接口契约与可选 MCP 互操作 | [MCP-003](../../questions/08-mcp-protocol/03-mcp-vs-function-calling.md) · [MCP-004](../../questions/08-mcp-protocol/04-mcp-security-risks.md) · [MCP-005](../../questions/08-mcp-protocol/05-build-mcp-server.md) | 核心契约测试必做；可选固定版本真实 MCP server/client，实测权限、错误、断连 |
-| D27 | Trace、回归及真实模型对照 | [EVL-003](../../questions/11-evaluation-observability/03-tracing-observability.md) · [EVL-002](../../questions/11-evaluation-observability/02-llm-as-judge-pitfalls.md) · [SYS-004](../../questions/14-system-design/04-cost-and-latency-optimization.md) | 冻结发布集、对照指标分母、实际调用和预算；不可把桩当真实模型 |
-| D28 | 可复现打包和本地部署 | [BKE-007](../../questions/17-backend-foundations/07-deployment-and-docker.md) · [BKE-008](../../questions/17-backend-foundations/08-observability-logs-metrics-traces.md) | 新环境或容器从头启动，健康检查与退出；不外露教学账号/秘密 |
-| D29 | 陌生业务独立迁移 | [VER-005](../../questions/19-verification/05-live-coding-with-ai.md) · [VER-006](../../questions/19-verification/06-system-design-defense.md) · [FDE-001](../../questions/20-role-tracks/01-fde-discovery.md) | 只给业务约束和验收，不给实现；迁移数据、权限、证据和测试 |
-| D30 | 最终验收、复盘和答辩 | [VER-001](../../questions/19-verification/01-project-deep-dive.md) · [VER-003](../../questions/19-verification/03-metrics-verification.md) · [VER-004](../../questions/19-verification/04-mock-interview-protocol.md) | 交付可复现作品、两条 Trace、评估证据；独立解释设计和限制 |
+| [D26](curriculum/D26.md) | 接口契约与可选 MCP 互操作 | [MCP-003](../../questions/08-mcp-protocol/03-mcp-vs-function-calling.md) · [MCP-004](../../questions/08-mcp-protocol/04-mcp-security-risks.md) · [MCP-005](../../questions/08-mcp-protocol/05-build-mcp-server.md) | 核心契约测试必做；可选固定版本真实 MCP server/client，实测权限、错误、断连 |
+| [D27](curriculum/D27.md) | Trace、回归及真实模型对照 | [EVL-003](../../questions/11-evaluation-observability/03-tracing-observability.md) · [EVL-002](../../questions/11-evaluation-observability/02-llm-as-judge-pitfalls.md) · [SYS-004](../../questions/14-system-design/04-cost-and-latency-optimization.md) | 冻结发布集、对照指标分母、实际调用和预算；不可把桩当真实模型 |
+| [D28](curriculum/D28.md) | 可复现打包和本地部署 | [BKE-007](../../questions/17-backend-foundations/07-deployment-and-docker.md) · [BKE-008](../../questions/17-backend-foundations/08-observability-logs-metrics-traces.md) | 新环境或容器从头启动，健康检查与退出；不外露教学账号/秘密 |
+| [D29](curriculum/D29.md) | 陌生业务独立迁移 | [VER-005](../../questions/19-verification/05-live-coding-with-ai.md) · [VER-006](../../questions/19-verification/06-system-design-defense.md) · [FDE-001](../../questions/20-role-tracks/01-fde-discovery.md) | 只给业务约束和验收，不给实现；迁移数据、权限、证据和测试 |
+| [D30](curriculum/D30.md) | 最终验收、复盘和答辩 | [VER-001](../../questions/19-verification/01-project-deep-dive.md) · [VER-003](../../questions/19-verification/03-metrics-verification.md) · [VER-004](../../questions/19-verification/04-mock-interview-protocol.md) | 交付可复现作品、两条 Trace、评估证据；独立解释设计和限制 |
 
 ## 每周检查点如何使用
 

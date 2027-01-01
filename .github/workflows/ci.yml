@@ -48,3 +48,14 @@ jobs:
         run: python -m pip install -r projects/knowledge-action-agent/requirements-web.txt
       - name: Verify practical course from clean learner directories
         run: python projects/knowledge-action-agent/course.py verify
+      - name: Verify optional MCP stdio protocol
+        run: |
+          python -m pip install -r projects/knowledge-action-agent/requirements-mcp.txt
+          python projects/knowledge-action-agent/course.py checkpoint D26 mcp-checkpoint
+          cd mcp-checkpoint
+          python -m academy_agent.mcp_stdio probe
+      - name: Verify actual local container delivery
+        if: runner.os == 'Linux'
+        run: |
+          python projects/knowledge-action-agent/course.py checkpoint D30 container-checkpoint
+          python projects/knowledge-action-agent/deployment/container_smoke.py container-checkpoint

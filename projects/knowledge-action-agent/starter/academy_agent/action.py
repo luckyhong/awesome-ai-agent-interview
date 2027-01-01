@@ -22,7 +22,7 @@ def run():
     sub.add_parser("evaluate")
     args = parser.parse_args()
     minimum = {"tool": 11, "route": 12, "run": 13, "evaluate": 15}[args.command]
-    if not minimum <= STAGE <= 25:
+    if not minimum <= STAGE <= 30:
         return {"error": "finish_required_stage"}, 1
     from .documents import _object
     from .tools import ToolSession
