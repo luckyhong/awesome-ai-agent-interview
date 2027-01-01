@@ -2,7 +2,7 @@
 
 [English](CURRICULUM.en.md) · [项目设计](README.md) · [第一周样板](PILOT.md)
 
-**D01–D20 已实现：[第一周](START.md)、[第二周](WEEK2.md)、[第三周](WEEK3.md)、[第四周](WEEK4.md)。D21–D30 仍为计划。** 每个单元依赖前一单元的通过版本（D01 无项目内依赖）。D04、D09、D26 的真实服务实验为独立可选分支，离线检查通过后仍可继续主线。每周检查点先完成，再进入下一周。
+**D01–D25 已实现：[第一周](START.md)、[第二周](WEEK2.md)、[第三周](WEEK3.md)、[第四周](WEEK4.md)、[第五周](WEEK5.md)。D26–D30 仍为计划。** 每个单元依赖前一单元的通过版本（D01 无项目内依赖）。D04、D09、D26 的真实服务实验为独立可选分支，离线检查通过后仍可继续主线。每周检查点先完成，再进入下一周。
 
 表中为单元门禁设计，不代表读者已经通过；本周实际维护者验证见 [验收记录](VERIFICATION.md)。每项包含一条正常路径和至少一条有意义的失败或边界路径；下游单元重跑之前的回归。题目链接只选当天最相关的 1–3 道，原有 Lab 作为可选微实验，不复制到项目内。
 
@@ -60,11 +60,11 @@ V0.5 有身份、任务、流和恢复的本地 Web 应用；D25 端到端。
 
 | 单元 | 今日提交 | 原理题 | 过关标准 |
 | --- | --- | --- | --- |
-| D21 | HTTP API 与身份入口 | [BKE-001](../../questions/17-backend-foundations/01-http-and-api-design.md) · [BKE-002](../../questions/17-backend-foundations/02-auth-and-security-basics.md) | 请求响应与错误码稳定，服务端认证；授权仍由业务层复核 |
-| D22 | Web 界面和报告确认 | [TRN-002](../../questions/18-transition/02-frontend-to-ai.md) · [BKE-001](../../questions/17-backend-foundations/01-http-and-api-design.md) | UI 区分加载、缺证据、拒绝、预览与成功；确认绑定原内容 |
-| D23 | 持久任务队列与取消 | [BKE-005](../../questions/17-backend-foundations/05-message-queue-and-async.md) · [BKE-012](../../questions/17-backend-foundations/12-backend-system-design-drill.md) | 任务状态、租约及重试上限；取消不伪装回滚已提交效果 |
-| D24 | 流式事件与断线重连 | [BKE-009](../../questions/17-backend-foundations/09-websocket-and-streaming.md) · [TOL-005](../../questions/05-tool-use-function-calling/05-async-long-running-tools.md) | 授权后按游标恢复、去重；不能看到他人事件或假终态 |
-| D25 | 端到端用户流程与周挑战 | [SYS-003](../../questions/14-system-design/03-design-enterprise-knowledge-qa.md) · [BKE-012](../../questions/17-backend-foundations/12-backend-system-design-drill.md) | 新浏览器走完查证书、预览、拒绝/确认、重启查询；检查实际回执 |
+| [D21](curriculum/D21.md) | HTTP API 与身份入口 | [BKE-001](../../questions/17-backend-foundations/01-http-and-api-design.md) · [BKE-002](../../questions/17-backend-foundations/02-auth-and-security-basics.md) | 请求响应与错误码稳定，服务端认证；授权仍由业务层复核 |
+| [D22](curriculum/D22.md) | Web 界面和报告确认 | [TRN-002](../../questions/18-transition/02-frontend-to-ai.md) · [BKE-001](../../questions/17-backend-foundations/01-http-and-api-design.md) | UI 区分加载、缺证据、拒绝、预览与成功；确认绑定原内容 |
+| [D23](curriculum/D23.md) | 持久任务队列与取消 | [BKE-005](../../questions/17-backend-foundations/05-message-queue-and-async.md) · [BKE-012](../../questions/17-backend-foundations/12-backend-system-design-drill.md) | 任务状态、租约及重试上限；取消不伪装回滚已提交效果 |
+| [D24](curriculum/D24.md) | 流式事件与断线重连 | [BKE-009](../../questions/17-backend-foundations/09-websocket-and-streaming.md) · [TOL-005](../../questions/05-tool-use-function-calling/05-async-long-running-tools.md) | 授权后按游标恢复、去重；不能看到他人事件或假终态 |
+| [D25](curriculum/D25.md) | 端到端用户流程与周挑战 | [SYS-003](../../questions/14-system-design/03-design-enterprise-knowledge-qa.md) · [BKE-012](../../questions/17-backend-foundations/12-backend-system-design-drill.md) | 新浏览器走完查证书、预览、拒绝/确认、重启查询；检查实际回执 |
 
 ## 第6 周 · 发布、迁移与答辩
 

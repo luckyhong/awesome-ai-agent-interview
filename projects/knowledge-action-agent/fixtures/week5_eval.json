@@ -1,0 +1,125 @@
+{
+  "schema": "week5-eval-v1",
+  "cases": [
+    {
+      "id": "W5-01",
+      "scenario": "alice",
+      "outcome": "not_eligible",
+      "rows": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "W5-02",
+      "scenario": "bob",
+      "outcome": "eligible",
+      "rows": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "W5-03",
+      "scenario": "unauthenticated",
+      "outcome": "401:unauthenticated",
+      "rows": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "W5-04",
+      "scenario": "scope",
+      "outcome": "404:denied",
+      "rows": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "W5-05",
+      "scenario": "no_approval",
+      "outcome": "404:denied",
+      "rows": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "W5-06",
+      "scenario": "cancel_preview",
+      "outcome": "409:not_approved",
+      "rows": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "W5-07",
+      "scenario": "tamper",
+      "outcome": "409:preview_changed",
+      "rows": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "W5-08",
+      "scenario": "commit",
+      "outcome": "committed",
+      "rows": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "W5-09",
+      "scenario": "restart",
+      "outcome": "same_receipt",
+      "rows": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "W5-10",
+      "scenario": "event_resume",
+      "outcome": "resumed",
+      "rows": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "W5-11",
+      "scenario": "cancel_running",
+      "outcome": "cancelled",
+      "rows": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "W5-12",
+      "scenario": "foreign_job",
+      "outcome": "404:denied",
+      "rows": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

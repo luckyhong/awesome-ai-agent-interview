@@ -62,3 +62,5 @@ The same core checkpoints apply to everyone; these are extensions, not four sepa
 This is a local SQLite exercise with synthetic Alice/Bob identities. A trusted local caller establishes identity; this is not login or file-system privacy. Anyone who can modify the database or program can bypass the application boundary. The preview writes no database rows; approval writes only intent metadata; the business effect is a structured local report. No email, certificate issuance, external payment or production service is involved. A digest compares content; it is not a signature or identity credential. Idempotency covers one database transaction, not exactly-once external API effects. HTTP, asynchronous tasks, leases, cursor recovery, deployment and the final defense belong to D21–D30.
 
 [Verification record](VERIFICATION-W4.en.md) · Run the refusals and failure cases in your own implementation before reading the reference.
+
+Next: [Week five / D21](WEEK5.en.md).

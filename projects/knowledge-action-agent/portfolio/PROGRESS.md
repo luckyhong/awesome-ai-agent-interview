@@ -25,6 +25,11 @@ Do not upload this file by default. No keys or personal details.
 | D18 | week4-v0.4 | | | | | |
 | D19 | week4-v0.4 | | | | | |
 | D20 | week4-eval-v1 | | | | | |
+| D21 | week5-v0.5 | | | | | |
+| D22 | week5-v0.5 | | | | | |
+| D23 | week5-v0.5 | | | | | |
+| D24 | week5-v0.5 | | | | | |
+| D25 | week5-eval-v1 | | | | | |
 
 Help: independent / hint / review / solution viewed.
 帮助层级：独立 / 提示 / 审阅 / 看过解答。
