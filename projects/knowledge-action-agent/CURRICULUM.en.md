@@ -2,7 +2,7 @@
 
 [中文](CURRICULUM.md) · [Project design](README.en.md) · [Week-one pilot](PILOT.en.md)
 
-**D01–D20 are implemented: [week one](START.en.md), [week two](WEEK2.en.md), [week three](WEEK3.en.md), [week four](WEEK4.en.md). D21–D30 remain planned.** Each unit depends on passing its predecessor (D01 has no in-project dependency). Live-service experiments in D04, D09 and D26 are optional branches; learners may continue after passing offline checks. Finish each weekly checkpoint before proceeding.
+**D01–D25 are implemented: [week one](START.en.md), [week two](WEEK2.en.md), [week three](WEEK3.en.md), [week four](WEEK4.en.md), [week five](WEEK5.en.md). D26–D30 remain planned.** Each unit depends on passing its predecessor (D01 has no in-project dependency). Live-service experiments in D04, D09 and D26 are optional branches; learners may continue after passing offline checks. Finish each weekly checkpoint before proceeding.
 
 The table lists gates, not evidence that learners have passed; see [actual maintainer verification](VERIFICATION.en.md) for week one. Each includes a normal path and at least one meaningful failure or boundary; later units rerun previous regressions. The question links select one to three closely related questions; existing labs remain optional micro-experiments rather than copies in the project.
 
@@ -60,11 +60,11 @@ V0.5 local web app with identity, tasks, streaming and recovery; D25 end to end.
 
 | Unit | Deliverable | Read | Gate |
 | --- | --- | --- | --- |
-| D21 | HTTP API and identity boundary | [BKE-001](../../questions-en/17-backend-foundations/01-http-and-api-design.md) · [BKE-002](../../questions-en/17-backend-foundations/02-auth-and-security-basics.md) | Stable request/response and errors, server-authenticated identity; business layer rechecks access |
-| D22 | Web UI and report confirmation | [TRN-002](../../questions-en/18-transition/02-frontend-to-ai.md) · [BKE-001](../../questions-en/17-backend-foundations/01-http-and-api-design.md) | UI separates loading, insufficient evidence, denial, preview and success; confirmation binds original content |
-| D23 | Durable queue and cancellation | [BKE-005](../../questions-en/17-backend-foundations/05-message-queue-and-async.md) · [BKE-012](../../questions-en/17-backend-foundations/12-backend-system-design-drill.md) | Task state, lease and retry bounds; cancellation does not pretend to undo committed effects |
-| D24 | Streaming events and reconnect | [BKE-009](../../questions-en/17-backend-foundations/09-websocket-and-streaming.md) · [TOL-005](../../questions-en/05-tool-use-function-calling/05-async-long-running-tools.md) | Resume authorized events by cursor, deduplicate; no cross-user events or false terminal state |
-| D25 | End-to-end user flow and weekly challenge | [SYS-003](../../questions-en/14-system-design/03-design-enterprise-knowledge-qa.md) · [BKE-012](../../questions-en/17-backend-foundations/12-backend-system-design-drill.md) | From a fresh browser: check certificate, preview, deny/approve, restart and query; verify receipt |
+| [D21](curriculum/D21.en.md) | HTTP API and identity boundary | [BKE-001](../../questions-en/17-backend-foundations/01-http-and-api-design.md) · [BKE-002](../../questions-en/17-backend-foundations/02-auth-and-security-basics.md) | Stable request/response and errors, server-authenticated identity; business layer rechecks access |
+| [D22](curriculum/D22.en.md) | Web UI and report confirmation | [TRN-002](../../questions-en/18-transition/02-frontend-to-ai.md) · [BKE-001](../../questions-en/17-backend-foundations/01-http-and-api-design.md) | UI separates loading, insufficient evidence, denial, preview and success; confirmation binds original content |
+| [D23](curriculum/D23.en.md) | Durable queue and cancellation | [BKE-005](../../questions-en/17-backend-foundations/05-message-queue-and-async.md) · [BKE-012](../../questions-en/17-backend-foundations/12-backend-system-design-drill.md) | Task state, lease and retry bounds; cancellation does not pretend to undo committed effects |
+| [D24](curriculum/D24.en.md) | Streaming events and reconnect | [BKE-009](../../questions-en/17-backend-foundations/09-websocket-and-streaming.md) · [TOL-005](../../questions-en/05-tool-use-function-calling/05-async-long-running-tools.md) | Resume authorized events by cursor, deduplicate; no cross-user events or false terminal state |
+| [D25](curriculum/D25.en.md) | End-to-end user flow and weekly challenge | [SYS-003](../../questions-en/14-system-design/03-design-enterprise-knowledge-qa.md) · [BKE-012](../../questions-en/17-backend-foundations/12-backend-system-design-drill.md) | From a fresh browser: check certificate, preview, deny/approve, restart and query; verify receipt |
 
 ## Week 6 · Release, transfer and defense
 

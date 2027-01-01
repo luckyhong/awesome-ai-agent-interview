@@ -465,6 +465,68 @@ def commit_boundary():
     return s
 
 
+def lease_fence():
+    s=Sketch("d23-lease-fence",560,("D23：租约必须在提交时有效","D23: validate the lease before commit"),
+        ("任务领取由 SQLite 事务串行化。worker 1 获得租约 L1；到期后 worker 2 领取 L2。旧 L1 无法通过同一业务事务内的 fence 检查，报告、回执、成功事件均回滚。L2 仍有效且审批有效才可提交。业务与成功事件共用事务；取消未提交任务同样撤销租约。","SQLite transactions serialize claims. Worker 1 gets L1; after expiry worker 2 gets L2. A stale L1 fails the fence inside the business transaction, rolling back report, receipt and success event. L2 can commit only with a valid lease and approval. Effect and success event share a transaction; cancellation of pending work also invalidates the lease."))
+    s.label(310,33,29,"谁还拥有提交权？","Who still owns the commit?","blue",-.5,570)
+    s.box(38,66,238,74)
+    s.label(157,94,27,"Worker 1","Worker 1",maxw=220)
+    s.label(157,122,22,"领取 L1 · 到期","Claim L1 · expires","note",.3,220)
+    s.box(344,66,238,74,"accent")
+    s.label(463,94,27,"Worker 2","Worker 2","blue",-.3,222)
+    s.label(463,122,22,"重新领取 L2","Reclaim L2","note",.3,222)
+    s.arrow([(276,102),(344,102)],"stop",True)
+    s.label(310,82,20,"到期","Expiry","red",.3,65)
+    s.arrow([(157,141),(157,174),(224,174),(224,190)],"stop")
+    s.arrow([(463,141),(463,174),(396,174),(396,190)],"accent")
+    s.box(133,191,354,94,"accent")
+    s.label(310,218,26,"业务事务内检查 fence","Fence inside write transaction","blue",-.4,332)
+    s.label(310,247,21,"running · 当前 token · 未过期","running · current token · valid","note",.4,330)
+    s.label(310,270,21,"还需当前授权与审批","Also grant + approval","note",0,330)
+    s.arrow([(133,250),(65,250),(65,323)],"stop")
+    s.arrow([(487,250),(555,250),(555,323)],"accent")
+    s.box(16,324,282,124,"stop")
+    s.label(157,353,26,"L1 拒绝：旧租约","L1 refused: stale lease","red",-.4,261)
+    s.label(157,384,22,"回滚报告与回执","Roll back report + receipt",maxw=260)
+    s.label(157,414,21,"不产生成功事件","No success event","red",.3,260)
+    s.box(320,324,284,124,"accent")
+    s.label(462,353,26,"L2 有效：提交","L2 valid: commit","blue",-.3,265)
+    s.label(462,384,22,"报告 + 回执 + 状态","Report + receipt + state",maxw=260)
+    s.label(462,414,21,"同一事务写成功事件","Success event in same tx","note",.3,265)
+    s.label(310,495,24,"取消未提交任务也会撤销 lease","Cancel pending job also revokes lease","red",-.3,570)
+    s.label(310,529,21,"本地固定租约 · 最多 3 次领取","Local fixed lease · at most 3 claims","note",.3,570)
+    return s
+
+
+def event_replay():
+    s=Sketch("d24-event-replay",490,("D24：连接断开后按游标恢复","D24: reconnect by event cursor"),
+        ("同一主体同一任务的 SQLite 事件依次为 1 queued、2 running、3 succeeded。浏览器完整消费 1 后断开，worker 继续提交。重连时发送 after=1，服务端重新检查当前权限、任务与游标，只回放 2、3。重复事件不追加，部分帧不推进 cursor。事件回放不会重新执行业务。",
+         "SQLite stores ordered events for one owner/task: 1 queued, 2 running, 3 succeeded. The browser fully consumes 1 then disconnects while the worker commits. On reconnect it sends after=1. The server rechecks current access, task and cursor and replays only 2 and 3. Duplicate events do not append; an incomplete frame does not advance cursor. Replay never executes business work."))
+    s.label(310,33,29,"连接断了，任务没断","Connection lost, task continues","blue",-.4,570)
+    s.label(310,71,23,"持久事件 · 同一主体 / 同一任务","Durable events · same owner / task","note",.3,570)
+    for i,(x,state) in enumerate(((33,"queued"),(220,"running"),(407,"succeeded")),1):
+        s.box(x,88,180,76,"accent")
+        s.label(x+90,116,25,str(i),str(i),"blue",-.4,165)
+        s.label(x+90,145,24,state,state,maxw=164)
+    s.arrow([(123,165),(123,224)],"accent")
+    s.box(33,225,180,68)
+    s.label(123,252,24,"消费事件 1","Consume event 1",maxw=165)
+    s.label(123,278,21,"cursor = 1","cursor = 1","note",.2,165)
+    s.arrow([(213,260),(300,260)],"stop",True)
+    s.label(266,244,22,"断线","Offline","red",-.3,95)
+    s.path("M295 250 L305 271 M302 247 L312 268","stop")
+    s.arrow([(217,315),(217,180),(310,180),(310,164)],"accent",True)
+    s.label(142,313,22,"重连 after=1","Reconnect after=1","blue",-.4,190)
+    s.label(404,201,21,"复核授权与游标","Recheck grant + cursor","note",.3,166)
+    s.arrow([(310,165),(310,335)],"accent")
+    s.arrow([(497,165),(497,335)],"accent")
+    s.box(220,336,367,69,"accent")
+    s.label(403,364,25,"只回放 2、3","Replay only 2, 3","blue",-.4,340)
+    s.label(403,390,21,"完整帧才推进 cursor","Advance only on complete frame","note",.4,338)
+    s.label(310,458,24,"重放事件不重放业务写入","Replay events, not business effects","red",-.4,570)
+    return s
+
+
 def render(sketch, index, font_path):
     face = TTFont(font_path)
     glyphs = face.getGlyphSet()
@@ -513,7 +575,7 @@ def render(sketch, index, font_path):
 if __name__ == "__main__":
     if len(sys.argv) != 3:
         raise SystemExit(__doc__)
-    for sketch in (target(),week_one(),validation(),retry(),week_two(),chunk_window(),week_three(),context_groups(),report_approval(),commit_boundary()):
+    for sketch in (target(),week_one(),validation(),retry(),week_two(),chunk_window(),week_three(),context_groups(),report_approval(),commit_boundary(),lease_fence(),event_replay()):
         for i,font_path in enumerate(sys.argv[1:]):
             dest=OUT/(sketch.name+(".en.svg" if i else ".svg"))
             dest.write_text(render(sketch,i,font_path),encoding="utf-8")

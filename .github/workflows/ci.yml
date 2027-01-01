@@ -44,5 +44,7 @@ jobs:
           python-version: "3.11"
       - name: Run every lab and test entry point
         run: python scripts/run_labs.py --smoke
+      - name: Install pinned week-five web dependencies
+        run: python -m pip install -r projects/knowledge-action-agent/requirements-web.txt
       - name: Verify practical course from clean learner directories
         run: python projects/knowledge-action-agent/course.py verify

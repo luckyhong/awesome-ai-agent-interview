@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Academy · Learning report</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div><p class="eyebrow">KNOWLEDGE &amp; ACTION AGENT</p><h1>Learning report <span lang="zh">学习报告</span></h1><p class="muted">A local, synthetic course platform · 本地教学数据</p></div>
+      <span id="identity" class="identity">Not connected</span>
+    </header>
+    <section aria-labelledby="connect-heading">
+      <h2 id="connect-heading">01 <span>Connect · 连接</span></h2>
+      <div class="row"><label for="token">Demo token / 教学令牌</label><input id="token" type="password" autocomplete="off" placeholder="Paste the token from the terminal"><button id="connect">Connect</button></div>
+      <p class="small">Token stays in browser memory. No real credentials. / 仅在内存中使用教学令牌。</p>
+    </section>
+    <section aria-labelledby="query-heading">
+      <h2 id="query-heading">02 <span>Check eligibility · 查询资格</span></h2>
+      <div class="row"><label for="course">Course / 课程</label><select id="course"><option>A</option><option>B</option></select><button id="query" disabled>Check</button></div>
+      <div id="evidence" class="result" aria-live="polite">Connect to view evidence. / 连接后查询证据。</div>
+    </section>
+    <section aria-labelledby="report-heading">
+      <h2 id="report-heading">03 <span>Report · 报告</span></h2>
+      <div class="row"><label for="task">Task ID / 任务编号</label><input id="task" maxlength="64" spellcheck="false" autocomplete="off"><button id="new-task" disabled>New</button></div>
+      <div class="actions"><button id="preview" disabled>Preview · 预览</button><button id="recover" disabled>Recover · 恢复</button></div>
+      <div id="report-summary" class="result">No preview yet. / 尚无预览。</div>
+      <p id="digest" class="digest"></p>
+      <details id="report-details"><summary>Exact report JSON / 原始报告内容</summary>
+        <pre id="report" aria-label="Exact report and digest">No preview yet. / 尚无预览。</pre>
+      </details>
+      <p class="small">Review this exact content before approval. / 审批绑定上述完整内容。</p>
+      <div class="actions"><button id="approve" class="primary" disabled>Approve · 确认</button><button id="submit" disabled>Submit approved report · 提交</button><button id="cancel" disabled>Cancel · 取消</button></div>
+      <div id="status" role="status" aria-live="polite" class="result">Waiting for connection.</div>
+    </section>
+    <section aria-labelledby="history-heading">
+      <h2 id="history-heading">04 <span>Task events · 任务记录</span></h2>
+      <ol id="events" aria-live="polite"></ol>
+      <pre id="receipt" aria-label="Receipt">No receipt yet. / 尚无回执。</pre>
+    </section>
+    <footer>Read-only evidence → explicit approval → durable receipt. No production authentication or real model calls.</footer>
+  </main>
+</body>
+</html>
