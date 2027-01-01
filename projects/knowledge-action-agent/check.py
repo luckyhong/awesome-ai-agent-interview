@@ -9,12 +9,12 @@ ROOT = Path(__file__).resolve().parent
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("day", choices=[f"D{i:02d}" for i in range(1, 16)])
+    parser.add_argument("day", choices=[f"D{i:02d}" for i in range(1, 21)])
     args = parser.parse_args()
     day = int(args.day[1:])
     from academy_agent.stage import STAGE
-    if type(STAGE) is not int or not day <= STAGE <= 15:
-        print(f"Set academy_agent/stage.txt to a number from {day} through 15 after implementing this unit.")
+    if type(STAGE) is not int or not day <= STAGE <= 20:
+        print(f"Set academy_agent/stage.txt to a number from {day} through 20 after implementing this unit.")
         return 1
     all_ok = True
     for n in range(1, day+1):

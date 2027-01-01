@@ -400,6 +400,71 @@ def context_groups():
     return s
 
 
+def report_approval():
+    s=Sketch("d18-approval",605,("D18：确认哪一份报告","D18: approve the exact report"),
+        ("只读 Agent 产生规则与进度观察，应用核验身份和授权后生成报告预览，不写数据库。主体、课程、任务、动作与完整内容参与摘要。人工审批入口持有用户看过的摘要，事务内再次核验授权并生成新预览；不匹配拒绝。匹配后保存意图和五分钟有效期；取消或拒绝不写报告。模型没有审批工具。",
+         "The read-only agent produces observations. The app checks identity and grant, creates a preview without writing rows, and hashes the subject, course, task, action and content. The separate human approval entry compares the reviewed digest with the regenerated preview, rechecks access in a transaction, and refuses mismatches. Matching approval stores an intent with five-minute expiry. Cancellation or refusal writes no report. The model has no approval tool."))
+    s.label(310,32,29,"确认的是哪一份报告？","Which report was approved?","blue",-.5,570)
+    s.box(34,62,248,83)
+    s.label(158,91,27,"D13 只读观察","D13 read-only observations",maxw=226)
+    s.label(158,118,21,"规则 + 学习进度","Rule + learning progress","note",.3,220)
+    s.arrow([(282,102),(330,102)],"accent")
+    s.box(330,63,256,83,"accent")
+    s.label(458,91,28,"应用生成预览","Application preview","blue",-.4,235)
+    s.label(458,119,22,"数据库零写","No database writes","note",.3,235)
+    s.arrow([(458,147),(458,185)],"accent")
+    s.box(85,186,500,98)
+    s.label(335,216,27,"规范化报告 + SHA-256 摘要","Canonical report + SHA-256 digest",maxw=468)
+    s.label(335,249,22,"主体 · 课程 · 任务 · 动作 · 完整内容","Owner · course · task · action · full content","note",.3,470)
+    s.arrow([(335,284),(335,326)])
+    s.label(458,312,21,"人工检查报告","Human reviews report","note",-.3,210)
+    s.box(85,327,500,87,"accent")
+    s.label(335,355,27,"显式审批 · 重新校验","Explicit approval · revalidate","blue",-.5,460)
+    s.label(335,387,21,"当前授权 + 最新摘要 + 任务状态","Current grant + fresh digest + task state","note",.3,470)
+    s.arrow([(335,415),(335,464)],"accent")
+    s.arrow([(85,371),(30,371),(30,445)],"stop")
+    s.label(122,458,22,"变化 / 无权：拒绝","Changed / denied: refuse","red",-.3,210)
+    s.box(211,465,374,82,"accent")
+    s.label(398,494,27,"持久意图 · 300 秒","Durable intent · 300 seconds","blue",-.3,350)
+    s.label(398,524,22,"只写审批元数据","Only approval metadata written","note",.3,350)
+    s.label(310,580,25,"模型无审批工具；此时尚无业务报告","No model approval tool; no saved report yet","red",-.4,570)
+    return s
+
+
+def commit_boundary():
+    s=Sketch("d19-commit-boundary",570,("D19：两处崩溃，两种恢复","D19: two crash points, two recovery paths"),
+        ("审批已经持久化。重新验证授权、审批有效期及当前报告后，单一 SQLite 事务写报告、回执及 committed 状态。在 commit 之前退出子进程，再开库没有报告或回执，任务仍 approved；以有效审批重试。commit 后响应丢失，数据库已有两行且状态 committed；重新授权后查询原回执，不再次写入。只保证本地事务内的效果。",
+         "Approval is already durable. Recheck grant, expiry and current report; one SQLite transaction writes report, receipt and committed state. If a child exits before commit, reopening shows no report or receipt and the intent stays approved; retry with valid approval. If the response is lost after commit, both rows and committed state persist; reauthorize and return the original receipt without another write. This guarantee covers the local transaction only."))
+    s.label(310,34,29,"响应丢失 ≠ 提交失败","Lost response is not failed commit","blue",-.5,575)
+    s.box(100,64,420,62)
+    s.label(310,91,27,"已审批 · 再校验权限与内容","Approved · recheck grant and content",maxw=395)
+    s.label(310,114,20,"未提交时必须未过期","Uncommitted: approval must be current","note",.4,395)
+    s.arrow([(310,127),(310,164)],"accent")
+    s.box(101,165,418,109,"accent")
+    s.label(310,193,26,"同一个 SQLite 事务","One SQLite transaction","blue",-.3,390)
+    s.label(310,223,23,"写报告 + 写回执 + committed","Store report + receipt + committed",maxw=389)
+    s.label(310,253,20,"三者尚未提交","All still uncommitted","note",.3,380)
+    s.arrow([(100,220),(36,220),(36,382)],"stop")
+    s.label(88,291,23,"崩溃 1","Crash 1","red",-.4,110)
+    s.arrow([(310,275),(310,310)],"accent")
+    s.box(231,311,158,49,"accent")
+    s.label(310,343,28,"COMMIT","COMMIT","blue",-.4,142)
+    s.arrow([(390,334),(582,334),(582,382)],"stop")
+    s.label(499,323,22,"崩溃 2 · 无回执响应","Crash 2 · no response","red",.4,196)
+    s.box(22,383,278,126,"stop")
+    s.label(161,411,26,"重新打开：未提交","Reopen: not committed","red",-.3,258)
+    s.label(161,443,22,"报告 0，回执 0","0 reports, 0 receipts",maxw=250)
+    s.label(161,470,21,"状态 approved","State: approved","note",.4,250)
+    s.label(161,496,21,"有效审批可重试","Retry with valid approval","blue",-.3,250)
+    s.box(320,383,278,126,"accent")
+    s.label(459,411,26,"重新打开：已提交","Reopen: committed","blue",-.3,256)
+    s.label(459,443,22,"报告 1，回执 1","1 report, 1 receipt",maxw=250)
+    s.label(459,470,21,"状态 committed","State: committed","note",.4,250)
+    s.label(459,496,21,"授权后找回原回执","Reauthorize; return receipt","blue",-.3,250)
+    s.label(310,551,23,"本地事务的边界，不是外部服务原子性","Local transaction, not external atomicity","note",.3,568)
+    return s
+
+
 def render(sketch, index, font_path):
     face = TTFont(font_path)
     glyphs = face.getGlyphSet()
@@ -448,7 +513,7 @@ def render(sketch, index, font_path):
 if __name__ == "__main__":
     if len(sys.argv) != 3:
         raise SystemExit(__doc__)
-    for sketch in (target(),week_one(),validation(),retry(),week_two(),chunk_window(),week_three(),context_groups()):
+    for sketch in (target(),week_one(),validation(),retry(),week_two(),chunk_window(),week_three(),context_groups(),report_approval(),commit_boundary()):
         for i,font_path in enumerate(sys.argv[1:]):
             dest=OUT/(sketch.name+(".en.svg" if i else ".svg"))
             dest.write_text(render(sketch,i,font_path),encoding="utf-8")

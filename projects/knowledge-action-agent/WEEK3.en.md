@@ -48,3 +48,5 @@ python check.py D15
 Alice has completed 4/6 lessons and scored 85 for A; the policy requires six lessons and 80, so she is not eligible. B has no exam requirement, and the new synthetic progress record is 3/3, so she qualifies. Inspect facts for the rule citation and progress observation, and events for executed observations and termination. Results retain verified=false (not verification of real-world facts).
 
 Weekly independent challenge: predict new tool responses, write assertions for an unfamiliar scenario, and explain why the loop stopped while looking at actual state. The [verification record](VERIFICATION-W3.en.md) documents maintainer runs, not learner pass rates.
+
+Next: [Week four](WEEK4.en.md), from read-only evidence to authorized local writes.

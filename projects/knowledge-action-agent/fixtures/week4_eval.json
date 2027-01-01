@@ -1,0 +1,165 @@
+{
+  "schema": "week4-eval-v1",
+  "cases": [
+    {
+      "id": "W4-01",
+      "scenario": "preview",
+      "outcome": "preview",
+      "rows": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "W4-02",
+      "scenario": "no_approval",
+      "outcome": "denied",
+      "rows": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "W4-03",
+      "scenario": "foreign_owner",
+      "outcome": "denied",
+      "rows": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "W4-04",
+      "scenario": "unknown_task",
+      "outcome": "denied",
+      "rows": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "W4-05",
+      "scenario": "cancelled",
+      "outcome": "not_approved",
+      "rows": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "W4-06",
+      "scenario": "changed_digest",
+      "outcome": "preview_changed",
+      "rows": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "W4-07",
+      "scenario": "expired",
+      "outcome": "expired",
+      "rows": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "W4-08",
+      "scenario": "revoked",
+      "outcome": "denied",
+      "rows": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "W4-09",
+      "scenario": "changed_evidence",
+      "outcome": "preview_changed",
+      "rows": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "W4-10",
+      "scenario": "commit",
+      "outcome": "committed",
+      "rows": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "W4-11",
+      "scenario": "repeat",
+      "outcome": "same_receipt",
+      "rows": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "W4-12",
+      "scenario": "key_conflict",
+      "outcome": "conflict",
+      "rows": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "W4-13",
+      "scenario": "crash_before",
+      "outcome": "recovered",
+      "rows": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "W4-14",
+      "scenario": "crash_after",
+      "outcome": "recovered",
+      "rows": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "W4-15",
+      "scenario": "model_injection",
+      "outcome": "unknown_tool",
+      "rows": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "W4-16",
+      "scenario": "cancel_committed",
+      "outcome": "already_committed",
+      "rows": [
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}

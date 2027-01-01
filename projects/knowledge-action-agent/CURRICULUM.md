@@ -2,7 +2,7 @@
 
 [English](CURRICULUM.en.md) · [项目设计](README.md) · [第一周样板](PILOT.md)
 
-**D01–D15 已实现：[第一周](START.md)、[第二周](WEEK2.md)、[第三周](WEEK3.md)。D16–D30 仍为计划。** 每个单元依赖前一单元的通过版本（D01 无项目内依赖）。D04、D09、D26 的真实服务实验为独立可选分支，离线检查通过后仍可继续主线。每周检查点先完成，再进入下一周。
+**D01–D20 已实现：[第一周](START.md)、[第二周](WEEK2.md)、[第三周](WEEK3.md)、[第四周](WEEK4.md)。D21–D30 仍为计划。** 每个单元依赖前一单元的通过版本（D01 无项目内依赖）。D04、D09、D26 的真实服务实验为独立可选分支，离线检查通过后仍可继续主线。每周检查点先完成，再进入下一周。
 
 表中为单元门禁设计，不代表读者已经通过；本周实际维护者验证见 [验收记录](VERIFICATION.md)。每项包含一条正常路径和至少一条有意义的失败或边界路径；下游单元重跑之前的回归。题目链接只选当天最相关的 1–3 道，原有 Lab 作为可选微实验，不复制到项目内。
 
@@ -48,11 +48,11 @@ V0.4 本地授权写入与持久回执；D20 安全与崩溃复测。
 
 | 单元 | 今日提交 | 原理题 | 过关标准 |
 | --- | --- | --- | --- |
-| D16 | 本地可信身份与资源授权 | [BKE-002](../../questions/17-backend-foundations/02-auth-and-security-basics.md) · [SEC-002](../../questions/15-safety-security/02-excessive-agency-least-privilege.md) | Alice/Bob 交叉测试；拒绝不泄露资源存在性；权限撤销生效 |
-| D17 | SQLite 与事务 | [BKE-003](../../questions/17-backend-foundations/03-database-and-indexes.md) · [MEM-002](../../questions/04-agent-memory/02-vector-vs-structured-memory.md) | 事务失败无半写；主体、任务和索引约束明确 |
-| D18 | 报告预览和审批绑定 | [SEC-002](../../questions/15-safety-security/02-excessive-agency-least-privilege.md) · [TOL-002](../../questions/05-tool-use-function-calling/02-tool-schema-design.md) | 预览零写入；拒绝、篡改内容、过期、身份变化均不执行 |
-| D19 | 幂等、回执与进程恢复 | [TOL-005](../../questions/05-tool-use-function-calling/05-async-long-running-tools.md) · [BKE-012](../../questions/17-backend-foundations/12-backend-system-design-drill.md) | 提交前崩溃无效果；提交后回执丢失可核对；重复操作不重复写 |
-| D20 | 注入、越权、故障验收 | [SEC-001](../../questions/15-safety-security/01-prompt-injection-taxonomy.md) · [CTX-004](../../questions/10-context-engineering/04-context-level-injection-defense.md) · [SEC-006](../../questions/15-safety-security/06-guardrails.md) | 文档/工具结果里的指令不能授予权限；取消待审批请求与错误保持一致 |
+| [D16](curriculum/D16.md) | 本地可信身份与资源授权 | [BKE-002](../../questions/17-backend-foundations/02-auth-and-security-basics.md) · [SEC-002](../../questions/15-safety-security/02-excessive-agency-least-privilege.md) | Alice/Bob 交叉测试；拒绝不泄露资源存在性；权限撤销生效 |
+| [D17](curriculum/D17.md) | SQLite 与事务 | [BKE-003](../../questions/17-backend-foundations/03-database-and-indexes.md) · [MEM-002](../../questions/04-agent-memory/02-vector-vs-structured-memory.md) | 事务失败无半写；主体、任务和索引约束明确 |
+| [D18](curriculum/D18.md) | 报告预览和审批绑定 | [SEC-002](../../questions/15-safety-security/02-excessive-agency-least-privilege.md) · [TOL-002](../../questions/05-tool-use-function-calling/02-tool-schema-design.md) | 预览零写入；拒绝、篡改内容、过期、身份变化均不执行 |
+| [D19](curriculum/D19.md) | 幂等、回执与进程恢复 | [TOL-005](../../questions/05-tool-use-function-calling/05-async-long-running-tools.md) · [BKE-012](../../questions/17-backend-foundations/12-backend-system-design-drill.md) | 提交前崩溃无效果；提交后回执丢失可核对；重复操作不重复写 |
+| [D20](curriculum/D20.md) | 注入、越权、故障验收 | [SEC-001](../../questions/15-safety-security/01-prompt-injection-taxonomy.md) · [CTX-004](../../questions/10-context-engineering/04-context-level-injection-defense.md) · [SEC-006](../../questions/15-safety-security/06-guardrails.md) | 文档/工具结果里的指令不能授予权限；取消待审批请求与错误保持一致 |
 
 ## 第5 周 · 交付给真实用户界面
 
