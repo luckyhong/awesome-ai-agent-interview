@@ -20,6 +20,11 @@ Do not upload this file by default. No keys or personal details.
 | D13 | week3-progress-v1 | | | | | |
 | D14 | week3-progress-v1 | | | | | |
 | D15 | week3-eval-v1 | | | | | |
+| D16 | week4-v0.4 | | | | | |
+| D17 | week4-v0.4 | | | | | |
+| D18 | week4-v0.4 | | | | | |
+| D19 | week4-v0.4 | | | | | |
+| D20 | week4-eval-v1 | | | | | |
 
 Help: independent / hint / review / solution viewed.
 帮助层级：独立 / 提示 / 审阅 / 看过解答。

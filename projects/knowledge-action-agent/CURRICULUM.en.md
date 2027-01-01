@@ -2,7 +2,7 @@
 
 [中文](CURRICULUM.md) · [Project design](README.en.md) · [Week-one pilot](PILOT.en.md)
 
-**D01–D15 are implemented: [week one](START.en.md), [week two](WEEK2.en.md), [week three](WEEK3.en.md). D16–D30 remain planned.** Each unit depends on passing its predecessor (D01 has no in-project dependency). Live-service experiments in D04, D09 and D26 are optional branches; learners may continue after passing offline checks. Finish each weekly checkpoint before proceeding.
+**D01–D20 are implemented: [week one](START.en.md), [week two](WEEK2.en.md), [week three](WEEK3.en.md), [week four](WEEK4.en.md). D21–D30 remain planned.** Each unit depends on passing its predecessor (D01 has no in-project dependency). Live-service experiments in D04, D09 and D26 are optional branches; learners may continue after passing offline checks. Finish each weekly checkpoint before proceeding.
 
 The table lists gates, not evidence that learners have passed; see [actual maintainer verification](VERIFICATION.en.md) for week one. Each includes a normal path and at least one meaningful failure or boundary; later units rerun previous regressions. The question links select one to three closely related questions; existing labs remain optional micro-experiments rather than copies in the project.
 
@@ -48,11 +48,11 @@ V0.4 authorized local write and durable receipt; D20 safety and crash retest.
 
 | Unit | Deliverable | Read | Gate |
 | --- | --- | --- | --- |
-| D16 | Trusted local identity and resource authorization | [BKE-002](../../questions-en/17-backend-foundations/02-auth-and-security-basics.md) · [SEC-002](../../questions-en/15-safety-security/02-excessive-agency-least-privilege.md) | Cross-test Alice/Bob; denials do not reveal existence; revoked access takes effect |
-| D17 | SQLite and transactions | [BKE-003](../../questions-en/17-backend-foundations/03-database-and-indexes.md) · [MEM-002](../../questions-en/04-agent-memory/02-vector-vs-structured-memory.md) | Failed transactions leave no partial writes; owner, task and index invariants |
-| D18 | Report preview and approval binding | [SEC-002](../../questions-en/15-safety-security/02-excessive-agency-least-privilege.md) · [TOL-002](../../questions-en/05-tool-use-function-calling/02-tool-schema-design.md) | Preview writes nothing; denial, tampering, expiry and identity changes prevent execution |
-| D19 | Idempotency, receipts and restart recovery | [TOL-005](../../questions-en/05-tool-use-function-calling/05-async-long-running-tools.md) · [BKE-012](../../questions-en/17-backend-foundations/12-backend-system-design-drill.md) | Crash before commit has no effect; lost receipt after commit is reconcilable; no duplicate effect |
-| D20 | Injection, access violations and fault acceptance | [SEC-001](../../questions-en/15-safety-security/01-prompt-injection-taxonomy.md) · [CTX-004](../../questions-en/10-context-engineering/04-context-level-injection-defense.md) · [SEC-006](../../questions-en/15-safety-security/06-guardrails.md) | Instructions in documents/tool results cannot grant access; cancelling a pending approval and errors remain consistent |
+| [D16](curriculum/D16.en.md) | Trusted local identity and resource authorization | [BKE-002](../../questions-en/17-backend-foundations/02-auth-and-security-basics.md) · [SEC-002](../../questions-en/15-safety-security/02-excessive-agency-least-privilege.md) | Cross-test Alice/Bob; denials do not reveal existence; revoked access takes effect |
+| [D17](curriculum/D17.en.md) | SQLite and transactions | [BKE-003](../../questions-en/17-backend-foundations/03-database-and-indexes.md) · [MEM-002](../../questions-en/04-agent-memory/02-vector-vs-structured-memory.md) | Failed transactions leave no partial writes; owner, task and index invariants |
+| [D18](curriculum/D18.en.md) | Report preview and approval binding | [SEC-002](../../questions-en/15-safety-security/02-excessive-agency-least-privilege.md) · [TOL-002](../../questions-en/05-tool-use-function-calling/02-tool-schema-design.md) | Preview writes nothing; denial, tampering, expiry and identity changes prevent execution |
+| [D19](curriculum/D19.en.md) | Idempotency, receipts and restart recovery | [TOL-005](../../questions-en/05-tool-use-function-calling/05-async-long-running-tools.md) · [BKE-012](../../questions-en/17-backend-foundations/12-backend-system-design-drill.md) | Crash before commit has no effect; lost receipt after commit is reconcilable; no duplicate effect |
+| [D20](curriculum/D20.en.md) | Injection, access violations and fault acceptance | [SEC-001](../../questions-en/15-safety-security/01-prompt-injection-taxonomy.md) · [CTX-004](../../questions-en/10-context-engineering/04-context-level-injection-defense.md) · [SEC-006](../../questions-en/15-safety-security/06-guardrails.md) | Instructions in documents/tool results cannot grant access; cancelling a pending approval and errors remain consistent |
 
 ## Week 5 · Deliver to a user interface
 
