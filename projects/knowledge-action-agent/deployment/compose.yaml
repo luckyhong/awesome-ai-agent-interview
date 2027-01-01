@@ -1,0 +1,34 @@
+# Use from a D28+ learner workspace. Do not publish on a public interface.
+services:
+  api:
+    build: .
+    image: academy-course-local
+    environment:
+      ACADEMY_CONTAINER_DEMO: "1"
+    ports:
+      - "127.0.0.1:8765:8765"
+    volumes:
+      - academy-data:/data
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/', timeout=2).close()"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+  worker:
+    image: academy-course-local
+    command: ["python", "-m", "academy_agent.worker", "--db", "/data/academy.sqlite3"]
+    depends_on:
+      api:
+        condition: service_healthy
+    volumes:
+      - academy-data:/data
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+volumes:
+  academy-data:

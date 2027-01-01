@@ -1,0 +1,17 @@
+# Optional D26 protocol experiment. Install requirements-web.txt first.
+-r requirements-web.txt
+mcp==1.29.0
+httpx-sse==0.4.3
+sse-starlette==3.4.8
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+referencing==0.37.0
+rpds-py==2026.6.3
+attrs==26.1.0
+pydantic-settings==2.15.0
+python-dotenv==1.2.2
+python-multipart==0.0.32
+pyjwt[crypto]==2.13.0
+cryptography==50.0.0
+cffi==2.1.1
+pycparser==3.0

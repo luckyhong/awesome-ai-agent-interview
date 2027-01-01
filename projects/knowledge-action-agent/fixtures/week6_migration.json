@@ -1,0 +1,14 @@
+{
+  "schema": "it-access-challenge-v1",
+  "policies": [
+    {"system": "wiki", "version": 1, "active": false, "training_hours": 1, "manager_approval_required": false},
+    {"system": "wiki", "version": 2, "active": true, "training_hours": 3, "manager_approval_required": true},
+    {"system": "tracker", "version": 1, "active": true, "training_hours": 2, "manager_approval_required": false}
+  ],
+  "records": [
+    {"identity": "lee", "system": "wiki", "hours": 3, "manager_approved": null},
+    {"identity": "sam", "system": "wiki", "hours": 3, "manager_approved": true},
+    {"identity": "lee", "system": "tracker", "hours": 2, "manager_approved": null}
+  ],
+  "grants": [["lee", "wiki"], ["lee", "tracker"], ["sam", "wiki"]]
+}

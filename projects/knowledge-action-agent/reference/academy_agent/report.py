@@ -22,7 +22,7 @@ def run():
     subs.add_parser("evaluate")
     args = parser.parse_args()
     minimum = {"init":17,"preview":18,"approve":18,"cancel":18,"execute":19,"receipt":19,"evaluate":20}
-    if not minimum[args.command] <= STAGE <= 25:
+    if not minimum[args.command] <= STAGE <= 30:
         raise Refused("finish_required_stage")
     if args.command == "evaluate":
         from .report_eval import evaluate

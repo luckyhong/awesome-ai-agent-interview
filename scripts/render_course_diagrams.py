@@ -527,6 +527,65 @@ def event_replay():
     return s
 
 
+def protocol_boundary():
+    s=Sketch("d26-protocol-boundary", 456,
+        ("D26：协议接入不会扩大权限", "D26: protocol does not grant authority"),
+        ("可信启动配置固定 Bob；本地 stdio 传输调用，服务端只公布两种只读工具。参数校验和当前 grant 检查先于真实读取；撤销授权后同一会话仍拒绝。不能传身份、写工具或审批。",
+         "Trusted launch fixes Bob; the local stdio transport carries calls to two read-only tools. Argument validation and current grant checks precede actual reads. Revocation blocks the same session. No identity argument, write tool or approval."))
+    s.label(310,34,29,"协议不是授权","Protocol is not authority","blue",-.4,570)
+    s.box(36,65,260,72)
+    s.label(166,94,26,"本地 MCP client","Local MCP client",maxw=236)
+    s.label(166,119,21,"可信启动固定 Bob","Trusted launch fixes Bob","note",.2,236)
+    s.box(330,65,252,72)
+    s.label(456,94,26,"stdio server","stdio server",maxw=230)
+    s.label(456,119,21,"list / call","list / call","note",.3,230)
+    s.arrow([(296,102),(330,102)],start=True)
+    s.arrow([(456,138),(456,179)])
+    s.box(134,180,447,92,"accent")
+    s.label(357,210,27,"ReadBoundary","ReadBoundary","blue",-.5,425)
+    s.label(357,239,22,"参数校验 + 当前 grant","Validate args + current grant","note",.2,420)
+    s.label(357,259,20,"固定 actor · 事务内检查","Fixed actor · check in tx","note",0,415)
+    s.arrow([(134,231),(53,231),(53,305)],"stop")
+    s.box(17,306,215,86,"stop")
+    s.label(125,337,24,"拒绝 · 零调用","Refuse · zero calls","red",-.3,200)
+    s.label(125,369,21,"写工具 / 越权 / 撤销","Write / scope / revoked","note",.4,199)
+    s.arrow([(456,273),(456,305)],"accent")
+    s.box(308,306,274,86,"accent")
+    s.label(445,336,25,"只读 ToolSession","Read-only ToolSession","blue",-.3,260)
+    s.label(445,365,21,"get_rule / get_progress","get_rule / get_progress","note",.2,255)
+    s.label(310,432,23,"本地合成数据 · 不开放写接口","Local fixtures · no write endpoint","note",.3,570)
+    return s
+
+
+def container_delivery():
+    s=Sketch("d28-container-delivery",472,
+        ("D28：本地容器与持久数据卷","D28: local containers and durable volume"),
+        ("宿主浏览器只通过 127.0.0.1:8765 访问 API 容器。API 创建持久任务，worker 读取同一 SQLite 数据卷并提交报告与回执。重启容器不会删除卷；新教学令牌恢复原任务，不能把本地容器宣称为生产认证。",
+         "The host browser accesses API only through 127.0.0.1:8765. API queues durable jobs; worker reads the same SQLite volume and commits report and receipt. Restart leaves the volume intact; reconnect with a new demo token. This is not production authentication."))
+    s.label(310,34,29,"服务可以重启，数据要留下","Restart services, keep data","blue",-.4,570)
+    s.label(310,73,25,"宿主机浏览器","Host browser",maxw=500)
+    s.arrow([(310,78),(310,95),(164,95),(164,157)],"accent",start=True)
+    s.label(429,94,21,"127.0.0.1:8765","127.0.0.1:8765","note",.2,230)
+    s.box(27,115,567,230,"pen",True)
+    s.label(427,142,24,"Compose · 本地网络","Compose · local network","note",.3,300)
+    s.box(51,158,227,76,"accent")
+    s.label(164,187,26,"API 容器","API container","blue",-.3,210)
+    s.label(164,215,21,"预览 / 审批 / 入队","Preview / approve / enqueue","note",.2,210)
+    s.box(343,158,227,76)
+    s.label(456,187,26,"Worker 容器","Worker container",maxw=210)
+    s.label(456,215,21,"领取 / 提交","Claim / commit","note",.2,210)
+    s.arrow([(164,234),(164,273)],"accent",start=True)
+    s.arrow([(456,234),(456,273)],"accent",start=True)
+    s.box(87,274,446,52,"accent")
+    s.label(310,306,26,"共享 /data · SQLite","Shared /data · SQLite","blue",-.3,420)
+    s.arrow([(310,327),(310,370)],"accent")
+    s.box(123,371,374,58,"accent")
+    s.label(310,397,25,"命名卷 · 重启保留","Named volume · survives restart","blue",-.4,354)
+    s.label(310,419,20,"报告与回执","Report + receipt","note",.3,354)
+    s.label(310,456,23,"宿主机仅回环端口 · 非生产认证","Host loopback only · not production auth","red",.2,570)
+    return s
+
+
 def render(sketch, index, font_path):
     face = TTFont(font_path)
     glyphs = face.getGlyphSet()
@@ -575,7 +634,7 @@ def render(sketch, index, font_path):
 if __name__ == "__main__":
     if len(sys.argv) != 3:
         raise SystemExit(__doc__)
-    for sketch in (target(),week_one(),validation(),retry(),week_two(),chunk_window(),week_three(),context_groups(),report_approval(),commit_boundary(),lease_fence(),event_replay()):
+    for sketch in (target(),week_one(),validation(),retry(),week_two(),chunk_window(),week_three(),context_groups(),report_approval(),commit_boundary(),lease_fence(),event_replay(),protocol_boundary(),container_delivery()):
         for i,font_path in enumerate(sys.argv[1:]):
             dest=OUT/(sketch.name+(".en.svg" if i else ".svg"))
             dest.write_text(render(sketch,i,font_path),encoding="utf-8")
