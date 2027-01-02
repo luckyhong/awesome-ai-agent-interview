@@ -23,7 +23,7 @@
 - **正在准备面试**：直接进入 [独立编码与模拟面试](docs/INTERVIEW-READINESS.md)。
 - **想从零搭建项目**：开始 [第一周实战](projects/knowledge-action-agent/START.md)，继续 [第二周实战](projects/knowledge-action-agent/WEEK2.md)、[第三周实战](projects/knowledge-action-agent/WEEK3.md)、[第四周实战](projects/knowledge-action-agent/WEEK4.md)、[第五周实战](projects/knowledge-action-agent/WEEK5.md)、[第六周实战](projects/knowledge-action-agent/WEEK6.md)（D01–D30 本地实战）。
 
-想运行第一个实验？安装 Python 3.11 或以上版本后：
+想先花几分钟跑一个 Lab？安装 Python 3.11 或以上版本。已有 Git 就克隆仓库；没有 Git，在本页选择 Code → Download ZIP，解压后在终端进入 `awesome-ai-agent-interview-main`（能看到 `scripts/` 和 `labs/` 的目录），直接执行最后一条命令。
 
 ```bash
 git clone https://github.com/luckyhong/awesome-ai-agent-interview.git
@@ -95,7 +95,7 @@ Windows 可将最后一行的 `python3` 换成 `py -3`。这个实验展示请�
 
 欢迎 [提交真实面经](interviews/README.md)、[修正题目或补充实验](CONTRIBUTING.md)。[国内高频调研](interviews/china-hot/README.md) 与读者提交的面经分开统计，不将公开转述计作本仓库真实面试记录。
 
-尚待补齐：真实模型和固定版本 SDK 的端到端实战项目，以及实际读者的学习与面试反馈。
+D01–D30 的本地实战已可用；下一步是验证真实模型接入，收集实际读者的学习与面试反馈。
 
 ## License
 

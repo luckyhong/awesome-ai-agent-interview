@@ -6,6 +6,8 @@
 
 This project grows a local command-line program into an application that retrieves evidence, calls tools, requests approval and survives tested failures. Learners build incrementally in their own workspaces; the interview questions explain and reinforce each task rather than serving as a prerequisite reading list.
 
+[Learner experience audit](LEARNER-AUDIT.en.md): maintainer walkthroughs, ZIP checks and the future human pilot.
+
 ## Product tasks
 
 A fictional online academy supplies a course catalog, certificate rules, student progress and reports. All data is synthetic, authored for this project, and supports Chinese and English queries. No real student records, internal company documents or third-party accounts are used.
@@ -60,9 +62,9 @@ Task states distinguish queued, running, waiting_approval, succeeded, failed and
 
 The [curriculum](CURRICULUM.en.md) comprises six weeks and 30 independently assessable units. Allow 60–120 minutes per session and review time; progress is based on demonstrated mastery rather than a deadline.
 
-- New programmers: first pass small Python (functions, dictionaries and exceptions), Git, JSON and HTTP exercises without a framework. Others can begin at D01.
+- New programmers: first pass small Python (functions, dictionaries and exceptions), JSON and HTTP (Git is optional) exercises without a framework. Others can begin at D01.
 - Client and frontend developers: focus on backend services, reconnect and state restoration; the UI must not hide data failures.
-- Backend developers: emphasize model contracts, retrieval and uncertain outcomes. Skip repetitive API/database work only after independent assessment.
+- Backend developers: emphasize model contracts, retrieval and uncertain outcomes. Shorten familiar reading and supplementary practice, but complete the cumulative core checks.
 - QA and data engineers: emphasize implementation, labeling, evaluation metrics and failure diagnosis.
 - SRE, senior and platform engineers: extend load, budgets, tenant isolation and failure drills; extra frameworks do not replace core acceptance.
 
@@ -72,20 +74,21 @@ AI can assist with diagnosis, hints, review and test design; record the help lev
 
 ## Delivery and graduation gates
 
-Project layout (filled in progressively):
+Project layout:
 
 ```text
 curriculum/     Daily tasks and graduated hints
 starter/        Learner's starting project
 fixtures/       Synthetic documents, users and failure fixtures
 tests/          Public per-unit and integration tests
-checkpoints/    Version manifest and reproducible reference commits
-evaluation/     Data versions, labels and run reports
+course.py       Create independent workspaces and checkpoints; upgrade
+check.py        Cumulative public acceptance checks
+deployment/     Week-six container configuration and acceptance
 reference/      Separately linked stage-by-stage reference code
 portfolio/      Project description, evidence, review and defense templates
 ```
 
-Week one provides curriculum, starter, fixtures, tests, reference, checkpoint generation and portfolio; expand evaluation and checkpoints as later stages are implemented, without advertising missing links. Keep practice and reference code separate. Upgrade through explicit fixture/schema versions rather than forcing learners to restart. Checkers must not edit learners' business code or upload their results.
+Generate D01–D30 reference checkpoints with course.py in separate directories; there is no pre-generated checkpoints/ folder. Evaluation data lives in fixtures/, with actual verification documented by week. Keep practice and reference code separate. Upgrade through explicit fixture/schema versions rather than forcing learners to restart. Checkers must not edit learners' business code or upload their results.
 
 Graduation is more than attending all 30 units:
 
@@ -98,7 +101,7 @@ Graduation is more than attending all 30 units:
 
 Offline and live-model integration acceptance are separate. Learners can finish the offline engineering track without a real model, but cannot label fixture results as model quality. Course scores and thresholds are teaching objectives, not hiring criteria.
 
-## Implementation order and release boundaries
+## Implementation order and release boundaries (original design)
 
 | Milestone | Release gate |
 | --- | --- |
@@ -108,7 +111,7 @@ Offline and live-model integration acceptance are separate. Learners can finish 
 | 11D Weeks 4–5 | Verify authorization, report delivery, durable tasks, API/UI, restart and reconnect end to end |
 | 11E Week 6 | Local deployment, actual evaluation report, defense and replaceable model route; mark live-model or MCP interoperability verified only after real tests |
 
-Each milestone gets a separate PR, CI and review. Record 11B technical acceptance and human pilot acceptance separately; never invent pilot evidence if learners have not been recruited. Keep the existing 126 questions, 69 labs and 55 question-figure pairs intact. After design approval, deliver the five-unit pilot before expanding in bulk; link the runnable week-one entry from the root README; do not claim later functionality.
+Each milestone gets a separate PR, CI and review. Record 11B technical acceptance and human pilot acceptance separately; never invent pilot evidence if learners have not been recruited. Keep the existing 126 questions, 69 labs and 55 question-figure pairs intact. All six weeks have been delivered incrementally; see the roadmap and each week's verification record for actual implementation, keeping human and live-model outcomes separate.
 
 Invite consenting volunteer learners of different backgrounds to pilot the course. Track time, help level, failures, delayed variants and AI use. Report only authorized, de-identified summaries with sample size. Do not invent interview frequency, hiring outcomes or learning results. Mark learning outcomes unverified until learners have participated.
 

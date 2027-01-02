@@ -14,17 +14,36 @@
 
 ## 继续自己的工程
 
-在学习目录先运行 `python check.py D20` 并提交自己的代码。更新课程仓库后，在本课程目录执行：
+在学习目录先运行 `python check.py D20`，备份或提交自己的代码。更新课程仓库后，在本课程目录执行：
 
 ```bash
 python course.py upgrade ../../../my-academy-agent
 ```
 
-替换为自己的路径。该步只添加新练习、夹具、测试和 requirements-web.txt，更新未改过的检查器。旧代码、学习记录、数据库不覆盖。D21 首次引入外部 Python 依赖；前三、四周仍不需要安装包。建议在学习目录创建独立 Python 3.11+ 虚拟环境并激活，再运行：
+Git 与 ZIP 读者均可按 [升级说明](START.md#后续每周如何继续) 更新课程源；命令指向原学习目录。
+
+替换为自己的路径。该步只添加新练习、夹具、测试和 requirements-web.txt，更新未改过的检查器。旧代码、学习记录、数据库不覆盖。D21 首次引入外部 Python 依赖；前四周仍不需要安装包。回到学习目录（能看到 requirements-web.txt），按下面方式创建虚拟环境，不要在系统 Python 中安装课程依赖。
+
+<a name="venv"></a>
+
+### 建立 Python 虚拟环境
+
+macOS / Linux：
 
 ```bash
+python3 -m venv .venv
+source .venv/bin/activate
 python -m pip install -r requirements-web.txt
 ```
+
+Windows PowerShell（无需修改执行策略）：
+
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-web.txt
+```
+
+确认 Python 版本和安装位置：`python -m pip --version`（Windows 使用上面的虚拟环境解释器）。后续所有 `python` 命令均使用同一个虚拟环境；Windows PowerShell 不激活时，将命令的 `python` 替换为 `.\.venv\Scripts\python.exe`。新开终端时先进入同一工作目录，再激活或指定该解释器。若安装失败，先保留原始错误并检查 Python 版本/网络，不要随意改依赖版本。
 
 固定依赖是课堂复现基线，不称作最新版。官方文档：[FastAPI 测试](https://fastapi.tiangolo.com/tutorial/testing/) · [流式响应](https://fastapi.tiangolo.com/advanced/stream-data/) · [SQLite 事务](https://www.sqlite.org/lang_transaction.html)。
 
@@ -35,7 +54,11 @@ python -m pip install -r requirements-web.txt
 ```bash
 python course.py checkpoint D25 ../../../academy-reference-w5
 cd ../../../academy-reference-w5
-python -m pip install -r requirements-web.txt
+```
+
+在参考目录按 [虚拟环境步骤](#venv) 安装固定依赖，再启动：
+
+```bash
 python -m academy_agent.serve
 ```
 
@@ -64,6 +87,8 @@ python check.py D25
 <img src="screenshots/report-receipt-mobile.png" width="320" alt="手机窄屏深色模式恢复回执和持久任务事件">
 
 </details>
+
+结束时在两个终端分别按 Ctrl+C 停止 worker 和 API。下一单元要读取新的阶段数字与代码，修改后需重新启动对应进程；端口被占用先检查是否仍有上一单元服务。
 
 ## 按背景加练
 

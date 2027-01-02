@@ -56,11 +56,25 @@
 
 ---
 
+## 同一个项目，不同的学习重点
+
+如果希望从零搭项目，先进入 [第一周实战](../projects/knowledge-action-agent/START.md)，所有背景都完成 [D01–D30 主线](../projects/knowledge-action-agent/CURRICULUM.md)。有经验可压缩已掌握的阅读时间，不能跳过依赖或自己的验收。以下是建议加练位置，不是独立课程。
+
+| 背景 | 优先加练 | 可展示的证据 |
+| --- | --- | --- |
+| Python 入门/学生 | [D01](../projects/knowledge-action-agent/curriculum/D01.md)、[D05](../projects/knowledge-action-agent/curriculum/D05.md) | 独立写输入校验；复现成功与失败 |
+| iOS/Android/前端 | [D19](../projects/knowledge-action-agent/curriculum/D19.md)、[D24](../projects/knowledge-action-agent/curriculum/D24.md) | 断线不是失败；原任务回执与完整帧游标 |
+| Java/Go/Python 后端 | [D09](../projects/knowledge-action-agent/curriculum/D09.md)、[D13](../projects/knowledge-action-agent/curriculum/D13.md) | 解释检索误召、预算耗尽与工具拒绝 |
+| QA/数据/算法 | [D10](../projects/knowledge-action-agent/curriculum/D10.md)、[D27](../projects/knowledge-action-agent/curriculum/D27.md) | 分母、无证据、失败归因与新增回归 |
+| SRE/资深/平台 | [D23](../projects/knowledge-action-agent/curriculum/D23.md)、[D28](../projects/knowledge-action-agent/curriculum/D28.md) | 旧租约拒绝、重启回执和本地部署边界 |
+
+各路线最终都回到 [D29 独立迁移](../projects/knowledge-action-agent/curriculum/D29.md) 与 [D30 答辩](../projects/knowledge-action-agent/curriculum/D30.md)。没有真实 SDK、设备、模型或生产环境的证据时，标明未运行；不要把本地参考结果写成自己的作品。
+
 ## 共同纪律
 
 1. **掌握门禁推进，不按日期赶**：每卷过关标准做不到，就加巩固，不带疑问往后走。
 2. **Eval 贯穿始终**：从第一个项目起就建 golden set，「怎么知道系统 works」永远有答案。
-3. **留痕即证据**：学习笔记、Lab、评测报告都进 GitHub，简历每一行可点开验真。
+3. **留痕即证据**：学习笔记与验证证据可本地留存或经脱敏后分享，简历中的项目事实必须可核查，不提交密钥和个人资料。
 4. **框架只作载体**：换框架能迁移才算学会；接口会变，机制与验证方法更可迁移。
 
 ## 先补基础，或已有工程经验？

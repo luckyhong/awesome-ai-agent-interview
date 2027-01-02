@@ -29,6 +29,8 @@ Run `python check.py D05` in your learning workspace. Commit or back up your wor
 python course.py upgrade ../../../my-academy-agent
 ```
 
+Both Git and ZIP readers can follow the [upgrade instructions](START.en.md#continuing-each-week); point the command at the existing learner workspace.
+
 Substitute your actual learning directory. The upgrade adds new TODO modules, tests and synthetic fixtures, replacing only the original checker. Conflicting custom files are not overwritten. It does not modify earlier application code or progress.md. A repeat refuses edited new files; do not erase your work. In D06 you will check the stage limit in `cli.py` yourself. Continue your existing study log.
 
 The first D06 check should fail. Finish the TODOs before advancing, just as in week one. Do not copy the entire reference workspace and claim independent completion.

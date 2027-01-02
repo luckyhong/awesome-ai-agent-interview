@@ -63,10 +63,29 @@ def smoke(workspace):
             check(client.post("/api/receipt",json=f).json()==before,"receipt persisted")
             check(client.post("/api/jobs",json=f).json()["state"]=="succeeded","replay")
             check(client.get("/api/jobs/container",headers={"Authorization":"Bearer "+new_b}).status_code==404,"scope")
+            # Restart alone reuses containers. Replace both to prove the named
+            # volume, not the original writable container layer, holds the receipt.
+            old_ids = {service: compose("ps","-q",service).strip()
+                       for service in ("api","worker")}
+            check(all(old_ids.values()),"container IDs before recreation")
+            compose("up","-d","--force-recreate","--wait")
+            new_ids = {service: compose("ps","-q",service).strip()
+                       for service in ("api","worker")}
+            check(all(new_ids[s] and new_ids[s]!=old_ids[s] for s in old_ids),
+                  "both containers replaced")
+            fresh_a,fresh_b=ready()
+            check(fresh_a!=new_a and fresh_b!=new_b,"recreated synthetic tokens")
+            check(client.get("/api/session").status_code==401,"restart token rejected")
+            client.headers["Authorization"]="Bearer "+fresh_a
+            check(client.post("/api/receipt",json=f).json()==before,"receipt after recreation")
+            check(client.post("/api/jobs",json=f).json()["state"]=="succeeded","recreation replay")
+            check(client.get("/api/jobs/container",headers={"Authorization":"Bearer "+fresh_b}).status_code==404,
+                  "recreation scope")
+
         counts=compose("exec","-T","api","python","-c",
                        "from academy_agent.storage import Store; s=Store('/data/academy.sqlite3'); print(s.counts()); s.db.close()")
         check(counts.strip()=="(1, 1, 1)","duplicate or absent write")
-        print(json.dumps({"mode":"actual_compose","receipt_persisted":True,"rows":[1,1,1]}))
+        print(json.dumps({"mode":"actual_compose","receipt_persisted":True,"both_containers_recreated":True,"rows":[1,1,1]}))
     except Exception:
         # Keep useful diagnostic output without printing even synthetic bearer values.
         try:

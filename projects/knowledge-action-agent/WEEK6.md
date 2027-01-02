@@ -14,20 +14,26 @@
 
 ## 继续自己的学习目录
 
-先在自己的工程运行 `python check.py D25`，提交现有代码。更新课程仓库后从本课程目录执行：
+先在自己的工程运行 `python check.py D25`，备份或提交现有代码。更新课程仓库后从本课程目录执行：
 
 ```bash
 python course.py upgrade ../../../my-academy-agent
 ```
 
-换成自己的路径。D25 增量升级保留源码、数据库和 progress.md；新增练习、可选 requirements-mcp.txt、容器配置、夹具和测试。D26 手动将 cli.py、knowledge.py、action.py、report.py 的阶段上限 25 改为 30，不改其余逻辑。沿用已安装的 requirements-web.txt；主线不需要 MCP 或 Docker。
+Git 与 ZIP 读者均可按 [升级说明](START.md#后续每周如何继续) 更新课程源；命令指向原学习目录。
+
+换成自己的路径。D25 增量升级保留源码、数据库和 progress.md；新增练习、可选 requirements-mcp.txt、容器配置、夹具和测试。D26 如遇旧版 cli.py、knowledge.py、action.py、report.py 的阶段上限仍为 25，改为 30；已为 30 不用修改。沿用已安装的 requirements-web.txt；主线不需要 MCP 或 Docker。
 
 若只想先体验完成版，新建独立参考目录（不是自己的作品）：
 
 ```bash
 python course.py checkpoint D30 ../../../academy-reference-w6
 cd ../../../academy-reference-w6
-python -m pip install -r requirements-web.txt
+```
+
+按 [第五周的虚拟环境步骤](WEEK5.md#venv) 安装固定依赖，再执行：
+
+```bash
 python check.py D30
 python -m academy_agent.graduation
 ```

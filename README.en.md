@@ -23,7 +23,7 @@ Each question includes a short answer, explanation, follow-ups, sources and a pr
 - **Interviewing soon?** Try the [independent coding exercises and mock interviews](docs/INTERVIEW-READINESS.en.md).
 - **Build from scratch?** Start [week-one practice](projects/knowledge-action-agent/START.en.md), then [week two](projects/knowledge-action-agent/WEEK2.en.md), then [week three](projects/knowledge-action-agent/WEEK3.en.md), then [week four](projects/knowledge-action-agent/WEEK4.en.md), then [week five](projects/knowledge-action-agent/WEEK5.en.md), then [week six](projects/knowledge-action-agent/WEEK6.en.md) (D01–D30 local practice).
 
-To run your first exercise, install Python 3.11 or later:
+Want a short Lab before starting the course? Install Python 3.11 or later. Clone if you have Git; otherwise choose Code → Download ZIP on this page, extract it, open a terminal in `awesome-ai-agent-interview-main` (the folder containing `scripts/` and `labs/`), and run only the last command.
 
 ```bash
 git clone https://github.com/luckyhong/awesome-ai-agent-interview.git
@@ -97,7 +97,7 @@ Questions cite primary specifications, documentation and papers where applicable
 
 [Submit a firsthand interview report](interviews/README.en.md), or [suggest a correction or improve an exercise](CONTRIBUTING.en.md). [Regional interview research (Chinese)](interviews/china-hot/README.md) is tracked separately from community-submitted reports.
 
-What's next: an end-to-end project with a real model and pinned SDK, plus feedback from learners and interview candidates.
+D01–D30 local practice is available. Next: verify live-model integration and collect feedback from learners and interview candidates.
 
 ## License
 
