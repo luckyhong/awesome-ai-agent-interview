@@ -14,17 +14,36 @@ Week four can save a report from the command line. But a user should not memoriz
 
 ## Continue your workspace
 
-Run `python check.py D20` and commit your changes. Update the repository and run from this course directory:
+Run `python check.py D20` and back up or commit your changes. Update the repository and run from this course directory:
 
 ```bash
 python course.py upgrade ../../../my-academy-agent
 ```
 
-Adjust the path. This adds only new exercises, fixtures, tests, requirements-web.txt and an update to an unmodified checker. Code, progress and database remain intact. D21 introduces third-party Python packages; earlier weeks remain package-free. Create and activate a separate Python 3.11+ virtual environment in your learner directory, then run:
+Both Git and ZIP readers can follow the [upgrade instructions](START.en.md#continuing-each-week); point the command at the existing learner workspace.
+
+Adjust the path. This adds only new exercises, fixtures, tests, requirements-web.txt and an update to an unmodified checker. Code, progress and database remain intact. D21 introduces third-party Python packages; earlier weeks remain package-free. Return to the learner workspace containing requirements-web.txt. Create an isolated environment instead of installing dependencies into system Python.
+
+<a name="venv"></a>
+
+### Create a Python virtual environment
+
+macOS / Linux:
 
 ```bash
+python3 -m venv .venv
+source .venv/bin/activate
 python -m pip install -r requirements-web.txt
 ```
+
+Windows PowerShell (no execution policy changes needed):
+
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-web.txt
+```
+
+Check Python and the installation location: `python -m pip --version` (use the virtual environment interpreter above on Windows). Use that same environment for every later `python` command; in PowerShell, replace `python` with `.\.venv\Scripts\python.exe` if not activating. In a new terminal, enter the same workspace and activate or specify the interpreter. If installation fails, keep the error and check Python/network access; do not change pinned dependencies at random.
 
 Pinned dependencies are a reproducible classroom baseline, not a claim of newest versions. Official references: [FastAPI testing](https://fastapi.tiangolo.com/tutorial/testing/) · [Streaming responses](https://fastapi.tiangolo.com/advanced/stream-data/) · [SQLite transactions](https://www.sqlite.org/lang_transaction.html).
 
@@ -35,7 +54,11 @@ Create a separate reference directory (not independent implementation):
 ```bash
 python course.py checkpoint D25 ../../../academy-reference-w5
 cd ../../../academy-reference-w5
-python -m pip install -r requirements-web.txt
+```
+
+Follow the [virtual environment steps](#venv) in the reference workspace, then start the server:
+
+```bash
 python -m academy_agent.serve
 ```
 
@@ -64,6 +87,8 @@ Synthetic report only; the disposable task and digest are not credentials.
 <img src="screenshots/report-receipt-mobile.png" width="320" alt="Mobile dark-mode restored receipt and durable task events">
 
 </details>
+
+When finished, press Ctrl+C in each terminal to stop the API and worker. Restart the relevant processes after changing code or the stage number for the next unit. If the port is busy, check whether a previous lesson's service is still running.
 
 ## Choose an extra exercise
 

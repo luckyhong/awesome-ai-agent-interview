@@ -2,7 +2,7 @@
 
 [English](START.en.md) · [项目总设计](README.md) · [30 个单元](CURRICULUM.md)
 
-**当前可学 D01–D05。** 本周构建本地 CLI，模拟响应可完全离线运行；D04 提供可选的模型 REST 接口。它还没有 RAG、业务工具或持久化状态，不能称作已完成的端到端 Agent。
+**第一周：D01–D05。** 本周构建本地 CLI，模拟响应可完全离线运行；D04 提供可选的模型 REST 接口。它还没有 RAG、业务工具或持久化状态，不能称作已完成的端到端 Agent。
 
 
 <div align="center">
@@ -21,20 +21,36 @@
 
 ```bash
 python --version
-git --version
 ```
 
 如果 macOS/Linux 找不到 python，使用 `python3`；Windows 使用 `py -3`。**下面每条 python 命令都可统一替换为对应解释器**。若使用 Windows，安装后重新打开终端再检查 PATH；不要混用不同 Python 环境。
+
+Git 是可选的；只有选择克隆或记录提交时才需要运行 `git --version`。
 
 先试一个小函数：输入字符串，返回包含字符串长度的字典；用标准库 json 序列化它，拒绝空白输入。能自己写、运行并修改后再进入 D01。有编程经验者可直接开始，不会就先了解函数、字典、异常、JSON 和终端目录，不必硬赶进度。
 
 ## 创建自己的工程
 
-下载仓库（无 Git 时可在 GitHub 下载 ZIP、解压，再进入相应目录）：
+选择一个下载方式。在你有写入权限的文件夹中打开终端（例如自己的 Documents）；如果路径含空格，用引号包住路径。
+
+**Git 方式**
 
 ```bash
 git clone https://github.com/luckyhong/awesome-ai-agent-interview.git
 cd awesome-ai-agent-interview/projects/knowledge-action-agent
+```
+
+**ZIP 方式（不需要 Git）**
+
+打开 [仓库主页](https://github.com/luckyhong/awesome-ai-agent-interview)，在 GitHub 选择 Code → Download ZIP，解压。假设终端位于解压目录的上一层：
+
+```bash
+cd awesome-ai-agent-interview-main/projects/knowledge-action-agent
+```
+
+如果解压后的文件夹名字不同，使用实际名字。从能看到 `course.py` 的课程目录继续，两种方式都运行同样的命令：
+
+```bash
 python course.py start ../../../my-academy-agent
 cd ../../../my-academy-agent
 ```
@@ -47,7 +63,9 @@ cd ../../../my-academy-agent
 python check.py D01
 ```
 
-第一次失败是预期的：starter 故意留下 TODO，这是编程任务而不是安装问题。打开编辑器，跟着 D01 完成函数，重新检查直到 PASS。建议使用 Git 记录独立进度：
+第一次应看到 `NotImplementedError: D01: ...` 和最后的 `NOT YET: fix the failed checks ...`（退出码 1）。这是有意保留的 TODO，不是安装失败。打开学习目录下的 `academy_agent/contracts.py`，跟着 [D01](curriculum/D01.md) 完成两个函数，重新检查直到 `PASS: public regression checks`。
+
+可选：使用 Git 记录独立进度（先完成本机 Git 的姓名与邮箱配置，再提交）：
 
 ```bash
 git init
@@ -55,7 +73,13 @@ git add .
 git commit -m "Start week one"
 ```
 
-可以在项目目录打开 `progress.md`，记录每天的提交、真实测试结果、错误案例和复习计划；该文件默认被 Git 忽略。
+不使用 Git 也能完成全部课程：保存每次修改的本地快照或 diff，在 `progress.md` 记录实际命令、成功与失败输出、帮助层级和复习计划。不要把自己的记录当成参考版本。该文件默认仅本地保留。
+
+## 后续每周如何继续
+
+始终保留同一个学习目录 `my-academy-agent`。完成上周检查后先备份或提交；如果课程源仓库需要更新，Git 用户可在源仓库执行 `git pull --ff-only`，ZIP 用户则在另一目录解压最新快照，再进入其 `projects/knowledge-action-agent`。从课程源目录执行 `python course.py upgrade "学习目录的实际路径"`，不要在旧课程 ZIP 内练习，也不要对原学习目录重新运行 start。若源目录与学习目录仍在同一父目录，可继续使用各周文档中的相对路径。检查器拒绝文件冲突，保留旧源码、数据库和学习记录。
+
+如果当前 `progress.md` 只有 D01–D25，参照 [完整记录模板](portfolio/PROGRESS.md) 手动追加 D26–D30 的空行，保留自己的记录。
 
 ## 五个单元
 
@@ -67,7 +91,7 @@ git commit -m "Start week one"
 | [D04](curriculum/D04.md) | 有界传输 | 预算、明确拒绝后的重试与未知超时 |
 | [D05](curriculum/D05.md) | 第一份评测 | 基线报告、反例和独立挑战 |
 
-每天先实现当天 TODO，再按照教程更新自己工程中 `academy_agent/stage.txt` 中的单个数字，运行 `python check.py D01` 到 `D05` 中相应的命令。验证会累计重跑之前的测试，不修改代码。若有失败，先修复再继续。不要直接跳到 第 5 单元 或用空报告冒充通过。
+每天先实现当天 TODO，再按照教程更新自己工程中 `academy_agent/stage.txt` 中的单个数字，运行 `python check.py D01` 到 `D05` 中相应的命令。验证会累计重跑之前的测试，不修改代码。若有失败，先修复再继续。不要直接跳到第 5 单元或用空报告冒充通过。
 
 ## 只想看运行结果？
 

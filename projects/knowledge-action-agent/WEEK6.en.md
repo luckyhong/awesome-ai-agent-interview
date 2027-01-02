@@ -14,20 +14,26 @@ We have an interactive local application. The final week is about finishing its 
 
 ## Continue your own workspace
 
-Run `python check.py D25` in your workspace and commit your current code. Update the course checkout and run from this directory:
+Run `python check.py D25` in your workspace and back up or commit your current code. Update the course checkout and run from this directory:
 
 ```bash
 python course.py upgrade ../../../my-academy-agent
 ```
 
-Substitute your own path. The D25 upgrade preserves source, database and progress.md; it adds exercises, optional requirements-mcp.txt, container configuration, fixtures and tests. On D26 manually extend the stage cap from 25 to 30 in cli.py, knowledge.py, action.py and report.py, leaving other logic unchanged. Retain the installed requirements-web.txt. MCP and Docker are not required for the core path.
+Both Git and ZIP readers can follow the [upgrade instructions](START.en.md#continuing-each-week); point the command at the existing learner workspace.
+
+Substitute your own path. The D25 upgrade preserves source, database and progress.md; it adds exercises, optional requirements-mcp.txt, container configuration, fixtures and tests. On D26 extend caps of 25 in older cli.py, knowledge.py, action.py and report.py to 30; leave caps already at 30 unchanged. Retain the installed requirements-web.txt. MCP and Docker are not required for the core path.
 
 To inspect the completed reference separately (not your own work):
 
 ```bash
 python course.py checkpoint D30 ../../../academy-reference-w6
 cd ../../../academy-reference-w6
-python -m pip install -r requirements-web.txt
+```
+
+Install pinned dependencies using the [week-five virtual environment steps](WEEK5.en.md#venv), then run:
+
+```bash
 python check.py D30
 python -m academy_agent.graduation
 ```

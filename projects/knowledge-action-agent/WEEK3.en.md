@@ -23,11 +23,13 @@ The model is a deterministic planner or scripted test double; tools read local s
 
 ## Continue your own workspace
 
-Run `python check.py D10` in your learning directory, confirm it passes and commit your work. Update the course repository, then run from the course directory:
+Run `python check.py D10` in your learning directory, confirm it passes, then back up or commit your work. Update the course repository, then run from the course directory:
 
 ```bash
 python course.py upgrade ../../../my-academy-agent
 ```
+
+Both Git and ZIP readers can follow the [upgrade instructions](START.en.md#continuing-each-week); point the command at the existing learner workspace.
 
 Substitute your actual learning project. At D10, the upgrade only adds week-three TODOs, fixtures and tests, and updates the unmodified checker. It does not overwrite earlier source or progress.md. Conflicting custom files stop the upgrade. In D11, check the stage limits of your existing cli.py and knowledge.py as instructed. Do not clear your workspace to upgrade.
 

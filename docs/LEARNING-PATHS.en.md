@@ -58,11 +58,25 @@ The Chinese original is [LEARNING-PATHS.md](LEARNING-PATHS.md). The study order 
 
 ---
 
+## One project, different practice priorities
+
+To build from scratch, start with [week one](../projects/knowledge-action-agent/START.en.md). Every background follows the [D01–D30 core](../projects/knowledge-action-agent/CURRICULUM.en.md). Experienced developers can spend less time on familiar reading but must meet prerequisite gates with their own work. These are additional practice priorities, not separate courses.
+
+| Background | Extra practice | Evidence to show |
+| --- | --- | --- |
+| New to Python / student | [D01](../projects/knowledge-action-agent/curriculum/D01.en.md), [D05](../projects/knowledge-action-agent/curriculum/D05.en.md) | Write input validation, reproduce success and failure |
+| iOS / Android / frontend | [D19](../projects/knowledge-action-agent/curriculum/D19.en.md), [D24](../projects/knowledge-action-agent/curriculum/D24.en.md) | A disconnected client is not a failed task; original receipt and full-frame cursor |
+| Java / Go / Python backend | [D09](../projects/knowledge-action-agent/curriculum/D09.en.md), [D13](../projects/knowledge-action-agent/curriculum/D13.en.md) | Irrelevant retrieval, bounded loops and denied tools |
+| QA / data / applied ML | [D10](../projects/knowledge-action-agent/curriculum/D10.en.md), [D27](../projects/knowledge-action-agent/curriculum/D27.en.md) | Evaluation denominators, no evidence, failure attribution and new regressions |
+| SRE / senior / platform | [D23](../projects/knowledge-action-agent/curriculum/D23.en.md), [D28](../projects/knowledge-action-agent/curriculum/D28.en.md) | Stale lease denial, restart receipt and local deployment limits |
+
+All routes return to [D29 independent transfer](../projects/knowledge-action-agent/curriculum/D29.en.md) and [D30 defense](../projects/knowledge-action-agent/curriculum/D30.en.md). Mark real SDK, device, model or production checks not run if you have no actual evidence; do not present reference results as your implementation.
+
 ## Shared rules
 
 1. **Advance by the pass criteria, not by the calendar.** If you cannot meet a volume's bar, stay and practice. Do not carry the gap forward.
 2. **Evaluation runs through the whole path.** From the first project, keep a golden set. "How do you know it works" should always have an answer.
-3. **Leave a trail.** Notes, Labs, and evaluation reports go on GitHub, so every resume line can be opened and checked.
+3. **Leave a trail.** Keep notes and evidence locally or share sanitized artifacts. Verify portfolio claims without publishing keys or personal records.
 4. **Frameworks are vehicles.** You have learned it when you can switch frameworks. APIs change; mechanisms and verification methods transfer.
 
 ## Starting with basics or existing engineering experience?

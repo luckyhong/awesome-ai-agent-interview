@@ -16,11 +16,13 @@ This week connects the read-only agent from the first three weeks to a local rep
 
 ## Continue your own D15 workspace
 
-Run `python check.py D15` in your learning directory and commit your work. After updating this repository, run from the course directory:
+Run `python check.py D15` in your learning directory and back up or commit your work. After updating this repository, run from the course directory:
 
 ```bash
 python course.py upgrade ../../../my-academy-agent
 ```
+
+Both Git and ZIP readers can follow the [upgrade instructions](START.en.md#continuing-each-week); point the command at the existing learner workspace.
 
 Adjust the path for your workspace. The additive upgrade copies only week-four TODOs, tests and fixtures and updates an unmodified checker. Existing code and progress.md are preserved. In D16, check the stage caps on earlier entry points. Compare conflicting files rather than clearing your workspace. Because old .gitignore files are not rewritten, add `*.sqlite3` and `*.sqlite3-*` locally if missing.
 

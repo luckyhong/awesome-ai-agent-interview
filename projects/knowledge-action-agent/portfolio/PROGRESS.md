@@ -3,7 +3,7 @@
 Do not upload this file by default. No keys or personal details.
 默认仅本地记录，不写 API Key 或个人资料。
 
-| Unit / 单元 | Reference version / 参考版本 | My commit / 提交 | Passed / Failed | Time / 耗时 | Help / 帮助 | Next review / 复习 |
+| Unit / 单元 | Reference version / 参考版本 | My commit or snapshot / 提交或快照 | Passed / Failed | Time / 耗时 | Help / 帮助 | Next review / 复习 |
 | --- | --- | --- | --- | --- | --- | --- |
 | D01 | week1-v0.1 | | | | | |
 | D02 | week1-v0.1 | | | | | |
@@ -30,6 +30,11 @@ Do not upload this file by default. No keys or personal details.
 | D23 | week5-v0.5 | | | | | |
 | D24 | week5-v0.5 | | | | | |
 | D25 | week5-eval-v1 | | | | | |
+| D26 | D26 checkpoint | | | | | |
+| D27 | week6-eval-v1 | | | | | |
+| D28 | D28 checkpoint | | | | | |
+| D29 | it-access-challenge-v1 | | | | | |
+| D30 | D30 checkpoint | | | | | |
 
 Help: independent / hint / review / solution viewed.
 帮助层级：独立 / 提示 / 审阅 / 看过解答。
